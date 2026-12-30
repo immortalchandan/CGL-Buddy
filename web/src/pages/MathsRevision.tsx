@@ -54,14 +54,12 @@ export function getMathsGuideChapterId(topic: string): number | null {
 
 export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
   const navigate = useNavigate();
-  const roRef = useRef<ResizeObserver | null>(null);
-  useEffect(() => () => { roRef.current?.disconnect(); }, []);
   const [searchParams] = useSearchParams();
   const theme = useAppStore((s) => s.theme);
+  const accent = useAppStore((s) => s.accent ?? 'indigo');
   const iframeTheme = theme === 'sepia' ? 'sepia' : theme === 'light' ? 'light' : 'dark';
-  const [loaded, setLoaded] = useState(false);
 
-  const chId = useMemo(() => {
+  const initialChId = useMemo(() => {
     const rawCh = Number(searchParams.get('ch') || defaultCh || 0);
     if (Number.isInteger(rawCh) && rawCh >= 1 && rawCh <= 16) return rawCh;
     const topicParam = searchParams.get('topic');
@@ -69,33 +67,167 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
     return 1;
   }, [searchParams, defaultCh]);
 
-  const practiceTopic = CHAPTER_TO_PRACTICE_TOPIC[chId] ?? 'Algebra';
-  const iframeSrc = `./complete-maths-revision.html#theme=${iframeTheme}&ch=${chId}&embedded=1`;
-  const standaloneHref = `./complete-maths-revision.html#theme=${iframeTheme}&ch=${chId}`;
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const roRef = useRef<ResizeObserver | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [activeChId, setActiveChId] = useState(initialChId);
+  const [progress, setProgress] = useState<{ revised: number; total: number } | null>(null);
 
+  // Pin initial src so live theme, accent, or chapter updates never reload or flash the iframe
+  const initialSrcRef = useRef(
+    `./complete-maths-revision.html#theme=${iframeTheme}&accent=${accent}&ch=${initialChId}&embedded=1`
+  );
+
+  // Instant theme + accent sync without iframe reload
   useEffect(() => {
-    document.title = 'Concepts — CGL-Buddy';
+    const frame = iframeRef.current;
+    if (!frame || !loaded) return;
+    try {
+      const root = frame.contentDocument?.documentElement;
+      if (root) {
+        root.setAttribute('data-cgl-theme', iframeTheme);
+        root.setAttribute('data-accent', accent);
+        root.classList.toggle('dark', iframeTheme === 'dark');
+        root.style.backgroundColor = 'transparent';
+      }
+      frame.contentWindow?.postMessage(
+        { type: 'cgl:sync', theme: iframeTheme, accent },
+        window.location.origin
+      );
+    } catch {
+      // ignore cross-origin guards
+    }
+  }, [iframeTheme, accent, loaded]);
+
+  // Listen to iframe state, height, and smooth scroll requests
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin && e.origin !== 'null') return;
+      const data = e.data as {
+        type?: string;
+        chId?: number;
+        revised?: number;
+        total?: number;
+        height?: number;
+      } | null;
+      if (!data) return;
+      if (data.type === 'cgl:scroll-top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (data.type !== 'cgl:concepts-state') return;
+      if (typeof data.chId === 'number' && data.chId >= 1 && data.chId <= 16) {
+        setActiveChId(data.chId);
+      }
+      if (typeof data.revised === 'number' && typeof data.total === 'number') {
+        setProgress({ revised: data.revised, total: data.total });
+      }
+      if (typeof data.height === 'number' && iframeRef.current) {
+        const h = Math.max(560, Math.ceil(data.height));
+        if (Math.abs(h - parseFloat(iframeRef.current.style.height || '0')) > 4) {
+          iframeRef.current.style.height = `${h}px`;
+        }
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
   }, []);
 
+  // Sync when outer route query param changes (e.g. jumping from Roadmap)
+  useEffect(() => {
+    setActiveChId(initialChId);
+    const win = iframeRef.current?.contentWindow;
+    if (loaded && win) {
+      win.postMessage({ type: 'cgl:goto-ch', chId: initialChId }, window.location.origin);
+    }
+  }, [initialChId, loaded]);
+
+  // Offline / slow load timeout guard
+  useEffect(() => {
+    if (loaded) return;
+    const t = window.setTimeout(() => setLoadFailed(true), 12000);
+    return () => window.clearTimeout(t);
+  }, [loaded]);
+
+  useEffect(() => () => { roRef.current?.disconnect(); }, []);
+
+  const practiceTopic = CHAPTER_TO_PRACTICE_TOPIC[activeChId] ?? 'Algebra';
+  const standaloneHref = `./complete-maths-revision.html#theme=${iframeTheme}&accent=${accent}&ch=${activeChId}`;
+
+  const handleLoad = (e: React.SyntheticEvent<HTMLIFrameElement>) => {
+    const frame = e.currentTarget;
+    setLoadFailed(false);
+    setLoaded(true);
+    try {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      doc.documentElement.setAttribute('data-cgl-theme', iframeTheme);
+      doc.documentElement.setAttribute('data-accent', accent);
+      doc.documentElement.classList.toggle('dark', iframeTheme === 'dark');
+      doc.documentElement.style.backgroundColor = 'transparent';
+
+      const syncHeight = () => {
+        const rootEl = doc.getElementById('appRoot');
+        const measured = rootEl
+          ? rootEl.getBoundingClientRect().height
+          : Math.max(doc.documentElement?.scrollHeight ?? 0, doc.body?.scrollHeight ?? 0);
+        const h = Math.max(560, Math.ceil(measured));
+        if (Math.abs(h - parseFloat(frame.style.height || '0')) > 4) {
+          frame.style.height = `${h}px`;
+        }
+      };
+      syncHeight();
+      roRef.current?.disconnect();
+      const ro = new ResizeObserver(syncHeight);
+      const rootEl = doc.getElementById('appRoot');
+      if (rootEl) ro.observe(rootEl);
+      else if (doc.body) ro.observe(doc.body);
+      roRef.current = ro;
+
+      frame.contentWindow?.postMessage(
+        { type: 'cgl:sync', theme: iframeTheme, accent },
+        window.location.origin
+      );
+    } catch {
+      // ignore cross-origin guards
+    }
+  };
+
   return (
-    <div className="page-enter space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Concepts</h1>
-          <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            16 chapters · 106 sub-topics · 52 flashcards · 27-Q rapid drill
-          </p>
+    <div className="page-enter -mx-4 sm:mx-0 sm:space-y-3">
+      {/* Slim contextual utility strip (zero redundant h1/subtitle chrome) */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 pb-2.5 sm:px-0 sm:pb-0">
+        <div className="flex min-w-0 items-center gap-2 text-xs">
+          <span
+            className="truncate font-display text-[13.5px] font-bold tracking-tight sm:text-sm"
+            style={{ color: 'var(--text)' }}
+          >
+            Ch {String(activeChId).padStart(2, '0')} · {practiceTopic}
+          </span>
+          {progress && (
+            <span
+              className="shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold tabular-nums"
+              style={{
+                backgroundColor: 'var(--accent-bg)',
+                borderColor: 'var(--nav-active-border)',
+                color: 'var(--accent)',
+              }}
+            >
+              {progress.revised}/{progress.total}
+            </span>
+          )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             onClick={() =>
               navigate(`/practice?subject=Quant&topic=${encodeURIComponent(practiceTopic)}&book=pyq2526`)
             }
-            className="btn-cta inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-semibold"
+            className="btn-cta inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 text-xs font-semibold xl:h-8 xl:min-h-0"
           >
-            <span>Practice Qs</span>
+            <span>Practice {practiceTopic}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           <a
@@ -104,50 +236,78 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
             rel="noopener noreferrer"
             aria-label="Open Concepts in new tab"
             title="Open standalone tab"
-            className="btn-subtle inline-flex h-9 w-9 items-center justify-center rounded-xl"
+            className="btn-subtle inline-flex h-9 w-9 items-center justify-center rounded-lg xl:h-8 xl:w-8"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
       </div>
 
-      <section className="studio-card relative min-h-[560px] overflow-hidden">
-        {!loaded && (
+      {/* Seamless canvas: frameless edge-to-edge on mobile, hairline studio surface on sm+ */}
+      <section
+        className="relative min-h-[560px] overflow-hidden border-y sm:rounded-[var(--r-shell)] sm:border"
+        style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+      >
+        {!loaded && !loadFailed && (
           <div
             className="absolute inset-0 z-10 flex flex-col gap-4 p-4 sm:p-6"
             style={{ backgroundColor: 'var(--surface)' }}
             aria-busy="true"
             aria-label="Loading Concepts guide"
           >
-            <div className="skeleton h-10 w-full max-w-md rounded-xl" />
-            <div className="grid flex-1 gap-4 lg:grid-cols-12">
-              <div className="skeleton hidden rounded-2xl lg:col-span-4 lg:block" />
-              <div className="skeleton rounded-2xl lg:col-span-8" />
+            <div className="flex gap-2">
+              <div className="skeleton h-9 w-28 rounded-lg" />
+              <div className="skeleton h-9 w-24 rounded-lg" />
+              <div className="skeleton hidden h-9 w-28 rounded-lg sm:block" />
+            </div>
+            <div className="skeleton h-12 w-full rounded-xl" />
+            <div className="grid flex-1 gap-5 lg:grid-cols-12">
+              <div className="skeleton hidden rounded-xl lg:col-span-4 lg:block" />
+              <div className="skeleton rounded-xl lg:col-span-8" />
+            </div>
+          </div>
+        )}
+        {loadFailed && !loaded && (
+          <div
+            className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 p-6 text-center"
+            style={{ backgroundColor: 'var(--surface)' }}
+          >
+            <p className="text-sm font-semibold" style={{ color: 'var(--text)' }}>
+              Couldn&apos;t load the Concepts guide.
+            </p>
+            <p className="max-w-xs text-xs" style={{ color: 'var(--text-muted)' }}>
+              Check your connection and retry, or open the standalone guide directly.
+            </p>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setLoadFailed(false);
+                  if (iframeRef.current) iframeRef.current.src = `${initialSrcRef.current}&r=${Date.now()}`;
+                }}
+                className="btn-cta min-h-[36px] rounded-lg px-3.5 text-xs font-semibold"
+              >
+                Retry
+              </button>
+              <a
+                href={standaloneHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-subtle inline-flex min-h-[36px] items-center rounded-lg px-3.5 text-xs font-semibold"
+              >
+                Open standalone
+              </a>
             </div>
           </div>
         )}
         <iframe
+          ref={iframeRef}
           title="Concepts — 16 Chapters · 106 Sub-Topics"
-          src={iframeSrc}
+          src={initialSrcRef.current}
           scrolling="no"
-          onLoad={(e) => {
-            setLoaded(true);
-            const frame = e.currentTarget;
-            const doc = frame.contentDocument;
-            if (!doc) return;
-            const sync = () => {
-              const contentH = doc.body.firstElementChild?.getBoundingClientRect().height ?? doc.body.scrollHeight;
-              const h = Math.max(560, Math.ceil(contentH));
-              if (Math.abs(h - parseFloat(frame.style.height || '0')) > 4) frame.style.height = `${h}px`;
-            };
-            sync();
-            roRef.current?.disconnect();
-                    const ro = new ResizeObserver(sync);
-                    ro.observe(doc.body);
-                    roRef.current = ro;
-          }}
+          onLoad={handleLoad}
           className="block min-h-[560px] w-full border-0 transition-opacity duration-200"
-          style={{ opacity: loaded ? 1 : 0 }}
+          style={{ opacity: loaded ? 1 : 0, backgroundColor: 'transparent' }}
         />
       </section>
     </div>

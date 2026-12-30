@@ -579,7 +579,9 @@ export function Layout() {
 
         <main
           id="main-content"
-          className="mx-auto w-full max-w-[1200px] pb-[calc(5.5rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-4 sm:px-6 md:px-7 lg:pb-10 lg:pt-5"
+          className={`mx-auto w-full ${
+            pathname === '/maths-revision' || pathname === '/algebra-revision' ? 'max-w-[1440px]' : 'max-w-[1200px]'
+          } pb-[calc(5.5rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-4 sm:px-6 md:px-7 lg:pb-10 lg:pt-5`}
         >
           <Outlet />
         </main>

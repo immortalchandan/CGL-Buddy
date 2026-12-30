@@ -11,11 +11,20 @@
         var params = new URLSearchParams(h);
         var t = params.get('theme');
         var mode = t === 'sepia' ? 'sepia' : (t === 'light' ? 'light' : 'dark');
+        var acc = params.get('accent');
         document.documentElement.setAttribute('data-cgl-theme', mode);
+        if (acc === 'emerald' || acc === 'slate' || acc === 'indigo') {
+          document.documentElement.setAttribute('data-accent', acc);
+        }
         if (mode === 'dark') document.documentElement.classList.add('dark');
         else document.documentElement.classList.remove('dark');
-        document.documentElement.style.backgroundColor = mode === 'sepia' ? '#fcf8ef' : (mode === 'light' ? '#ffffff' : '#101622');
-        if (params.get('embedded') === '1') document.documentElement.classList.add('is-embedded');
+        var isEmb = params.get('embedded') === '1';
+        if (isEmb) {
+          document.documentElement.classList.add('is-embedded');
+          document.documentElement.style.backgroundColor = 'transparent';
+        } else {
+          document.documentElement.style.backgroundColor = mode === 'sepia' ? '#f3ede0' : (mode === 'light' ? '#f6f7f9' : '#090d14');
+        }
       } catch (e) {}
     })();
   </script>
@@ -25,7 +34,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
-    tailwind.config = {
+    if (window.tailwind) tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -40,83 +49,431 @@
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    .katex { font-size: 1.02em; }
-    .math-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    :root,
+    html[data-cgl-theme="dark"] {
+      color-scheme: dark;
+      --bg: #090d14;
+      --surface: #101622;
+      --surface-2: #161e2e;
+      --surface-hover: #1b2436;
+      --input-bg: #0c111a;
+      --seg-track-bg: #0c111a;
+      --seg-active-bg: #1c2638;
+      --seg-active-ink: #eef2f7;
+      --seg-active-shadow: 0 1px 3px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --border: rgba(148, 163, 184, 0.10);
+      --border-strong: rgba(129, 140, 248, 0.42);
+      --text: #eef2f7;
+      --text-secondary: #b4bfd0;
+      --text-muted: #9aa7bc;
+      --accent: #818cf8;
+      --accent-ink: #0b0f17;
+      --accent-bg: rgba(129, 140, 248, 0.14);
+      --accent-wash: rgba(129, 140, 248, 0.085);
+      --cta-bg: #eef2f7;
+      --cta-ink: #0b0f17;
+      --cta-hover: #ffffff;
+      --success: #10b981;
+      --success-ink: #052e16;
+      --success-bg: rgba(16, 185, 129, 0.12);
+      --success-border: rgba(16, 185, 129, 0.30);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.11);
+      --warning-border: rgba(245, 158, 11, 0.28);
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.11);
+      --danger-border: rgba(244, 63, 94, 0.30);
+      --r-shell: 16px;
+      --r-card: 12px;
+      --r-ctrl: 9px;
+    }
+
+    html[data-cgl-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f1f3f7;
+      --surface-hover: #e9edf3;
+      --input-bg: #f6f8fb;
+      --seg-track-bg: #eef1f5;
+      --seg-active-bg: #ffffff;
+      --seg-active-ink: #0f172a;
+      --seg-active-shadow: 0 1px 3px rgba(15, 23, 42, 0.09), 0 1px 1px rgba(15, 23, 42, 0.05);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(79, 70, 229, 0.34);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #526074;
+      --accent: #4f46e5;
+      --accent-ink: #ffffff;
+      --accent-bg: rgba(79, 70, 229, 0.085);
+      --accent-wash: rgba(79, 70, 229, 0.048);
+      --cta-bg: #0f172a;
+      --cta-ink: #ffffff;
+      --cta-hover: #1e293b;
+      --success: #047857;
+      --success-ink: #ffffff;
+      --success-bg: rgba(4, 120, 87, 0.08);
+      --success-border: rgba(4, 120, 87, 0.22);
+      --warning: #b45309;
+      --warning-bg: rgba(180, 83, 9, 0.08);
+      --warning-border: rgba(180, 83, 9, 0.22);
+      --danger: #be123c;
+      --danger-bg: rgba(190, 18, 60, 0.075);
+      --danger-border: rgba(190, 18, 60, 0.22);
+    }
+
+    html[data-cgl-theme="sepia"] {
+      color-scheme: light;
+      --bg: #f3ede0;
+      --surface: #fcf8ef;
+      --surface-2: #ebe3d1;
+      --surface-hover: #e4dbc7;
+      --input-bg: #eee7d8;
+      --seg-track-bg: #eae1cf;
+      --seg-active-bg: #fdfaf2;
+      --seg-active-ink: #271f16;
+      --seg-active-shadow: 0 1px 3px rgba(62, 47, 30, 0.11), inset 0 1px 0 rgba(255, 252, 245, 0.9);
+      --border: rgba(62, 47, 30, 0.12);
+      --border-strong: rgba(67, 56, 202, 0.38);
+      --text: #271f16;
+      --text-secondary: #594b3b;
+      --text-muted: #635545;
+      --accent: #4338ca;
+      --accent-ink: #ffffff;
+      --accent-bg: rgba(67, 56, 202, 0.10);
+      --accent-wash: rgba(67, 56, 202, 0.045);
+      --cta-bg: #3730a3;
+      --cta-ink: #ffffff;
+      --cta-hover: #312e81;
+      --success: #14532d;
+      --success-ink: #ffffff;
+      --success-bg: rgba(20, 83, 45, 0.09);
+      --success-border: rgba(20, 83, 45, 0.24);
+      --warning: #92400e;
+      --warning-bg: rgba(146, 64, 14, 0.09);
+      --warning-border: rgba(146, 64, 14, 0.24);
+      --danger: #be123c;
+      --danger-bg: rgba(190, 18, 60, 0.085);
+      --danger-border: rgba(190, 18, 60, 0.24);
+    }
+
+    html[data-accent="emerald"] {
+      --accent: #10b981;
+      --accent-bg: rgba(16, 185, 129, 0.14);
+      --accent-wash: rgba(16, 185, 129, 0.075);
+      --border-strong: rgba(16, 185, 129, 0.42);
+    }
+    html[data-cgl-theme="light"][data-accent="emerald"],
+    html[data-cgl-theme="sepia"][data-accent="emerald"] {
+      --accent: #047857;
+      --accent-bg: rgba(4, 120, 87, 0.10);
+      --accent-wash: rgba(4, 120, 87, 0.05);
+      --border-strong: rgba(4, 120, 87, 0.34);
+      --cta-bg: #047857;
+      --cta-hover: #065f46;
+    }
+    html[data-accent="slate"] {
+      --accent: #94a3b8;
+      --accent-bg: rgba(148, 163, 184, 0.14);
+      --accent-wash: rgba(148, 163, 184, 0.06);
+      --border-strong: rgba(148, 163, 184, 0.42);
+    }
+    html[data-cgl-theme="light"][data-accent="slate"],
+    html[data-cgl-theme="sepia"][data-accent="slate"] {
+      --accent: #334155;
+      --accent-bg: rgba(51, 65, 85, 0.09);
+      --accent-wash: rgba(51, 65, 85, 0.042);
+      --border-strong: rgba(51, 65, 85, 0.30);
+      --cta-bg: #334155;
+      --cta-hover: #1e293b;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg) !important;
+      color: var(--text) !important;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    html.is-embedded, html.is-embedded body {
+      background-color: transparent !important;
+      min-height: 0 !important;
+    }
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+      word-spacing: 0.025em;
+      text-wrap: balance;
+    }
+    button, select, input { color: inherit; }
+    button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .katex { font-size: 1.06em; color: var(--text); }
+    .katex-display { margin: 0; }
+    .math-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+    .prose-math { max-width: 72ch; font-size: 14.5px; line-height: 1.68; color: var(--text-secondary); }
+    .prose-math strong { color: var(--text); font-weight: 600; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .m-expr { font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif; font-size: 1.04em; line-height: 1.65; }
+
+    .m-expr { font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif; font-size: 1.05em; line-height: 1.65; }
     .m-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.2em; line-height: 1.15; font-size: 0.92em; }
     .m-num { border-bottom: 1.25px solid currentColor; padding: 0 0.25em 1px; }
     .m-den { padding: 1px 0.25em 0; }
     .m-sqrt { display: inline-flex; align-items: baseline; }
     .m-rad { border-top: 1.25px solid currentColor; padding: 0 0.2em; margin-left: 1px; }
     .m-ubrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 0.12em; }
-    .m-ub-body { border-bottom: 1.5px solid #94a3b8; padding-bottom: 1px; }
-    .m-ub-lbl { font-size: 0.72em; font-family: 'Inter', sans-serif; font-weight: 700; color: #b45309; margin-top: 1px; }
-  
-    /* CGL-Buddy unified premium aesthetic */
-    button, select, input { color: inherit; }
-    html.dark button, html.dark select, html.dark input { background-color: #161e2e; color: #eef2f7; border: 1px solid rgba(148,163,184,0.18); border-radius: 8px; }
-    html.dark body { background-color: #090d14 !important; color: #eef2f7 !important; }
-    html:not(.dark) body { background-color: #f6f7f9 !important; color: #0f172a !important; }
-    html.dark header { background-color: rgba(16, 22, 34, 0.90) !important; border-color: rgba(148, 163, 184, 0.11) !important; }
-    html:not(.dark) header { background-color: rgba(255, 255, 255, 0.90) !important; border-color: rgba(15, 23, 42, 0.085) !important; }
-    html.dark .bg-white, html.dark .dark\:bg-slate-900 { background-color: #101622 !important; }
-    html.dark .dark\:bg-slate-950, html.dark .dark\:bg-slate-950\/50 { background-color: #0c111a !important; }
-    html.dark .dark\:bg-slate-800, html.dark .dark\:bg-slate-800\/70, html.dark .dark\:bg-slate-800\/60 { background-color: #161e2e !important; }
-    html.dark .dark\:border-slate-800, html.dark .dark\:border-slate-700, html.dark .dark\:border-slate-800\/80 { border-color: rgba(148, 163, 184, 0.105) !important; }
-    html:not(.dark) .border-slate-200, html:not(.dark) .border-slate-100 { border-color: rgba(15, 23, 42, 0.085) !important; }
-    html.dark .dark\:bg-blue-600 { background-color: #4f46e5 !important; }
-    html.dark .dark\:hover\:bg-blue-700:hover { background-color: #4338ca !important; }
-    html.dark .dark\:text-blue-200, html.dark .dark\:text-blue-300 { color: #c7d2fe !important; }
-    html.dark .dark\:bg-blue-950\/50 { background-color: rgba(129, 140, 248, 0.11) !important; border-color: rgba(129, 140, 248, 0.36) !important; }
-    html:not(.dark) .bg-navy-700 { background-color: #0f172a !important; }
-    html:not(.dark) .text-navy-700, html:not(.dark) .text-navy-800 { color: #0f172a !important; }
-    html:not(.dark) .bg-navy-50, html:not(.dark) .bg-navy-50\/80 { background-color: rgba(79, 70, 229, 0.055) !important; border-color: rgba(79, 70, 229, 0.18) !important; }
-    html:not(.dark) .border-navy-600 { border-color: rgba(79, 70, 229, 0.42) !important; }
+    .m-ub-body { border-bottom: 1.5px solid var(--text-muted); padding-bottom: 1px; }
+    .m-ub-lbl { font-size: 0.72em; font-family: 'Inter', sans-serif; font-weight: 700; color: var(--warning); margin-top: 1px; }
+
+    .cgl-header {
+      background-color: var(--surface) !important;
+      border-bottom: 1px solid var(--border) !important;
+    }
+    html.is-embedded .cgl-header {
+      position: static !important;
+      background-color: transparent !important;
+      backdrop-filter: none !important;
+      box-shadow: none !important;
+    }
     html.is-embedded #guideBrandRow { display: none !important; }
     html.is-embedded #guideEmbeddedMeta { display: flex !important; }
     #guideEmbeddedMeta { display: none; }
-    @media (max-width: 639px) {
-      .tabs-scroll-fade {
-        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
-        mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+
+    .cgl-seg-track {
+      background-color: var(--seg-track-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: 3px;
+    }
+    .cgl-tab-active {
+      background-color: var(--seg-active-bg) !important;
+      color: var(--seg-active-ink) !important;
+      box-shadow: var(--seg-active-shadow);
+    }
+    .cgl-tab-idle {
+      background-color: transparent !important;
+      color: var(--text-secondary) !important;
+    }
+    .cgl-tab-idle:hover {
+      color: var(--text) !important;
+      background-color: var(--surface-hover) !important;
+    }
+
+    .cgl-surface {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+    }
+    .cgl-surface-2 {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+    }
+    .cgl-input {
+      background-color: var(--input-bg) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+      border-radius: var(--r-ctrl);
+    }
+    .cgl-input::placeholder { color: var(--text-muted); }
+    .cgl-btn-cta {
+      background-color: var(--cta-bg) !important;
+      color: var(--cta-ink) !important;
+      border: 1px solid transparent !important;
+      border-radius: var(--r-ctrl);
+      transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+    }
+    .cgl-btn-cta:hover:not(:disabled) { background-color: var(--cta-hover) !important; }
+    .cgl-btn-cta:active:not(:disabled) { transform: scale(0.98); }
+    .cgl-btn-subtle {
+      background-color: var(--surface-2) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: var(--r-ctrl);
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+    .cgl-btn-subtle:hover:not(:disabled) {
+      background-color: var(--surface-hover) !important;
+      border-color: var(--border-strong) !important;
+    }
+    .cgl-btn-success {
+      background-color: var(--success) !important;
+      color: var(--success-ink) !important;
+      border: 1px solid transparent !important;
+      border-radius: var(--r-ctrl);
+    }
+    .cgl-btn-success-soft {
+      background-color: var(--success-bg) !important;
+      color: var(--success) !important;
+      border: 1px solid var(--success-border) !important;
+      border-radius: var(--r-ctrl);
+    }
+
+    .cgl-big-idea {
+      border-left: 3px solid var(--accent);
+      background-color: var(--accent-wash);
+      border-radius: 0 var(--r-card) var(--r-card) 0;
+    }
+    .cgl-exam-tip {
+      border-left: 3px solid var(--warning);
+      background-color: var(--warning-bg);
+      border-radius: 0 var(--r-card) var(--r-card) 0;
+    }
+    .cgl-rail-active {
+      background-color: var(--accent-bg) !important;
+      color: var(--text) !important;
+      box-shadow: inset 2.5px 0 0 var(--accent);
+      border-color: transparent !important;
+    }
+    .cgl-rail-idle {
+      background-color: transparent !important;
+      color: var(--text-secondary) !important;
+      border-color: transparent !important;
+    }
+    .cgl-rail-idle:hover {
+      background-color: var(--surface-hover) !important;
+      color: var(--text) !important;
+    }
+
+    html.is-embedded main { padding: 0.75rem 0.875rem 1.5rem !important; max-width: none !important; }
+    @media (min-width: 640px) {
+      html.is-embedded main { padding: 1rem 1.5rem 2rem !important; }
+    }
+    html.is-embedded #studyToolbarCard {
+      background: transparent !important;
+      border: 0 !important;
+      border-bottom: 1px solid var(--border) !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 0 1rem 0 !important;
+      margin-bottom: 1.25rem !important;
+    }
+    html.is-embedded #chapterSidebar {
+      background: transparent !important;
+      border: 0 !important;
+      border-right: 1px solid var(--border) !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 1rem 0 0 !important;
+    }
+    html.is-embedded #chapterDetail {
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+
+    .bg-white, html.dark .dark\:bg-slate-900 { background-color: var(--surface) !important; }
+    .bg-slate-50, .bg-slate-100, .bg-slate-50\/60, .bg-slate-50\/70,
+    html.dark .dark\:bg-slate-800, html.dark .dark\:bg-slate-800\/60, html.dark .dark\:bg-slate-800\/70,
+    html.dark .dark\:bg-slate-950, html.dark .dark\:bg-slate-950\/50, html.dark .dark\:bg-slate-950\/60 {
+      background-color: var(--surface-2) !important;
+    }
+    .border-slate-100, .border-slate-200, .border-slate-300,
+    html.dark .dark\:border-slate-700, html.dark .dark\:border-slate-800, html.dark .dark\:border-slate-800\/80 {
+      border-color: var(--border) !important;
+    }
+    .text-slate-800, .text-slate-900, .text-navy-700, .text-navy-800,
+    html.dark .dark\:text-slate-100, html.dark .dark\:text-blue-200 {
+      color: var(--text) !important;
+    }
+    .text-slate-600, .text-slate-700, html.dark .dark\:text-slate-200, html.dark .dark\:text-slate-300 {
+      color: var(--text-secondary) !important;
+    }
+    .text-slate-400, .text-slate-500, html.dark .dark\:text-slate-400 {
+      color: var(--text-muted) !important;
+    }
+    .bg-navy-700, html.dark .dark\:bg-blue-600 {
+      background-color: var(--cta-bg) !important;
+      color: var(--cta-ink) !important;
+    }
+    .bg-navy-50, .bg-navy-50\/80, .bg-navy-100, html.dark .dark\:bg-blue-950\/50 {
+      background-color: var(--accent-bg) !important;
+      border-color: var(--border-strong) !important;
+    }
+    .text-blue-600, html.dark .dark\:text-blue-300, html.dark .dark\:text-blue-400 {
+      color: var(--accent) !important;
+    }
+    .border-navy-600, html.dark .dark\:border-blue-500 { border-color: var(--border-strong) !important; }
+    .bg-amber-50, html.dark .dark\:bg-amber-950\/30, html.dark .dark\:bg-amber-950\/40 { background-color: var(--warning-bg) !important; }
+    .border-amber-200, .border-amber-300, html.dark .dark\:border-amber-700, html.dark .dark\:border-amber-800\/50, html.dark .dark\:border-amber-800\/60 { border-color: var(--warning-border) !important; }
+    .text-amber-700, .text-amber-800, html.dark .dark\:text-amber-300, html.dark .dark\:text-amber-400 { color: var(--warning) !important; }
+    .text-amber-950, .text-amber-900, html.dark .dark\:text-amber-100, html.dark .dark\:text-amber-200 { color: var(--text) !important; }
+    .bg-emerald-50, html.dark .dark\:bg-emerald-950\/30, html.dark .dark\:bg-emerald-900\/50 { background-color: var(--success-bg) !important; }
+    .border-emerald-200, .border-emerald-300, html.dark .dark\:border-emerald-700 { border-color: var(--success-border) !important; }
+    .text-emerald-600, .text-emerald-700, html.dark .dark\:text-emerald-300, html.dark .dark\:text-emerald-400 { color: var(--success) !important; }
+    .bg-emerald-600 { background-color: var(--success) !important; color: var(--success-ink) !important; }
+    .bg-rose-50, html.dark .dark\:bg-rose-950\/40 { background-color: var(--danger-bg) !important; }
+    .border-rose-200, html.dark .dark\:border-rose-800 { border-color: var(--danger-border) !important; }
+    .text-rose-600, .text-rose-700, .text-rose-900, html.dark .dark\:text-rose-400 { color: var(--danger) !important; }
+
+    .chip-scroll-fade {
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 24px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 24px), transparent 100%);
+      padding-right: 16px;
+    }
+    @media (min-width: 768px) {
+      .filter-row-scroll {
+        -webkit-mask-image: none;
+        mask-image: none;
+        padding-right: 0;
       }
+    }
+    @media (max-width: 639px) {
       input, select, textarea { font-size: 16px !important; }
     }
-    .rounded-xl { border-radius: 14px; }
-    article#chapterDetail, aside#chapterSidebar { box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
-    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; letter-spacing: -0.015em; }
-    /* Seamless embedded canvas matching parent studio-card */
-    html.is-embedded.dark body { background-color: #101622 !important; }
-    html.is-embedded:not(.dark) body { background-color: #ffffff !important; }
-    html.is-embedded[data-cgl-theme="sepia"] body { background-color: #fcf8ef !important; color: #271f16 !important; }
-    html.is-embedded main { padding-top: 0.75rem !important; max-width: none !important; }
-    html.is-embedded header { box-shadow: none !important; backdrop-filter: none !important; border-top: 0 !important; }
-    html.is-embedded header > div { max-width: none !important; }
-    html.is-embedded .bg-white, html.is-embedded.dark .dark\:bg-slate-900 { background-color: transparent !important; }
-    html.is-embedded article#chapterDetail, html.is-embedded aside#chapterSidebar { background-color: rgba(255,255,255,0.02) !important; box-shadow: none !important; }
-    /* Calm monochrome active pills matching CGL-Buddy btn-cta / SegmentedTabs */
-    html.dark .dark\:bg-blue-600 { background-color: #eef2f7 !important; color: #0b0f17 !important; }
-    html.dark .dark\:hover\:bg-blue-700:hover { background-color: #ffffff !important; }
-    /* Sepia theme parity */
-    html[data-cgl-theme="sepia"] header { background-color: #fcf8ef !important; border-color: rgba(62, 47, 30, 0.145) !important; }
-    html[data-cgl-theme="sepia"] body { background-color: #f3ede0 !important; color: #271f16 !important; }
-    html[data-cgl-theme="sepia"] .bg-white { background-color: #fcf8ef !important; }
-    html[data-cgl-theme="sepia"] .bg-slate-50, html[data-cgl-theme="sepia"] .bg-slate-100 { background-color: #ebe3d1 !important; }
-    html[data-cgl-theme="sepia"] .border-slate-200, html[data-cgl-theme="sepia"] .border-slate-100 { border-color: rgba(62, 47, 30, 0.145) !important; }
-    html[data-cgl-theme="sepia"] .bg-navy-700 { background-color: #3730a3 !important; color: #ffffff !important; }
-    html[data-cgl-theme="sepia"] .text-navy-700, html[data-cgl-theme="sepia"] .text-navy-800 { color: #271f16 !important; }
-    html[data-cgl-theme="sepia"] .bg-navy-50, html[data-cgl-theme="sepia"] .bg-navy-50\/80 { background-color: rgba(67, 56, 202, 0.08) !important; border-color: rgba(67, 56, 202, 0.22) !important; }
-    html[data-cgl-theme="sepia"] .text-slate-500, html[data-cgl-theme="sepia"] .text-slate-400 { color: #635545 !important; }
-    html[data-cgl-theme="sepia"] .text-slate-600, html[data-cgl-theme="sepia"] .text-slate-700 { color: #473a2c !important; }
+    @media (max-width: 480px) {
+      #mainTabs {
+        padding: 3px;
+        gap: 2px;
+      }
+      #mainTabs .tab-btn {
+        padding: 7px 6.5px;
+        font-size: 11px;
+        gap: 0;
+      }
+      #mainTabs .tab-btn svg,
+      #mainTabs .tab-btn i {
+        display: none;
+      }
+    }
+    @media (pointer: coarse) {
+      button, select, .tab-btn, .group-pill, .filter-pill, .cs-group-pill, .fc-filter-btn, .drill-filter-btn {
+        min-height: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes panelEnter {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes revealPop {
+        from { opacity: 0; transform: translateY(6px) scale(0.99); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes cardFlipIn {
+        from { opacity: 0.72; transform: perspective(900px) rotateX(-8deg) translateY(5px); }
+        to { opacity: 1; transform: none; }
+      }
+      .panel-enter { animation: panelEnter 180ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .reveal-pop { animation: revealPop 200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .card-flip-in { animation: cardFlipIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
 
+  <div id="appRoot">
   <!-- Sticky Header -->
-  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+  <header class="cgl-header sticky top-0 z-30 backdrop-blur">
     <div id="guideBrandRow" class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-9 h-9 rounded-lg bg-navy-700 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
@@ -145,24 +502,24 @@
     </div>
 
     <!-- Single-line Navigation Tabs -->
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
-      <nav id="mainTabs" class="tabs-scroll-fade flex items-center gap-1 overflow-x-auto no-scrollbar py-2 flex-1 min-w-0" aria-label="Revision Modes">
-        <button data-tab="study" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition">
-          <i data-lucide="book-open" class="w-4 h-4"></i> Study Guide
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2.5">
+      <nav id="mainTabs" class="cgl-seg-track tabs-scroll-fade inline-flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full" aria-label="Revision Modes">
+        <button data-tab="study" class="tab-btn min-h-[36px] xl:min-h-[32px] px-3 py-1.5 rounded-[8px] text-xs sm:text-[13px] font-semibold whitespace-nowrap flex items-center gap-1.5 transition">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Study Guide
         </button>
-        <button data-tab="cheatsheet" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition">
-          <i data-lucide="zap" class="w-4 h-4"></i> Cheat Sheet
+        <button data-tab="cheatsheet" class="tab-btn min-h-[36px] xl:min-h-[32px] px-3 py-1.5 rounded-[8px] text-xs sm:text-[13px] font-semibold whitespace-nowrap flex items-center gap-1.5 transition">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i> Cheat Sheet
         </button>
-        <button data-tab="flashcards" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition">
-          <i data-lucide="layers" class="w-4 h-4"></i> Flashcards (52)
+        <button data-tab="flashcards" class="tab-btn min-h-[36px] xl:min-h-[32px] px-3 py-1.5 rounded-[8px] text-xs sm:text-[13px] font-semibold whitespace-nowrap flex items-center gap-1.5 transition">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i> Flashcards
         </button>
-        <button data-tab="drill" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition">
-          <i data-lucide="check-circle-2" class="w-4 h-4"></i> Quick Drill (27)
+        <button data-tab="drill" class="tab-btn min-h-[36px] xl:min-h-[32px] px-3 py-1.5 rounded-[8px] text-xs sm:text-[13px] font-semibold whitespace-nowrap flex items-center gap-1.5 transition">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Quick Drill
         </button>
       </nav>
-      <div id="guideEmbeddedMeta" class="items-center gap-1.5 shrink-0 pl-1">
-        <span id="progressBadgeEmb" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 tabular-nums whitespace-nowrap">0/106</span>
-        <button id="resetBtnEmb" type="button" title="Reset Progress" aria-label="Reset Progress" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-500 hover:text-rose-500 transition">
+      <div id="guideEmbeddedMeta" class="items-center gap-2 shrink-0">
+        <span id="progressBadgeEmb" class="hidden sm:inline-flex text-[11px] font-semibold px-2.5 py-1 rounded-full tabular-nums whitespace-nowrap" style="background:var(--surface-2);color:var(--text-secondary);">0/106</span>
+        <button id="resetBtnEmb" type="button" title="Reset Progress" aria-label="Reset Progress" class="cgl-btn-subtle inline-flex h-9 w-9 xl:h-8 xl:w-8 items-center justify-center rounded-lg transition">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
         </button>
       </div>
@@ -173,58 +530,57 @@
 
     <!-- ==================== TAB 1: STUDY GUIDE ==================== -->
     <section id="view-study" class="view-panel">
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 mb-5 shadow-sm">
+      <div id="studyToolbarCard" class="cgl-surface p-4 mb-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="relative flex-1 max-w-md">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="chapterSearch" type="text" placeholder="Search topic, theorem, or trick…" class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-navy-600 dark:focus:ring-blue-500" />
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color:var(--text-muted)"></i>
+            <input id="chapterSearch" type="text" placeholder="Search topic, formula, or trick…" class="cgl-input w-full min-h-[40px] pl-9 pr-3 py-2 text-sm focus:outline-none" />
           </div>
-          <div class="flex items-center gap-3 flex-wrap">
-            <div class="flex items-center gap-1.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Section</span>
-              <div id="groupFilters" class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden text-xs font-semibold">
-                <button data-group="all" class="group-pill px-2.5 py-1.5 transition">All (16)</button>
-                <button data-group="arithmetic" class="group-pill px-2.5 py-1.5 transition">Arithmetic (12)</button>
-                <button data-group="advance" class="group-pill px-2.5 py-1.5 transition">Advance (4)</button>
-              </div>
+          <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar chip-scroll-fade filter-row-scroll max-w-full pb-0.5">
+            <div id="groupFilters" class="cgl-seg-track inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold">
+              <button data-group="all" class="group-pill min-h-[34px] px-2.5 py-1 rounded-[7px] whitespace-nowrap transition">All (16)</button>
+              <button data-group="arithmetic" class="group-pill min-h-[34px] px-2.5 py-1 rounded-[7px] whitespace-nowrap transition">Arithmetic</button>
+              <button data-group="advance" class="group-pill min-h-[34px] px-2.5 py-1 rounded-[7px] whitespace-nowrap transition">Advance</button>
             </div>
-            <span class="hidden sm:block h-5 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true"></span>
-            <div class="flex items-center gap-1.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Status</span>
-              <div id="chapterFilters" class="flex items-center gap-1 flex-wrap">
-                <button data-filter="all" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">All</button>
-                <button data-filter="pending" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Pending</button>
-                <button data-filter="revised" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Revised</button>
-                <button data-filter="bookmarked" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Saved</button>
-              </div>
+            <div id="chapterFilters" class="inline-flex shrink-0 items-center gap-1">
+              <button data-filter="all" class="filter-pill min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition">All</button>
+              <button data-filter="pending" class="filter-pill min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition">Pending</button>
+              <button data-filter="revised" class="filter-pill min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition">Revised</button>
+              <button data-filter="bookmarked" class="filter-pill min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition">Saved</button>
             </div>
           </div>
         </div>
         <div class="mt-3">
-          <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
-            <span id="progressSummaryLabel">Sub-Topic Revision Progress (0 / 106 sub-topics · 0 / 16 chapters complete)</span>
-            <span id="progressPercentText" class="font-semibold text-navy-700 dark:text-blue-300">0%</span>
+          <div class="flex items-center justify-between text-xs mb-1.5" style="color:var(--text-muted)">
+            <span id="progressSummaryLabel" class="truncate">0 / 106 sub-topics revised · 0 / 16 chapters</span>
+            <span id="progressPercentText" class="font-semibold tabular-nums shrink-0 ml-2" style="color:var(--accent)">0%</span>
           </div>
-          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-            <div id="progressBarFill" class="h-full bg-navy-700 dark:bg-blue-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--surface-2)">
+            <div id="progressBarFill" class="h-full rounded-full transition-all duration-300" style="width:0%;background:var(--accent)"></div>
           </div>
         </div>
       </div>
 
-      <div class="lg:hidden mb-3">
+      <div class="lg:hidden mb-4 flex items-center gap-2">
         <label for="mobileChapterSelect" class="sr-only">Jump to chapter</label>
-        <select id="mobileChapterSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+        <select id="mobileChapterSelect" class="cgl-input flex-1 min-w-0 min-h-[42px] px-3 py-2 text-sm font-semibold focus:outline-none"></select>
+        <button id="mobPrevChBtn" type="button" aria-label="Previous chapter" class="cgl-btn-subtle inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-lg disabled:opacity-35">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <button id="mobNextChBtn" type="button" aria-label="Next chapter" class="cgl-btn-subtle inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-lg disabled:opacity-35">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
-        <aside id="chapterSidebar" class="order-2 lg:order-1 lg:col-span-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3 shadow-sm">
-          <div class="flex items-center justify-between px-1 pb-2 mb-2 border-b border-slate-100 dark:border-slate-800">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chapters (16)</span>
-            <span id="chapterCountLabel" class="text-xs text-slate-400">16 shown</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start">
+        <aside id="chapterSidebar" class="hidden lg:block lg:col-span-4 xl:col-span-3 cgl-surface p-3">
+          <div class="flex items-center justify-between px-2 pb-2 mb-2" style="border-bottom:1px solid var(--border)">
+            <span class="text-xs font-semibold" style="color:var(--text-secondary)">Chapters</span>
+            <span id="chapterCountLabel" class="text-[11px] tabular-nums" style="color:var(--text-muted)">16 shown</span>
           </div>
-          <div id="chapterList" class="space-y-1 pr-1"></div>
+          <div id="chapterList" class="space-y-0.5"></div>
         </aside>
 
-        <article id="chapterDetail" class="order-1 lg:order-2 lg:col-span-8 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm"></article>
+        <article id="chapterDetail" class="lg:col-span-8 xl:col-span-9 cgl-surface p-4 sm:p-6"></article>
       </div>
     </section>
 
@@ -342,9 +698,10 @@
       </div>
     </section>
   </main>
+  </div>
 
   <!-- In-Page Reset Modal -->
-  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+  <div id="resetModal" role="dialog" aria-modal="true" aria-label="Reset revision progress" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 max-w-sm w-full p-5 shadow-xl">
       <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Reset All Revision Progress?</h3>
       <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">This clears your revised sub-topics, bookmarks, and mastered flashcards saved in this browser.</p>
@@ -596,11 +953,47 @@
       if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
     }
 
+    function notifyParentState() {
+      if (!window.parent || window.parent === window) return;
+      requestAnimationFrame(() => {
+        const rootEl = document.getElementById('appRoot');
+        const h = Math.ceil(rootEl ? rootEl.getBoundingClientRect().height : document.documentElement.scrollHeight);
+        try {
+          window.parent.postMessage({
+            type: 'cgl:concepts-state',
+            chId: state.selectedChapterId,
+            revised: state.revisedSubKeys.length,
+            total: TOTAL_SUBTOPICS,
+            height: Math.max(560, h)
+          }, window.location.origin === 'null' ? '*' : window.location.origin);
+        } catch (e) {}
+      });
+    }
+
+    function requestScrollTop() {
+      if (document.documentElement.classList.contains('is-embedded') && window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: 'cgl:scroll-top' }, window.location.origin === 'null' ? '*' : window.location.origin);
+        } catch (e) {}
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
     function applyTheme() {
-      document.documentElement.classList.toggle('dark', state.darkMode);
-      document.getElementById('themeToggleBtn').innerHTML = state.darkMode
-        ? '<i data-lucide="sun" class="w-4 h-4"></i>'
-        : '<i data-lucide="moon" class="w-4 h-4"></i>';
+      const currentAttr = document.documentElement.getAttribute('data-cgl-theme');
+      const mode = currentAttr === 'sepia' && !state.darkMode ? 'sepia' : (state.darkMode ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-cgl-theme', mode);
+      document.documentElement.classList.toggle('dark', mode === 'dark');
+      if (!document.documentElement.classList.contains('is-embedded')) {
+        document.documentElement.style.backgroundColor = mode === 'sepia' ? '#f3ede0' : (mode === 'light' ? '#f6f7f9' : '#090d14');
+      }
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) {
+        btn.innerHTML = state.darkMode
+          ? '<i data-lucide="sun" class="w-4 h-4"></i>'
+          : '<i data-lucide="moon" class="w-4 h-4"></i>';
+      }
       refreshIcons();
     }
 
@@ -611,7 +1004,7 @@
       document.getElementById('progressBadge').textContent = `${subCount} / ${TOTAL_SUBTOPICS} Revised`;
       const embBadge = document.getElementById('progressBadgeEmb');
       if (embBadge) embBadge.textContent = `${subCount}/${TOTAL_SUBTOPICS}`;
-      document.getElementById('progressSummaryLabel').textContent = `Sub-Topic Revision Progress (${subCount} / ${TOTAL_SUBTOPICS} sub-topics · ${chDone} / ${CHAPTERS.length} chapters complete)`;
+      document.getElementById('progressSummaryLabel').textContent = `${subCount} / ${TOTAL_SUBTOPICS} sub-topics revised · ${chDone} / ${CHAPTERS.length} chapters`;
       document.getElementById('progressPercentText').textContent = `${pct}%`;
       document.getElementById('progressBarFill').style.width = `${pct}%`;
     }
@@ -619,12 +1012,15 @@
     function renderTabs() {
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const active = btn.dataset.tab === state.tab;
-        btn.className = active
-          ? 'tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition bg-navy-700 text-white dark:bg-blue-600'
-          : 'tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+        btn.className = `tab-btn min-h-[36px] xl:min-h-[32px] px-3 py-1.5 rounded-[8px] text-xs sm:text-[13px] font-semibold whitespace-nowrap flex items-center gap-1.5 transition ${
+          active ? 'cgl-tab-active' : 'cgl-tab-idle'
+        }`;
       });
-      document.querySelectorAll('.view-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`view-${state.tab}`).classList.remove('hidden');
+      document.querySelectorAll('.view-panel').forEach(p => { p.classList.add('hidden'); p.classList.remove('panel-enter'); });
+      const panel = document.getElementById(`view-${state.tab}`);
+      panel.classList.remove('hidden');
+      panel.classList.add('panel-enter');
+      notifyParentState();
     }
 
     function subtopicSearchBlob(s) {
@@ -749,41 +1145,62 @@
 
       const examples = Array.isArray(activeSub.examples) ? activeSub.examples : (activeSub.example ? [activeSub.example] : []);
 
+      const subDrawerOpen = !!state.subDrawerOpen;
       const subtopicNavHtml = `
-        <div class="mb-5 rounded-xl border border-navy-100 dark:border-slate-700 bg-navy-50/50 dark:bg-slate-800/40 p-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-navy-700 dark:text-blue-300">Sub-Topics (01–${String(ch.subtopics.length).padStart(2, '0')})</span>
-            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Viewing ${activeSub.num} of ${ch.subtopics.length} · ${chapterRevisedCount(ch)}/${ch.subtopics.length} revised</span>
+        <div class="mb-6">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold tabular-nums" style="color:var(--text-muted)">
+              Sub-topic ${activeSub.num} of ${String(ch.subtopics.length).padStart(2, '0')} · ${chapterRevisedCount(ch)}/${ch.subtopics.length} done
+            </span>
+            <button id="toggleSubDrawerBtn" type="button" class="text-xs font-semibold min-h-[32px] px-2 rounded-lg transition hover:underline" style="color:var(--accent)">
+              ${subDrawerOpen ? 'Compact strip' : `All sub-topics (${ch.subtopics.length})`}
+            </button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-            ${ch.subtopics.map((s, idx) => {
-              const sDone = state.revisedSubKeys.includes(subKey(ch.id, idx));
-              const sMatch = q && subtopicSearchBlob(s).includes(q);
-              return `
-                <button data-subidx="${idx}" type="button" title="${escapeHtml(s.title)}" class="sub-select-btn text-left px-2.5 py-2 rounded-lg text-[11.5px] font-semibold border transition flex items-start justify-between gap-1.5 ${
-                  idx === subIdx
-                    ? 'bg-navy-700 text-white border-navy-700 dark:bg-blue-600 dark:border-blue-600 shadow-sm'
-                    : sMatch
-                      ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-400 text-amber-900 dark:text-amber-200'
-                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-navy-600 dark:hover:border-blue-500'
-                }">
-                  <span class="leading-snug"><span class="opacity-75 mr-1">${s.num}.</span>${escapeHtml(s.title)}</span>
-                  ${sDone ? `<span class="shrink-0 text-[10px] ${idx === subIdx ? 'text-emerald-200' : 'text-emerald-600 dark:text-emerald-400'}">✓</span>` : ''}
-                </button>
-              `;
-            }).join('')}
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2.5 border-t border-navy-100 dark:border-slate-700/80">
-            <div class="text-xs sm:text-sm font-bold text-navy-700 dark:text-blue-200">
-              Sub-Topic ${activeSub.num}: ${escapeHtml(activeSub.title)}
-              ${activeSub.timestamp ? `<span class="ml-1.5 text-xs font-normal text-slate-500 dark:text-slate-400">(${escapeHtml(activeSub.timestamp)})</span>` : ''}
+          ${subDrawerOpen ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-3 reveal-pop">
+              ${ch.subtopics.map((s, idx) => {
+                const sDone = state.revisedSubKeys.includes(subKey(ch.id, idx));
+                const sMatch = q && subtopicSearchBlob(s).includes(q);
+                return `
+                  <button data-subidx="${idx}" type="button" title="${escapeHtml(s.title)}" class="sub-select-btn min-h-[38px] text-left px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center justify-between gap-2 ${
+                    idx === subIdx ? 'cgl-btn-cta' : sMatch ? 'bg-amber-50 border border-amber-300' : 'cgl-btn-subtle'
+                  }">
+                    <span class="leading-snug truncate"><span class="opacity-65 tabular-nums mr-1.5">${s.num}</span>${escapeHtml(s.title)}</span>
+                    ${sDone ? `<span class="shrink-0 text-[11px]" style="color:${idx === subIdx ? 'inherit' : 'var(--success)'}">✓</span>` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar chip-scroll-fade pb-1.5 mb-3">
+              ${ch.subtopics.map((s, idx) => {
+                const sDone = state.revisedSubKeys.includes(subKey(ch.id, idx));
+                const sMatch = q && subtopicSearchBlob(s).includes(q);
+                return `
+                  <button data-subidx="${idx}" type="button" title="${escapeHtml(s.title)}" class="sub-select-btn min-h-[36px] shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition inline-flex items-center gap-1.5 whitespace-nowrap ${
+                    idx === subIdx ? 'cgl-btn-cta' : sMatch ? 'bg-amber-50 border border-amber-300' : 'cgl-btn-subtle'
+                  }">
+                    <span class="tabular-nums opacity-70">${s.num}</span>
+                    <span class="max-w-[160px] truncate">${escapeHtml(s.title)}</span>
+                    ${sDone ? `<span style="color:${idx === subIdx ? 'inherit' : 'var(--success)'}">✓</span>` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `}
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3" style="border-top:1px solid var(--border)">
+            <div class="min-w-0">
+              <h3 class="text-base sm:text-lg font-bold leading-snug" style="color:var(--text)">
+                ${escapeHtml(activeSub.title)}
+              </h3>
+              ${activeSub.timestamp ? `<span class="text-xs tabular-nums" style="color:var(--text-muted)">${escapeHtml(activeSub.timestamp)}</span>` : ''}
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button id="toggleSubRevisedBtn" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition ${
-                isSubRev ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100'
-              }">${isSubRev ? '✓ Sub-Topic Revised' : 'Mark Sub-Topic Done'}</button>
-              <button id="prevSubBtn" type="button" ${subIdx === 0 ? 'disabled' : ''} class="px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-semibold disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800">← Prev</button>
-              <button id="nextSubBtn" type="button" ${subIdx === ch.subtopics.length - 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-md bg-navy-700 text-white dark:bg-blue-600 text-[11px] font-semibold disabled:opacity-40 hover:bg-navy-800">Next →</button>
+              <button id="toggleSubRevisedBtn" type="button" class="min-h-[36px] xl:min-h-[32px] px-3 py-1.5 text-xs font-semibold transition ${
+                isSubRev ? 'cgl-btn-success' : 'cgl-btn-success-soft'
+              }">${isSubRev ? '✓ Revised' : 'Mark Done'}</button>
+              <button id="prevSubBtn" type="button" ${subIdx === 0 ? 'disabled' : ''} class="cgl-btn-subtle min-h-[36px] xl:min-h-[32px] px-2.5 py-1.5 text-xs font-semibold disabled:opacity-35">← Prev</button>
+              <button id="nextSubBtn" type="button" ${subIdx === ch.subtopics.length - 1 ? 'disabled' : ''} class="cgl-btn-cta min-h-[36px] xl:min-h-[32px] px-3 py-1.5 text-xs font-semibold disabled:opacity-35">Next →</button>
             </div>
           </div>
         </div>
@@ -808,10 +1225,10 @@
                 <span class="font-bold text-navy-700 dark:text-blue-300">Q: </span>${renderRichText(ex.question)}
               </p>
               ${isOpen ? `
-                <ol class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-decimal pl-5 pt-2 border-t border-slate-100 dark:border-slate-800">
-                  ${ex.steps.map(s => `<li class="leading-relaxed">${renderRichText(s)}</li>`).join('')}
+                <ol class="space-y-2.5 prose-math pt-3 mt-3 reveal-pop" style="border-top:1px solid var(--border)">
+                  ${ex.steps.map((s, si) => `<li class="flex items-start gap-2.5"><span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold tabular-nums" style="background:var(--accent-bg);color:var(--accent)">${si + 1}</span><span>${renderRichText(s)}</span></li>`).join('')}
                 </ol>
-              ` : `<p class="text-xs text-slate-500 dark:text-slate-400 italic">Try solving mentally first, then click "Show Step-by-Step Solution" to verify.</p>`}
+              ` : `<p class="text-xs" style="color:var(--text-muted)">Try solving mentally first, then reveal the step-by-step solution.</p>`}
             </div>
           </div>
         `;
@@ -844,18 +1261,21 @@
 
         ${subtopicNavHtml}
 
-        <div class="rounded-xl bg-navy-50/80 dark:bg-slate-800/70 border border-navy-100 dark:border-slate-700 p-4 mb-5">
-          <div class="text-xs font-bold uppercase tracking-wider text-navy-700 dark:text-blue-300 mb-1">The Big Idea</div>
-          <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">${renderRichText(activeSub.bigIdea)}</p>
+        <div class="cgl-big-idea px-4 py-3.5 mb-6 panel-enter">
+          <div class="text-xs font-semibold mb-1" style="color:var(--accent)">The Big Idea</div>
+          <p class="prose-math">${renderRichText(activeSub.bigIdea)}</p>
         </div>
 
-        <div class="mb-5">
-          <h3 class="text-sm font-bold text-navy-700 dark:text-blue-200 mb-2.5">Core Formulas &amp; Theorems (${activeSub.formulas.length})</h3>
-          <div class="space-y-2.5">
-            ${activeSub.formulas.map(f => `
-              <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-3">
-                <div class="math-scroll text-slate-900 dark:text-slate-100 mb-1.5">${renderTex(f.tex, false)}</div>
-                <div class="text-xs text-slate-600 dark:text-slate-400">${renderRichText(f.note)}</div>
+        <div class="mb-6">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-sm font-bold" style="color:var(--text)">Core Formulas &amp; Theorems</h3>
+            <span class="text-xs tabular-nums" style="color:var(--text-muted)">${activeSub.formulas.length}</span>
+          </div>
+          <div class="cgl-surface-2 overflow-hidden">
+            ${activeSub.formulas.map((f, fi) => `
+              <div class="px-4 py-3.5" style="${fi > 0 ? 'border-top:1px solid var(--border);' : ''}">
+                <div class="math-scroll mb-1.5" style="color:var(--text)">${renderTex(f.tex, false)}</div>
+                <div class="text-[13px] leading-relaxed" style="color:var(--text-muted)">${renderRichText(f.note)}</div>
               </div>
             `).join('')}
           </div>
@@ -863,16 +1283,16 @@
 
         ${renderLookupTable(activeSub.table)}
 
-        <div class="mb-5">
-          <h3 class="text-sm font-bold text-navy-700 dark:text-blue-200 mb-2">SSC CGL Question Types &amp; Shortcuts (${activeSub.types.length})</h3>
-          <ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc pl-5">
-            ${activeSub.types.map(t => `<li class="leading-relaxed">${renderRichText(t)}</li>`).join('')}
+        <div class="mb-6">
+          <h3 class="text-sm font-bold mb-2.5" style="color:var(--text)">SSC CGL Question Types &amp; Shortcuts</h3>
+          <ul class="space-y-2 prose-math">
+            ${activeSub.types.map(t => `<li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 rounded-full shrink-0" style="background:var(--accent)" aria-hidden="true"></span><span>${renderRichText(t)}</span></li>`).join('')}
           </ul>
         </div>
 
-        <div class="rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-3.5 mb-5">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">SSC Exam Tip: </span>
-          <span class="text-sm text-amber-950 dark:text-amber-100">${renderRichText(activeSub.tip)}</span>
+        <div class="cgl-exam-tip px-4 py-3.5 mb-6">
+          <div class="text-xs font-semibold mb-1" style="color:var(--warning)">SSC Exam Tip</div>
+          <p class="prose-math" style="color:var(--text)">${renderRichText(activeSub.tip)}</p>
         </div>
 
         <div class="space-y-4 mb-5">
@@ -928,9 +1348,18 @@
           refreshIcons();
         });
       });
+      const drawerBtn = document.getElementById('toggleSubDrawerBtn');
+      if (drawerBtn) {
+        drawerBtn.addEventListener('click', () => {
+          state.subDrawerOpen = !state.subDrawerOpen;
+          renderChapterDetail();
+          refreshIcons();
+        });
+      }
       document.querySelectorAll('.sub-select-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.selectedSubByChapter[ch.id] = Number(btn.dataset.subidx);
+          state.subDrawerOpen = false;
           renderChapterDetail();
           refreshIcons();
         });
@@ -942,11 +1371,16 @@
         if (subIdx < ch.subtopics.length - 1) { state.selectedSubByChapter[ch.id] = subIdx + 1; renderChapterDetail(); refreshIcons(); }
       });
       document.getElementById('prevChapterBtn').addEventListener('click', () => {
-        if (ch.id > 1) { state.selectedChapterId = ch.id - 1; renderStudyGuide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        if (ch.id > 1) { state.selectedChapterId = ch.id - 1; renderStudyGuide(); requestScrollTop(); }
       });
       document.getElementById('nextChapterBtn').addEventListener('click', () => {
-        if (ch.id < CHAPTERS.length) { state.selectedChapterId = ch.id + 1; renderStudyGuide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        if (ch.id < CHAPTERS.length) { state.selectedChapterId = ch.id + 1; renderStudyGuide(); requestScrollTop(); }
       });
+      const mobPrev = document.getElementById('mobPrevChBtn');
+      const mobNext = document.getElementById('mobNextChBtn');
+      if (mobPrev) mobPrev.disabled = ch.id <= 1;
+      if (mobNext) mobNext.disabled = ch.id >= CHAPTERS.length;
+      notifyParentState();
     }
 
     function fmtNum(val) {
@@ -1106,24 +1540,28 @@
       const isMastered = state.masteredFcIds.includes(card.id);
       document.getElementById('fcIndexLabel').textContent = `${state.fcPos + 1} / ${deck.length}`;
 
+      const fcPct = Math.round(((state.fcPos + 1) / deck.length) * 100);
       container.innerHTML = `
-        <div id="fcCardBox" class="cursor-pointer rounded-xl border-2 ${
-          state.fcFlipped ? 'border-navy-600 dark:border-blue-500 bg-navy-50/50 dark:bg-slate-800/60' : 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60'
-        } p-6 min-h-[220px] flex flex-col justify-between transition">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold px-2 py-0.5 rounded bg-navy-100 text-navy-700 dark:bg-slate-800 dark:text-blue-300">${escapeHtml(card.ch)}</span>
-            <span class="font-semibold ${isMastered ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">${isMastered ? 'Mastered' : (state.fcFlipped ? 'Answer' : 'Tap card to reveal')}</span>
-          </div>
-          <div class="my-5 text-center">
-            ${!state.fcFlipped ? `<p class="text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${renderRichText(card.front)}</p>`
-              : `<div class="math-scroll text-base sm:text-lg font-bold text-navy-700 dark:text-blue-200 mb-3">${renderRichText(card.back)}</div>
-                 <p class="text-xs text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 rounded-lg px-3 py-2 inline-block border border-amber-200 dark:border-amber-800/50">${renderRichText(card.hint)}</p>`}
-          </div>
-          <div class="text-center"><span class="text-xs font-semibold text-blue-600 dark:text-blue-400">${state.fcFlipped ? 'Show Question Again' : 'Reveal Formula'}</span></div>
+        <div class="w-full h-1 rounded-full overflow-hidden mb-3" style="background:var(--surface-2)">
+          <div class="h-full rounded-full transition-all duration-300" style="width:${fcPct}%;background:var(--accent)"></div>
         </div>
+        <button id="fcCardBox" type="button" class="card-flip-in w-full text-left cursor-pointer rounded-xl border p-5 sm:p-6 min-h-[230px] flex flex-col justify-between transition" style="border-color:${
+          state.fcFlipped ? 'var(--border-strong)' : 'var(--border)'
+        };background:${state.fcFlipped ? 'var(--accent-wash)' : 'var(--surface-2)'}">
+          <div class="flex items-center justify-between gap-2 text-xs w-full">
+            <span class="font-semibold px-2.5 py-0.5 rounded-full" style="background:var(--accent-bg);color:var(--accent)">${escapeHtml(card.ch)}</span>
+            <span class="font-semibold" style="color:${isMastered ? 'var(--success)' : 'var(--text-muted)'}">${isMastered ? 'Mastered' : (state.fcFlipped ? 'Answer' : 'Tap to reveal')}</span>
+          </div>
+          <div class="my-5 text-center w-full">
+            ${!state.fcFlipped ? `<p class="text-base sm:text-lg font-semibold leading-relaxed" style="color:var(--text)">${renderRichText(card.front)}</p>`
+              : `<div class="math-scroll text-base sm:text-lg font-bold mb-3" style="color:var(--text)">${renderRichText(card.back)}</div>
+                 <p class="text-xs rounded-lg px-3 py-2 inline-block" style="background:var(--warning-bg);color:var(--warning);border:1px solid var(--warning-border)">${renderRichText(card.hint)}</p>`}
+          </div>
+          <div class="text-center w-full"><span class="text-xs font-semibold" style="color:var(--accent)">${state.fcFlipped ? 'Show Question Again' : 'Reveal Formula (Space)'}</span></div>
+        </button>
         <div class="grid grid-cols-2 gap-3 mt-4">
-          <button id="fcAgainBtn" type="button" class="py-2.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-semibold hover:bg-amber-100 transition">Review Again</button>
-          <button id="fcGotItBtn" type="button" class="py-2.5 rounded-lg bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition">Got It ✓</button>
+          <button id="fcAgainBtn" type="button" class="min-h-[44px] py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition" style="background:var(--warning-bg);color:var(--warning);border:1px solid var(--warning-border)">Review Again</button>
+          <button id="fcGotItBtn" type="button" class="cgl-btn-success min-h-[44px] py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition">Got It ✓</button>
         </div>
       `;
       document.getElementById('fcCardBox').addEventListener('click', () => { state.fcFlipped = !state.fcFlipped; renderFlashcards(); });
@@ -1262,7 +1700,15 @@
       if (mobSel) mobSel.addEventListener('change', e => {
         state.selectedChapterId = Number(e.target.value);
         renderStudyGuide();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        requestScrollTop();
+      });
+      const mobPrev = document.getElementById('mobPrevChBtn');
+      const mobNext = document.getElementById('mobNextChBtn');
+      if (mobPrev) mobPrev.addEventListener('click', () => {
+        if (state.selectedChapterId > 1) { state.selectedChapterId -= 1; renderStudyGuide(); requestScrollTop(); }
+      });
+      if (mobNext) mobNext.addEventListener('click', () => {
+        if (state.selectedChapterId < CHAPTERS.length) { state.selectedChapterId += 1; renderStudyGuide(); requestScrollTop(); }
       });
       document.getElementById('cancelResetBtn').addEventListener('click', () => { resetModal.classList.add('hidden'); resetModal.classList.remove('flex'); });
       document.getElementById('confirmResetBtn').addEventListener('click', () => {
@@ -1270,9 +1716,44 @@
         saveState(); resetModal.classList.add('hidden'); resetModal.classList.remove('flex');
         renderStudyGuide(); renderFlashcards(); renderDrill(); showToast('Progress reset');
       });
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (e.key === 'Escape' && !resetModal.classList.contains('hidden')) {
+          resetModal.classList.add('hidden'); resetModal.classList.remove('flex'); return;
+        }
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (state.tab === 'flashcards') {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault(); state.fcFlipped = !state.fcFlipped; renderFlashcards();
+          } else if (e.key === 'ArrowLeft') {
+            document.getElementById('fcPrevBtn')?.click();
+          } else if (e.key === 'ArrowRight') {
+            document.getElementById('fcNextBtn')?.click();
+          }
+        }
+      });
+      window.addEventListener('message', (e) => {
+        if (e.origin !== window.location.origin && e.origin !== 'null') return;
+        const d = e.data;
+        if (!d || typeof d !== 'object') return;
+        if (d.type === 'cgl:sync') {
+          if (d.theme === 'dark' || d.theme === 'light' || d.theme === 'sepia') {
+            document.documentElement.setAttribute('data-cgl-theme', d.theme);
+            state.darkMode = d.theme === 'dark';
+            applyTheme();
+          }
+          if (d.accent === 'indigo' || d.accent === 'emerald' || d.accent === 'slate') {
+            document.documentElement.setAttribute('data-accent', d.accent);
+          }
+        } else if (d.type === 'cgl:goto-ch' && Number.isInteger(d.chId) && d.chId >= 1 && d.chId <= CHAPTERS.length) {
+          state.selectedChapterId = d.chId;
+          state.tab = 'study';
+          renderTabs(); renderStudyGuide();
+        }
+      });
     }
 
-    loadState(); applyTheme(); populateCsChapterDropdown(); wireEvents(); renderTabs(); renderStudyGuide(); renderCalculators(); renderCheatSheetGrid(); renderFlashcards(); renderDrill(); refreshIcons();
+    loadState(); applyTheme(); populateCsChapterDropdown(); wireEvents(); renderTabs(); renderStudyGuide(); renderCalculators(); renderCheatSheetGrid(); renderFlashcards(); renderDrill(); refreshIcons(); notifyParentState();
     window.addEventListener('hashchange', () => { if (applyHashParams()) { applyTheme(); renderTabs(); renderStudyGuide(); } });
   </script>
 </body>
