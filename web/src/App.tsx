@@ -52,10 +52,10 @@ export function App() {
             <Suspense fallback={<RouteFallback />}>
               <Routes>
                 <Route path="board" element={<Suspense fallback={<RouteFallback />}><WhiteboardPage /></Suspense>} />
-                <Route path="maths-revision" element={<Suspense fallback={<RouteFallback />}><MathsRevisionPage /></Suspense>} />
-                <Route path="algebra-revision" element={<Suspense fallback={<RouteFallback />}><MathsRevisionPage defaultCh={16} /></Suspense>} />
                 <Route element={<Layout />}>
                   <Route index element={<Dashboard />} />
+                  <Route path="maths-revision" element={<Suspense fallback={<RouteFallback />}><MathsRevisionPage /></Suspense>} />
+                  <Route path="algebra-revision" element={<Suspense fallback={<RouteFallback />}><MathsRevisionPage defaultCh={16} /></Suspense>} />
                   <Route path="practice" element={<Suspense fallback={<RouteFallback />}><PracticePage /></Suspense>} />
                   <Route path="mocks" element={<Suspense fallback={<RouteFallback />}><Mocks /></Suspense>} />
                   <Route path="speed" element={<Suspense fallback={<RouteFallback />}><SpeedPage /></Suspense>} />

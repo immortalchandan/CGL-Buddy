@@ -261,7 +261,7 @@ export function MistakesPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold tracking-tight">Mistake Vault</h1>
+            <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Mistake Vault</h1>
             {!isOnline && (
               <span
                 className="rounded-full border px-2 py-0.5 text-[10px] font-bold"

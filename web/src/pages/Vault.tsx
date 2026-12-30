@@ -301,7 +301,7 @@ export function VaultPage() {
     <div className="page-enter space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold tracking-tight">PYQs &amp; Formulas</h1>
+          <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">PYQs &amp; Formulas</h1>
           <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
             Search 25-26 PYQ, Pinnacle &amp; <span className="cgl-pyq">CGL PYQ</span>, shortcuts, and GS News.
           </p>

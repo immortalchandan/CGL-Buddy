@@ -356,7 +356,7 @@ export function SpeedPage() {
     <div className="page-enter space-y-4 overflow-x-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold tracking-tight">Speed &amp; Skills</h1>
+          <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Speed &amp; Skills</h1>
           <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
             SSC calculation drills and Tier-2 DEST typing exam simulator.
           </p>

@@ -1496,7 +1496,7 @@ export function Mocks() {
   return (
     <div className="page-enter space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-bold tracking-tight">Mock Tests</h1>
+        <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Mock Tests</h1>
         <SegmentedTabs
           ariaLabel="Mock Tests sections"
           value={tab}

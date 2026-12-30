@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Layers } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 
 /** Maps Quant topic names in CGL-Buddy to chapter IDs (1–16) inside `complete-maths-revision.html`. */
@@ -56,7 +56,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const theme = useAppStore((s) => s.theme);
-  const iframeTheme = theme === 'dark' ? 'dark' : 'light';
+  const iframeTheme = theme === 'sepia' ? 'sepia' : theme === 'light' ? 'light' : 'dark';
   const [loaded, setLoaded] = useState(false);
 
   const chId = useMemo(() => {
@@ -76,41 +76,25 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
   }, []);
 
   return (
-    <div
-      className="flex h-[100dvh] flex-col overflow-hidden"
-      style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}
-    >
-      <header
-        className="flex shrink-0 items-center justify-between gap-2 border-b px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-4"
-        style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
-      >
-        <div className="flex min-w-0 items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            className="btn-subtle inline-flex h-8 shrink-0 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Back</span>
-          </button>
-          <div className="min-w-0">
-            <h1 className="truncate text-sm font-bold tracking-tight">Concepts</h1>
-            <p className="hidden truncate text-[10.5px] sm:block" style={{ color: 'var(--text-muted)' }}>
-              16 Chapters · 106 Sub-Topics · 52 Flashcards · 27-Q Drill
-            </p>
-          </div>
+    <div className="page-enter space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Concepts</h1>
+          <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+            16 chapters · 106 sub-topics · 52 flashcards · 27-Q rapid drill
+          </p>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() =>
               navigate(`/practice?subject=Quant&topic=${encodeURIComponent(practiceTopic)}&book=pyq2526`)
             }
-            className="btn-cta inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold"
+            className="btn-cta inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-semibold"
           >
-            <Layers className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Practice Qs</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           <a
             href={standaloneHref}
@@ -118,18 +102,18 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
             rel="noopener noreferrer"
             aria-label="Open Concepts in new tab"
             title="Open standalone tab"
-            className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg"
+            className="btn-subtle inline-flex h-9 w-9 items-center justify-center rounded-xl"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
-      </header>
+      </div>
 
-      <div className="relative flex-1 overflow-hidden">
+      <section className="studio-card relative h-[calc(100dvh-13.5rem)] min-h-[560px] overflow-hidden lg:h-[calc(100dvh-10.5rem)]">
         {!loaded && (
           <div
             className="absolute inset-0 z-10 flex flex-col gap-4 p-4 sm:p-6"
-            style={{ backgroundColor: 'var(--bg)' }}
+            style={{ backgroundColor: 'var(--surface)' }}
             aria-busy="true"
             aria-label="Loading Concepts guide"
           >
@@ -147,7 +131,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
           className="h-full w-full border-0 transition-opacity duration-200"
           style={{ opacity: loaded ? 1 : 0 }}
         />
-      </div>
+      </section>
     </div>
   );
 }

@@ -2019,7 +2019,7 @@ export function PracticePage() {
             ) : null;
           })()}
           <div>
-            <h1 className="text-xl font-bold tracking-tight">Topic Practice</h1>
+            <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Topic Practice</h1>
             <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
               Pick a subject and chapter to start a calm, focused set.
             </p>

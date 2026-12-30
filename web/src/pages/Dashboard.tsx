@@ -385,7 +385,7 @@ export function Dashboard() {
       {/* Calm Editorial Greeting Header (single readiness line, zero pill clutter) */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[23px] font-bold sm:text-[26px]">
+          <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">
             {greetingForNow()}, {hunterName}
           </h1>
           <p className="tabular-nums mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
