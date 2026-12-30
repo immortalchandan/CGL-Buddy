@@ -1,29 +1,53 @@
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Sparkles } from 'lucide-react';
 import { copyTextSafe } from '@/lib/appRefresh';
 import { renderMathText } from '@/lib/mathFormat';
 
 const LABEL_MAP: ReadonlyArray<{ prefix: string; label: string; color: string; tint: string }> = [
   { prefix: 'Concept:', label: 'Concept', color: 'var(--accent)', tint: 'var(--accent-bg)' },
+  { prefix: 'Approach:', label: 'Approach', color: 'var(--accent)', tint: 'var(--accent-bg)' },
+  { prefix: 'Formula:', label: 'Formula', color: 'var(--accent)', tint: 'var(--accent-bg)' },
+  { prefix: 'Method:', label: 'Method', color: 'var(--text)', tint: 'transparent' },
+  { prefix: 'Given:', label: 'Given', color: 'var(--text-secondary)', tint: 'transparent' },
   { prefix: 'Step-by-Step:', label: 'Step-by-step', color: 'var(--text)', tint: 'transparent' },
   { prefix: 'Exam Shortcut:', label: 'Shortcut', color: 'var(--success)', tint: 'var(--success-bg)' },
   { prefix: 'Shortcut:', label: 'Shortcut', color: 'var(--success)', tint: 'var(--success-bg)' },
   { prefix: 'Common Trap:', label: 'Common trap', color: 'var(--warning)', tint: 'var(--warning-bg)' },
+  { prefix: 'Note:', label: 'Note', color: 'var(--warning)', tint: 'var(--warning-bg)' },
 ];
 
-/** Renders structured beginner-friendly solutions cleanly with theme-tuned tints, left accent bars, and 1-tap copy. */
+type Block = {
+  label?: string;
+  stepNum?: string;
+  color?: string;
+  tint?: string;
+  body: string;
+};
+
+/** Editorial explanation card with left-accented sections, circular step markers, theme-safe tints, and header copy button. */
 export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: string }) {
   const [copied, setCopied] = useState(false);
   const cleanSol = String(sol ?? '').trim();
   if (!cleanSol && !shortcut) return null;
+
+  const hasEmbeddedShortcut = /(?:Exam\s+)?Shortcut:/i.test(cleanSol);
+  const showStandaloneShortcut = Boolean(shortcut) && !hasEmbeddedShortcut;
 
   const lines = cleanSol
     .split('\n')
     .map((l) => l.trim())
     .filter(Boolean);
 
-  const structuredBlocks: Array<{ label?: string; color?: string; tint?: string; body: string }> = [];
+  const structuredBlocks: Block[] = [];
   for (const line of lines) {
+    const stepMatch = /^Step\s+(\d+)\s*[:.)-]?\s*(.*)$/i.exec(line);
+    if (stepMatch) {
+      structuredBlocks.push({
+        stepNum: stepMatch[1],
+        body: stepMatch[2].trim(),
+      });
+      continue;
+    }
     const match = LABEL_MAP.find((m) => line.startsWith(m.prefix));
     if (match) {
       structuredBlocks.push({
@@ -32,7 +56,7 @@ export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: strin
         tint: match.tint,
         body: line.slice(match.prefix.length).trim(),
       });
-    } else if (structuredBlocks.length > 0 && !/^Step\s+\d+:/i.test(line)) {
+    } else if (structuredBlocks.length > 0) {
       structuredBlocks[structuredBlocks.length - 1].body += `\n${line}`;
     } else {
       structuredBlocks.push({ body: line });
@@ -42,7 +66,7 @@ export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: strin
   const handleCopy = async () => {
     const parts: string[] = [];
     if (cleanSol) parts.push(cleanSol);
-    if (shortcut && !cleanSol.includes('Shortcut:')) parts.push(`Shortcut: ${shortcut}`);
+    if (showStandaloneShortcut && shortcut) parts.push(`Shortcut: ${shortcut}`);
     const payload = parts.join('\n\n').trim();
     if (!payload) return;
     if (await copyTextSafe(payload)) {
@@ -53,79 +77,113 @@ export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: strin
 
   return (
     <div
-      className="relative mt-2.5 w-full space-y-2 rounded-[12px] border p-3.5 pr-10 text-[13.5px] leading-[2.05] sm:p-4 sm:pr-11 sm:leading-[1.92]"
-      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+      className="solution-reveal mt-3 w-full overflow-hidden rounded-[12px] border"
+      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
     >
-      <button
-        type="button"
-        onClick={() => void handleCopy()}
-        aria-label={copied ? 'Solution copied' : 'Copy solution'}
-        title={copied ? 'Copied!' : 'Copy solution'}
-        className="btn-ghost absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-lg border"
-        style={{
-          borderColor: copied ? 'var(--success-border)' : 'var(--border)',
-          backgroundColor: copied ? 'var(--success-bg)' : 'var(--surface-2)',
-          color: copied ? 'var(--success)' : 'var(--text-muted)',
-        }}
+      {/* Slim editorial header */}
+      <div
+        className="flex items-center justify-between gap-2 border-b px-3.5 py-2 sm:px-4"
+        style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
       >
-        {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
-      </button>
-      {structuredBlocks.map((blk, i) => {
-        const isShortcut = blk.label === 'Shortcut';
-        const isTrap = blk.label === 'Common trap';
-        return (
-          <div
-            key={i}
-            className={`whitespace-pre-line rounded-[8px] px-3 py-2 ${isShortcut || isTrap ? 'border' : ''}`}
-            style={{
-              backgroundColor: blk.tint && blk.tint !== 'transparent' ? blk.tint : 'transparent',
-              borderColor: isShortcut
-                ? 'var(--success-border)'
-                : isTrap
-                  ? 'var(--warning-border)'
-                  : 'transparent',
-              boxShadow: blk.color ? `inset 2.5px 0 0 ${blk.color}` : 'none',
-            }}
-          >
-            {blk.label ? (
-              <>
-                <span
-                  className={isShortcut ? 'mr-1 inline-block rounded px-1.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wide' : 'font-semibold'}
-                  style={{
-                    color: blk.color,
-                    backgroundColor: isShortcut ? 'rgba(16,185,129,0.12)' : undefined,
-                  }}
-                >
-                  {isShortcut ? blk.label : `${blk.label}: `}
-                </span>
-                <span style={{ color: isShortcut ? 'var(--text)' : 'var(--text-secondary)' }}>
-                  {renderMathText(blk.body)}
-                </span>
-              </>
-            ) : (
-              <span style={{ color: 'var(--text-secondary)' }}>{renderMathText(blk.body)}</span>
-            )}
-          </div>
-        );
-      })}
-      {shortcut && !cleanSol.includes('Shortcut:') && (
-        <div
-          className="rounded-[8px] border px-3 py-2"
+        <div className="flex items-center gap-2">
+          <span className="text-[12px] font-semibold tracking-tight" style={{ color: 'var(--text)' }}>
+            Explanation
+          </span>
+          {(hasEmbeddedShortcut || showStandaloneShortcut) && (
+            <span
+              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium"
+              style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
+            >
+              <Sparkles className="h-3 w-3" aria-hidden="true" />
+              Shortcut included
+            </span>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => void handleCopy()}
+          aria-label={copied ? 'Solution copied' : 'Copy solution'}
+          title={copied ? 'Copied!' : 'Copy solution'}
+          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11.5px] font-medium transition-colors"
           style={{
-            backgroundColor: 'var(--success-bg)',
-            borderColor: 'var(--success-border)',
-            boxShadow: 'inset 2.5px 0 0 var(--success)',
+            borderColor: copied ? 'var(--success-border)' : 'var(--border)',
+            backgroundColor: copied ? 'var(--success-bg)' : 'var(--surface-2)',
+            color: copied ? 'var(--success)' : 'var(--text-secondary)',
           }}
         >
-          <span
-            className="mr-1.5 inline-block rounded px-1.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wide"
-            style={{ color: 'var(--success)', backgroundColor: 'rgba(16,185,129,0.12)' }}
+          {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+          <span>{copied ? 'Copied' : 'Copy'}</span>
+        </button>
+      </div>
+
+      {/* Editorial body */}
+      <div className="editorial-measure space-y-2.5 p-3.5 text-[14px] leading-[1.72] sm:p-4">
+        {structuredBlocks.map((blk, i) => {
+          if (blk.stepNum) {
+            return (
+              <div key={i} className="flex items-start gap-2.5 whitespace-pre-line py-0.5">
+                <span
+                  className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold tabular-nums"
+                  style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                >
+                  {blk.stepNum}
+                </span>
+                <span className="min-w-0 flex-1" style={{ color: 'var(--text-secondary)' }}>
+                  {renderMathText(blk.body)}
+                </span>
+              </div>
+            );
+          }
+
+          const isShortcut = blk.label === 'Shortcut';
+          const isTrap = blk.label === 'Common trap' || blk.label === 'Note';
+          const hasTint = Boolean(blk.tint && blk.tint !== 'transparent');
+
+          return (
+            <div
+              key={i}
+              className="whitespace-pre-line rounded-[9px] px-3 py-2"
+              style={{
+                backgroundColor: hasTint ? blk.tint : 'transparent',
+                borderLeft: blk.color ? `2.5px solid ${blk.color}` : undefined,
+              }}
+            >
+              {blk.label ? (
+                <div className="space-y-0.5">
+                  <div
+                    className="text-[11.5px] font-semibold"
+                    style={{ color: blk.color ?? 'var(--text)' }}
+                  >
+                    {blk.label}
+                  </div>
+                  <div style={{ color: isShortcut || isTrap ? 'var(--text)' : 'var(--text-secondary)' }}>
+                    {renderMathText(blk.body)}
+                  </div>
+                </div>
+              ) : (
+                <span style={{ color: 'var(--text-secondary)' }}>{renderMathText(blk.body)}</span>
+              )}
+            </div>
+          );
+        })}
+
+        {showStandaloneShortcut && shortcut && (
+          <div
+            className="whitespace-pre-line rounded-[9px] px-3 py-2"
+            style={{
+              backgroundColor: 'var(--success-bg)',
+              borderLeft: '2.5px solid var(--success)',
+            }}
           >
-            Shortcut
-          </span>
-          <span style={{ color: 'var(--text)' }}>{renderMathText(shortcut)}</span>
-        </div>
-      )}
+            <div className="space-y-0.5">
+              <div className="text-[11.5px] font-semibold" style={{ color: 'var(--success)' }}>
+                Shortcut
+              </div>
+              <div style={{ color: 'var(--text)' }}>{renderMathText(shortcut)}</div>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

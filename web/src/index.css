@@ -977,8 +977,8 @@ html[data-theme="dark"] .q-scan-img {
 }
 
 @keyframes milestoneGlow {
-  0%, 100% { box-shadow: var(--shadow), 0 0 0 0 rgba(16, 185, 129, 0.18); }
-  50% { box-shadow: var(--shadow), 0 0 0 4px rgba(16, 185, 129, 0.0); }
+  0%, 100% { box-shadow: var(--shadow), 0 0 0 0 color-mix(in srgb, var(--success) 22%, transparent); }
+  50% { box-shadow: var(--shadow), 0 0 0 4px transparent; }
 }
 
 @keyframes revealPop {
@@ -986,14 +986,53 @@ html[data-theme="dark"] .q-scan-img {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+@keyframes solutionReveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes flashOk {
-  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45), var(--shadow); }
-  100% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0), var(--shadow); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 42%, transparent), var(--shadow); }
+  100% { box-shadow: 0 0 0 8px transparent, var(--shadow); }
 }
 
 @keyframes flashErr {
-  0% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.45), var(--shadow); }
-  100% { box-shadow: 0 0 0 8px rgba(251, 113, 133, 0), var(--shadow); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 42%, transparent), var(--shadow); }
+  100% { box-shadow: 0 0 0 8px transparent, var(--shadow); }
+}
+
+.editorial-measure {
+  max-width: 70ch;
+}
+
+.kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 3px 6px;
+}
+
+.modal-backdrop-blur {
+  background: rgba(9, 13, 22, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .solution-reveal {
+    animation: solutionReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .modal-backdrop-blur {
+    animation: modalFadeIn 0.16s ease-out both;
+  }
 }
 
 @keyframes modalFadeIn {

@@ -1121,7 +1121,7 @@ export function PracticePage() {
               <button
                 type="button"
                 onClick={() => setShowHint((v) => !v)}
-                className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-xl border"
+                className="btn-ghost inline-flex h-10 w-10 items-center justify-center rounded-xl border sm:h-9 sm:w-9"
                 aria-label="Toggle shortcut hint"
                 aria-pressed={showHint}
                 title="Hint (H)"
@@ -1139,7 +1139,7 @@ export function PracticePage() {
                 <button
                   type="button"
                   onClick={() => setInviteMenuOpen((v) => !v)}
-                  className="btn-ghost inline-flex h-8 items-center gap-1 rounded-xl border px-2.5 text-[11px] font-semibold"
+                  className="btn-ghost inline-flex h-10 items-center gap-1 rounded-xl border px-2.5 text-[11.5px] font-semibold sm:h-9"
                   aria-label="Invite friend to this question"
                   aria-expanded={inviteMenuOpen}
                   title="Invite a friend directly to solve this question together"
@@ -1163,7 +1163,7 @@ export function PracticePage() {
                       className="absolute right-0 top-10 z-40 min-w-[190px] rounded-xl border p-1.5 shadow-xl backdrop-blur-md"
                       style={{ backgroundColor: 'color-mix(in srgb, var(--surface) 97%, transparent)', borderColor: 'var(--border-strong)' }}
                     >
-                      <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                      <div className="px-2 py-1 text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
                         Invite to Q{currentQ.qNum ?? idx + 1}
                       </div>
                       <div className="max-h-56 space-y-0.5 overflow-y-auto">
@@ -1182,12 +1182,12 @@ export function PracticePage() {
                             <span className="flex min-w-0 items-center gap-1.5">
                               <span
                                 className="h-1.5 w-1.5 shrink-0 rounded-full"
-                                style={{ backgroundColor: f.online ? '#10b981' : '#94a3b8' }}
+                                style={{ backgroundColor: f.online ? 'var(--success)' : 'var(--text-muted)' }}
                                 aria-hidden="true"
                               />
                               <span className="truncate">{f.name}</span>
                             </span>
-                            {f.fav && <Star className="h-3 w-3 shrink-0" fill="#f59e0b" style={{ color: '#f59e0b' }} aria-hidden="true" />}
+                            {f.fav && <Star className="h-3 w-3 shrink-0" fill="currentColor" style={{ color: 'var(--warning)' }} aria-hidden="true" />}
                           </button>
                         ))}
                       </div>
@@ -1199,7 +1199,7 @@ export function PracticePage() {
             <button
               type="button"
               onClick={() => setRoughOpen((v) => !v)}
-              className="btn-ghost hidden h-8 items-center gap-1 rounded-xl border px-2.5 text-[11px] font-semibold md:inline-flex"
+              className="btn-ghost hidden h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold md:inline-flex"
               aria-label="Toggle rough sheet"
               aria-pressed={roughOpen}
               title="Rough Sheet (draw / type)"
@@ -1227,7 +1227,7 @@ export function PracticePage() {
                   shortcut: currentQ.shortcut,
                 })
               }
-              className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-xl border"
+              className="btn-ghost inline-flex h-10 w-10 items-center justify-center rounded-xl border sm:h-9 sm:w-9"
               aria-label={isStarred ? 'Remove star' : 'Star question'}
               aria-pressed={isStarred}
               title={isStarred ? 'Starred (S)' : 'Star (S)'}
@@ -1275,25 +1275,35 @@ export function PracticePage() {
               aria-hidden="true"
             />
 
-            {/* Quiet Eyebrow Metadata + Book Q# + Type Left/Wrong + Live Score */}
-            <div className="mb-4 flex items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-x-2">
-                <span
-                  className="min-w-0 truncate text-[11px] font-semibold uppercase tracking-[0.06em]"
-                  style={{ color: 'var(--accent)' }}
-                >
-                  {currentQ.topic}
-                  {currentQ.pattern ? ` · ${currentQ.pattern}` : ''}
-                  {currentQ.year ? ` · ${currentQ.year}` : ''}
-                </span>
-                {currentQ.qNum && (
-                  <span
-                    className="shrink-0 whitespace-nowrap rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums"
-                    style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
-                    title="Question number in chapter book order"
-                  >
-                    Q{currentQ.qNum}
+            {/* Clean Two-Tier Question Header: Topic + Q# + Year (never truncated) + Pattern subtitle */}
+            <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[13px] font-bold tracking-tight" style={{ color: 'var(--accent)' }}>
+                    {currentQ.topic}
                   </span>
+                  {currentQ.qNum && (
+                    <span
+                      className="shrink-0 whitespace-nowrap rounded-md border px-1.5 py-0.5 font-mono text-[10.5px] font-bold tabular-nums"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
+                      title="Question number in chapter book order"
+                    >
+                      Q{currentQ.qNum}
+                    </span>
+                  )}
+                  {currentQ.year && (
+                    <span
+                      className="shrink-0 whitespace-nowrap rounded-md px-1.5 py-0.5 font-mono text-[10.5px] font-medium tabular-nums"
+                      style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+                    >
+                      {currentQ.year}
+                    </span>
+                  )}
+                </div>
+                {currentQ.pattern && (
+                  <p className="truncate text-xs" style={{ color: 'var(--text-muted)' }}>
+                    {currentQ.pattern}
+                  </p>
                 )}
               </div>
               <div className="flex shrink-0 items-center gap-1.5 font-mono text-[10.5px] font-semibold tabular-nums">
@@ -1342,9 +1352,9 @@ export function PracticePage() {
                 <div className="q-scan-frame sm:p-3">
                   <img
                     src={currentQ.img}
-                    alt={`${currentQ.topic} question`}
+                    alt={`${currentQ.topic}${currentQ.qNum ? ` Q${currentQ.qNum}` : ''} question`}
                     loading="eager" decoding="async"
-                    className="q-scan-img mx-auto max-h-[420px]"
+                    className="q-scan-img mx-auto max-h-[300px] sm:max-h-[420px]"
                   />
                 </div>
                 <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
@@ -1353,7 +1363,7 @@ export function PracticePage() {
               </div>
             ) : (
               <p
-                className="text-[16.5px] font-semibold leading-[1.68] tracking-[-0.006em] sm:text-[18.5px]"
+                className="editorial-measure text-[16.5px] font-semibold leading-[1.68] tracking-[-0.008em] sm:text-[18.5px]"
                 style={{ textWrap: 'pretty', color: 'var(--text)' }}
               >
                 {renderMathText(currentQ.q)}
@@ -1367,7 +1377,7 @@ export function PracticePage() {
                 const isRight = oi === currentQ.ans;
                 const isElim = picked === null && eliminatedOpts.includes(oi);
                 let border = 'var(--border)';
-                let bg = 'var(--bg)';
+                let bg = 'var(--surface-2)';
                 if (picked !== null) {
                   if (isRight) {
                     border = 'var(--success)';
@@ -1421,7 +1431,7 @@ export function PracticePage() {
                         prev.includes(oi) ? prev.filter((x) => x !== oi) : [...prev, oi]
                       );
                     }}
-                    className={`option-row group flex min-h-[54px] w-full items-center gap-3.5 rounded-xl border px-4 py-3 text-left text-[15px] transition-all active:scale-[0.985] ${
+                    className={`option-row group flex min-h-[54px] w-full items-center gap-3.5 rounded-xl border px-4 py-3 text-left text-[15px] transition-[transform,border-color,background-color,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] active:scale-[0.988] motion-reduce:transition-none motion-reduce:transform-none ${
                       picked !== null && isRight
                         ? 'answer-pop'
                         : picked !== null && isSelected && !isRight
@@ -1469,8 +1479,8 @@ export function PracticePage() {
                     >
                       {renderMathText(opt)}
                     </span>
-                    {picked !== null && isRight && <CheckCircle2 className="icon-draw h-4.5 w-4.5 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
-                    {picked !== null && isSelected && !isRight && <XCircle className="icon-draw h-4.5 w-4.5 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
+                    {picked !== null && isRight && <CheckCircle2 className="icon-draw h-[18px] w-[18px] shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
+                    {picked !== null && isSelected && !isRight && <XCircle className="icon-draw h-[18px] w-[18px] shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
                   </button>
                 );
               })}
@@ -1550,10 +1560,10 @@ export function PracticePage() {
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="btn-cta group inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
+                    className="btn-cta group inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold"
                   >
                     {idx + 1 >= queue.length ? 'View Summary' : 'Next Question'}
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none" aria-hidden="true" />
                   </button>
                 </div>
 
@@ -1570,7 +1580,7 @@ export function PracticePage() {
                             setActiveTag(tag);
                             tagMistake(currentQ.id, tag);
                           }}
-                          className="rounded-full border px-2.5 py-0.5 font-semibold transition-colors"
+                          className="min-h-[34px] rounded-full border px-3 py-1 font-semibold transition-colors"
                           style={{
                             borderColor: selected ? 'var(--accent)' : 'var(--border)',
                             backgroundColor: selected ? 'var(--accent-bg)' : 'var(--surface)',
@@ -1594,7 +1604,7 @@ export function PracticePage() {
                       placeholder={currentQ.qNum ? `Book Q${currentQ.qNum} note, page or trick…` : 'Quick trick or note…'}
                       value={questionNotes[currentQ.id] ?? ''}
                       onChange={(e) => setQuestionNote(currentQ.id, e.target.value)}
-                      className="input-studio w-full px-3 py-2 text-xs"
+                      className="input-studio min-h-[40px] w-full px-3 py-2 text-base sm:text-xs"
                     />
                   </div>
                 )}
@@ -1603,62 +1613,72 @@ export function PracticePage() {
           </section>
         </main>
 
-        {/* Sticky Slim Rhythm Rail (always visible even when solutions expand) */}
-        {recentDots.length > 0 && (
-          <footer
-            className="sticky bottom-0 z-10 flex items-center justify-center gap-1.5 border-t px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2"
-            style={{
-              borderColor: 'var(--border)',
-              backgroundColor: 'var(--bg)',
-              backdropFilter: 'blur(8px)',
-            }}
-            aria-label={`Last ${recentDots.length} answers in this session`}
-          >
-            {recentDots.map((r, di) => (
-              <span
-                key={di}
-                className="h-2 w-2 rounded-full transition-transform"
-                title={`${r.correct ? 'Right' : 'Wrong'} · ${r.sec.toFixed(1)}s`}
-                style={{
-                  backgroundColor: !r.correct ? 'var(--danger)' : r.sec <= 25 ? 'var(--success)' : 'var(--accent)',
-                  opacity: di === recentDots.length - 1 ? 1 : 0.72,
-                  transform: di === recentDots.length - 1 ? 'scale(1.25)' : 'scale(1)',
-                }}
-              />
-            ))}
-            {bestStreak >= 2 && (
-              <span className="ml-2 text-[10.5px] font-semibold tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                Best {bestStreak}
-              </span>
+        {/* Sticky Bottom Rhythm & Mobile Action Dock (never overlaps options or CTAs) */}
+        <footer
+          className="sticky bottom-0 z-20 border-t px-4 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-2"
+          style={{
+            borderColor: 'var(--border)',
+            backgroundColor: 'color-mix(in srgb, var(--bg) 94%, transparent)',
+            backdropFilter: 'blur(10px)',
+          }}
+        >
+          <div className="mx-auto flex max-w-[760px] items-center justify-between gap-2">
+            {recentDots.length > 0 ? (
+              <div
+                className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar md:justify-center"
+                aria-label={`Last ${recentDots.length} answers in this session`}
+              >
+                {recentDots.map((r, di) => (
+                  <span
+                    key={di}
+                    className="h-2 w-2 shrink-0 rounded-full transition-transform"
+                    title={`${r.correct ? 'Right' : 'Wrong'} · ${r.sec.toFixed(1)}s`}
+                    style={{
+                      backgroundColor: !r.correct ? 'var(--danger)' : r.sec <= 25 ? 'var(--success)' : 'var(--accent)',
+                      opacity: di === recentDots.length - 1 ? 1 : 0.72,
+                      transform: di === recentDots.length - 1 ? 'scale(1.25)' : 'scale(1)',
+                    }}
+                  />
+                ))}
+                {bestStreak >= 2 && (
+                  <span className="ml-1.5 shrink-0 text-[11px] font-semibold tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                    Best {bestStreak}
+                  </span>
+                )}
+              </div>
+            ) : (
+              <div className="flex-1 text-[11px] md:hidden" style={{ color: 'var(--text-muted)' }}>
+                {idx + 1} of {queue.length}
+              </div>
             )}
-          </footer>
-        )}
-        {/* One-handed bottom thumb-zone Rough Sheet launcher for iPhone / Android */}
-        {!roughOpen && (
-          <button
-            type="button"
-            onClick={() => {
-              hapticTap(8);
-              setRoughOpen(true);
-            }}
-            aria-label="Toggle rough sheet"
-            aria-pressed={roughOpen}
-            className={`fixed right-[max(1rem,env(safe-area-inset-right))] z-[60] inline-flex h-11 touch-manipulation items-center gap-2 rounded-full border px-4 text-xs font-bold shadow-xl backdrop-blur-xl transition-transform active:scale-95 md:hidden ${
-              recentDots.length > 0
-                ? 'bottom-[calc(max(0.9rem,env(safe-area-inset-bottom))+2.25rem)]'
-                : 'bottom-[calc(max(0.9rem,env(safe-area-inset-bottom))+0.25rem)]'
-            }`}
-            style={{
-              backgroundColor: 'color-mix(in srgb, var(--surface) 92%, transparent)',
-              borderColor: 'var(--border-strong)',
-              color: 'var(--text)',
-              boxShadow: '0 10px 28px rgba(0,0,0,0.42)',
-            }}
-          >
-            <PenTool className="h-4 w-4" style={{ color: 'var(--accent)' }} aria-hidden="true" />
-            Rough Sheet
-          </button>
-        )}
+            <div className="flex shrink-0 items-center gap-2 md:hidden">
+              {!roughOpen && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    hapticTap(8);
+                    setRoughOpen(true);
+                  }}
+                  aria-label="Open rough sheet"
+                  className="btn-subtle inline-flex min-h-[40px] touch-manipulation items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+                >
+                  <PenTool className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+                  Rough
+                </button>
+              )}
+              {picked !== null && (
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  className="btn-cta inline-flex min-h-[40px] touch-manipulation items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-semibold"
+                >
+                  {idx + 1 >= queue.length ? 'Summary' : 'Next'}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </div>
+        </footer>
         <RoughSheet
           open={roughOpen}
           onClose={() => setRoughOpen(false)}
@@ -1757,7 +1777,7 @@ export function PracticePage() {
           />
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.06em]" style={{ color: 'var(--accent)' }}>
+              <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                 {pendingChapter.subject} · {types.length} types
               </div>
               <h1 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
@@ -1798,7 +1818,7 @@ export function PracticePage() {
                   setSummaryOpen(false);
                   setActive(true);
                 }}
-                className="inline-flex items-center gap-1 rounded-xl border px-2 py-1"
+                className="inline-flex items-center gap-1 rounded-xl border px-2 py-1 focus-within:ring-2 focus-within:ring-[var(--accent)]"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
               >
                 <input
@@ -1809,12 +1829,12 @@ export function PracticePage() {
                   aria-label="Jump to book question number"
                   value={jumpQInput}
                   onChange={(e) => setJumpQInput(e.target.value)}
-                  className="no-spinner w-16 bg-transparent px-1 py-1 font-mono text-xs tabular-nums outline-none"
+                  className="no-spinner w-20 bg-transparent px-1.5 py-1 font-mono text-base tabular-nums outline-none sm:text-xs"
                   style={{ color: 'var(--text)' }}
                 />
                 <button
                   type="submit"
-                  className="btn-subtle rounded-lg px-2 py-1 text-[11px] font-semibold"
+                  className="btn-subtle min-h-[36px] rounded-lg px-2.5 py-1 text-xs font-semibold"
                 >
                   Go
                 </button>
@@ -1900,8 +1920,16 @@ export function PracticePage() {
               return (
                 <div
                   key={t.pattern}
+                  role="button"
+                  tabIndex={0}
                   onClick={launchThisType}
-                  className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors hover:bg-[var(--surface-hover)] sm:flex-nowrap sm:px-6"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      launchThisType();
+                    }
+                  }}
+                  className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)] sm:flex-nowrap sm:px-6"
                 >
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -1965,7 +1993,7 @@ export function PracticePage() {
                           setSummaryOpen(false);
                           setActive(true);
                         }}
-                        className="rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-opacity hover:opacity-85"
+                        className="min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-opacity hover:opacity-85"
                         style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
                       >
                         Retry {tWrongItems.length}
@@ -1977,7 +2005,8 @@ export function PracticePage() {
                         e.stopPropagation();
                         launchThisType();
                       }}
-                      className={`${!tDone && t.solved > 0 ? 'btn-cta' : 'btn-subtle'} shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-semibold`}
+                      className="btn-subtle min-h-[38px] shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-semibold"
+                      style={!tDone && t.solved > 0 ? { borderColor: 'var(--accent)', color: 'var(--accent)', backgroundColor: 'var(--accent-bg)' } : undefined}
                     >
                       {tDone ? 'Revise' : t.solved > 0 ? 'Resume' : 'Start'}
                     </button>
@@ -2031,12 +2060,7 @@ export function PracticePage() {
               </svg>
             ) : null;
           })()}
-          <div>
-            <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Topic Practice</h1>
-            <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-              Pick a subject and chapter to start a calm, focused set.
-            </p>
-          </div>
+          <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Topic Practice</h1>
         </div>
         <button
           type="button"
@@ -2050,9 +2074,9 @@ export function PracticePage() {
               void startRemoteChapter(subject, chapters[0].topic, subject === 'Quant' ? 'aditya' : undefined, '', true);
             }
           }}
-          className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:opacity-40"
+          className={`${chapterResume ? 'btn-subtle' : 'btn-cta'} inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold disabled:opacity-40`}
         >
-          {loadingTopic ? `Loading ${loadingTopic}…` : 'Start Practice'}
+          {loadingTopic ? `Loading ${loadingTopic}…` : chapterResume ? 'Quick Mix' : 'Start Practice'}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
@@ -2069,7 +2093,7 @@ export function PracticePage() {
             aria-hidden="true"
           />
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.06em]" style={{ color: 'var(--accent)' }}>
+            <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
               Continue where you left off
             </div>
             <div className="mt-0.5 truncate text-[15px] font-bold tracking-tight">
@@ -2181,11 +2205,19 @@ export function PracticePage() {
           const solved = Object.entries(solvedById).filter(([id, r]) => {
             const subj = String(r?.subject ?? '').toLowerCase();
             if (subj !== (s.id === 'GS' ? 'gs' : s.id.toLowerCase())) return false;
-            if (s.id === 'Quant') return id.startsWith('PYQ2526-');
+            if (s.id === 'Quant') {
+              if (quantBook === 'pyq2526') return id.startsWith('PYQ2526-');
+              if (quantBook === 'pinnacle') return id.startsWith('pin_');
+              return !id.startsWith('pin_') && !id.startsWith('PYQ2526-');
+            }
             return !id.startsWith('pin_') && !id.startsWith('PYQ2526-');
           }).length;
           const totalRaw = s.id === 'Quant'
-            ? PYQ_2025_26_TOTAL
+            ? quantBook === 'pyq2526'
+              ? PYQ_2025_26_TOTAL
+              : quantBook === 'pinnacle'
+                ? (pinnacle?.questions?.length ?? 1190)
+                : adityaTotalQs
             : Object.values(allCounts?.[s.id] ?? {}).reduce((sum, n) => sum + (Number(n) || 0), 0);
           const pct = totalRaw > 0 ? Math.min(100, Math.round((solved / totalRaw) * 100)) : 0;
           const activeSubj = subject === s.id;
@@ -2205,7 +2237,7 @@ export function PracticePage() {
               style={{
                 backgroundColor: activeSubj ? 'var(--surface)' : 'var(--bg)',
                 borderColor: activeSubj ? s.color : 'var(--border)',
-                boxShadow: activeSubj ? `0 0 0 1px ${s.color}28, var(--shadow-sm)` : undefined,
+                boxShadow: activeSubj ? `0 0 0 1px color-mix(in srgb, ${s.color} 20%, transparent), var(--shadow-sm)` : undefined,
               }}
             >
               <div className="flex items-center justify-between gap-2">
@@ -2329,8 +2361,9 @@ export function PracticePage() {
                   <button
                     key={m}
                     type="button"
+                    aria-pressed={on}
                     onClick={() => setQueueMode(m)}
-                    className="touch-seg min-h-[36px] rounded-lg px-2.5 py-1 text-[11.5px] font-semibold transition-colors lg:min-h-0"
+                    className="touch-seg min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors lg:min-h-[34px]"
                     style={{
                       backgroundColor: on ? 'var(--surface)' : 'transparent',
                       color: on ? 'var(--text)' : 'var(--text-secondary)',
@@ -2343,17 +2376,8 @@ export function PracticePage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="hidden text-[11.5px] sm:inline" style={{ color: 'var(--text-muted)' }}>
-              {subject === 'Quant'
-                ? quantBook === 'aditya'
-                  ? 'Type-wise SSC CGL PYQs · Solve freely & stop anytime'
-                  : quantBook === 'pyq2526'
-                    ? '2025–26 Tier-1 PYQs · Offline-ready'
-                    : 'Variety Qs · Offline-ready'
-                : 'Pick any chapter to choose a type or resume'}
-            </span>
-            {isPyq2526 && pyq2526 && (
+          {isPyq2526 && pyq2526 && (
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
                 <div
                   className="inline-flex rounded-lg border p-0.5"
@@ -2367,8 +2391,9 @@ export function PracticePage() {
                       <button
                         key={yr}
                         type="button"
+                        aria-pressed={on}
                         onClick={() => setPyqYearFilter(yr)}
-                        className="min-h-[36px] rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors lg:min-h-0 lg:px-2 lg:py-0.5"
+                        className="min-h-[40px] rounded-md px-3 py-1 font-mono text-xs font-semibold transition-colors lg:min-h-[32px] lg:px-2.5"
                         style={{
                           backgroundColor: on ? 'var(--surface)' : 'transparent',
                           color: on ? 'var(--text)' : 'var(--text-secondary)',
@@ -2381,14 +2406,15 @@ export function PracticePage() {
                 </div>
                 <button
                   type="button"
+                  aria-expanded={shiftPickerOpen}
                   onClick={() => setShiftPickerOpen((v) => !v)}
-                  className="btn-subtle min-h-[36px] rounded-lg px-2.5 text-[11px] font-semibold lg:h-7 lg:min-h-0"
+                  className="btn-subtle min-h-[40px] rounded-lg px-3 text-xs font-semibold lg:min-h-[34px]"
                 >
                   {shiftPickerOpen ? 'Hide Shifts' : 'Full Shifts (101)'}
                 </button>
               </div>
-            )}
-          </div>
+            </div>
+          )}
 
           {isPyq2526 && pyq2526 && shiftPickerOpen && (
             <div className="max-h-56 overflow-y-auto rounded-xl border p-2.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
@@ -2469,7 +2495,7 @@ export function PracticePage() {
               placeholder="Filter chapters…"
               value={chapterQuery}
               onChange={(e) => setChapterQuery(e.target.value)}
-              className="input-studio min-h-[38px] w-full py-2 pl-9 pr-3 text-xs lg:min-h-0"
+              className="input-studio min-h-[40px] w-full py-2 pl-9 pr-3 text-base sm:text-xs lg:min-h-[36px]"
             />
           </div>
           {subject === 'Quant' && (
@@ -2517,8 +2543,9 @@ export function PracticePage() {
               <button
                 key={m}
                 type="button"
+                aria-pressed={masteryFilter === m}
                 onClick={() => setMasteryFilter(m)}
-                className="tabular-nums min-h-[36px] rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors lg:min-h-0"
+                className="tabular-nums min-h-[40px] whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors lg:min-h-[34px]"
                 style={{
                   backgroundColor: masteryFilter === m ? 'var(--surface)' : 'transparent',
                   color: masteryFilter === m ? 'var(--text)' : 'var(--text-secondary)',

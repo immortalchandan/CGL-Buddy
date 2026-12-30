@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Layers, X, XCircle } from 'lucide-react';
 import { SolutionCard } from '@/components/SolutionCard';
@@ -22,6 +22,7 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [stats, setStats] = useState({ right: 0, wrong: 0 });
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const practiceSubj = mapMockSubjectToPractice(source.subject);
   const practiceChapter = mapMockTopicToChapter(source.subject, source.topic);
@@ -43,6 +44,33 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
       alive = false;
     };
   }, [source]);
+
+  // Body scroll lock + focus placement & restoration
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    const prevFocus = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      prevFocus?.focus?.();
+    };
+  }, []);
+
+  const cur = pool[idx];
+  const isDone = !loading && pool.length > 0 && idx >= pool.length;
+
+  const choose = useCallback(
+    (oi: number) => {
+      if (!cur || picked !== null) return;
+      setPicked(oi);
+      setStats((s) => ({
+        right: s.right + (oi === cur.ans ? 1 : 0),
+        wrong: s.wrong + (oi !== cur.ans ? 1 : 0),
+      }));
+    },
+    [cur, picked]
+  );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -70,19 +98,7 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onClose, loading, pool, idx, picked]);
-
-  const cur = pool[idx];
-  const isDone = !loading && pool.length > 0 && idx >= pool.length;
-
-  const choose = (oi: number) => {
-    if (!cur || picked !== null) return;
-    setPicked(oi);
-    setStats((s) => ({
-      right: s.right + (oi === cur.ans ? 1 : 0),
-      wrong: s.wrong + (oi !== cur.ans ? 1 : 0),
-    }));
-  };
+  }, [onClose, loading, pool, idx, picked, choose]);
 
   const openFullChapter = () => {
     onClose();
@@ -96,9 +112,14 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
     navigate(`/practice?${params.toString()}`);
   };
 
+  const progressPct = pool.length
+    ? Math.min(100, Math.round(((idx + (picked !== null ? 1 : 0)) / pool.length) * 100))
+    : 0;
+  const accuracyPct = pool.length ? Math.round((stats.right / pool.length) * 100) : 0;
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-5"
+      className="modal-backdrop-blur fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-label="Practice similar questions"
@@ -108,40 +129,51 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
         className="modal-panel studio-card flex max-h-[calc(100dvh-1.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-full max-w-2xl flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Top progress bar */}
+        {!loading && pool.length > 0 && (
+          <div className="h-[3px] w-full" style={{ backgroundColor: 'var(--border)' }}>
+            <div
+              className="h-full transition-[width] duration-300 ease-out"
+              style={{ width: `${progressPct}%`, backgroundColor: 'var(--accent)' }}
+            />
+          </div>
+        )}
+
         {/* Header */}
         <div
-          className="flex items-start justify-between gap-3 border-b px-5 py-4"
+          className="flex items-start justify-between gap-3 border-b px-5 py-3.5"
           style={{ borderColor: 'var(--border)' }}
         >
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-1.5 text-sm font-bold">
+            <div className="flex flex-wrap items-center gap-2 text-sm font-bold">
               <Layers className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
               <span>Practice Similar</span>
               <span
-                className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
+                className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
                 style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
               >
                 {source.topic}
               </span>
             </div>
-            <p className="mt-0.5 truncate text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+            <p className="mt-0.5 truncate text-xs" style={{ color: 'var(--text-muted)' }}>
               {source.subTopic
                 ? `Matching type: ${source.subTopic}`
-                : `Matching questions from your uploaded ${source.subject} bank`}
+                : `Matching questions from your ${source.subject} bank`}
             </p>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label="Close similar practice"
-            className="btn-ghost rounded-lg p-1.5"
+            className="btn-ghost inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div className="flex-1 overflow-y-auto px-5 py-4 sm:py-5">
           {loading ? (
             <div className="space-y-3 py-6">
               <div className="skeleton h-6 w-2/3" />
@@ -150,12 +182,12 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
               <div className="skeleton h-12 w-full" />
             </div>
           ) : pool.length === 0 ? (
-            <div className="space-y-3 py-8 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>
+            <div className="space-y-3.5 py-8 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>
               <p>No extra similar questions found in the mock bank yet for this exact topic.</p>
               <button
                 type="button"
                 onClick={openFullChapter}
-                className="btn-cta inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold"
+                className="btn-cta inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] px-4 py-2 text-xs font-semibold"
               >
                 Practice {practiceChapter} chapter
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -163,13 +195,33 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
             </div>
           ) : isDone ? (
             <div className="space-y-4 py-6 text-center">
-              <div className="font-display text-2xl font-bold tabular-nums">
-                {stats.right} / {pool.length} Correct
+              <div className="font-display text-3xl font-bold tabular-nums" style={{ color: 'var(--text)' }}>
+                {accuracyPct}%
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold tabular-nums">
+                <span
+                  className="rounded-full px-2.5 py-1"
+                  style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
+                >
+                  {stats.right} right
+                </span>
+                <span
+                  className="rounded-full px-2.5 py-1"
+                  style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
+                >
+                  {stats.wrong} wrong
+                </span>
+              </div>
+              <div className="mx-auto h-1.5 max-w-xs overflow-hidden rounded-full" style={{ backgroundColor: 'var(--border)' }}>
+                <div
+                  className="h-full rounded-full transition-[width] duration-300"
+                  style={{ width: `${accuracyPct}%`, backgroundColor: accuracyPct >= 75 ? 'var(--success)' : 'var(--accent)' }}
+                />
               </div>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                Great recovery drill on <strong>{source.subTopic || source.topic}</strong>. Want more reps?
+                Recovery drill complete on <strong>{source.subTopic || source.topic}</strong>.
               </p>
-              <div className="flex flex-wrap justify-center gap-2">
+              <div className="flex flex-wrap justify-center gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={() => {
@@ -177,14 +229,14 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
                     setPicked(null);
                     setStats({ right: 0, wrong: 0 });
                   }}
-                  className="btn-subtle rounded-lg px-3.5 py-2 text-xs font-semibold"
+                  className="btn-subtle min-h-[42px] rounded-[10px] px-4 py-2 text-xs font-semibold"
                 >
                   Retry Set
                 </button>
                 <button
                   type="button"
                   onClick={openFullChapter}
-                  className="btn-cta inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold"
+                  className="btn-cta inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] px-4 py-2 text-xs font-semibold"
                 >
                   Open {practiceChapter} in Topic Practice
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -193,28 +245,27 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
             </div>
           ) : cur ? (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
                 <span>
                   Question <strong style={{ color: 'var(--text)' }}>{idx + 1}</strong> of {pool.length}
-                  {cur.subTopic ? ` · ${cur.subTopic}` : ''}
+                  {cur.subTopic ? ` — ${cur.subTopic}` : ''}
                 </span>
-                <span>
-                  <span style={{ color: 'var(--success)' }}>{stats.right} right</span>
-                  {' · '}
-                  <span style={{ color: 'var(--danger)' }}>{stats.wrong} wrong</span>
+                <span className="flex items-center gap-2">
+                  <span className="font-semibold" style={{ color: 'var(--success)' }}>{stats.right} right</span>
+                  <span className="font-semibold" style={{ color: 'var(--danger)' }}>{stats.wrong} wrong</span>
                 </span>
               </div>
 
               {cur.passage && (
                 <div
-                  className="max-h-44 overflow-y-auto rounded-lg border px-3 py-2 text-xs leading-relaxed"
+                  className="max-h-48 overflow-y-auto rounded-[10px] border px-3.5 py-2.5 text-[13.5px] leading-relaxed"
                   style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
                 >
                   {cur.passage.text}
                 </div>
               )}
 
-              <p className="whitespace-pre-line text-[14.5px] font-medium leading-relaxed">
+              <p className="editorial-measure whitespace-pre-line text-[15.5px] font-semibold leading-[1.68]" style={{ color: 'var(--text)' }}>
                 {renderMathText(
                   cur.passage
                     ? cur.q.replace(/\bpassage\s+[A-Z0-9]+_[A-Z0-9_]+\b/g, 'the passage above')
@@ -228,13 +279,16 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
                   const isAns = oi === cur.ans;
                   const reveal = picked !== null;
                   let border = 'var(--border)';
-                  let bg = 'var(--surface)';
+                  let bg = 'var(--surface-2)';
+                  let animClass = '';
                   if (reveal && isAns) {
                     border = 'var(--success)';
                     bg = 'var(--success-bg)';
+                    animClass = 'answer-pop';
                   } else if (reveal && isPicked && !isAns) {
                     border = 'var(--danger)';
                     bg = 'var(--danger-bg)';
+                    animClass = 'answer-shake';
                   }
                   return (
                     <button
@@ -242,31 +296,34 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
                       type="button"
                       disabled={reveal}
                       onClick={() => choose(oi)}
-                      className="option-row flex min-h-[42px] w-full items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5 text-left text-[13.5px] transition-colors disabled:cursor-default"
+                      className={`option-row ${animClass} flex min-h-[48px] w-full items-center justify-between gap-3 rounded-[10px] border px-3.5 py-2.5 text-left text-[14px] transition-[transform,border-color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:cursor-default motion-reduce:transition-none`}
                       style={{ borderColor: border, backgroundColor: bg }}
                     >
-                      <span className="flex items-center gap-2.5">
-                        <span className="font-mono text-xs font-bold" style={{ color: 'var(--text-muted)' }}>
+                      <span className="flex items-center gap-3">
+                        <span
+                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] border font-mono text-[11.5px] font-bold"
+                          style={{
+                            borderColor: reveal && isAns ? 'var(--success)' : reveal && isPicked && !isAns ? 'var(--danger)' : 'var(--border)',
+                            backgroundColor: 'var(--surface)',
+                            color: reveal && isAns ? 'var(--success)' : reveal && isPicked && !isAns ? 'var(--danger)' : 'var(--text-muted)',
+                          }}
+                        >
                           {String.fromCharCode(65 + oi)}
                         </span>
-                        <span>{renderMathText(opt)}</span>
+                        <span style={{ color: 'var(--text)' }}>{renderMathText(opt)}</span>
                       </span>
                       {reveal && isAns && (
-                        <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />
+                        <CheckCircle2 className="h-[18px] w-[18px] shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />
                       )}
                       {reveal && isPicked && !isAns && (
-                        <XCircle className="h-4 w-4 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />
+                        <XCircle className="h-[18px] w-[18px] shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />
                       )}
                     </button>
                   );
                 })}
               </div>
 
-              {picked !== null && (
-                <div className="answer-pop">
-                  <SolutionCard sol={cur.sol} shortcut={cur.shortcut} />
-                </div>
-              )}
+              {picked !== null && <SolutionCard sol={cur.sol} shortcut={cur.shortcut} />}
             </div>
           ) : null}
         </div>
@@ -276,15 +333,22 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
           className="flex flex-wrap items-center justify-between gap-2 border-t px-5 py-3"
           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
         >
-          <button
-            type="button"
-            onClick={openFullChapter}
-            className="inline-flex items-center gap-1 text-xs font-semibold hover:opacity-80"
-            style={{ color: 'var(--accent)' }}
-          >
-            Full {practiceChapter} chapter
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={openFullChapter}
+              className="inline-flex min-h-[38px] items-center gap-1 text-xs font-semibold hover:opacity-80"
+              style={{ color: 'var(--accent)' }}
+            >
+              Full {practiceChapter} chapter
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+            <span className="hidden items-center gap-1.5 text-[11px] sm:inline-flex" style={{ color: 'var(--text-muted)' }}>
+              <kbd className="kbd-hint">1–4</kbd>
+              <kbd className="kbd-hint">Enter</kbd>
+              <kbd className="kbd-hint">Esc</kbd>
+            </span>
+          </div>
           {!loading && cur && !isDone && (
             <button
               type="button"
@@ -293,7 +357,7 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
                 setPicked(null);
                 setIdx((i) => i + 1);
               }}
-              className="btn-cta inline-flex items-center gap-1 rounded-lg px-4 py-1.5 text-xs font-semibold disabled:opacity-40"
+              className="btn-cta inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] px-4 py-2 text-xs font-semibold disabled:opacity-40"
             >
               {idx + 1 >= pool.length ? 'Finish' : 'Next'}
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
