@@ -69,8 +69,8 @@ export function App() {
             <AuthModal />
             <FriendInviteHost />
           </AuthGate>
-          <UpdateBanner />
           <ToastHost />
+          <UpdateBanner />
         </HashRouter>
       </ErrorBoundary>
     </QueryClientProvider>

@@ -1,6 +1,57 @@
 import { lazy, type ComponentType } from 'react';
 
 const RELOAD_GUARD_KEY = 'cgl_chunk_reload_at';
+const AUTO_UPDATE_SHA_KEY = 'cgl_auto_update_target_sha';
+const JUST_UPDATED_SHA_KEY = 'cgl_just_updated_sha';
+
+/** Strips temporary cache-busting `?_r=` query param after reload so URLs stay clean. */
+export function cleanRefreshParamFromUrl(): void {
+  try {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('_r')) return;
+    url.searchParams.delete('_r');
+    window.history.replaceState(window.history.state, '', url.toString());
+  } catch {
+    // ignore
+  }
+}
+
+/** Checks if this fresh cold open was just auto-updated to the current build (consumes flag once). */
+export function consumeJustUpdatedLabel(): string | null {
+  try {
+    const target = sessionStorage.getItem(JUST_UPDATED_SHA_KEY);
+    if (!target) return null;
+    sessionStorage.removeItem(JUST_UPDATED_SHA_KEY);
+    if (target === APP_BUILD_SHA) {
+      sessionStorage.removeItem(AUTO_UPDATE_SHA_KEY);
+      return formatBuildLabel();
+    }
+    // Keep AUTO_UPDATE_SHA_KEY intact when reload didn't land on `target` (prevents reload loops on CDN lag!)
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Returns true if we are safe to perform a silent cold-start auto-update to `remoteSha`
+ * (online, not dev, never retried for the same SHA in this session, no active live mock/board).
+ */
+export function shouldAutoUpdateOnFreshOpen(remoteSha: string): boolean {
+  if (!remoteSha || !APP_BUILD_SHA || APP_BUILD_SHA === 'dev') return false;
+  if (remoteSha === APP_BUILD_SHA) return false;
+  if (!navigator.onLine) return false;
+  if (window.location.hash.includes('/board')) return false;
+  if (document.querySelector('[data-cbt-active]')) return false;
+  try {
+    if (sessionStorage.getItem(AUTO_UPDATE_SHA_KEY) === remoteSha) return false;
+    sessionStorage.setItem(AUTO_UPDATE_SHA_KEY, remoteSha);
+    sessionStorage.setItem(JUST_UPDATED_SHA_KEY, remoteSha);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export const APP_BUILD_SHA: string =
   typeof __APP_BUILD_SHA__ !== 'undefined' ? __APP_BUILD_SHA__ : 'dev';

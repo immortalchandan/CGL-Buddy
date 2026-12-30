@@ -1,9 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
-import { forceRefreshApp, isUpdateAvailableOnServer } from '@/lib/appRefresh';
+import {
+  APP_BUILD_SHA,
+  cleanRefreshParamFromUrl,
+  consumeJustUpdatedLabel,
+  fetchLatestVersion,
+  forceRefreshApp,
+  shouldAutoUpdateOnFreshOpen,
+} from '@/lib/appRefresh';
+import { emitToast } from '@/components/ToastHost';
 
 export function UpdateBanner() {
   const regRef = useRef<ServiceWorkerRegistration | null>(null);
+  const coldCheckDoneRef = useRef(false);
   const [serverUpdate, setServerUpdate] = useState(false);
   const [updating, setUpdating] = useState(false);
 
@@ -15,29 +24,51 @@ export function UpdateBanner() {
     },
   });
 
-  // Check both SW update AND no-store version.json whenever Home Screen shortcut wakes up.
+  // 1) On fresh cold launch: strip any leftover `?_r=`, celebrate completed auto-update,
+  //    and auto-load the latest deployed version immediately (loop-guarded by sessionStorage).
   useEffect(() => {
+    cleanRefreshParamFromUrl();
+    const updatedLabel = consumeJustUpdatedLabel();
+    if (updatedLabel) {
+      emitToast(`Updated to latest · ${updatedLabel}`, 'success');
+    }
+
     let alive = true;
-    const checkUpdate = () => {
+    const checkUpdate = (isColdStart = false) => {
       if (!navigator.onLine) return;
       void regRef.current?.update().catch(() => undefined);
-      void isUpdateAvailableOnServer().then((hasNew) => {
-        if (alive && hasNew) setServerUpdate(true);
+      void fetchLatestVersion().then((remote) => {
+        if (!alive || !remote || !APP_BUILD_SHA || APP_BUILD_SHA === 'dev') return;
+        if (remote.sha === APP_BUILD_SHA) return;
+
+        if (isColdStart && shouldAutoUpdateOnFreshOpen(remote.sha)) {
+          setUpdating(true);
+          setServerUpdate(true);
+          void forceRefreshApp();
+          return;
+        }
+        setServerUpdate(true);
       });
     };
-    checkUpdate();
+
+    if (!coldCheckDoneRef.current) {
+      coldCheckDoneRef.current = true;
+      checkUpdate(true);
+    }
+
     const onVis = () => {
-      if (document.visibilityState === 'visible') checkUpdate();
+      if (document.visibilityState === 'visible') checkUpdate(false);
     };
+    const onResume = () => checkUpdate(false);
     document.addEventListener('visibilitychange', onVis);
-    window.addEventListener('focus', checkUpdate);
-    window.addEventListener('online', checkUpdate);
-    const id = window.setInterval(checkUpdate, 5 * 60 * 1000);
+    window.addEventListener('focus', onResume);
+    window.addEventListener('online', onResume);
+    const id = window.setInterval(onResume, 5 * 60 * 1000);
     return () => {
       alive = false;
       document.removeEventListener('visibilitychange', onVis);
-      window.removeEventListener('focus', checkUpdate);
-      window.removeEventListener('online', checkUpdate);
+      window.removeEventListener('focus', onResume);
+      window.removeEventListener('online', onResume);
       window.clearInterval(id);
     };
   }, []);
@@ -56,7 +87,7 @@ export function UpdateBanner() {
       aria-live="polite"
     >
       <span className="font-semibold">
-        {updating ? 'Updating to latest…' : 'New update ready'}
+        {updating ? 'Loading latest version…' : 'New update ready'}
       </span>
       <div className="flex items-center gap-1.5">
         <button
@@ -68,19 +99,20 @@ export function UpdateBanner() {
           }}
           className="btn-cta px-2.5 py-1 text-[11.5px] font-semibold disabled:opacity-70"
         >
-          {updating ? 'Refreshing…' : 'Refresh'}
+          {updating ? 'Updating…' : 'Refresh'}
         </button>
-        <button
-          type="button"
-          disabled={updating}
-          onClick={() => {
-            setNeedRefresh(false);
-            setServerUpdate(false);
-          }}
-          className="btn-ghost px-2 py-1 text-[11.5px]"
-        >
-          Later
-        </button>
+        {!updating && (
+          <button
+            type="button"
+            onClick={() => {
+              setNeedRefresh(false);
+              setServerUpdate(false);
+            }}
+            className="btn-ghost px-2 py-1 text-[11.5px]"
+          >
+            Later
+          </button>
+        )}
       </div>
     </div>
   );
