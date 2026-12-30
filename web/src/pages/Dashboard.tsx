@@ -552,7 +552,7 @@ export function Dashboard() {
             className="studio-card hero-surface hero-sheen studio-spotlight relative overflow-hidden p-5 pl-6 sm:p-6 sm:pl-7"
           >
             <span
-              className="pointer-events-none absolute bottom-4 left-0 top-4 w-[3.5px] rounded-r-full"
+              className="pointer-events-none absolute bottom-5 left-0 top-5 w-[3px] rounded-r-full"
               style={{ backgroundColor: 'var(--accent)' }}
               aria-hidden="true"
             />
@@ -762,6 +762,123 @@ export function Dashboard() {
               </span>
             </button>
           </section>
+
+          {/* Balanced Architectural 4-Up KPI Strip (eliminates empty left-column void on desktop) */}
+          <section className="studio-card grid grid-cols-2 overflow-hidden sm:grid-cols-4">
+            <div className="border-b border-r p-4 sm:border-b-0" style={{ borderColor: 'var(--border)' }}>
+              <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                Questions solved
+              </div>
+              <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">
+                <CountUp value={totalSolved} />
+              </div>
+              <div className="mt-1.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+                {accuracy}% accuracy
+              </div>
+            </div>
+            <div className="border-b p-4 sm:border-b-0 sm:border-r" style={{ borderColor: 'var(--border)' }}>
+              <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                Avg solve speed
+              </div>
+              <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">{avgSec}s</div>
+              <div className="mt-1.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+                Target ≤36s / Q
+              </div>
+            </div>
+            <div className="border-r p-4" style={{ borderColor: 'var(--border)' }}>
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+                <div className="whitespace-nowrap text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                  Tier-2 est.
+                </div>
+                {editingGoal ? (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const val = Number(goalDraft);
+                      if (!Number.isNaN(val)) {
+                        const clamped = Math.max(200, Math.min(390, Math.round(val)));
+                        setTargetTier2Cutoff(clamped);
+                        emitToast(`Tier-2 cutoff goal set to ${clamped}`, 'success');
+                      }
+                      setEditingGoal(false);
+                    }}
+                    className="flex items-center gap-1"
+                  >
+                    <input
+                      type="number"
+                      min={200}
+                      max={390}
+                      autoFocus
+                      value={goalDraft}
+                      onChange={(e) => setGoalDraft(e.target.value)}
+                      onBlur={() => setEditingGoal(false)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') setEditingGoal(false);
+                      }}
+                      aria-label="Target Tier-2 cutoff"
+                      className="input-studio w-14 px-1.5 py-0.5 text-xs tabular-nums"
+                    />
+                  </form>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGoalDraft(String(targetTier2Cutoff));
+                      setEditingGoal(true);
+                    }}
+                    className="whitespace-nowrap text-[11px] font-semibold hover:underline"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    Goal {targetTier2Cutoff}
+                  </button>
+                )}
+              </div>
+              <div className="font-display tabular-nums mt-1.5 flex flex-wrap items-center gap-1 text-[22px] font-bold leading-none">
+                <span>{hasMock ? <CountUp value={projectedTier2} /> : '—'}</span>
+                <span className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>/ 390</span>
+                {mockTrendBadge && (
+                  <span
+                    className="rounded-full px-1.5 py-0.5 font-sans text-[10.5px] font-bold tabular-nums"
+                    style={{
+                      backgroundColor: mockTrendBadge.diff >= 0 ? 'var(--success-bg)' : 'var(--danger-bg)',
+                      color: mockTrendBadge.diff >= 0 ? 'var(--success)' : 'var(--danger)',
+                    }}
+                  >
+                    {mockTrendBadge.isPb
+                      ? 'PB'
+                      : `${mockTrendBadge.diff >= 0 ? '+' : ''}${mockTrendBadge.diff}%`}
+                  </span>
+                )}
+              </div>
+              <div className="mt-2 h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                <div
+                  className="h-full rounded-full transition-[width]"
+                  style={{
+                    width: `${hasMock ? Math.min(100, Math.round((projectedTier2 / Math.max(1, targetTier2Cutoff)) * 100)) : 0}%`,
+                    backgroundColor: projectedTier2 >= targetTier2Cutoff ? 'var(--success)' : 'var(--accent)',
+                  }}
+                />
+              </div>
+              <div className="mt-1.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+                {hasMock
+                  ? projectedTier2 >= targetTier2Cutoff
+                    ? `+${projectedTier2 - targetTier2Cutoff} above cutoff`
+                    : `${targetTier2Cutoff - projectedTier2} below goal`
+                  : '1 mock to unlock'}
+              </div>
+            </div>
+            <div className="p-4">
+              <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                Quant chapters
+              </div>
+              <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">
+                <CountUp value={qPlan.masteredCount} /> <span className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>/ 26</span>
+              </div>
+              <div className="mt-1.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+                {dueShadows} due mistakes
+              </div>
+            </div>
+          </section>
         </div>
 
         {/* Right Glanceable Column */}
@@ -908,123 +1025,6 @@ export function Dashboard() {
                 {weeklySummary.focusMins > 0 && (
                   <span style={{ color: 'var(--accent)' }}>{weeklySummary.focusMins}m focused</span>
                 )}
-              </div>
-            </div>
-          </section>
-
-          {/* Unified Architectural 2x2 KPI Matrix (razor hairline cross-grid) */}
-          <section className="studio-card grid grid-cols-2 overflow-hidden">
-            <div className="border-b border-r p-4" style={{ borderColor: 'var(--border)' }}>
-              <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-                Questions solved
-              </div>
-              <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">
-                <CountUp value={totalSolved} />
-              </div>
-              <div className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                {accuracy}% accuracy
-              </div>
-            </div>
-            <div className="border-b p-4" style={{ borderColor: 'var(--border)' }}>
-              <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-                Avg solve speed
-              </div>
-              <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">{avgSec}s</div>
-              <div className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                Target ≤36s / Q
-              </div>
-            </div>
-            <div className="border-r p-4" style={{ borderColor: 'var(--border)' }}>
-              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-                <div className="whitespace-nowrap text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-                  Tier-2 est.
-                </div>
-                {editingGoal ? (
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      const val = Number(goalDraft);
-                      if (!Number.isNaN(val)) {
-                        const clamped = Math.max(200, Math.min(390, Math.round(val)));
-                        setTargetTier2Cutoff(clamped);
-                        emitToast(`Tier-2 cutoff goal set to ${clamped}`, 'success');
-                      }
-                      setEditingGoal(false);
-                    }}
-                    className="flex items-center gap-1"
-                  >
-                    <input
-                      type="number"
-                      min={200}
-                      max={390}
-                      autoFocus
-                      value={goalDraft}
-                      onChange={(e) => setGoalDraft(e.target.value)}
-                      onBlur={() => setEditingGoal(false)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Escape') setEditingGoal(false);
-                      }}
-                      aria-label="Target Tier-2 cutoff"
-                      className="input-studio w-14 px-1.5 py-0.5 text-xs tabular-nums"
-                    />
-                  </form>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setGoalDraft(String(targetTier2Cutoff));
-                      setEditingGoal(true);
-                    }}
-                    className="whitespace-nowrap text-xs font-semibold hover:underline"
-                    style={{ color: 'var(--accent)' }}
-                  >
-                    Goal {targetTier2Cutoff}
-                  </button>
-                )}
-              </div>
-              <div className="font-display tabular-nums mt-1.5 flex flex-wrap items-center gap-1.5 text-[22px] font-bold leading-none">
-                <span>{hasMock ? <CountUp value={projectedTier2} /> : '—'}</span>
-                <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ 390</span>
-                {mockTrendBadge && (
-                  <span
-                    className="rounded-full px-1.5 py-0.5 font-sans text-[11px] font-bold tabular-nums"
-                    style={{
-                      backgroundColor: mockTrendBadge.diff >= 0 ? 'var(--success-bg)' : 'var(--danger-bg)',
-                      color: mockTrendBadge.diff >= 0 ? 'var(--success)' : 'var(--danger)',
-                    }}
-                  >
-                    {mockTrendBadge.isPb
-                      ? 'PB'
-                      : `${mockTrendBadge.diff >= 0 ? '+' : ''}${mockTrendBadge.diff}%`}
-                  </span>
-                )}
-              </div>
-              <div className="mt-2 h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
-                <div
-                  className="h-full rounded-full transition-[width]"
-                  style={{
-                    width: `${hasMock ? Math.min(100, Math.round((projectedTier2 / Math.max(1, targetTier2Cutoff)) * 100)) : 0}%`,
-                    backgroundColor: projectedTier2 >= targetTier2Cutoff ? 'var(--success)' : 'var(--accent)',
-                  }}
-                />
-              </div>
-              <div className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                {hasMock
-                  ? projectedTier2 >= targetTier2Cutoff
-                    ? `+${projectedTier2 - targetTier2Cutoff} above cutoff`
-                    : `${targetTier2Cutoff - projectedTier2} below goal`
-                  : '1 mock to unlock'}
-              </div>
-            </div>
-            <div className="p-4">
-              <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-                Quant chapters
-              </div>
-              <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">
-                <CountUp value={qPlan.masteredCount} /> <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ 26</span>
-              </div>
-              <div className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                {dueShadows} due mistakes
               </div>
             </div>
           </section>

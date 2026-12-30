@@ -2188,11 +2188,11 @@ export function PracticePage() {
                 setMasteryFilter('all');
                 setShowAllChapters(false);
               }}
-              className="group relative rounded-2xl border p-3.5 text-left transition-all hover:border-[var(--border-strong)]"
+              className={`group relative rounded-2xl border p-3.5 text-left transition-all hover:border-[var(--border-strong)] ${s.id === 'Computer' ? 'col-span-2 sm:col-span-1' : ''}`}
               style={{
                 backgroundColor: activeSubj ? 'var(--surface)' : 'var(--bg)',
                 borderColor: activeSubj ? s.color : 'var(--border)',
-                boxShadow: activeSubj ? `0 0 0 1px ${s.color}33, var(--shadow-sm)` : undefined,
+                boxShadow: activeSubj ? `0 0 0 1px ${s.color}28, var(--shadow-sm)` : undefined,
               }}
             >
               <div className="flex items-center justify-between gap-2">

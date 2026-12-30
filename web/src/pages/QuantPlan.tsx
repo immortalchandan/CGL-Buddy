@@ -180,17 +180,18 @@ export function QuantPlanPage() {
 
   return (
     <div className="page-enter space-y-5">
-      {/* Top Navigation Row */}
+      {/* Top Navigation Row (compact switch; mobile shows back button since sidebar is hidden) */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="inline-flex items-center gap-1 text-xs font-medium transition-colors hover:text-[var(--accent)]"
+          className="inline-flex items-center gap-1 text-xs font-medium transition-colors hover:text-[var(--accent)] lg:hidden"
           style={{ color: 'var(--text-muted)' }}
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Dashboard
         </button>
+        <div className="hidden lg:block" />
         <SegmentedTabs
           ariaLabel="Roadmap subject track"
           value={activeTab}

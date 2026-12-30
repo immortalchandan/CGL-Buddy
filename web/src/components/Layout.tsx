@@ -457,7 +457,7 @@ export function Layout() {
               <BrandLogo />
               <span className="hidden whitespace-nowrap text-sm font-bold tracking-tight min-[420px]:inline">CGL-Buddy</span>
             </div>
-            <span className="hidden text-sm font-semibold tracking-tight lg:inline">{pageTitle}</span>
+            <span className="hidden text-[12.5px] font-medium tracking-tight lg:inline" style={{ color: 'var(--text-secondary)' }}>{pageTitle}</span>
           </div>
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
@@ -552,7 +552,7 @@ export function Layout() {
 
         <main
           id="main-content"
-          className="mx-auto w-full max-w-[1160px] pb-[calc(5.5rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-5 sm:px-6 md:px-7 lg:pb-10 lg:pt-6"
+          className="mx-auto w-full max-w-[1200px] pb-[calc(5.5rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-4 sm:px-6 md:px-7 lg:pb-10 lg:pt-5"
         >
           <Outlet />
         </main>
