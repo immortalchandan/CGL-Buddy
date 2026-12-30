@@ -25,6 +25,7 @@ interface GsNewsItem {
   title: string;
   summary: string;
   url?: string;
+  date?: string;
 }
 
 const NEWS_CACHE_KEY = 'cgl_v2_gs_news_cache';
@@ -73,6 +74,7 @@ async function loadGsNews(): Promise<GsNewsItem[]> {
           title: firstLink?.titles?.normalized || 'World & India Update',
           summary: plainStory.slice(0, 240),
           url: firstLink?.content_urls?.desktop?.page,
+          date: d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
         };
       }).filter((x) => x.summary.length > 20);
       if (liveItems.length > 0) {
@@ -392,7 +394,7 @@ export function VaultPage() {
                 ref={searchInputRef}
                 type="search"
                 aria-label="Search PYQs"
-                placeholder={`Search ${pyqSource === 'aditya' ? pyqSubj : pyqSource === 'pyq2526' ? '25-26 PYQ' : 'Pinnacle'} keyword or topic… (press /)`}
+                placeholder={`Search ${pyqSource === 'aditya' ? pyqSubj : pyqSource === 'pyq2526' ? '25-26 PYQ' : 'Pinnacle'} keyword or topic…`}
                 value={qText}
                 onChange={(e) => { setQText(e.target.value); setLimit(20); }}
                 className="input-studio w-full py-2 pl-9 pr-3 text-xs"
@@ -540,7 +542,7 @@ export function VaultPage() {
                         <img
                           src={String(p.img)}
                           alt={`${p.topic} question`}
-                          loading="lazy"
+                          loading="lazy" decoding="async"
                           className="q-scan-img max-h-[340px]"
                         />
                       </div>
@@ -568,7 +570,7 @@ export function VaultPage() {
                 onClick={() => setLimit((l) => l + 20)}
                 className="btn-subtle rounded-lg px-3.5 py-2 text-xs font-semibold"
               >
-                Load 20 More ({filteredPyqs.length - limit} left)
+                Load 20 More ({(filteredPyqs.length - limit).toLocaleString('en-IN')} left)
               </button>
             </div>
           )}
@@ -919,12 +921,19 @@ export function VaultPage() {
                   className="space-y-1.5 px-4 py-4 text-xs transition-colors hover:bg-[var(--surface-hover)] sm:px-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span
-                      className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-                      style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
-                    >
-                      {it.tag}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                        style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                      >
+                        {it.tag}
+                      </span>
+                      {it.date && (
+                        <span className="text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                          {it.date}
+                        </span>
+                      )}
+                    </div>
                     {it.url && /^https?:\/\//i.test(it.url) && (
                       <a
                         href={it.url}

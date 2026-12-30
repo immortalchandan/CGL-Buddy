@@ -62,6 +62,17 @@ import {
 
 const LOCAL_LB_KEY = 'cgl_v2_daily_lb_local';
 
+function formatDisplayDate(isoDate: string): string {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  if (!y || !m || !d) return isoDate;
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 function readLocalLb(): Record<string, LeaderboardRow[]> {
   try {
     const raw = localStorage.getItem(LOCAL_LB_KEY);
@@ -1582,7 +1593,7 @@ export function Mocks() {
                 </span>
               </div>
               <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                {spec.subtitle} · Same 2027-pattern paper for all users on {dateStr}
+                {spec.subtitle} · Same 2027-pattern paper for all users on {formatDisplayDate(dateStr)}
                 {(mode === 'QUANT' || mode === 'REASONING') &&
                 !mockIndex.some((p) => p.patternGroup === (mode === 'QUANT' ? 'QUANT-SPRINT' : 'REA-SPRINT'))
                   ? ' (drawn from uploaded Tier‑1 mocks)'
@@ -1593,7 +1604,7 @@ export function Mocks() {
               <button
                 type="button"
                 onClick={() => setScheduleOpen((v) => !v)}
-                className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+                className="btn-subtle inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold sm:min-h-0 sm:px-2.5"
               >
                 <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                 Schedule
@@ -1602,13 +1613,16 @@ export function Mocks() {
                 value={dateStr}
                 onChange={(e) => setDateStr(e.target.value)}
                 aria-label="Select daily paper date"
-                className="input-studio px-3 py-1.5 text-xs font-medium"
+                className="input-studio min-h-[40px] px-3 py-1.5 text-xs font-medium sm:min-h-0"
               >
-                {dates.map((d, i) => (
-                  <option key={d} value={d}>
-                    {i === 0 ? `Today (${d})` : i === 1 ? `Yesterday (${d})` : d}
-                  </option>
-                ))}
+                {dates.map((d, i) => {
+                  const label = formatDisplayDate(d);
+                  return (
+                    <option key={d} value={d}>
+                      {i === 0 ? `Today (${label})` : i === 1 ? `Yesterday (${label})` : label}
+                    </option>
+                  );
+                })}
               </select>
             </div>
           </div>
@@ -1652,8 +1666,8 @@ export function Mocks() {
                         style={isToday ? { backgroundColor: 'var(--accent-bg)', borderRadius: 8, paddingInline: 8 } : undefined}
                       >
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-[11px] font-semibold tabular-nums">
-                            {d}
+                          <span className="text-[11px] font-semibold tabular-nums">
+                            {formatDisplayDate(d)}
                           </span>
                           {isToday && (
                             <span className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold" style={{ backgroundColor: 'var(--surface)', color: 'var(--accent)' }}>
@@ -1776,7 +1790,7 @@ export function Mocks() {
 
             {rows.length === 0 ? (
               <p className="py-4 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>
-                No ranked attempts yet for {dateStr} · {spec.shortLabel}. Be the first!
+                No ranked attempts yet for {formatDisplayDate(dateStr)} · {spec.shortLabel}. Be the first!
               </p>
             ) : (
               <div className="overflow-x-auto">
@@ -2171,7 +2185,7 @@ export function Mocks() {
                               setLaunching(false);
                             }
                           }}
-                          className={`${best ? 'btn-subtle' : 'btn-cta'} shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold`}
+                          className="btn-ghost shrink-0 rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-semibold hover:border-[var(--accent)] hover:text-[var(--accent)]" 
                         >
                           {best ? 'Retry' : 'Start'}
                         </button>

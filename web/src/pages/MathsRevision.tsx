@@ -109,7 +109,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
         </div>
       </div>
 
-      <section className="studio-card relative h-[calc(100dvh-13.5rem)] min-h-[560px] overflow-hidden lg:h-[calc(100dvh-10.5rem)]">
+      <section className="studio-card relative min-h-[560px] overflow-hidden">
         {!loaded && (
           <div
             className="absolute inset-0 z-10 flex flex-col gap-4 p-4 sm:p-6"
@@ -127,8 +127,20 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
         <iframe
           title="Concepts — 16 Chapters · 106 Sub-Topics"
           src={iframeSrc}
-          onLoad={() => setLoaded(true)}
-          className="h-full w-full border-0 transition-opacity duration-200"
+          scrolling="no"
+          onLoad={(e) => {
+            setLoaded(true);
+            const frame = e.currentTarget;
+            const doc = frame.contentDocument;
+            if (!doc) return;
+            const sync = () => {
+              const h = Math.max(560, doc.documentElement.scrollHeight);
+              frame.style.height = `${h}px`;
+            };
+            sync();
+            new ResizeObserver(sync).observe(doc.body);
+          }}
+          className="block min-h-[560px] w-full border-0 transition-opacity duration-200"
           style={{ opacity: loaded ? 1 : 0 }}
         />
       </section>

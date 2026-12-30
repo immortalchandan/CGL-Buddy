@@ -26,7 +26,7 @@ function playFocusChime() {
 }
 
 export function FocusTimer() {
-  const { addFocusedMinutes } = useAppStore();
+  const addFocusedMinutes = useAppStore((s) => s.addFocusedMinutes);
   const [open, setOpen] = useState(false);
   const [preset, setPreset] = useState<15 | 25 | 50>(25);
   const [secsLeft, setSecsLeft] = useState(25 * 60);
@@ -65,7 +65,7 @@ export function FocusTimer() {
       setSecsLeft(rem);
     };
     tick();
-    const id = window.setInterval(tick, 500);
+    const id = window.setInterval(tick, 1000);
     const onVis = () => {
       if (document.visibilityState === 'visible') tick();
     };
@@ -105,15 +105,15 @@ export function FocusTimer() {
   const ringOffset = ringCirc * (1 - progress);
 
   return (
-    <div ref={wrapRef} className="relative">
+    <div ref={wrapRef} className="relative shrink-0">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="btn-subtle inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold tabular-nums xl:w-auto xl:px-2.5"
+        className="btn-subtle inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold tabular-nums sm:h-10 sm:w-10 lg:h-8 lg:w-8 xl:w-auto xl:min-w-[68px] xl:px-2.5"
         aria-label="Focus timer"
         aria-expanded={open}
         title="Pomodoro focus timer"
-        style={running ? { color: 'var(--accent)', backgroundColor: 'var(--accent-bg)', borderColor: 'var(--border-strong)', width: 'auto', paddingInline: '0.625rem' } : undefined}
+        style={running ? { color: 'var(--accent)', backgroundColor: 'var(--accent-bg)', borderColor: 'var(--border-strong)', width: 'auto', minWidth: '76px', paddingInline: '0.625rem' } : undefined}
       >
         {running && (
           <span

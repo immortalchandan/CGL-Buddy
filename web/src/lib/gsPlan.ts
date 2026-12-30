@@ -297,12 +297,12 @@ export function addDaysIst(dateStr: string, days: number): string {
   return `${yy}-${mm}-${dd}`;
 }
 
-export function formatGsShortDate(dateStr: string): string {
+export function formatGsShortDate(dateStr: string, includeYear = false): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
   const [y, m, d] = dateStr.split('-').map(Number);
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const mo = months[Math.max(0, Math.min(11, (m || 1) - 1))];
-  return `${String(d).padStart(2, '0')} ${mo}${y > 2027 ? ` ${y}` : ''}`;
+  return `${String(d).padStart(2, '0')} ${mo}${includeYear || y > 2027 ? ` ${y}` : ''}`;
 }
 
 export function defaultGsPlanConfig(): GsPlanConfig {

@@ -345,9 +345,10 @@ export function SpeedPage() {
   for (let i = 0; i < typed.length; i++) {
     if (typed[i] !== passage.text[i]) errors++;
   }
-  const errNum = typed.length > 0 ? (errors / typed.length) * 100 : 0;
-  const errPct = errNum.toFixed(1);
-  const accuracyPct = typed.length > 0 ? Math.max(0, 100 - errNum).toFixed(1) : '100.0';
+  const hasTyped = typed.length > 0;
+  const errNum = hasTyped ? (errors / typed.length) * 100 : 0;
+  const errPct = hasTyped ? `${errNum.toFixed(1)}%` : '—';
+  const accuracyPct = hasTyped ? `${Math.max(0, 100 - errNum).toFixed(1)}%` : '—';
   const mm = String(Math.floor(destTimeLeft / 60)).padStart(2, '0');
   const ss = String(destTimeLeft % 60).padStart(2, '0');
   const calcAcc = attempted > 0 ? Math.round((score / attempted) * 100) : 0;
@@ -625,9 +626,17 @@ export function SpeedPage() {
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Error %</div>
               <div
                 className="font-display tabular-nums mt-0.5 text-lg font-bold"
-                style={{ color: errNum <= 5 ? 'var(--success)' : errNum <= 7 ? 'var(--warning)' : 'var(--danger)' }}
+                style={{
+                  color: !hasTyped
+                    ? 'var(--text-muted)'
+                    : errNum <= 5
+                      ? 'var(--success)'
+                      : errNum <= 7
+                        ? 'var(--warning)'
+                        : 'var(--danger)',
+                }}
               >
-                {errPct}%
+                {errPct}
               </div>
             </div>
             <div className="border-r border-[var(--border)] p-3.5">
@@ -641,7 +650,7 @@ export function SpeedPage() {
                 {examMode ? 'Time Left' : 'Accuracy'}
               </div>
               <div className="font-display tabular-nums mt-0.5 text-lg font-bold">
-                {examMode ? `${mm}:${ss}` : `${accuracyPct}%`}
+                {examMode ? `${mm}:${ss}` : accuracyPct}
               </div>
             </div>
           </div>

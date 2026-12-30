@@ -48,7 +48,15 @@ export default defineConfig({
       registerType: 'prompt',
       manifest: false,
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,svg}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
+        globIgnores: [
+          '**/jspdf.es.min-*.js',
+          '**/html2canvas.esm-*.js',
+          '**/index.es-*.js',
+          '**/purify.es-*.js',
+          'complete-maths-revision.html',
+          'algebra-revision.html',
+        ],
         cleanupOutdatedCaches: true,
         navigateFallbackDenylist: [/algebra-revision\.html/i, /complete-maths-revision\.html/i],
         runtimeCaching: [
@@ -95,6 +103,28 @@ export default defineConfig({
               networkTimeoutSeconds: 3,
               expiration: {
                 maxEntries: 40,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+            },
+          },
+          {
+            urlPattern: /(?:complete-maths-revision|algebra-revision)\.html(?:\?.*)?$/i,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'cgl-buddy-guides-v1',
+              expiration: {
+                maxEntries: 6,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+            },
+          },
+          {
+            urlPattern: /\/assets\/(?:jspdf|html2canvas|purify|index\.es).*\.js$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'cgl-buddy-pdf-vendor-v1',
+              expiration: {
+                maxEntries: 12,
                 maxAgeSeconds: 60 * 60 * 24 * 30,
               },
             },

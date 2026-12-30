@@ -88,6 +88,7 @@ export function PracticePage() {
   const [chapterQuery, setChapterQuery] = useState('');
   const [showAllChapters, setShowAllChapters] = useState(false);
   const [masteryFilter, setMasteryFilter] = useState<'all' | 'active' | 'mastered' | 'untouched'>('all');
+  const [quantSort, setQuantSort] = useState<'roadmap' | 'alpha'>('roadmap');
   const [queueMode, setQueueMode] = useState<'unseen' | 'serial' | 'wrong'>('unseen');
   const [loadingTopic, setLoadingTopic] = useState<string | null>(null);
   const [loadErr, setLoadErr] = useState<string | null>(null);
@@ -262,6 +263,15 @@ export function PracticePage() {
   // Available chapters for setup grid
   const chapters = useMemo(() => {
     const q = chapterQuery.trim().toLowerCase();
+    const roadmapIdx = new Map(QUANT_PHASES.flatMap((p) => p.chapters).map((t, i) => [t.toLowerCase(), i]));
+    const sortQuant = <T extends { topic: string }>(a: T, b: T) => {
+      if (quantSort === 'roadmap') {
+        const ia = roadmapIdx.get(a.topic.toLowerCase()) ?? Number.MAX_SAFE_INTEGER;
+        const ib = roadmapIdx.get(b.topic.toLowerCase()) ?? Number.MAX_SAFE_INTEGER;
+        if (ia !== ib) return ia - ib;
+      }
+      return a.topic.localeCompare(b.topic, 'en', { sensitivity: 'base' });
+    };
     if (isAditya) {
       const list = ADITYA_CHAPTERS.map((c) => {
         const keyLower = c.topic.toLowerCase();
@@ -276,7 +286,7 @@ export function PracticePage() {
           items: [] as PracticeQuestion[],
           remoteSubject: 'Quant' as PracticeSubject,
         };
-      }).sort((a, b) => a.topic.localeCompare(b.topic, 'en', { sensitivity: 'base' }));
+      }).sort(sortQuant);
       return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
     }
 
@@ -305,7 +315,7 @@ export function PracticePage() {
             shortcut: x.shortcut,
           })),
         };
-      }).sort((a, b) => a.topic.localeCompare(b.topic, 'en', { sensitivity: 'base' }));
+      }).sort(sortQuant);
       return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
     }
 
@@ -339,7 +349,7 @@ export function PracticePage() {
             shortcut: x.shortcut,
           })),
         };
-      }).filter((c) => c.total > 0).sort((a, b) => a.topic.localeCompare(b.topic, 'en', { sensitivity: 'base' }));
+      }).filter((c) => c.total > 0).sort(sortQuant);
       return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
     }
 
@@ -355,7 +365,7 @@ export function PracticePage() {
       }))
       .sort((a, b) => a.topic.localeCompare(b.topic, 'en', { sensitivity: 'base' }));
     return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
-  }, [subject, isAditya, isPinnacle, isPyq2526, pinnacle, pyq2526, pyqYearFilter, adityaCounts, allCounts, solvedBySubjectTopic, chapterQuery, solvedById]);
+  }, [subject, isAditya, isPinnacle, isPyq2526, pinnacle, pyq2526, pyqYearFilter, adityaCounts, allCounts, solvedBySubjectTopic, chapterQuery, solvedById, quantSort]);
 
   // Filter chapters by mastery status
   const filteredChapters = useMemo(() => {
@@ -1330,7 +1340,7 @@ export function PracticePage() {
                   <img
                     src={currentQ.img}
                     alt={`${currentQ.topic} question`}
-                    loading="eager"
+                    loading="eager" decoding="async"
                     className="q-scan-img mx-auto max-h-[420px]"
                   />
                 </div>
@@ -1984,7 +1994,7 @@ export function PracticePage() {
   return (
     <div className="page-enter space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           {(() => {
             const subTotal = chapters.reduce((s, c) => s + c.total, 0);
             const subSolved = chapters.reduce((s, c) => s + Math.min(c.solved, c.total), 0);
@@ -1993,8 +2003,8 @@ export function PracticePage() {
             const ringC = 2 * Math.PI * ringR;
             return subTotal > 0 ? (
               <svg
-                width="36"
-                height="36"
+                width="42"
+                height="42"
                 viewBox="0 0 36 36"
                 aria-label={`${subject}: ${subPct}% solved (${subSolved} of ${subTotal})`}
                 className="shrink-0"
@@ -2459,6 +2469,33 @@ export function PracticePage() {
               className="input-studio w-full py-2 pl-9 pr-3 text-xs"
             />
           </div>
+          {subject === 'Quant' && (
+            <div
+              className="inline-flex rounded-xl border p-0.5"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+              role="group"
+              aria-label="Quant chapter sort order"
+            >
+              {([
+                ['roadmap', 'Roadmap'],
+                ['alpha', 'A–Z'],
+              ] as const).map(([key, lbl]) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={quantSort === key}
+                  onClick={() => setQuantSort(key)}
+                  className="rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                  style={{
+                    backgroundColor: quantSort === key ? 'var(--surface)' : 'transparent',
+                    color: quantSort === key ? 'var(--text)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+          )}
           <div
             className="inline-flex rounded-xl border p-0.5"
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
@@ -2598,7 +2635,10 @@ export function PracticePage() {
                       </div>
                     </div>
                     <div className="mt-3.5">
-                      <div className="mb-1 flex justify-between text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                      <div
+                        className="mb-1 flex justify-between text-[11px] font-medium tabular-nums"
+                        style={{ color: ch.solved > 0 ? 'var(--text-muted)' : 'var(--text-secondary)' }}
+                      >
                         <span>{ch.solved > 0 ? `${ch.solved}/${ch.total}` : 'Start fresh'}</span>
                         <span>{ch.solved > 0 ? `${pct}%` : ''}</span>
                       </div>

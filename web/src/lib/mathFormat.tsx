@@ -89,6 +89,10 @@ function normalizeLatexSymbols(raw: string, inLatex = false): string {
     .replace(/\\star(?![A-Za-z])/g, '★')
     .replace(/\\text\{([^{}]*)\}/g, '$1')
     .replace(/\\mathrm\{([^{}]*)\}/g, '$1')
+    // Normalize Rs. / Rs / Rs./unit to ₹ safely at render time
+    .replace(/\bRs\.\s*(?=\$|\d)/g, '₹')
+    .replace(/\bRs\s+(?=\$?\d)/g, '₹')
+    .replace(/\bRs\.?\s*\/(?=[a-zA-Z])/g, '₹/')
     .replace(/\\mathbf\{([^{}]*)\}/g, '$1')
     .replace(/\\textbf\{([^{}]*)\}/g, '$1')
     .replace(/\\mathcal\{([^{}]*)\}/g, '$1')

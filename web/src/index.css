@@ -13,11 +13,11 @@ html[data-theme="dark"] {
   --hairline-top: inset 0 1px 0 rgba(255, 255, 255, 0.045);
   --glass-bg: rgba(12, 17, 26, 0.78);
   --card-glass: rgba(16, 22, 34, 0.88);
-  --dock-bg: rgba(11, 16, 25, 0.94);
+  --dock-bg: rgba(11, 16, 25, 0.98);
   --hero-glow: radial-gradient(640px circle at 10% -18%, rgba(129, 140, 248, 0.12), transparent 56%);
   --text: #eef2f7;
-  --text-secondary: #a1acbd;
-  --text-muted: #8d9ab0;
+  --text-secondary: #b4bfd0;
+  --text-muted: #9aa7bc;
   --accent: #818cf8;
   --accent-bg: rgba(129, 140, 248, 0.14);
   --accent-wash: rgba(129, 140, 248, 0.085);
@@ -198,6 +198,7 @@ html[data-theme="sepia"][data-accent="slate"] {
       radial-gradient(var(--dot-color) 1px, transparent 1px);
     background-size: 100% 100%, 24px 24px;
     background-repeat: no-repeat, repeat;
+    scroll-padding-top: calc(4.25rem + env(safe-area-inset-top));
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -496,8 +497,12 @@ html[data-theme="sepia"][data-accent="slate"] {
       radial-gradient(46% 58% at 22% 18%, var(--accent-wash), transparent 72%),
       radial-gradient(38% 50% at 78% 12%, var(--accent-bg), transparent 76%);
     opacity: 0.62;
-    will-change: transform;
-    animation: auroraDrift 22s ease-in-out infinite alternate;
+  }
+  @media (min-width: 768px) {
+    body::before {
+      will-change: transform;
+      animation: auroraDrift 22s ease-in-out infinite alternate;
+    }
   }
   html[data-theme="light"] body::before,
   html[data-theme="sepia"] body::before {
@@ -565,7 +570,12 @@ html[data-theme="sepia"][data-accent="slate"] {
     transform: scale(1.08);
     transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .brand-logo {
+  .cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+}
+
+.brand-logo {
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
   }
   .brand-logo:hover {
@@ -632,6 +642,7 @@ input[type="number"].no-spinner {
   .btn-subtle,
   .btn-ghost {
     min-height: 40px;
+    min-width: 40px;
   }
   .touch-seg {
     min-height: 36px;

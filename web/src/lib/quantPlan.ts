@@ -150,11 +150,16 @@ export function diffDaysIso(fromIso: string, toIso: string): number {
   );
 }
 
-export function formatShortDate(isoDate: string): string {
+export function formatShortDate(isoDate: string, includeYear = false): string {
   const [y, m, d] = isoDate.split('-').map(Number);
   if (!y || !m || !d) return isoDate;
   const dt = new Date(Date.UTC(y, m - 1, d));
-  return dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', timeZone: 'UTC' });
+  return dt.toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    ...(includeYear ? { year: 'numeric' } : {}),
+    timeZone: 'UTC',
+  });
 }
 
 export type ChapterStatus = 'mastered' | 'overdue' | 'due_today' | 'active' | 'upcoming';

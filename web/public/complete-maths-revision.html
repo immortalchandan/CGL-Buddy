@@ -56,6 +56,8 @@
     .m-ub-lbl { font-size: 0.72em; font-family: 'Inter', sans-serif; font-weight: 700; color: #b45309; margin-top: 1px; }
   
     /* CGL-Buddy unified premium aesthetic */
+    button, select, input { color: inherit; }
+    html.dark button, html.dark select, html.dark input { background-color: #161e2e; color: #eef2f7; border: 1px solid rgba(148,163,184,0.18); border-radius: 8px; }
     html.dark body { background-color: #090d14 !important; color: #eef2f7 !important; }
     html:not(.dark) body { background-color: #f6f7f9 !important; color: #0f172a !important; }
     html.dark header { background-color: rgba(16, 22, 34, 0.90) !important; border-color: rgba(148, 163, 184, 0.11) !important; }
@@ -175,19 +177,26 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="relative flex-1 max-w-md">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="chapterSearch" type="text" placeholder="Search any sub-topic, theorem, or trick (e.g. Fermat, Mass Point, Frustum, Rishtedaar)..." class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-navy-600 dark:focus:ring-blue-500" />
+            <input id="chapterSearch" type="text" placeholder="Search topic, theorem, or trick…" class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-navy-600 dark:focus:ring-blue-500" />
           </div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <div id="groupFilters" class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden text-xs font-semibold">
-              <button data-group="all" class="group-pill px-2.5 py-1.5 transition">All (16)</button>
-              <button data-group="arithmetic" class="group-pill px-2.5 py-1.5 transition">Arithmetic (12)</button>
-              <button data-group="advance" class="group-pill px-2.5 py-1.5 transition">Advance (4)</button>
+          <div class="flex items-center gap-3 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Section</span>
+              <div id="groupFilters" class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden text-xs font-semibold">
+                <button data-group="all" class="group-pill px-2.5 py-1.5 transition">All (16)</button>
+                <button data-group="arithmetic" class="group-pill px-2.5 py-1.5 transition">Arithmetic (12)</button>
+                <button data-group="advance" class="group-pill px-2.5 py-1.5 transition">Advance (4)</button>
+              </div>
             </div>
-            <div id="chapterFilters" class="flex items-center gap-1 flex-wrap">
-              <button data-filter="all" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">All</button>
-              <button data-filter="pending" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Pending</button>
-              <button data-filter="revised" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Revised</button>
-              <button data-filter="bookmarked" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Saved</button>
+            <span class="hidden sm:block h-5 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true"></span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Status</span>
+              <div id="chapterFilters" class="flex items-center gap-1 flex-wrap">
+                <button data-filter="all" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">All</button>
+                <button data-filter="pending" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Pending</button>
+                <button data-filter="revised" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Revised</button>
+                <button data-filter="bookmarked" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Saved</button>
+              </div>
             </div>
           </div>
         </div>
@@ -212,7 +221,7 @@
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chapters (16)</span>
             <span id="chapterCountLabel" class="text-xs text-slate-400">16 shown</span>
           </div>
-          <div id="chapterList" class="space-y-1 max-h-[72vh] overflow-y-auto pr-1"></div>
+          <div id="chapterList" class="space-y-1 pr-1"></div>
         </aside>
 
         <article id="chapterDetail" class="order-1 lg:order-2 lg:col-span-8 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm"></article>
@@ -651,8 +660,8 @@
       document.querySelectorAll('.filter-pill').forEach(btn => {
         const active = btn.dataset.filter === state.chapterFilter;
         btn.className = active
-          ? 'filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition bg-navy-700 text-white dark:bg-blue-600'
-          : 'filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+          ? 'filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition border border-indigo-500/40 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200'
+          : 'filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition border border-transparent bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
       });
 
       const list = getFilteredChapters();
@@ -746,19 +755,19 @@
             <span class="text-xs font-bold uppercase tracking-wider text-navy-700 dark:text-blue-300">Sub-Topics (01–${String(ch.subtopics.length).padStart(2, '0')})</span>
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Viewing ${activeSub.num} of ${ch.subtopics.length} · ${chapterRevisedCount(ch)}/${ch.subtopics.length} revised</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
             ${ch.subtopics.map((s, idx) => {
               const sDone = state.revisedSubKeys.includes(subKey(ch.id, idx));
               const sMatch = q && subtopicSearchBlob(s).includes(q);
               return `
-                <button data-subidx="${idx}" type="button" class="sub-select-btn text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition flex items-center justify-between gap-1.5 ${
+                <button data-subidx="${idx}" type="button" title="${escapeHtml(s.title)}" class="sub-select-btn text-left px-2.5 py-2 rounded-lg text-[11.5px] font-semibold border transition flex items-start justify-between gap-1.5 ${
                   idx === subIdx
                     ? 'bg-navy-700 text-white border-navy-700 dark:bg-blue-600 dark:border-blue-600 shadow-sm'
                     : sMatch
                       ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-400 text-amber-900 dark:text-amber-200'
                       : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-navy-600 dark:hover:border-blue-500'
                 }">
-                  <span class="truncate"><span class="opacity-75 mr-1">${s.num}.</span>${escapeHtml(s.title)}</span>
+                  <span class="leading-snug"><span class="opacity-75 mr-1">${s.num}.</span>${escapeHtml(s.title)}</span>
                   ${sDone ? `<span class="shrink-0 text-[10px] ${idx === subIdx ? 'text-emerald-200' : 'text-emerald-600 dark:text-emerald-400'}">✓</span>` : ''}
                 </button>
               `;

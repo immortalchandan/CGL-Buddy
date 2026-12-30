@@ -41,7 +41,7 @@ export function AuthGate({ children }: AuthGateProps) {
     setTheme,
   } = useAppStore();
 
-  const [mode, setMode] = useState<'signin' | 'signup'>('signin');
+  const [mode, setMode] = useState<'signin' | 'signup' | 'reset'>('signin');
   const [nameInput, setNameInput] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -201,7 +201,27 @@ export function AuthGate({ children }: AuthGateProps) {
       setStatus({ text: 'Enter a valid email address.', kind: 'error' });
       return;
     }
-    if (password.length < 6) {
+    if (mode === 'reset') {
+      setBusy(true);
+      setStatus(null);
+      const redirectTo = `${window.location.origin}${window.location.pathname}`;
+      const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, { redirectTo });
+      setBusy(false);
+      if (error) {
+        setStatus({ text: error.message, kind: 'error' });
+        return;
+      }
+      setStatus({
+        text: 'Password reset link sent! Check your email inbox (and spam folder).',
+        kind: 'success',
+      });
+      return;
+    }
+    if (mode === 'signin' && !password) {
+      setStatus({ text: 'Enter your password.', kind: 'error' });
+      return;
+    }
+    if (mode === 'signup' && password.length < 6) {
       setStatus({ text: 'Password must be at least 6 characters.', kind: 'error' });
       return;
     }
@@ -300,7 +320,7 @@ export function AuthGate({ children }: AuthGateProps) {
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
           >
             <Lock className="h-2.5 w-2.5" aria-hidden="true" />
-            Locked
+            Sign in required
           </span>
         </div>
 
@@ -331,7 +351,7 @@ export function AuthGate({ children }: AuthGateProps) {
                 setMode(m);
                 setStatus(null);
               }}
-              className="rounded-lg py-2 text-xs font-semibold transition-colors"
+              className="min-h-[40px] rounded-lg py-2 text-xs font-semibold transition-colors"
               style={{
                 backgroundColor: mode === m ? 'var(--surface)' : 'transparent',
                 color: mode === m ? 'var(--text)' : 'var(--text-secondary)',
@@ -379,33 +399,65 @@ export function AuthGate({ children }: AuthGateProps) {
             />
           </div>
 
-          <div>
-            <label htmlFor="gate-auth-pass" className="mb-1 block text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
-              Password
-            </label>
-            <div className="relative">
-              <input
-                id="gate-auth-pass"
-                type={showPass ? 'text' : 'password'}
-                autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
-                required
-                minLength={6}
-                className="input-studio w-full py-2.5 pl-3 pr-10 text-base sm:text-sm"
-                placeholder="Minimum 6 characters"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+          {mode !== 'reset' ? (
+            <div>
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <label htmlFor="gate-auth-pass" className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                  Password
+                </label>
+                {mode === 'signin' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('reset');
+                      setStatus(null);
+                    }}
+                    className="-my-2 inline-flex min-h-[40px] items-center px-1 text-xs font-semibold hover:underline"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    Forgot password?
+                  </button>
+                )}
+              </div>
+              <div className="relative">
+                <input
+                  id="gate-auth-pass"
+                  type={showPass ? 'text' : 'password'}
+                  autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
+                  required
+                  minLength={mode === 'signup' ? 6 : undefined}
+                  className="input-studio w-full py-2.5 pl-3 pr-12 text-base sm:text-sm"
+                  placeholder={mode === 'signin' ? 'Enter your password' : 'Minimum 6 characters'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPass((v) => !v)}
+                  aria-label={showPass ? 'Hide password' : 'Show password'}
+                  className="absolute right-0.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  {showPass ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="flex items-center justify-between gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
+              <span>We&apos;ll email you a link to set a new password.</span>
               <button
                 type="button"
-                onClick={() => setShowPass((v) => !v)}
-                aria-label={showPass ? 'Hide password' : 'Show password'}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5"
-                style={{ color: 'var(--text-muted)' }}
+                onClick={() => {
+                  setMode('signin');
+                  setStatus(null);
+                }}
+                className="shrink-0 font-semibold hover:underline"
+                style={{ color: 'var(--accent)' }}
               >
-                {showPass ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
+                Back to Sign In
               </button>
             </div>
-          </div>
+          )}
 
           {status && (
             <div
@@ -442,7 +494,7 @@ export function AuthGate({ children }: AuthGateProps) {
             className="btn-cta flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold"
           >
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            {busy ? 'Please wait…' : mode === 'signin' ? 'Sign In' : 'Create Account'}
+            {busy ? 'Please wait…' : mode === 'signin' ? 'Sign In' : mode === 'signup' ? 'Create Account' : 'Send Reset Link'}
           </button>
         </form>
 
@@ -450,10 +502,10 @@ export function AuthGate({ children }: AuthGateProps) {
         <div className="space-y-3 border-t pt-3.5" style={{ borderColor: 'var(--border)' }}>
           <div className="grid grid-cols-3 gap-1.5">
             {([
-              ['dark', 'Dark'],
-              ['light', 'Paper'],
-              ['sepia', 'Sepia'],
-            ] as const).map(([val, lbl]) => {
+              ['dark', 'Dark', '#0b0f17', '#eef2f7'],
+              ['light', 'Paper', '#f3f5f8', '#0f172a'],
+              ['sepia', 'Sepia', '#f3ede0', '#271f16'],
+            ] as const).map(([val, lbl, swatchBg, swatchInk]) => {
               const active = theme === val;
               return (
                 <button
@@ -461,13 +513,18 @@ export function AuthGate({ children }: AuthGateProps) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setTheme(val)}
-                  className="rounded-lg border py-1.5 text-[11px] font-semibold transition-colors"
+                  className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border py-2 text-[11px] font-semibold transition-colors hover:border-[var(--border-strong)]"
                   style={{
-                    borderColor: active ? 'var(--accent)' : 'var(--border)',
+                    borderColor: active ? 'var(--accent)' : 'var(--border-strong)',
                     backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
-                    color: active ? 'var(--text)' : 'var(--text-secondary)',
+                    color: 'var(--text)',
                   }}
                 >
+                  <span
+                    className="h-2.5 w-2.5 rounded-full border"
+                    style={{ backgroundColor: swatchBg, borderColor: swatchInk }}
+                    aria-hidden="true"
+                  />
                   {lbl}
                 </button>
               );
@@ -478,7 +535,7 @@ export function AuthGate({ children }: AuthGateProps) {
             <button
               type="button"
               onClick={() => void forceRefreshApp()}
-              className="inline-flex items-center gap-1 font-semibold hover:underline"
+              className="-my-2 inline-flex min-h-[40px] items-center gap-1 px-1 font-semibold hover:underline"
               style={{ color: 'var(--text-secondary)' }}
             >
               <RefreshCw className="h-3 w-3" aria-hidden="true" />

@@ -35,17 +35,20 @@ import { SegmentedTabs } from '@/components/SegmentedTabs';
 
 type PlanSection = 'syllabus' | 'weekly' | 'insights';
 
-export function QuantPlanPage() {
+export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' | 'gs' } = {}) {
   const navigate = useNavigate();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const activeTab: 'quant' | 'gs' = searchParams.get('tab') === 'gs' ? 'gs' : 'quant';
+  const [searchParams] = useSearchParams();
+  const tabParam = searchParams.get('tab');
+  const activeTab: 'quant' | 'gs' =
+    tabParam === 'gs' ? 'gs' : tabParam === 'quant' ? 'quant' : defaultTab;
   const focusRivals = searchParams.get('focus') === 'rivals';
 
   const setActiveTab = (next: 'quant' | 'gs') => {
     const p = new URLSearchParams(searchParams);
-    if (next === 'gs') p.set('tab', 'gs');
-    else p.delete('tab');
-    setSearchParams(p, { replace: true });
+    p.delete('tab');
+    const qs = p.toString();
+    const targetPath = next === 'gs' ? '/gs-plan' : '/quant-plan';
+    navigate(qs ? `${targetPath}?${qs}` : targetPath, { replace: true });
   };
 
   const {
@@ -309,7 +312,7 @@ export function QuantPlanPage() {
                       <button
                         type="button"
                         onClick={() => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(plan.activeChapter!.topic)}&book=pyq2526`)}
-                        className="btn-cta inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-semibold"
+                        className="btn-cta inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-semibold sm:h-9 sm:w-auto"
                       >
                         Practice Now
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -317,7 +320,7 @@ export function QuantPlanPage() {
                       <button
                         type="button"
                         onClick={() => launchChapterTest(plan.activeChapter!.topic)}
-                        className="btn-subtle h-9 rounded-xl px-3.5 text-xs font-semibold"
+                        className="btn-subtle h-10 flex-1 rounded-xl px-3.5 text-xs font-semibold sm:h-9 sm:flex-none"
                       >
                         Chapter Test
                       </button>
@@ -352,7 +355,7 @@ export function QuantPlanPage() {
                           <button
                             type="button"
                             onClick={() => navigate(`/maths-revision?ch=${chNum}`)}
-                            className="btn-subtle inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold"
+                            className="btn-subtle inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold sm:h-9 sm:flex-none"
                           >
                             Revision Guide
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -527,11 +530,15 @@ export function QuantPlanPage() {
               </div>
 
               <label
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border px-2.5 text-[11.5px]"
+                className="relative inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 text-[11.5px]"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--text-secondary)' }}
+                title="Click to change roadmap start date"
               >
                 <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span className="sr-only">Roadmap start date</span>
+                <span className="whitespace-nowrap font-semibold tabular-nums" style={{ color: 'var(--text)' }}>
+                  {formatShortDate(plan.config.startDate, true)}
+                </span>
                 <input
                   type="date"
                   value={plan.config.startDate}
@@ -539,11 +546,10 @@ export function QuantPlanPage() {
                   onChange={(e) => {
                     if (e.target.value) {
                       setQuantPlan({ startDate: e.target.value, pace: plan.config.pace, chapterDays: plan.config.chapterDays });
-                      emitToast(`Deadlines anchored to ${formatShortDate(e.target.value)}`, 'success');
+                      emitToast(`Deadlines anchored to ${formatShortDate(e.target.value, true)}`, 'success');
                     }
                   }}
-                  className="bg-transparent text-[11.5px] font-semibold tabular-nums outline-none"
-                  style={{ color: 'var(--text)' }}
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                 />
               </label>
             </div>

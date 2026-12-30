@@ -7,7 +7,7 @@ import { loadGsV2Index, type GsV2Index } from '@/lib/gsV2Data';
 import { GS_DAILY_MICRO_GOAL } from '@/lib/gsStealthSrs';
 import { computeTrueTodaySolved, useAppStore } from '@/store/useAppStore';
 import { getIstDateStr } from '@/lib/types';
-import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/components/CbtRunner';
+import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/lib/cbtSnapshot';
 import { computeChapterRetentionPlan } from '@/lib/chapterTests';
 import { getCumulativeCohortLabel, getCumulativeCohortWeekId, getEligibleArenaChapters } from '@/lib/cumulativeArena';
 import { computeQuantPlan, formatShortDate } from '@/lib/quantPlan';
@@ -764,8 +764,8 @@ export function Dashboard() {
           </section>
 
           {/* Balanced Architectural 4-Up KPI Strip (eliminates empty left-column void on desktop) */}
-          <section className="studio-card grid grid-cols-2 overflow-hidden sm:grid-cols-4">
-            <div className="border-b border-r p-4 sm:border-b-0" style={{ borderColor: 'var(--border)' }}>
+          <section className="studio-card grid grid-cols-2 overflow-hidden xl:grid-cols-4">
+            <div className="border-b border-r p-4 xl:border-b-0" style={{ borderColor: 'var(--border)' }}>
               <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
                 Questions solved
               </div>
@@ -776,12 +776,12 @@ export function Dashboard() {
                 {accuracy}% accuracy
               </div>
             </div>
-            <div className="border-b p-4 sm:border-b-0 sm:border-r" style={{ borderColor: 'var(--border)' }}>
+            <div className="border-b p-4 xl:border-b-0 xl:border-r" style={{ borderColor: 'var(--border)' }}>
               <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
                 Avg solve speed
               </div>
               <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">{avgSec}s</div>
-              <div className="mt-1.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+              <div className="mt-1.5 whitespace-nowrap text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
                 Target ≤36s / Q
               </div>
             </div>
@@ -864,7 +864,9 @@ export function Dashboard() {
                   ? projectedTier2 >= targetTier2Cutoff
                     ? `+${projectedTier2 - targetTier2Cutoff} above cutoff`
                     : `${targetTier2Cutoff - projectedTier2} below goal`
-                  : '1 mock to unlock'}
+                  : mocksUnlocked
+                    ? 'Take 1 mock to estimate'
+                    : `Unlocks at ${Math.ceil(qPlan.totalChapters * 0.5)}/${qPlan.totalChapters} ch`}
               </div>
             </div>
             <div className="p-4">
@@ -890,7 +892,7 @@ export function Dashboard() {
           <div className="studio-card flex w-full flex-col gap-2.5 p-4">
             <button
               type="button"
-              onClick={() => navigate('/quant-plan?tab=gs')}
+              onClick={() => navigate('/gs-plan')}
               className="group flex w-full flex-col gap-1.5 text-left"
             >
               <div className="flex w-full items-center justify-between gap-2">
@@ -918,7 +920,7 @@ export function Dashboard() {
             <div className="flex items-center gap-2 pt-0.5">
               <button
                 type="button"
-                onClick={() => navigate('/quant-plan?tab=gs&mode=rescue')}
+                onClick={() => navigate('/gs-plan?mode=rescue')}
                 className="btn-cta inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg text-[11.5px] font-semibold"
               >
                 <Zap className="h-3.5 w-3.5" aria-hidden="true" />
@@ -926,7 +928,7 @@ export function Dashboard() {
               </button>
               <button
                 type="button"
-                onClick={() => navigate('/quant-plan?tab=gs&mode=reels')}
+                onClick={() => navigate('/gs-plan?mode=reels')}
                 className="btn-subtle h-8 rounded-lg px-3 text-[11.5px] font-semibold"
               >
                 Reels

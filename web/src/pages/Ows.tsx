@@ -260,10 +260,10 @@ export function OwsPage() {
       <div className="studio-card grid grid-cols-3 divide-x divide-[var(--border)] overflow-hidden">
         <div className="p-3.5 text-center sm:px-5 sm:text-left">
           <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-            Due today
+            {dueCount > 0 ? 'Due today' : 'Today’s queue'}
           </div>
           <div className="font-display tabular-nums mt-1 text-[22px] font-bold leading-none">
-            <CountUp value={dueCount || Math.min(15, ows.length)} />
+            <CountUp value={dueCount > 0 ? dueCount : activeDeck.length} />
           </div>
         </div>
         <div className="p-3.5 text-center sm:px-5 sm:text-left">
@@ -450,7 +450,8 @@ export function OwsPage() {
 
               <div className="flex items-center justify-between text-xs" style={{ color: 'var(--text-muted)' }}>
                 <span className="tabular-nums">
-                  {cardIdx + 1}/{activeDeck.length} · Repeated {currentCard[4]}× · {currentCard[2]}
+                  {cardIdx + 1}/{activeDeck.length}
+                  {dueCount > 0 ? ` (${dueCount} due)` : ' (new)'} · Repeated {currentCard[4]}× · {currentCard[2]}
                 </span>
                 <div className="flex items-center gap-1" aria-label={`Leitner Box ${currentBox} of 5`}>
                   {[1, 2, 3, 4, 5].map((b) => (
@@ -669,7 +670,7 @@ export function OwsPage() {
               />
             </div>
             <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
-              Showing {Math.min(bankLimit, filteredBank.length)} of {filteredBank.length} words
+              Showing {Math.min(bankLimit, filteredBank.length).toLocaleString('en-IN')} of {filteredBank.length.toLocaleString('en-IN')} words
             </div>
           </div>
           <div className="grid-stagger divide-y divide-[var(--border)]">
@@ -734,7 +735,7 @@ export function OwsPage() {
                 onClick={() => setBankLimit((l) => l + 40)}
                 className="btn-subtle rounded-lg px-3.5 py-2 text-xs font-semibold"
               >
-                Load 40 More ({filteredBank.length - bankLimit} left)
+                Load 40 More ({(filteredBank.length - bankLimit).toLocaleString('en-IN')} left)
               </button>
             </div>
           )}

@@ -10,6 +10,7 @@ import {
   BookMarked,
   GraduationCap,
   Search,
+  Settings,
   Sun,
   Moon,
   BookText,
@@ -26,6 +27,7 @@ import { ShortcutModal } from '@/components/ShortcutModal';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { loadMockIndex } from '@/lib/mockBuilder';
 import { getIstDateStr } from '@/lib/types';
+import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
 
 type NavItem = {
@@ -66,6 +68,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/mistakes': 'Mistake Vault',
   '/ows': 'Blackbook OWS',
   '/quant-plan': 'Quant Roadmap',
+  '/gs-plan': 'GS Roadmap',
   '/maths-revision': 'Concepts',
 };
 
@@ -79,7 +82,7 @@ function prefetchRoute(to: string) {
   else if (to === '/vault') void import('@/pages/Vault');
   else if (to === '/mistakes') void import('@/pages/Mistakes');
   else if (to === '/ows') void import('@/pages/Ows');
-  else if (to === '/quant-plan') void import('@/pages/QuantPlan');
+  else if (to === '/quant-plan' || to === '/gs-plan') void import('@/pages/QuantPlan');
   else if (to === '/maths-revision') void import('@/pages/MathsRevision');
   else if (to === '/board') void import('@/pages/Whiteboard');
 }
@@ -107,9 +110,20 @@ export function Layout() {
     session,
     syncStatus,
     shadows,
-    owsProgress = {},
+    owsProgress,
     setAuthOpen,
-  } = useAppStore();
+  } = useAppStore(
+    useShallow((s) => ({
+      theme: s.theme,
+      cycleTheme: s.cycleTheme,
+      hunterName: s.hunterName,
+      session: s.session,
+      syncStatus: s.syncStatus,
+      shadows: s.shadows,
+      owsProgress: s.owsProgress ?? {},
+      setAuthOpen: s.setAuthOpen,
+    }))
+  );
   const [cmdOpen, setCmdOpen] = useState(false);
   const [keysOpen, setKeysOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -204,14 +218,22 @@ export function Layout() {
     syncStatus === 'synced' ? '#10b981' : syncStatus === 'syncing' ? '#f59e0b' : syncStatus === 'error' ? '#fb7185' : '#94a3b8';
 
   const pageTitle =
-    pathname === '/quant-plan' && new URLSearchParams(search).get('tab') === 'gs'
+    pathname === '/gs-plan' ||
+    (pathname === '/quant-plan' && new URLSearchParams(search).get('tab') === 'gs')
       ? 'GS Roadmap'
       : (ROUTE_TITLES[pathname] ?? 'Dashboard');
 
-  // Always start cleanly at the top when switching routes & reflect active view in tab title
+  // Always start cleanly at the top when switching routes (incl. query tabs & lazy Suspense mounts)
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [pathname]);
+    const resetScroll = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    resetScroll();
+    const rafId = requestAnimationFrame(resetScroll);
+    return () => cancelAnimationFrame(rafId);
+  }, [pathname, search]);
 
   useEffect(() => {
     document.title = `${pageTitle} — CGL-Buddy`;
@@ -278,9 +300,12 @@ export function Layout() {
               end={item.end}
               onMouseEnter={() => prefetchRoute(item.to)}
               onPointerDown={() => prefetchRoute(item.to)}
+              onClick={(e) => {
+                if (e.detail > 0) e.currentTarget.blur();
+              }}
               aria-label={collapsed ? item.label : undefined}
               className={({ isActive }) =>
-                `group touch-target relative flex items-center rounded-[10px] py-2 text-[13.5px] transition-colors ${
+                `group touch-target relative flex items-center rounded-[10px] py-2 text-[13.5px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--surface)] ${
                   collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
                 } ${isActive ? 'nav-item-active' : 'nav-item-idle font-medium'}`
               }
@@ -316,9 +341,12 @@ export function Layout() {
                 to={item.to}
                 onMouseEnter={() => prefetchRoute(item.to)}
                 onPointerDown={() => prefetchRoute(item.to)}
+                onClick={(e) => {
+                  if (e.detail > 0) e.currentTarget.blur();
+                }}
                 aria-label={collapsed ? item.label : undefined}
                 className={({ isActive }) =>
-                  `group touch-target relative flex items-center rounded-[10px] py-2 text-[13.5px] transition-colors ${
+                  `group touch-target relative flex items-center rounded-[10px] py-2 text-[13.5px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--surface)] ${
                     collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
                   } ${isActive ? 'nav-item-active' : 'nav-item-idle font-medium'}`
                 }
@@ -406,7 +434,7 @@ export function Layout() {
           {!collapsed && (
             <div className="min-w-0 flex-1">
               <div className="truncate font-semibold">{hunterName}</div>
-              <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
+              <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }} title={session ? session.email : undefined}>
                 {session ? session.email : 'Sign in to sync'}
               </div>
             </div>
@@ -455,7 +483,7 @@ export function Layout() {
           <div className="flex min-w-0 items-center gap-2">
             <div className="flex items-center gap-2 lg:hidden">
               <BrandLogo />
-              <span className="hidden whitespace-nowrap text-sm font-bold tracking-tight min-[420px]:inline">CGL-Buddy</span>
+              <span className="hidden whitespace-nowrap text-sm font-bold tracking-tight sm:inline">CGL-Buddy</span>
             </div>
             <span className="hidden text-[12.5px] font-medium tracking-tight lg:inline" style={{ color: 'var(--text-secondary)' }}>{pageTitle}</span>
           </div>
@@ -463,7 +491,7 @@ export function Layout() {
           <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             {!isOnline && (
               <span
-                className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold"
+                className="hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold sm:inline-flex"
                 style={{ borderColor: 'var(--warning-border)', backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
                 title="Working offline — progress saves locally and syncs automatically when reconnected"
               >
@@ -474,7 +502,7 @@ export function Layout() {
             <NavLink
               to="/quant-plan"
               onPointerDown={() => prefetchRoute('/quant-plan')}
-              className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg lg:hidden"
+              className="btn-subtle inline-flex h-9 w-9 items-center justify-center rounded-lg sm:h-10 sm:w-10 lg:hidden"
               aria-label="Open Roadmap (Quant & GS)"
               title="Roadmap (Quant & GS)"
             >
@@ -483,7 +511,7 @@ export function Layout() {
             <NavLink
               to="/maths-revision"
               onPointerDown={() => prefetchRoute('/maths-revision')}
-              className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg lg:hidden"
+              className="btn-subtle inline-flex h-9 w-9 items-center justify-center rounded-lg sm:h-10 sm:w-10 lg:hidden"
               aria-label="Open Concepts (Maths Revision)"
               title="Concepts (16 Chapters)"
             >
@@ -492,7 +520,7 @@ export function Layout() {
             <NavLink
               to="/board"
               onPointerDown={() => prefetchRoute('/board')}
-              className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg lg:hidden"
+              className="btn-subtle inline-flex h-9 w-9 items-center justify-center rounded-lg sm:h-10 sm:w-10 lg:hidden"
               aria-label="Open Live Whiteboard"
               title="Live Whiteboard (Stylus & Collab)"
             >
@@ -502,7 +530,7 @@ export function Layout() {
             <button
               type="button"
               onClick={() => setCmdOpen(true)}
-              className="btn-subtle inline-flex h-8 items-center gap-2 rounded-lg px-2.5 text-xs font-medium md:w-[196px] md:justify-between"
+              className="btn-subtle inline-flex h-9 w-9 items-center justify-center gap-2 rounded-lg text-xs font-medium sm:h-10 sm:w-10 md:w-[196px] md:justify-between md:px-2.5 lg:h-8"
               aria-label="Search or jump (Ctrl+K)"
               title="Search or jump (Ctrl+K)"
             >
@@ -523,20 +551,21 @@ export function Layout() {
             <button
               type="button"
               onClick={cycleTheme}
-              className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-medium sm:w-auto sm:gap-1.5 sm:px-2.5"
+              className="btn-ghost inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-xs font-medium tabular-nums sm:h-10 sm:w-10 lg:h-8 lg:w-8 xl:w-auto xl:min-w-[82px] xl:justify-start xl:gap-1.5 xl:px-2.5"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
               aria-label={`Switch theme (current: ${themeLabel}, cycles Dark → Paper → Sepia)`}
               title={`Theme: ${themeLabel} · next: ${theme === 'dark' ? 'Paper' : theme === 'light' ? 'Sepia' : 'Dark'}`}
             >
-              <ThemeIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              <ThemeIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="hidden xl:inline">{themeLabel}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setAuthOpen(true)}
-              className={`${session ? 'btn-subtle' : 'btn-cta'} inline-flex h-8 items-center gap-1.5 px-3 text-xs font-semibold`}
-              title={session ? `Cloud sync: ${syncStatus}` : 'Sign in to sync'}
+              className={`${session ? 'btn-subtle' : 'btn-cta'} inline-flex h-9 shrink-0 items-center justify-center gap-1.5 px-2.5 text-xs font-semibold sm:h-10 lg:h-8`}
+              aria-label={session ? 'Account & settings' : 'Sign in'}
+              title={session ? `Account, theme & accent · Cloud sync: ${syncStatus}` : 'Sign in to sync'}
             >
               {session && (
                 <span
@@ -545,7 +574,8 @@ export function Layout() {
                   aria-hidden="true"
                 />
               )}
-              {session ? 'Account' : 'Sign in'}
+              <span className={session ? 'hidden sm:inline' : undefined}>{session ? 'Account' : 'Sign in'}</span>
+              {session && <Settings className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />}
             </button>
           </div>
         </header>

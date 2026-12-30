@@ -63,6 +63,7 @@ export function App() {
                   <Route path="mistakes" element={<Suspense fallback={<RouteFallback />}><MistakesPage /></Suspense>} />
                   <Route path="ows" element={<Suspense fallback={<RouteFallback />}><OwsPage /></Suspense>} />
                   <Route path="quant-plan" element={<Suspense fallback={<RouteFallback />}><QuantPlanPage /></Suspense>} />
+                  <Route path="gs-plan" element={<Suspense fallback={<RouteFallback />}><QuantPlanPage defaultTab="gs" /></Suspense>} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Route>
               </Routes>

@@ -531,7 +531,7 @@ export function MistakesPage() {
                               setRetryPick(null);
                               if (!open) retryStartRef.current = Date.now();
                             }}
-                            className="btn-cta rounded-lg px-2.5 py-1 text-[11.5px] font-semibold"
+                            className="btn-subtle rounded-lg px-2.5 py-1 text-[11.5px] font-semibold"
                           >
                             {open ? 'Hide' : 'Revise'}
                           </button>
@@ -557,6 +557,7 @@ export function MistakesPage() {
                                 <button
                                   key={tag}
                                   type="button"
+                                  aria-pressed={on}
                                   onClick={() => tagMistake(s.id, tag)}
                                   className="rounded-full border px-2 py-0.5 font-semibold"
                                   style={{
@@ -703,7 +704,7 @@ export function MistakesPage() {
                       <img
                         src={q.img}
                         alt={`${q.topic} question`}
-                        loading="lazy"
+                        loading="lazy" decoding="async"
                         className="q-scan-img max-h-[340px]"
                       />
                     </div>
@@ -739,7 +740,13 @@ export function MistakesPage() {
 
       {/* Full-Screen Mistake Vault Zen Re-attempt Queue */}
       {zenQueue.length > 0 && (
-        <div className="zen-backdrop fixed inset-0 z-50 flex flex-col overflow-y-auto" style={{ color: 'var(--text)' }}>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mistake review queue"
+          className="zen-backdrop fixed inset-0 z-50 flex flex-col overflow-y-auto"
+          style={{ color: 'var(--text)' }}
+        >
           <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[var(--border)] px-4 py-3 sm:px-6" style={{ backgroundColor: 'var(--bg)' }}>
             <button
               type="button"

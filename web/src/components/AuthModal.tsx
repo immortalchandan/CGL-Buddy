@@ -372,9 +372,9 @@ export function AuthModal() {
                 id="v2-auth-pass"
                 type="password"
                 required
-                minLength={6}
+                minLength={mode === 'signup' ? 6 : undefined}
                 className="input-studio w-full px-3 py-2 text-base sm:text-sm"
-                placeholder="Minimum 6 characters"
+                placeholder={mode === 'signin' ? 'Enter your password' : 'Minimum 6 characters'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />

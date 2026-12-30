@@ -609,11 +609,15 @@ export function GsRoadmapPanel() {
         <div className="flex flex-col justify-between gap-4 p-5 pl-6 sm:p-6 sm:pl-7">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+              <span
+                className="inline-flex items-center gap-1.5 text-xs font-medium"
+                style={{ color: 'var(--text-muted)' }}
+                title="Active-recall engine: read hook → myth/fact swipe → lookalike twins → rapid quiz"
+              >
                 <span className="rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}>
                   v3.5
                 </span>
-                {v2Index ? `${v2Index.liveSummary} · 14-step loop` : 'Interactive GS v3.5'}
+                {v2Index ? `${v2Index.liveSummary} · 14-step active recall` : 'Interactive GS · active recall'}
               </span>
               <span
                 className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums"
@@ -732,9 +736,12 @@ export function GsRoadmapPanel() {
             className="flex w-full items-center justify-between gap-2 text-left text-xs transition-colors hover:text-[var(--accent)]"
             style={{ color: 'var(--text-secondary)' }}
           >
-            <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
+            <span
+              className="inline-flex min-w-0 items-center gap-1.5 truncate"
+              title="Target pages to cover today from the Fatman 2026 book"
+            >
               <Sparkles className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
-              Today&apos;s bite: <strong style={{ color: 'var(--text)' }}>{plan.todayTotalPages} pp</strong> · {gsV2?.xp ?? 0} XP
+              Today&apos;s bite: <strong style={{ color: 'var(--text)' }}>{plan.todayTotalPages} pages</strong> · {gsV2?.xp ?? 0} XP
             </span>
             <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" aria-hidden="true" />
           </button>
@@ -742,7 +749,7 @@ export function GsRoadmapPanel() {
       </section>
 
       {/* Zero-Friction Micro-Revision Strip (Reels · Confusion Pairs · Commute Audio) */}
-      <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+      <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         <button
           type="button"
           onClick={() => {
@@ -767,8 +774,12 @@ export function GsRoadmapPanel() {
             </span>
             <div className="min-w-0">
               <div className="truncate text-[13px] font-bold">Reels Feed</div>
-              <div className="truncate text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                {v2Index ? `${(v2Index.totalSwipeCards + v2Index.totalEpisodes).toLocaleString('en-IN')} Myth & Twin` : '1,092 Myth & Twin'}
+              <div
+                className="text-[11px] leading-snug tabular-nums"
+                style={{ color: 'var(--text-muted)' }}
+                title="Swipe true/false myth cards and spot commonly confused fact pairs"
+              >
+                {v2Index ? `${(v2Index.totalSwipeCards + v2Index.totalEpisodes).toLocaleString('en-IN')} quick myth & pair cards` : '1,092 quick myth & pair cards'}
               </div>
             </div>
           </div>
@@ -799,8 +810,12 @@ export function GsRoadmapPanel() {
             </span>
             <div className="min-w-0">
               <div className="truncate text-[13px] font-bold">Confusion Pairs</div>
-              <div className="truncate text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                {v2Index ? `${v2Index.totalTwinRounds} Trap Killer rounds` : '592 Trap Killer rounds'}
+              <div
+                className="text-[11px] leading-snug tabular-nums"
+                style={{ color: 'var(--text-muted)' }}
+                title="Side-by-side drills on easily confused facts, dates, and articles"
+              >
+                {v2Index ? `${v2Index.totalTwinRounds} lookalike drill rounds` : '592 lookalike drill rounds'}
               </div>
             </div>
           </div>
@@ -828,7 +843,7 @@ export function GsRoadmapPanel() {
             </span>
             <div className="min-w-0">
               <div className="truncate text-[13px] font-bold">Commute Audio</div>
-              <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
+              <div className="text-[11px] leading-snug" style={{ color: 'var(--text-muted)' }}>
                 320 notes · 2s pause recall
               </div>
             </div>
