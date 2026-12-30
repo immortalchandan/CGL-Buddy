@@ -320,6 +320,16 @@ export function QuantPlanPage() {
                       >
                         Chapter Test
                       </button>
+                      {plan.activeChapter.topic === 'Algebra' && (
+                        <button
+                          type="button"
+                          onClick={() => navigate('/algebra-revision')}
+                          className="btn-subtle inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold"
+                        >
+                          Algebra Guide
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      )}
                     </>
                   )}
                   {plan.paceDeltaDays < 0 && plan.activeChapter && (

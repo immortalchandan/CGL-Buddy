@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CGL-Buddy — Complete Algebra Revision (All 14 Chapters)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: { 50: '#f0f4fa', 100: '#dde6f3', 600: '#1e3a6e', 700: '#143056', 800: '#0f2544', 900: '#0a1930' }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .katex-display { margin: 0.5rem 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+    .katex { font-size: 1.03em; }
+    .math-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Native HTML Math Typography (works offline & in all previews) */
+    .m-expr { font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif; font-size: 1.05em; line-height: 1.65; }
+    .m-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.2em; line-height: 1.15; font-size: 0.92em; }
+    .m-num { border-bottom: 1.25px solid currentColor; padding: 0 0.25em 1px; }
+    .m-den { padding: 1px 0.25em 0; }
+    .m-sqrt { display: inline-flex; align-items: baseline; }
+    .m-rad { border-top: 1.25px solid currentColor; padding: 0 0.2em; margin-left: 1px; }
+    .m-ubrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 0.12em; }
+    .m-ub-body { border-bottom: 1.5px solid #94a3b8; padding-bottom: 1px; }
+    .m-ub-lbl { font-size: 0.72em; font-family: 'Inter', sans-serif; font-weight: 700; color: #b45309; margin-top: 1px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-navy-700 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
+          x²
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold text-navy-700 dark:text-blue-200 truncate">Algebra Revision</h1>
+            <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">SSC CGL 2026</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">14 Chapters · Gagan Pratap Sir Marathon</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div id="progressBadge" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-navy-50 text-navy-700 dark:bg-slate-800 dark:text-blue-300 border border-navy-100 dark:border-slate-700">
+          0 / 14 Revised
+        </div>
+        <button id="themeToggleBtn" type="button" title="Toggle Dark Mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+        <button id="resetBtn" type="button" title="Reset Progress" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Single-line Responsive Tab Bar -->
+    <div class="max-w-6xl mx-auto px-4 border-t border-slate-100 dark:border-slate-800/80">
+      <nav id="mainTabs" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1.5" aria-label="Revision Modes">
+        <button data-tab="study" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition">
+          <i data-lucide="book-open" class="w-4 h-4"></i> Study Guide
+        </button>
+        <button data-tab="cheatsheet" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition">
+          <i data-lucide="zap" class="w-4 h-4"></i> Cheat Sheet
+        </button>
+        <button data-tab="flashcards" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition">
+          <i data-lucide="layers" class="w-4 h-4"></i> Flashcards
+        </button>
+        <button data-tab="drill" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i> Quick Drill
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-6xl mx-auto px-4 py-5 pb-16">
+
+    <!-- ==================== TAB 1: STUDY GUIDE ==================== -->
+    <section id="view-study" class="view-panel">
+      <!-- Progress Bar + Search/Filter -->
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 mb-5 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="chapterSearch" type="text" placeholder="Search chapter, formula, or trick (e.g. C&D, Rishtedaar, x^5)..." class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-navy-600 dark:focus:ring-blue-500" />
+          </div>
+          <div id="chapterFilters" class="flex items-center gap-1.5 flex-wrap">
+            <button data-filter="all" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">All (14)</button>
+            <button data-filter="pending" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">Pending</button>
+            <button data-filter="revised" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">Revised</button>
+            <button data-filter="bookmarked" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">Bookmarked</button>
+          </div>
+        </div>
+        <div class="mt-3">
+          <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
+            <span>Revision Completion</span>
+            <span id="progressPercentText" class="font-semibold text-navy-700 dark:text-blue-300">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBarFill" class="h-full bg-navy-700 dark:bg-blue-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Chapter List Sidebar -->
+        <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3 shadow-sm">
+          <div class="flex items-center justify-between px-1 pb-2 mb-2 border-b border-slate-100 dark:border-slate-800">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chapters</span>
+            <span id="chapterCountLabel" class="text-xs text-slate-400">14 shown</span>
+          </div>
+          <div id="chapterList" class="space-y-1 max-h-[65vh] overflow-y-auto pr-1"></div>
+        </aside>
+
+        <!-- Chapter Detail Panel -->
+        <article id="chapterDetail" class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm"></article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CHEAT SHEET ==================== -->
+    <section id="view-cheatsheet" class="view-panel hidden space-y-5">
+      <!-- Interactive Reciprocal & Rishtedaar Calculator -->
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Interactive Tool</span>
+            <h2 class="text-lg font-bold text-navy-700 dark:text-blue-200">Reciprocal &amp; Rishtedaar Numbers Calculator</h2>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden text-xs font-semibold">
+              <button id="calcSignPlus" type="button" class="px-3 py-1.5 transition">x + 1/x = k</button>
+              <button id="calcSignMinus" type="button" class="px-3 py-1.5 transition">x − 1/x = k</button>
+            </div>
+            <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+              k =
+              <input id="calcKInput" type="number" step="0.5" value="5" min="0" max="100" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-center focus:outline-none focus:ring-2 focus:ring-navy-600" />
+            </label>
+          </div>
+        </div>
+
+        <div id="calcOutputGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-5"></div>
+
+        <!-- Verified Lookup Table k=3..10 -->
+        <div class="overflow-x-auto">
+          <p class="text-xs font-bold text-navy-700 dark:text-blue-300 mb-2">Must-Memorize Lookup Table ("Rishtedaar Numbers")</p>
+          <table class="w-full text-xs sm:text-sm text-center border-collapse">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800 text-navy-700 dark:text-blue-200 font-bold">
+                <th class="py-2 px-2 text-left rounded-tl-lg">k</th>
+                <th class="py-2 px-2">3</th><th class="py-2 px-2">4</th><th class="py-2 px-2">5</th>
+                <th class="py-2 px-2">6</th><th class="py-2 px-2">7</th><th class="py-2 px-2">8</th>
+                <th class="py-2 px-2">9</th><th class="py-2 px-2 rounded-tr-lg">10</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr>
+                <td class="py-2 px-2 text-left font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">k³ − 3k (from +)</td>
+                <td class="py-2 font-bold">18</td><td class="py-2 font-bold">52</td><td class="py-2 font-bold">110</td>
+                <td class="py-2 font-bold">198</td><td class="py-2 font-bold">322</td><td class="py-2 font-bold">488</td>
+                <td class="py-2 font-bold">702</td><td class="py-2 font-bold">970</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2 text-left font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">k³ + 3k (from −)</td>
+                <td class="py-2 font-bold">36</td><td class="py-2 font-bold">76</td><td class="py-2 font-bold">140</td>
+                <td class="py-2 font-bold">234</td><td class="py-2 font-bold">364</td><td class="py-2 font-bold">536</td>
+                <td class="py-2 font-bold">756</td><td class="py-2 font-bold">1030</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Compact 14-Chapter Cheat Sheet Grid -->
+      <div id="cheatSheetGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="view-panel hidden max-w-2xl mx-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-1.5">
+            <button id="fcFilterAll" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">All Cards</button>
+            <button id="fcFilterReview" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Needs Review</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="fcMasteryBadge" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">0 / 20 Mastered</span>
+            <button id="fcShuffleBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1 transition">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Shuffle
+            </button>
+          </div>
+        </div>
+
+        <div id="fcCardContainer"></div>
+
+        <div class="flex items-center justify-between gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <button id="fcPrevBtn" type="button" class="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition">Previous</button>
+          <span id="fcIndexLabel" class="text-xs font-semibold text-slate-500">1 / 20</span>
+          <button id="fcNextBtn" type="button" class="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: QUICK DRILL ==================== -->
+    <section id="view-drill" class="view-panel hidden max-w-2xl mx-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">SSC CGL Rapid Test</span>
+            <h2 class="text-lg font-bold text-navy-700 dark:text-blue-200">10-Question Formula Drill</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="drillScoreBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Score: 0 / 10</span>
+            <button id="drillRestartBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">Restart</button>
+          </div>
+        </div>
+        <div id="drillContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- In-Page Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 max-w-sm w-full p-5 shadow-xl">
+      <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Reset All Revision Progress?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">This clears your revised chapters, bookmarks, and mastered flashcards saved in this browser.</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+        <button id="confirmResetBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-lg bg-navy-700 text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    // ==================== GROUNDED DATA: ALL 14 CHAPTERS ====================
+    const CHAPTERS = [
+      {
+        id: 1,
+        num: "01",
+        title: "Difference of Squares (a² − b²) & Power Chains",
+        timestamp: "0:07:12 – 0:35:44",
+        bigIdea: "When you multiply the sum and difference of the same two terms, the middle terms cancel out completely, leaving only the difference of their squares. In SSC exams, this identity is chained so powers double at every step.",
+        formulas: [
+          { tex: "a^2 - b^2 = (a + b)(a - b)", note: "Multiply a (+) bracket and a (−) bracket of the same terms." },
+          { tex: "\\dfrac{a^2 - b^2}{a + b} = a - b \\quad\\text{and}\\quad \\dfrac{a^2 - b^2}{a - b} = a + b", note: "Dividing difference of squares by sum leaves difference (and vice versa)." },
+          { tex: "(x-y)(x+y)(x^2+y^2)\\cdots(x^{2^n}+y^{2^n}) = x^{2^{n+1}} - y^{2^{n+1}}", note: "Power-Doubling Chain: always ends with a minus sign and double the highest power shown." }
+        ],
+        types: [
+          "Pairwise Collapse: Pair $(a+b)(a-b)$ alongside $(a^2+b^2)$ and collapse step by step.",
+          "Power-Doubling Chain: Up to $(x^{16}+y^{16})$ immediately collapses to $x^{32}-y^{32}$.",
+          "Reciprocal Chain: $(x-\\frac{1}{x})(x+\\frac{1}{x})(x^2+\\frac{1}{x^2})(x^4+\\frac{1}{x^4}) = x^8 - \\frac{1}{x^8}$."
+        ],
+        tip: "Chain always ends with a minus sign and double the highest power shown. Memorize squares 1–50 so values like $36^2 = 1296$ and $49^2 = 2401$ take 1 second.",
+        example: {
+          label: "SSC CHSL 2023 Pre — Pairwise Collapse",
+          question: "Simplify $(36p^2 + 49q^2)(6p + 7q)(6p - 7q)$.",
+          steps: [
+            "Pair the last two brackets: $(6p + 7q)(6p - 7q) = (6p)^2 - (7q)^2 = 36p^2 - 49q^2$.",
+            "Multiply with the first bracket: $(36p^2 + 49q^2)(36p^2 - 49q^2) = (36p^2)^2 - (49q^2)^2$.",
+            "Apply memorized squares ($36^2 = 1296$, $49^2 = 2401$): $\\mathbf{1296p^4 - 2401q^4}$."
+          ]
+        }
+      },
+      {
+        id: 2,
+        num: "02",
+        title: "Sum of Squares (a² + b²) & Sign Conversion",
+        timestamp: "0:35:44 – 1:03:17",
+        bigIdea: "Every basic quadratic problem revolves around three quantities: sum/difference ($a \\pm b$), sum of squares ($a^2+b^2$), and product ($ab$). Given any two, you find the third in one line—and you can flip $(a+b)$ to $(a-b)$ directly.",
+        formulas: [
+          { tex: "a^2 + b^2 = (a + b)^2 - 2ab = (a - b)^2 + 2ab", note: "Find sum of squares from sum/difference and product." },
+          { tex: "ab = \\dfrac{(a+b)^2 - (a^2+b^2)}{2} = \\dfrac{(a^2+b^2) - (a-b)^2}{2}", note: "Recover product $ab$ quickly." },
+          { tex: "(a - b)^2 = (a + b)^2 - 4ab \\iff (a + b)^2 = (a - b)^2 + 4ab", note: "Sign Conversion: flip (+) to (−) or (−) to (+)." },
+          { tex: "\\dfrac{a - b}{a + b} = \\sqrt{\\dfrac{a^2 + b^2 - 2ab}{a^2 + b^2 + 2ab}} \\; (a>b), \\quad \\dfrac{x}{y}+\\dfrac{y}{x} = \\dfrac{x^2+y^2}{xy}", note: "Direct ratio & fraction LCM form." }
+        ],
+        types: [
+          "Fraction Form: Asked for $\\frac{x}{y}+\\frac{y}{x}$ — always take LCM first to get $\\frac{x^2+y^2}{xy}$.",
+          "Scaled Variables: Terms like $2a+b$ or $4x-7y$ — treat $2a$ as $A$ and $b$ as $B$.",
+          "Hit-and-Trial Shortcut: Check simple integers first (e.g., $2a+b=10, 2ab=9 \\implies 2a=9, b=1 \\implies 2a-b=8$)."
+        ],
+        tip: "Before applying long algebra, spend 3 seconds checking if two simple integers fit both the sum and the product.",
+        example: {
+          label: "Fraction Form",
+          question: "If $x + y = 18$ and $xy = 9$, find $\\dfrac{x}{y} + \\dfrac{y}{x}$.",
+          steps: [
+            "Combine fractions via LCM: $\\dfrac{x}{y} + \\dfrac{y}{x} = \\dfrac{x^2 + y^2}{xy}$.",
+            "Compute numerator: $x^2 + y^2 = (x+y)^2 - 2xy = 18^2 - 2(9) = 324 - 18 = 306$.",
+            "Divide by $xy = 9$: $\\dfrac{306}{9} = \\mathbf{34}$."
+          ]
+        }
+      },
+      {
+        id: 3,
+        num: "03",
+        title: "Fourth Power Ladder: (a² + b²)² & a⁴ + b⁴",
+        timestamp: "1:03:17 – 1:12:44",
+        bigIdea: "You cannot jump straight from power 1 ($a+b$) to power 4 ($a^4+b^4$) in one step. Climb a two-step ladder: first square to reach $a^2+b^2$, then square again to reach $a^4+b^4$.",
+        formulas: [
+          { tex: "(a^2 + b^2)^2 = a^4 + b^4 + 2a^2b^2", note: "Square of sum of squares." },
+          { tex: "a^4 + b^4 = (a^2 + b^2)^2 - 2(ab)^2", note: "Main exam form: plug in $a^2+b^2$ and $ab$." }
+        ],
+        types: [
+          "Direct Two-Step Ladder: Given $x+y$ and $xy$, climb $(x+y) \\to x^2+y^2 \\to x^4+y^4$.",
+          "Disguised Equations: Given $a = 1-b$ and $a^2 = 2-b^2$, rearrange to $a+b=1$ and $a^2+b^2=2$, find $ab = -\\frac{1}{2}$, then $a^4+b^4 = \\frac{7}{2}$."
+        ],
+        tip: "When squares get huge (like $92^2 - 32$), match the Unit Digit against the 4 options before multiplying out!",
+        example: {
+          label: "SSC CGL 2017 Mains — Two-Step Ladder",
+          question: "If $x + y = 10$ and $xy = 4$, find $x^4 + y^4$.",
+          steps: [
+            "Step 1 (Reach Power 2): $x^2 + y^2 = 10^2 - 2(4) = 100 - 8 = 92$.",
+            "Step 2 (Reach Power 4): $x^4 + y^4 = 92^2 - 2(4)^2 = 8464 - 32 = \\mathbf{8432}$.",
+            "Unit Digit check: $92^2$ ends in $4$, $32$ ends in $2$, so answer ends in $4 - 2 = 2$."
+          ]
+        }
+      },
+      {
+        id: 4,
+        num: "04",
+        title: "Cubic Identities: (a ± b)³ and a³ ± b³",
+        timestamp: "1:12:44 – 3:14:16",
+        bigIdea: "Cubic questions rely on two habits: (1) finding $a^3 \\pm b^3$ from $a \\pm b$ and $ab$, and (2) cubing a quadratic equation and plugging the original equation right back inside the $3ab(a-b)$ bracket.",
+        formulas: [
+          { tex: "(a + b)^3 = a^3 + b^3 + 3ab(a + b)", note: "Keep the $3ab(a+b)$ form for back-substitution." },
+          { tex: "(a - b)^3 = a^3 - b^3 - 3ab(a - b)", note: "All signs minus." },
+          { tex: "a^3 + b^3 = (a + b)\\big[(a + b)^2 - 3ab\\big] = (a+b)(a^2 - ab + b^2)", note: "Most used SSC form & factor form." },
+          { tex: "a^3 - b^3 = (a - b)\\big[(a - b)^2 + 3ab\\big] = (a-b)(a^2 + ab + b^2)", note: "Difference of cubes." },
+          { tex: "\\dfrac{a^3+b^3}{a^2-ab+b^2} = a+b, \\quad \\dfrac{a^3-b^3}{a^2+ab+b^2} = a-b, \\quad \\dfrac{a^3 \\pm b^3}{a \\pm b} = a^2 \\mp ab + b^2", note: "All 3 quick division results for decimal & simplification cancellation." }
+        ],
+        types: [
+          "Direct Triad: Given $a \\pm b$ and $ab$, plug straight into $(a\\pm b)[(a\\pm b)^2 \\mp 3ab]$.",
+          "Division Cancellation: $\\frac{0.7^3+0.3^3}{0.7^2-0.21+0.3^2}$ collapses immediately to $0.7+0.3 = 1$.",
+          "Power-Jump Cubing: Cube $x^2 - kx = c$ to reach $x^6$, then replace $(x^2-kx)$ back with $c$."
+        ],
+        tip: "For $x^2 - kx = c \\to x^6$, cube both sides and immediately replace $(x^2 - kx)$ with $c$ inside $3ab(a-b)$.",
+        example: {
+          label: "Power-Jump Cubing with Back-Substitution",
+          question: "If $x(x - 4) = 2$, find $x^6 - 88x^3$.",
+          steps: [
+            "Expand the given equation: $x^2 - 4x = 2$.",
+            "Cube both sides with $A = x^2, B = 4x$: $x^6 - 64x^3 - 3(x^2)(4x)(x^2 - 4x) = 2^3 \\implies x^6 - 64x^3 - 12x^3(x^2 - 4x) = 8$.",
+            "Replace $(x^2 - 4x)$ with $2$: $x^6 - 64x^3 - 24x^3 = 8 \\implies x^6 - 88x^3 = \\mathbf{8}$."
+          ]
+        }
+      },
+      {
+        id: 5,
+        num: "05",
+        title: "Identity Comparison & Smart Value Putting",
+        timestamp: "3:14:16 – 3:43:36",
+        bigIdea: "An algebraic identity holds for every value of $x$ and $y$. Instead of spending 2 minutes expanding a huge bracket to find $a+b+c$ or $a+b-c$, simply plug in $x=1, y=1$ or $x=1, y=-1$ and finish in 10 seconds.",
+        formulas: [
+          { tex: "\\text{Find } a + b + c \\implies \\text{put } x = 1,\\; y = 1", note: "Works when RHS has $(ax^2 + by^2 + cxy)$." },
+          { tex: "\\text{Find } a + b - c \\implies \\text{put } x = 1,\\; y = -1", note: "Since $x^2=1, y^2=1, xy=-1$." },
+          { tex: "\\text{Unequal weights (e.g. } 5a+4b-3c) \\implies \\text{expand \\& match}", note: "Expand via $a^3 \\pm b^3$ and compare coefficients of $x^2, y^2, xy$." }
+        ],
+        types: [
+          "Equal-Weight Target ($a+b+c$ or $a+b-c$): Plug $x=1, y=\\pm 1$ on both sides.",
+          "Weighted Target ($5a+4b-3c$): Must expand the cubic factor form and match $x^2, y^2, xy$ coefficients."
+        ],
+        tip: "Make sure the factor outside $(ax^2+by^2+cxy)$ does not become $0$ when you plug in $x=1, y=\\pm 1$.",
+        example: {
+          label: "SSC PYQ — Shortcut vs. Basic Expansion",
+          question: "If $8(x+y)^3 - 27(x-y)^3 = (5y - x)(ax^2 + by^2 + cxy)$, find (i) $a+b+c$ and (ii) $a+b-c$.",
+          steps: [
+            "Part (i): Put $x = 1, y = 1$: $8(2)^3 - 27(0)^3 = (5-1)(a+b+c) \\implies 64 = 4(a+b+c) \\implies a+b+c = \\mathbf{16}$.",
+            "Part (ii): Put $x = 1, y = -1$: $8(0)^3 - 27(2)^3 = (-5-1)(a+b-c) \\implies -216 = -6(a+b-c) \\implies a+b-c = \\mathbf{36}$.",
+            "Individual coefficients (if needed): expanding $[2(x+y)]^3 - [3(x-y)]^3$ gives $a=19, b=7, c=-10$."
+          ]
+        }
+      },
+      {
+        id: 6,
+        num: "06",
+        title: "Componendo & Dividendo (C&D) + Radical Power-Jump",
+        timestamp: "3:43:36 – 4:48:04",
+        bigIdea: "When cross-multiplying a fraction gives an ugly cubic, apply Componendo & Dividendo: add denominator to numerator on top, subtract on bottom. It instantly collapses the fraction into a perfect cube!",
+        formulas: [
+          { tex: "\\dfrac{a}{b} = \\dfrac{c}{d} \\implies \\dfrac{a + b}{a - b} = \\dfrac{c + d}{c - d}", note: "C&D Rule. Applying C&D twice recovers $a/b$." },
+          { tex: "\\dfrac{x^3 + 3x}{3x^2 + 1} = \\dfrac{c}{d} \\xrightarrow{\\text{C\\&D}} \\left(\\dfrac{x+1}{x-1}\\right)^3 = \\dfrac{c+d}{c-d}", note: "Classic SSC cubic pattern — watch for the two 3s!" },
+          { tex: "x = p + \\sqrt{q} \\implies (x - p)^2 = q", note: "Radical Power-Jump: isolate the root first before squaring/cubing." }
+        ],
+        types: [
+          "Cubic C&D Pattern: Spot $\\frac{x^3+3x}{3x^2+1}$, apply C&D to get perfect cubes, take cube root, apply C&D once more for $x$.",
+          "Radical Power-Jump ('Chhalaang'): For $x = 2 + \\sqrt{3}$, isolate $x-2=\\sqrt{3}$, square to get $x^2-4x=-1$, square again for $x^4-8x^3+16x^2=1$."
+        ],
+        tip: "Never square $x = 2 + \\sqrt{3}$ directly—always move the integer to the left ($x - 2 = \\sqrt{3}$) so the square root disappears in one step.",
+        example: {
+          label: "Componendo & Dividendo (Cubic Pattern)",
+          question: "If $\\dfrac{x^3 + 3x}{3x^2 + 1} = \\dfrac{234}{109}$, find $x^2 + 5$.",
+          steps: [
+            "Apply C&D on both sides: $\\dfrac{(x+1)^3}{(x-1)^3} = \\dfrac{234 + 109}{234 - 109} = \\dfrac{343}{125}$.",
+            "Take cube root ($343=7^3, 125=5^3$): $\\dfrac{x+1}{x-1} = \\dfrac{7}{5}$.",
+            "Apply C&D again: $x = \\dfrac{7+5}{7-5} = 6$, so $x^2 + 5 = 36 + 5 = \\mathbf{41}$."
+          ]
+        }
+      },
+      {
+        id: 7,
+        num: "07",
+        title: "Indices & Exponents (xⁿ = a) + Base-Relation Trick",
+        timestamp: "4:48:04 – 6:05:02",
+        bigIdea: "When three different bases raised to different powers are equal (like $5^a = 7^b = 35^c$), link the bases ($5 \\times 7 = 35$) to immediately write an equation in the reciprocal powers without even writing $k$.",
+        formulas: [
+          { tex: "\\sqrt[n]{a} = a^{1/n}, \\qquad x^n = a \\implies x = a^{1/n}", note: "Moving an exponent across $=$ flips it to its reciprocal." },
+          { tex: "(a^m)^n = a^{mn}, \\quad a^m \\cdot a^n = a^{m+n}, \\quad \\dfrac{a^m}{a^n} = a^{m-n}", note: "Core exponent laws." },
+          { tex: "p^a = q^b = r^c \\;\\text{ and }\\; p^m q^n = r^s \\implies \\dfrac{m}{a} + \\dfrac{n}{b} = \\dfrac{s}{c}", note: "Base-Relation Shortcut — saves 30 seconds in exams!" }
+        ],
+        types: [
+          "Equal-Power Chain: Link bases by multiplication/division (e.g., $2^2 \\times 3 = 12$) and divide each base's power by its letter.",
+          "Negative / Fractional Exponents: Convert roots to fractional powers before combining."
+        ],
+        tip: "Skip writing $k$ in the exam: write the base equation ($5^1 \\times 7^1 = 35^1$) and divide each exponent by its letter: $\\frac{1}{a} + \\frac{1}{b} = \\frac{1}{c}$.",
+        example: {
+          label: "Base-Relation Shortcut",
+          question: "If $5^a = 7^b = 35^c$, express $c$ in terms of $a$ and $b$.",
+          steps: [
+            "Set $5^a = 7^b = 35^c = k$, so $5 = k^{1/a}$, $7 = k^{1/b}$, $35 = k^{1/c}$.",
+            "Use the base relation $5 \\times 7 = 35$: $k^{1/a} \\cdot k^{1/b} = k^{1/c}$.",
+            "Equate exponents: $\\dfrac{1}{a} + \\dfrac{1}{b} = \\dfrac{1}{c} \\implies c = \\mathbf{\\dfrac{ab}{a + b}}$."
+          ]
+        }
+      },
+      {
+        id: 8,
+        num: "08",
+        title: "Rationalisation & Unit-Difference Conjugate Shortcut",
+        timestamp: "6:05:02 – 6:40:48",
+        bigIdea: "Rationalisation moves a square root out of the denominator in one mental step: flip the middle sign and divide by the difference of squares ($a^2 - b^2$). When $a^2 - b^2 = 1$, $1/x$ is simply the conjugate!",
+        formulas: [
+          { tex: "\\dfrac{1}{a \\pm b} = \\dfrac{a \\mp b}{a^2 - b^2}", note: "Flip middle sign, divide by $a^2 - b^2$." },
+          { tex: "\\text{If } a^2 - b^2 = 1 \\text{ and } x = a + b \\implies \\dfrac{1}{x} = a - b", note: "Unit-difference case (most frequent in SSC)." },
+          { tex: "x + \\dfrac{1}{x} = 2a \\;(\\text{twice larger}), \\qquad x - \\dfrac{1}{x} = 2b \\;(\\text{twice smaller})", note: "Instant sum and difference when $a^2 - b^2 = 1$." },
+          { tex: "\\left(\\sqrt{x} \\pm \\dfrac{1}{\\sqrt{x}}\\right)^2 = x + \\dfrac{1}{x} \\pm 2", note: "Never substitute $x$ directly under $\\sqrt{x}$!" }
+        ],
+        types: [
+          "Unit-Difference Surds: $7 + 4\\sqrt{3}$ ($49-48=1$) or $8 + 3\\sqrt{7}$ ($64-63=1$) give instant $x + \\frac{1}{x} = 2a$.",
+          "Negative Unit-Difference: $\\frac{1}{7+5\\sqrt{2}}$ has $49 - 50 = -1 \\implies 5\\sqrt{2} - 7$.",
+          "General Surd Denominator: $\\frac{1}{5\\sqrt{3}+2\\sqrt{11}}$ has $75 - 44 = 31 \\implies \\frac{5\\sqrt{3}-2\\sqrt{11}}{31}$.",
+          "Square-Root Reciprocal: Compute $(\\sqrt{x} \\pm \\frac{1}{\\sqrt{x}})^2$ first, then take $\\sqrt{\\;}$."
+        ],
+        tip: "Always check $a^2 - b^2$ mentally first—90% of SSC surd questions are engineered so $a^2 - b^2 = 1$.",
+        example: {
+          label: "Finding √x − 1/√x via Rationalisation",
+          question: "If $x = 8 + 3\\sqrt{7}$ ($x > 0$), find $\\sqrt{x} - \\dfrac{1}{\\sqrt{x}}$.",
+          steps: [
+            "Check square difference: $8^2 - (3\\sqrt{7})^2 = 64 - 63 = 1$, so $\\dfrac{1}{x} = 8 - 3\\sqrt{7}$ and $x + \\dfrac{1}{x} = 2(8) = 16$.",
+            "Square the target: $\\left(\\sqrt{x} - \\dfrac{1}{\\sqrt{x}}\\right)^2 = x + \\dfrac{1}{x} - 2 = 16 - 2 = 14$.",
+            "Take the square root: $\\sqrt{x} - \\dfrac{1}{\\sqrt{x}} = \\mathbf{\\sqrt{14}}$."
+          ]
+        }
+      },
+      {
+        id: 9,
+        num: "09",
+        title: "Reciprocal Equations (x ± 1/x = k): Squares & Sign Switch",
+        timestamp: "6:40:48 – 9:33:48",
+        bigIdea: "The single highest-frequency topic in SSC CGL Algebra. Because $x \\cdot \\frac{1}{x} = 1$, the $2ab$ term is always just $2$—letting you double powers, halve powers, or flip signs in seconds.",
+        formulas: [
+          { tex: "x + \\dfrac{1}{x} = k \\implies x^2 + \\dfrac{1}{x^2} = k^2 - 2", note: "Forward (Square): Plus to Plus → minus 2." },
+          { tex: "x - \\dfrac{1}{x} = k \\implies x^2 + \\dfrac{1}{x^2} = k^2 + 2", note: "Forward (Square): Minus to Plus → plus 2." },
+          { tex: "x^2 + \\dfrac{1}{x^2} = p \\implies x + \\dfrac{1}{x} = \\sqrt{p + 2}, \\quad x - \\dfrac{1}{x} = \\sqrt{p - 2}", note: "Reverse (Halve): add 2 for (+), subtract 2 for (−)." },
+          { tex: "x + \\dfrac{1}{x} = k \\implies x - \\dfrac{1}{x} = \\sqrt{k^2 - 4}, \\quad x - \\dfrac{1}{x} = k \\implies x + \\dfrac{1}{x} = \\sqrt{k^2 + 4}", note: "Same-Power Sign Switch (±4)." }
+        ],
+        types: [
+          "Disguised Power Doubling: Works for any power doubling ($x^{34} + \\frac{1}{x^{34}} = 15 \\implies x^{68} + \\frac{1}{x^{68}} = 15^2 - 2 = 223$).",
+          "Quadratic Division: Seeing $x^2 - kx + 1 = 0$? Divide by $x$ to get $x + \\frac{1}{x} = k$ (and $x^2 - kx = -1$).",
+          "Reverse Ladder: Step down $x^4 + \\frac{1}{x^4} \\to x^2 + \\frac{1}{x^2} \\to x + \\frac{1}{x}$."
+        ],
+        tip: "Quadratic $x^2 - kx + 1 = 0$ gives TWO weapons at once: $x + \\frac{1}{x} = k$ AND $x(x-k) = -1$.",
+        example: {
+          label: "Reverse Ladder + Quadratic Trick",
+          question: "If $x^4 + \\dfrac{1}{x^4} = 1154$ ($x > 0$), find $2(x - 3)^2$.",
+          steps: [
+            "Expand target: $2(x - 3)^2 = 2(x^2 - 6x + 9)$.",
+            "Halve power ($4 \\to 2$): $x^2 + \\dfrac{1}{x^2} = \\sqrt{1154 + 2} = \\sqrt{1156} = 34$.",
+            "Halve power ($2 \\to 1$): $x + \\dfrac{1}{x} = \\sqrt{34 + 2} = \\sqrt{36} = 6 \\implies x^2 - 6x = -1$.",
+            "Substitute into Step 1: $2(-1 + 9) = \\mathbf{16}$."
+          ]
+        }
+      },
+      {
+        id: 10,
+        num: "10",
+        title: "Cubic Reciprocals (x³ ± 1/x³), Lookup Table & Variable Shift",
+        timestamp: "9:33:48 – 10:58:24",
+        bigIdea: "Cubing $x + \\frac{1}{x} = k$ always gives $k^3 - 3k$; cubing $x - \\frac{1}{x} = k$ always gives $k^3 + 3k$. Memorize the 'Rishtedaar Numbers' ($k = 3$ to $10$) in the Cheat Sheet tab—they repeat in almost every shift.",
+        formulas: [
+          { tex: "x + \\dfrac{1}{x} = k \\implies x^3 + \\dfrac{1}{x^3} = k^3 - 3k", note: "Plus gives Plus (subtract $3k$)." },
+          { tex: "x - \\dfrac{1}{x} = k \\implies x^3 - \\dfrac{1}{x^3} = k^3 + 3k", note: "Minus gives Minus (add $3k$)." },
+          { tex: "x \\pm \\dfrac{1}{x} = \\sqrt{t} \\implies x^3 \\pm \\dfrac{1}{x^3} = (t \\mp 3)\\sqrt{t}", note: "Fast surd shortcut when $k = \\sqrt{t}$." }
+        ],
+        types: [
+          "Power Tripling: Works whenever power triples ($z^5 + \\frac{1}{z^5} = 12 \\implies z^{15} + \\frac{1}{z^{15}} = 12^3 - 36 = 1692$).",
+          "Variable Shift: Asked for $(x+c)^3 + \\frac{1}{(x+c)^3}$? Set $y = x+c \\implies x = y-c$ and substitute into the given quadratic."
+        ],
+        tip: "Memorize $k=3..10$: $k^3-3k = 18, 52, 110, 198, 322, 488, 702, 970$ and $k^3+3k = 36, 76, 140, 234, 364, 536, 756, 1030$.",
+        example: {
+          label: "RRB NTPC CBT-1 — Variable Shift",
+          question: "If $x^2 + x = 5$, find $(x + 3)^3 + \\dfrac{1}{(x + 3)^3}$.",
+          steps: [
+            "Set $y = x + 3 \\implies x = y - 3$. Target becomes $y^3 + \\dfrac{1}{y^3}$.",
+            "Substitute into $x^2 + x = 5$: $(y-3)^2 + (y-3) = 5 \\implies y^2 - 5y + 1 = 0$.",
+            "Divide by $y$: $y + \\dfrac{1}{y} = 5$.",
+            "From lookup table ($k=5$): $y^3 + \\dfrac{1}{y^3} = 5^3 - 3(5) = \\mathbf{110}$."
+          ]
+        }
+      },
+      {
+        id: 11,
+        num: "11",
+        title: "Higher Powers (x⁴ to x⁸), Special k=√3 & Quartics",
+        timestamp: "10:58:24 – 13:46:25",
+        bigIdea: "Reach powers 5, 6, 7, 8 by combining building blocks (powers 2, 3, 4). Also master two Mains favorites: $x + \\frac{1}{x} = \\sqrt{3} \\implies x^6 = -1$ and the quartic factorisation $x^4 + x^2y^2 + y^4$.",
+        formulas: [
+          { tex: "x^4 - \\dfrac{1}{x^4} = \\left(x^2 + \\dfrac{1}{x^2}\\right)\\left(x + \\dfrac{1}{x}\\right)\\left(x - \\dfrac{1}{x}\\right)", note: "Factor even minus powers via $a^2 - b^2$." },
+          { tex: "x^8 - \\dfrac{1}{x^8} = \\left(x^4 + \\dfrac{1}{x^4}\\right)\\left(x^4 - \\dfrac{1}{x^4}\\right)", note: "Chain factorisation down to $(x + \\frac{1}{x})(x - \\frac{1}{x})$." },
+          { tex: "x^6 + \\dfrac{1}{x^6}: \\text{ Cube } \\to \\text{ Square (integers) OR Square } \\to \\text{ Cube (radicals)}", note: "Pick whichever order avoids messy roots." },
+          { tex: "x^5 \\pm \\dfrac{1}{x^5} = \\left(x^2 + \\dfrac{1}{x^2}\\right)\\left(x^3 \\pm \\dfrac{1}{x^3}\\right) - \\left(x \\pm \\dfrac{1}{x}\\right)", note: "Both $x^5 + \\frac{1}{x^5}$ and $x^5 - \\frac{1}{x^5}$ end with minus!" },
+          { tex: "x^7 + \\dfrac{1}{x^7} = \\left(x^4 + \\dfrac{1}{x^4}\\right)\\left(x^3 + \\dfrac{1}{x^3}\\right) - \\left(x + \\dfrac{1}{x}\\right)", note: "Power 7 with (+)." },
+          { tex: "x^7 - \\dfrac{1}{x^7} = \\left(x^4 + \\dfrac{1}{x^4}\\right)\\left(x^3 - \\dfrac{1}{x^3}\\right) + \\left(x - \\dfrac{1}{x}\\right)", note: "WARNING: ONLY formula ending with a (+) sign!" },
+          { tex: "x + \\dfrac{1}{x} = \\sqrt{3} \\implies x^3 + \\dfrac{1}{x^3} = 0 \\implies x^6 = -1", note: "Any pair with power difference 6 (e.g. $x^{29}+x^{23}$) cancels to 0." },
+          { tex: "x^4 + x^2y^2 + y^4 = \\underbrace{(x^2 + xy + y^2)}_{A}\\underbrace{(x^2 - xy + y^2)}_{B}", note: "$x^2 + y^2 = \\frac{A+B}{2}$ and $xy = \\frac{A-B}{2}$." }
+        ],
+        types: [
+          "Power 6 Strategy: Cube → Square for integers; Square → Cube when $k$ has a square root.",
+          "Mains Hidden Constant: Spot $194 = x^4+\\frac{1}{x^4}$ (when $k=4$) or $123 = x^5+\\frac{1}{x^5}$ (when $k=3$) and substitute back.",
+          "Quartic Factorisation: Divide $x^4+x^2y^2+y^4$ by $A$ to get $B$, then add/subtract and halve."
+        ],
+        tip: "Watch out for $x^7 - \\frac{1}{x^7}$: it is the ONLY odd-power formula that ends with $+ (x - \\frac{1}{x})$!",
+        example: {
+          label: "Power 5 with Minus, Special k = √3 & Quartic Factorisation",
+          question: "(a) If $x - \\dfrac{1}{x} = 4$, find $x^5 - \\dfrac{1}{x^5}$.  (b) If $x + \\dfrac{1}{x} = \\sqrt{3}$, find $x^{29} + x^{23} + x^{15} + x^9 + x^6 + 4$.  (c) If $x^4 + x^2y^2 + y^4 = 189$ and $x^2 + xy + y^2 = 21$, find $\\dfrac{x}{y} + \\dfrac{y}{x}$.",
+          steps: [
+            "Part (a): From $k=4$, $x^2 + \\frac{1}{x^2} = 4^2+2 = 18$ and $x^3 - \\frac{1}{x^3} = 4^3+12 = 76$. Multiply and subtract $k$: $(18 \\times 76) - 4 = \\mathbf{1364}$.",
+            "Part (b): Since $x^6 + 1 = 0$, pairs $(x^{29}+x^{23}) = 0$ and $(x^{15}+x^9) = 0$. Remaining: $x^6 + 4 = -1 + 4 = \\mathbf{3}$.",
+            "Part (c): $B = x^2 - xy + y^2 = \\frac{189}{21} = 9$ (with $A = 21$). So $x^2+y^2 = \\frac{21+9}{2} = 15$ and $xy = \\frac{21-9}{2} = 6 \\implies \\frac{x}{y}+\\frac{y}{x} = \\frac{15}{6} = \\mathbf{\\frac{5}{2}}$."
+          ]
+        }
+      },
+      {
+        id: 12,
+        num: "12",
+        title: "Value Putting Method (More Variables than Equations)",
+        timestamp: "13:46:25 – 15:30:38",
+        bigIdea: "If a question gives fewer equations than unknown variables, the extra variables are free—the answer cannot depend on their specific values, so plug in $0$ (first), then $1$ or $-1$ to collapse the problem instantly.",
+        formulas: [
+          { tex: "\\text{Free Variables} = (\\text{\\# Variables}) - (\\text{\\# Equations})", note: "Count how many variables you can assign freely." },
+          { tex: "\\text{Guardrail 1: Never create } \\dfrac{0}{0},\\; \\dfrac{1}{0},\\; \\text{or } \\infty", note: "Keep every denominator non-zero." },
+          { tex: "\\text{Guardrail 2: All 4 options must stay distinct}", note: "Check options before plugging—no two options may evaluate to the same number." }
+        ],
+        types: [
+          "Eliminating Missing-Option Variables: Set a variable to $0$ if it does not even appear in the 4 options.",
+          "Constant-Option Expressions: When all 4 options are pure numbers, plug any valid easy numbers that satisfy the given equation."
+        ],
+        tip: "Always try setting an extra variable to $0$ first—especially one that does not appear in any answer option.",
+        example: {
+          label: "Eliminating an Extra Variable with 0",
+          question: "If $p = \\sqrt[3]{a + \\sqrt{a^2 + b^3}} + \\sqrt[3]{a - \\sqrt{a^2 + b^3}}$, find $p^3 + 3bp$. (Options: $a, 2a, 3a, a^2$)",
+          steps: [
+            "Count: 3 variables ($p, a, b$) and 1 equation → 2 free variables.",
+            "Check options: $b$ does not appear in any option (and $a=0$ would collapse all options to $0$). Put $b = 0$.",
+            "Evaluate $p$: $p = \\sqrt[3]{a + a} + \\sqrt[3]{a - a} = \\sqrt[3]{2a}$.",
+            "Target: $p^3 + 3(0)p = (\\sqrt[3]{2a})^3 = \\mathbf{2a}$."
+          ]
+        }
+      },
+      {
+        id: 13,
+        num: "13",
+        title: "Symmetricity & Sum of Real Squares = 0",
+        timestamp: "15:30:38 – 16:10:20",
+        bigIdea: "Two lethal multi-variable shortcuts: (1) if every equation and term has identical cyclic symmetry, put $x = y = z$; (2) if a sum of real squares equals $0$, every single bracket must individually be $0$.",
+        formulas: [
+          { tex: "\\text{Cyclic Symmetry in } (x, y, z) \\implies \\text{put } x = y = z", note: "Collapses 3 symmetric equations into 1." },
+          { tex: "A^2 + B^2 + C^2 = 0 \\iff A = 0,\\; B = 0,\\; C = 0", note: "Multiple variables solved from a single real equation." }
+        ],
+        types: [
+          "Cyclic Equations: $x^2 = y+z$, $y^2 = z+x$, $z^2 = x+y$ → put $x=y=z$ to get $x^2=2x \\implies x=2$.",
+          "Completing the Square to 0: Rearrange $x^2 + y^2 + z^2 - 4x - 6y - 10z + 38 = 0$ into $(x-2)^2+(y-3)^2+(z-5)^2 = 0$."
+        ],
+        tip: "For real numbers, a square is never negative—so $A^2 + B^2 + C^2 = 0$ is the ONLY case where 1 equation uniquely fixes 3 variables.",
+        example: {
+          label: "Symmetricity + Sum of Squares = 0",
+          question: "(a) If $x^2=y+z,\\; y^2=z+x,\\; z^2=x+y$, find $\\dfrac{1}{1+x}+\\dfrac{1}{1+y}+\\dfrac{1}{1+z}$.  (b) If $(x-2)^2+(y-3)^2+(z-5)^2=0$, find $x+y+z$.",
+          steps: [
+            "Part (a): Put $x=y=z \\implies x^2 = 2x \\implies x = 2$. Sum $= 3 \\times \\dfrac{1}{1+2} = \\mathbf{1}$.",
+            "Part (b): Each bracket must equal $0$: $x=2, y=3, z=5$.",
+            "Sum: $x + y + z = 2 + 3 + 5 = \\mathbf{10}$."
+          ]
+        }
+      },
+      {
+        id: 14,
+        num: "14",
+        title: "Three-Variable Identities: (a+b+c)² & a³+b³+c³−3abc",
+        timestamp: "16:10:20 – 19:46:42",
+        bigIdea: "$(a+b+c)^2$ links three quantities just like 2-variable squares, while $a^3+b^3+c^3-3abc$ has 4 essential forms—pick the exact form matching what the question gives you.",
+        formulas: [
+          { tex: "(a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca)", note: "Main 3-variable square identity." },
+          { tex: "a^2 + b^2 + c^2 = (a+b+c)^2 - 2(ab+bc+ca), \\quad ab+bc+ca = \\dfrac{(a+b+c)^2 - (a^2+b^2+c^2)}{2}", note: "Direct rearrangements for the 3-variable triad." },
+          { tex: "a^2 + b^2 + c^2 - ab - bc - ca = \\dfrac{1}{2}\\big[(a-b)^2 + (b-c)^2 + (c-a)^2\\big]", note: "Use for 3 close numbers; if in AP with gap $d$, equals $3d^2$." },
+          { tex: "\\text{Form 1: } (a+b+c)(a^2+b^2+c^2-ab-bc-ca)", note: "All 4 forms of $a^3+b^3+c^3-3abc$ — direct form." },
+          { tex: "\\text{Form 2: } \\dfrac{1}{2}(a+b+c)\\big[(a-b)^2+(b-c)^2+(c-a)^2\\big]", note: "Best when $a, b, c$ are 3 close numbers (e.g. 891, 894, 899)." },
+          { tex: "\\text{Form 3: } (a+b+c)\\big[(a+b+c)^2 - 3(ab+bc+ca)\\big]", note: "Best when $(a+b+c)$ and $(ab+bc+ca)$ are given." },
+          { tex: "\\text{Form 4: } \\dfrac{1}{2}(a+b+c)\\big[3(a^2+b^2+c^2) - (a+b+c)^2\\big]", note: "Best when $(a+b+c)$ and $(a^2+b^2+c^2)$ are given." },
+          { tex: "a+b+c=0 \\text{ or } a=b=c \\implies a^3+b^3+c^3 = 3abc", note: "Conditional Cubic! Also $\\sum \\frac{x^2}{yz} = 3$ and $\\sum \\frac{(a-b)^2}{(b-c)(c-a)} = 3$." }
+        ],
+        types: [
+          "AP Close Numbers: $a,b,c$ spaced by $d$ → $a^2+b^2+c^2-ab-bc-ca = 3d^2$ immediately.",
+          "Conditional Cube ($a+b+c=0$): Check if 3 bases sum to $0$, then replace $A^3+B^3+C^3$ with $3ABC$.",
+          "Divisibility Shortcut: When answer is $3abc$, check divisibility by $3$ or $9$ in options first!"
+        ],
+        tip: "When $a + b + c = 0$, the answer is $3abc$—check divisibility by 3 or 9 in options before multiplying big numbers.",
+        example: {
+          label: "SSC CHSL 2025 Pre & Conditional Cube",
+          question: "(a) If $x+y+z=16$ and $xy+yz+zx=75$, find $x^2+y^2+z^2$.  (b) Simplify $\\dfrac{(a^2-b^2)^3+(b^2-c^2)^3+(c^2-a^2)^3}{(a-b)^3+(b-c)^3+(c-a)^3}$.",
+          steps: [
+            "Part (a): $x^2+y^2+z^2 = (x+y+z)^2 - 2(xy+yz+zx) = 16^2 - 2(75) = 256 - 150 = \\mathbf{106}$.",
+            "Part (b): Both numerator bases and denominator bases sum to $0$, so replace both with $3ABC$.",
+            "Cancel $3$ and factor $a^2-b^2=(a-b)(a+b)$: result is $\\mathbf{(a+b)(b+c)(c+a)}$."
+          ]
+        }
+      }
+    ];
+
+    // ==================== GROUNDED FLASHCARDS (20 CARDS) ====================
+    const FLASHCARDS = [
+      { id: 1, ch: "Ch 01", front: "Power-Doubling Chain: $(x-y)(x+y)(x^2+y^2)\\cdots(x^{2^n}+y^{2^n}) = ?$", back: "$x^{2^{n+1}} - y^{2^{n+1}}$", hint: "Always ends with a minus sign and double the highest power shown." },
+      { id: 2, ch: "Ch 02", front: "Sign Conversion: Convert $(a+b)$ to $(a-b)$ using $ab$.", back: "$(a-b)^2 = (a+b)^2 - 4ab$", hint: "Reverse: $(a+b)^2 = (a-b)^2 + 4ab$." },
+      { id: 3, ch: "Ch 03", front: "Fourth Power Ladder: Express $a^4 + b^4$ in terms of $a^2+b^2$ and $ab$.", back: "$a^4 + b^4 = (a^2 + b^2)^2 - 2(ab)^2$", hint: "Climb in 2 steps; use Unit Digit for large squares." },
+      { id: 4, ch: "Ch 04", front: "Most used SSC form of $a^3 + b^3$ and $a^3 - b^3$ from $a\\pm b$ and $ab$?", back: "$a^3 \\pm b^3 = (a\\pm b)\\big[(a\\pm b)^2 \\mp 3ab\\big]$", hint: "Plus has $-3ab$ inside; minus has $+3ab$ inside." },
+      { id: 5, ch: "Ch 05", front: "Identity Comparison: Fast values of $(x, y)$ to find $a+b+c$ and $a+b-c$ in $(ax^2+by^2+cxy)$?", back: "$a+b+c \\to (x=1, y=1)$; $a+b-c \\to (x=1, y=-1)$", hint: "Expand only when weights are unequal (like $5a+4b-3c$)." },
+      { id: 6, ch: "Ch 06", front: "Apply Componendo & Dividendo to $\\dfrac{x^3 + 3x}{3x^2 + 1} = \\dfrac{c}{d}$.", back: "$\\left(\\dfrac{x+1}{x-1}\\right)^3 = \\dfrac{c+d}{c-d}$", hint: "Take cube root, then apply C&D once more to isolate $x$." },
+      { id: 7, ch: "Ch 07", front: "Base-Relation Shortcut: If $p^a = q^b = r^c$ and $p^m q^n = r^s$, what is the exponent relation?", back: "$\\dfrac{m}{a} + \\dfrac{n}{b} = \\dfrac{s}{c}$", hint: "Example: $5^a=7^b=35^c \\implies \\frac{1}{a}+\\frac{1}{b}=\\frac{1}{c}$." },
+      { id: 8, ch: "Ch 08", front: "If $x = a + b$ and $a^2 - b^2 = 1$, what are $x + \\frac{1}{x}$ and $x - \\frac{1}{x}$?", back: "$x + \\dfrac{1}{x} = 2a$ (twice larger), $x - \\dfrac{1}{x} = 2b$ (twice smaller)", hint: "Check $a^2 - b^2 = 1$ mentally first!" },
+      { id: 9, ch: "Ch 09", front: "Forward Square: $x + \\frac{1}{x} = k$ and $x - \\frac{1}{x} = k \\implies x^2 + \\frac{1}{x^2} = ?$", back: "From $(+): k^2 - 2$; From $(-): k^2 + 2$", hint: "Works for any power doubling ($x^n \\to x^{2n}$)." },
+      { id: 10, ch: "Ch 09", front: "Same-Power Sign Switch: $x + \\frac{1}{x} = k \\implies x - \\frac{1}{x} = ?$", back: "$\\sqrt{k^2 - 4}$ (and from $-$ to $+$ is $\\sqrt{k^2 + 4}$)", hint: "Same power uses $\\pm 4$; halving power uses $\\pm 2$." },
+      { id: 11, ch: "Ch 10", front: "Cubic Reciprocals: $x + \\frac{1}{x} = k$ and $x - \\frac{1}{x} = k \\implies x^3 \\pm \\frac{1}{x^3} = ?$", back: "$(+) \\to k^3 - 3k$; $(-) \\to k^3 + 3k$", hint: "For $k = \\sqrt{t}$: $(t \\mp 3)\\sqrt{t}$." },
+      { id: 12, ch: "Ch 10", front: "Rishtedaar Numbers check: What is $k^3 - 3k$ for $k = 4, 5, 6, 7$?", back: "$52,\\; 110,\\; 198,\\; 322$", hint: "And $k^3 + 3k$ for $k=4,5,6,7$ is $76, 140, 234, 364$." },
+      { id: 13, ch: "Ch 11", front: "Formula for $x^5 + \\frac{1}{x^5}$ and $x^5 - \\frac{1}{x^5}$?", back: "$(x^2+\\frac{1}{x^2})(x^3\\pm\\frac{1}{x^3}) - (x\\pm\\frac{1}{x})$", hint: "Both power-5 formulas end with a MINUS sign." },
+      { id: 14, ch: "Ch 11", front: "Which higher-power reciprocal formula is the ONLY one ending with a PLUS sign?", back: "$x^7 - \\dfrac{1}{x^7} = \\left(x^4+\\dfrac{1}{x^4}\\right)\\left(x^3-\\dfrac{1}{x^3}\\right) + \\left(x-\\dfrac{1}{x}\\right)$", hint: "High-trap SSC question!" },
+      { id: 15, ch: "Ch 11", front: "Special Value: If $x + \\frac{1}{x} = \\sqrt{3}$, what is $x^6$?", back: "$x^6 = -1$ (so $x^6 + 1 = 0$)", hint: "Any two terms with power difference $6$ cancel to $0$." },
+      { id: 16, ch: "Ch 11", front: "Factorise $x^4 + x^2y^2 + y^4$ and express $x^2+y^2$ and $xy$.", back: "$A \\cdot B = (x^2+xy+y^2)(x^2-xy+y^2)$; $x^2+y^2 = \\frac{A+B}{2}$, $xy = \\frac{A-B}{2}$", hint: "Add & halve for $x^2+y^2$; subtract & halve for $xy$." },
+      { id: 17, ch: "Ch 12", front: "What are the TWO Guardrails of the Value Putting Method?", back: "1) No $\\frac{0}{0}, \\frac{1}{0}, \\infty$ in denominators. 2) No two options may evaluate to the same value.", hint: "Free Variables = (# Variables) − (# Equations). Try $0$ first." },
+      { id: 18, ch: "Ch 13", front: "When real numbers satisfy $A^2 + B^2 + C^2 = 0$, what must be true?", back: "$A = 0,\\; B = 0,\\; C = 0$", hint: "Squares of real numbers can never be negative." },
+      { id: 19, ch: "Ch 14", front: "AP Shortcut: If $a, b, c$ are in AP with common difference $d$, what is $a^2+b^2+c^2-ab-bc-ca$?", back: "$3d^2$", hint: "Derived from $\\frac{1}{2}[(a-b)^2+(b-c)^2+(c-a)^2]$." },
+      { id: 20, ch: "Ch 14", front: "Conditional Cubic: If $a + b + c = 0$ (or $a=b=c$), what is $a^3+b^3+c^3$ and $\\frac{a^2}{bc}+\\frac{b^2}{ca}+\\frac{c^2}{ab}$?", back: "$a^3+b^3+c^3 = 3abc$ and the cyclic fraction sum $= 3$", hint: "Check divisibility by $3$ or $9$ in options!" }
+    ];
+
+    // ==================== GROUNDED QUICK DRILL (10 QUESTIONS) ====================
+    const DRILL_QUESTIONS = [
+      {
+        ch: "Ch 01",
+        q: "Simplify $(x-y)(x+y)(x^2+y^2)(x^4+y^4)(x^8+y^8)$.",
+        options: ["$x^{16} + y^{16}$", "$x^{16} - y^{16}$", "$x^{32} - y^{32}$", "$x^8 - y^8$"],
+        ans: 1,
+        exp: "Power-Doubling Chain always ends with a minus sign and double the highest power shown ($2 \\times 8 = 16$): $x^{16} - y^{16}$."
+      },
+      {
+        ch: "Ch 02",
+        q: "If $x + y = 18$ and $xy = 9$, find $\\dfrac{x}{y} + \\dfrac{y}{x}$.",
+        options: ["$32$", "$34$", "$36$", "$38$"],
+        ans: 1,
+        exp: "$\\frac{x^2+y^2}{xy} = \\frac{18^2 - 2(9)}{9} = \\frac{306}{9} = 34$."
+      },
+      {
+        ch: "Ch 04",
+        q: "If $x(x - 4) = 2$, find $x^6 - 88x^3$.",
+        options: ["$4$", "$6$", "$8$", "$16$"],
+        ans: 2,
+        exp: "Cube $x^2 - 4x = 2$: $x^6 - 64x^3 - 12x^3(x^2-4x) = 8$. Substitute $x^2-4x=2$ to get $x^6 - 88x^3 = 8$."
+      },
+      {
+        ch: "Ch 06",
+        q: "If $\\dfrac{x^3 + 3x}{3x^2 + 1} = \\dfrac{234}{109}$, find $x^2 + 5$.",
+        options: ["$30$", "$41$", "$54$", "$21$"],
+        ans: 1,
+        exp: "C&D gives $(\\frac{x+1}{x-1})^3 = \\frac{343}{125} = (\\frac{7}{5})^3 \\implies x = \\frac{7+5}{7-5} = 6$, so $x^2+5 = 41$."
+      },
+      {
+        ch: "Ch 07",
+        q: "If $5^a = 7^b = 35^c$, then $c$ equals:",
+        options: ["$\\dfrac{a+b}{ab}$", "$\\dfrac{ab}{a-b}$", "$\\dfrac{ab}{a+b}$", "$a + b$"],
+        ans: 2,
+        exp: "Base-Relation Shortcut: $5^1 \\times 7^1 = 35^1 \\implies \\frac{1}{a} + \\frac{1}{b} = \\frac{1}{c} \\implies c = \\frac{ab}{a+b}$."
+      },
+      {
+        ch: "Ch 08",
+        q: "If $x = 8 + 3\\sqrt{7}$ ($x > 0$), find $\\sqrt{x} - \\dfrac{1}{\\sqrt{x}}$.",
+        options: ["$\\sqrt{14}$", "$\\sqrt{18}$", "$4$", "$\\sqrt{12}$"],
+        ans: 0,
+        exp: "$8^2 - (3\\sqrt{7})^2 = 64 - 63 = 1 \\implies x + \\frac{1}{x} = 16$. Then $(\\sqrt{x} - \\frac{1}{\\sqrt{x}})^2 = 16 - 2 = 14 \\implies \\sqrt{14}$."
+      },
+      {
+        ch: "Ch 09",
+        q: "If $x^4 + \\dfrac{1}{x^4} = 1154$ ($x > 0$), find $2(x - 3)^2$.",
+        options: ["$12$", "$14$", "$16$", "$18$"],
+        ans: 2,
+        exp: "$x^2+\\frac{1}{x^2}=\\sqrt{1156}=34 \\implies x+\\frac{1}{x}=\\sqrt{36}=6 \\implies x^2-6x=-1$. So $2(x^2-6x+9) = 2(8) = 16$."
+      },
+      {
+        ch: "Ch 10",
+        q: "If $x^2 + x = 5$, find $(x + 3)^3 + \\dfrac{1}{(x + 3)^3}$.",
+        options: ["$52$", "$110$", "$140$", "$198$"],
+        ans: 1,
+        exp: "Set $y = x+3 \\implies (y-3)^2+(y-3)=5 \\implies y^2-5y+1=0 \\implies y+\\frac{1}{y}=5 \\implies 5^3-3(5)=110$."
+      },
+      {
+        ch: "Ch 11",
+        q: "If $x + \\dfrac{1}{x} = \\sqrt{3}$, find $x^{29} + x^{23} + x^{15} + x^9 + x^6 + 4$.",
+        options: ["$0$", "$2$", "$3$", "$5$"],
+        ans: 2,
+        exp: "$x^6 = -1$ and $x^6 + 1 = 0$. Both pairs $(x^{29}+x^{23})$ and $(x^{15}+x^9)$ vanish, leaving $x^6 + 4 = -1 + 4 = 3$."
+      },
+      {
+        ch: "Ch 14",
+        q: "If $a = 891,\\; b = 894,\\; c = 897$, find $a^2 + b^2 + c^2 - ab - bc - ca$.",
+        options: ["$9$", "$18$", "$27$", "$36$"],
+        ans: 2,
+        exp: "Numbers are in AP with common difference $d = 3$. AP Shortcut: $3d^2 = 3(3^2) = 27$."
+      }
+    ];
+
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = 'cgl_buddy_algebra_v1';
+    const state = {
+      tab: 'study',
+      selectedChapterId: 1,
+      searchQuery: '',
+      chapterFilter: 'all',
+      showSolution: false,
+      revisedIds: [],
+      bookmarkedIds: [],
+      masteredFcIds: [],
+      darkMode: false,
+      calcSign: 'plus',
+      calcK: 5,
+      fcFilter: 'all',
+      fcOrder: FLASHCARDS.map(c => c.id),
+      fcPos: 0,
+      fcFlipped: false,
+      drillIdx: 0,
+      drillAnswers: {} // { idx: chosenOptionIndex }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (Array.isArray(saved.revisedIds)) state.revisedIds = saved.revisedIds;
+          if (Array.isArray(saved.bookmarkedIds)) state.bookmarkedIds = saved.bookmarkedIds;
+          if (Array.isArray(saved.masteredFcIds)) state.masteredFcIds = saved.masteredFcIds;
+          if (typeof saved.darkMode === 'boolean') state.darkMode = saved.darkMode;
+        }
+      } catch (_) {}
+      try {
+        const rawParam =
+          new URLSearchParams(window.location.search).get('theme') ||
+          new URLSearchParams((window.location.hash || '').replace(/^#/, '')).get('theme');
+        if (rawParam === 'dark') state.darkMode = true;
+        else if (rawParam === 'light') state.darkMode = false;
+      } catch (_) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          revisedIds: state.revisedIds,
+          bookmarkedIds: state.bookmarkedIds,
+          masteredFcIds: state.masteredFcIds,
+          darkMode: state.darkMode
+        }));
+      } catch (_) {}
+    }
+
+    // ==================== KATEX RENDERING HELPERS ====================
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function readBraceGroup(str, startIdx) {
+      if (str[startIdx] !== '{') return null;
+      let depth = 0;
+      for (let i = startIdx; i < str.length; i++) {
+        if (str[i] === '{') depth++;
+        else if (str[i] === '}') {
+          depth--;
+          if (depth === 0) return { content: str.slice(startIdx + 1, i), next: i + 1 };
+        }
+      }
+      return null;
+    }
+
+    function texToHtml(raw) {
+      let s = String(raw);
+      // Helper to replace binary commands like \dfrac{a}{b}, \frac{a}{b}, \underbrace{a}_{b}
+      function replaceBinary(input, cmd, builder, midToken = '') {
+        let out = '';
+        let i = 0;
+        while (i < input.length) {
+          if (input.startsWith(cmd, i)) {
+            let p = i + cmd.length;
+            while (p < input.length && input[p] === ' ') p++;
+            const g1 = readBraceGroup(input, p);
+            if (g1) {
+              let p2 = g1.next;
+              while (p2 < input.length && input[p2] === ' ') p2++;
+              if (midToken && input.startsWith(midToken, p2)) p2 += midToken.length;
+              const g2 = readBraceGroup(input, p2);
+              if (g2) {
+                out += builder(texToHtml(g1.content), texToHtml(g2.content));
+                i = g2.next;
+                continue;
+              }
+            }
+          }
+          out += input[i++];
+        }
+        return out;
+      }
+
+      function replaceUnary(input, cmd, builder) {
+        let out = '';
+        let i = 0;
+        while (i < input.length) {
+          if (input.startsWith(cmd, i)) {
+            let p = i + cmd.length;
+            while (p < input.length && input[p] === ' ') p++;
+            const g1 = readBraceGroup(input, p);
+            if (g1) {
+              out += builder(g1.content);
+              i = g1.next;
+              continue;
+            }
+          }
+          out += input[i++];
+        }
+        return out;
+      }
+
+      // Handle \sqrt[n]{x}
+      s = s.replace(/\\sqrt\[([^\]]+)\]\{([^{}]+)\}/g, (_, n, body) =>
+        `<span class="m-sqrt"><sup>${escapeHtml(n)}</sup>√<span class="m-rad">${texToHtml(body)}</span></span>`
+      );
+      s = replaceBinary(s, '\\underbrace', (b, l) => `<span class="m-ubrace"><span class="m-ub-body">${b}</span><span class="m-ub-lbl">${l}</span></span>`, '_');
+      s = replaceBinary(s, '\\dfrac', (n, d) => `<span class="m-frac"><span class="m-num">${n}</span><span class="m-den">${d}</span></span>`);
+      s = replaceBinary(s, '\\frac', (n, d) => `<span class="m-frac"><span class="m-num">${n}</span><span class="m-den">${d}</span></span>`);
+      s = replaceUnary(s, '\\sqrt', body => `<span class="m-sqrt">√<span class="m-rad">${texToHtml(body)}</span></span>`);
+      s = replaceUnary(s, '\\xrightarrow', body => ` <span class="text-xs font-sans font-semibold text-amber-700 dark:text-amber-400">(${texToHtml(body)})</span>→ `);
+      s = replaceUnary(s, '\\text', body => `<span class="font-sans text-[0.92em]">${escapeHtml(body.replace(/\\&/g, '&').replace(/\\#/g, '#'))}</span>`);
+      s = replaceUnary(s, '\\mathbf', body => `<strong>${texToHtml(body)}</strong>`);
+
+      // Handle ^{...} and _{...}
+      let out = '';
+      for (let i = 0; i < s.length; i++) {
+        if ((s[i] === '^' || s[i] === '_') && s[i + 1] === '{') {
+          const g = readBraceGroup(s, i + 1);
+          if (g) {
+            const tag = s[i] === '^' ? 'sup' : 'sub';
+            out += `<${tag}>${texToHtml(g.content)}</${tag}>`;
+            i = g.next - 1;
+            continue;
+          }
+        }
+        out += s[i];
+      }
+      s = out;
+
+      // Single-char superscripts like x^2, a^n
+      s = s.replace(/\^([a-zA-Z0-9])/g, '<sup>$1</sup>');
+      s = s.replace(/_([a-zA-Z0-9])/g, '<sub>$1</sub>');
+
+      // Symbols & spacing cleanup
+      s = s
+        .replace(/\\left|\\right|\\big|\\Big/g, '')
+        .replace(/\\qquad/g, '&emsp;')
+        .replace(/\\quad/g, '&ensp;')
+        .replace(/\\;/g, '&nbsp;')
+        .replace(/\\implies/g, ' &rArr; ')
+        .replace(/\\iff/g, ' &hArr; ')
+        .replace(/\\to/g, ' &rarr; ')
+        .replace(/\\pm/g, '&plusmn;')
+        .replace(/\\mp/g, '&#8723;')
+        .replace(/\\times/g, '&times;')
+        .replace(/\\cdot/g, '&middot;')
+        .replace(/\\cdots/g, '&ctdot;')
+        .replace(/\\infty/g, '&infin;')
+        .replace(/\\sum/g, '&sum;')
+        .replace(/\\&/g, '&amp;')
+        .replace(/\\#/g, '#');
+      return s;
+    }
+
+    function renderTex(tex, displayMode = false) {
+      if (window.katex && typeof window.katex.renderToString === 'function') {
+        try {
+          return window.katex.renderToString(tex, { displayMode, throwOnError: false });
+        } catch (_) {}
+      }
+      return `<span class="m-expr">${texToHtml(tex)}</span>`;
+    }
+
+    function renderRichText(text) {
+      const parts = String(text).split('$');
+      return parts.map((part, i) => (i % 2 === 1 ? renderTex(part, false) : escapeHtml(part))).join('');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // ==================== THEME & HEADER ====================
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.darkMode);
+      const btn = document.getElementById('themeToggleBtn');
+      btn.innerHTML = state.darkMode
+        ? '<i data-lucide="sun" class="w-4 h-4"></i>'
+        : '<i data-lucide="moon" class="w-4 h-4"></i>';
+      refreshIcons();
+    }
+
+    function updateProgressUI() {
+      const count = state.revisedIds.length;
+      const pct = Math.round((count / CHAPTERS.length) * 100);
+      document.getElementById('progressBadge').textContent = `${count} / ${CHAPTERS.length} Revised`;
+      document.getElementById('progressPercentText').textContent = `${pct}%`;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+    }
+
+    function renderTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.tab;
+        btn.className = active
+          ? 'tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition bg-navy-700 text-white dark:bg-blue-600'
+          : 'tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+      });
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`view-${state.tab}`).classList.remove('hidden');
+    }
+
+    // ==================== TAB 1: STUDY GUIDE ====================
+    function getFilteredChapters() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return CHAPTERS.filter(ch => {
+        const isRev = state.revisedIds.includes(ch.id);
+        const isBm = state.bookmarkedIds.includes(ch.id);
+        if (state.chapterFilter === 'revised' && !isRev) return false;
+        if (state.chapterFilter === 'pending' && isRev) return false;
+        if (state.chapterFilter === 'bookmarked' && !isBm) return false;
+        if (!q) return true;
+        const blob = `${ch.num} ${ch.title} ${ch.bigIdea} ${ch.tip} ${ch.formulas.map(f => f.tex + ' ' + f.note).join(' ')} ${ch.types.join(' ')}`.toLowerCase();
+        return blob.includes(q);
+      });
+    }
+
+    function renderStudyGuide() {
+      updateProgressUI();
+
+      // Filter pills
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = btn.dataset.filter === state.chapterFilter;
+        btn.className = active
+          ? 'filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-navy-700 text-white dark:bg-blue-600'
+          : 'filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+      });
+
+      const list = getFilteredChapters();
+      document.getElementById('chapterCountLabel').textContent = `${list.length} shown`;
+
+      const listEl = document.getElementById('chapterList');
+      if (list.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 p-3 text-center">No chapters match this filter.</p>`;
+      } else {
+        if (!list.some(c => c.id === state.selectedChapterId)) {
+          state.selectedChapterId = list[0].id;
+          state.showSolution = false;
+        }
+        listEl.innerHTML = list.map(ch => {
+          const active = ch.id === state.selectedChapterId;
+          const isRev = state.revisedIds.includes(ch.id);
+          const isBm = state.bookmarkedIds.includes(ch.id);
+          return `
+            <button data-chid="${ch.id}" class="ch-select-btn w-full text-left px-3 py-2.5 rounded-lg border transition flex items-start gap-2.5 ${
+              active
+                ? 'bg-navy-50 dark:bg-blue-950/50 border-navy-600 dark:border-blue-500 text-navy-800 dark:text-blue-100'
+                : 'border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-300'
+            }">
+              <span class="text-xs font-bold px-1.5 py-0.5 rounded ${
+                isRev ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+              }">${ch.num}</span>
+              <span class="flex-1 text-xs sm:text-[13px] font-semibold leading-snug">${escapeHtml(ch.title)}</span>
+              <span class="flex items-center gap-1 shrink-0 pt-0.5">
+                ${isBm ? '<i data-lucide="bookmark" class="w-3.5 h-3.5 text-amber-500 fill-amber-500"></i>' : ''}
+                ${isRev ? '<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>' : ''}
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      renderChapterDetail();
+      refreshIcons();
+    }
+
+    function renderChapterDetail() {
+      const ch = CHAPTERS.find(c => c.id === state.selectedChapterId) || CHAPTERS[0];
+      const isRev = state.revisedIds.includes(ch.id);
+      const isBm = state.bookmarkedIds.includes(ch.id);
+      const detailEl = document.getElementById('chapterDetail');
+
+      detailEl.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">
+              Chapter ${ch.num} &nbsp;·&nbsp; Video: ${escapeHtml(ch.timestamp)}
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-navy-700 dark:text-blue-200 leading-tight">${escapeHtml(ch.title)}</h2>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="toggleBookmarkBtn" type="button" class="px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition ${
+              isBm
+                ? 'bg-amber-50 border-amber-300 text-amber-800 dark:bg-amber-950/40 dark:border-amber-700 dark:text-amber-300'
+                : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }">
+              <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isBm ? 'fill-amber-500 text-amber-500' : ''}"></i>
+              ${isBm ? 'Saved' : 'Bookmark'}
+            </button>
+            <button id="toggleRevisedBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
+              isRev
+                ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                : 'bg-navy-700 text-white hover:bg-navy-800 dark:bg-blue-600 dark:hover:bg-blue-700'
+            }">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              ${isRev ? 'Revised' : 'Mark Revised'}
+            </button>
+          </div>
+        </div>
+
+        <!-- Big Idea -->
+        <div class="rounded-xl bg-navy-50/80 dark:bg-slate-800/70 border border-navy-100 dark:border-slate-700 p-4 mb-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-navy-700 dark:text-blue-300 mb-1">The Big Idea</div>
+          <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">${renderRichText(ch.bigIdea)}</p>
+        </div>
+
+        <!-- Core Formulas -->
+        <div class="mb-5">
+          <h3 class="text-sm font-bold text-navy-700 dark:text-blue-200 mb-2.5">Core Formulas &amp; Shortcuts</h3>
+          <div class="space-y-2.5">
+            ${ch.formulas.map(f => `
+              <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-3">
+                <div class="math-scroll text-slate-900 dark:text-slate-100 mb-1.5">${renderTex(f.tex, false)}</div>
+                <div class="text-xs text-slate-600 dark:text-slate-400">${renderRichText(f.note)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Question Types -->
+        <div class="mb-5">
+          <h3 class="text-sm font-bold text-navy-700 dark:text-blue-200 mb-2">SSC CGL Question Types</h3>
+          <ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc pl-5">
+            ${ch.types.map(t => `<li class="leading-relaxed">${renderRichText(t)}</li>`).join('')}
+          </ul>
+        </div>
+
+        <!-- Exam Tip -->
+        <div class="rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-3.5 mb-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">SSC Exam Tip: </span>
+          <span class="text-sm text-amber-950 dark:text-amber-100">${renderRichText(ch.tip)}</span>
+        </div>
+
+        <!-- Worked Example with Active Recall Toggle -->
+        <div class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden mb-5">
+          <div class="bg-slate-50 dark:bg-slate-800/60 px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Worked Example</div>
+              <div class="text-sm font-bold text-navy-700 dark:text-blue-200">${escapeHtml(ch.example.label)}</div>
+            </div>
+            <button id="toggleSolutionBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              ${state.showSolution ? 'Hide Solution' : 'Show Step-by-Step Solution'}
+            </button>
+          </div>
+          <div class="p-4">
+            <p class="text-sm font-medium text-slate-800 dark:text-slate-100 mb-3">
+              <span class="font-bold text-navy-700 dark:text-blue-300">Q: </span>${renderRichText(ch.example.question)}
+            </p>
+            ${state.showSolution ? `
+              <ol class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-decimal pl-5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                ${ch.example.steps.map(s => `<li class="leading-relaxed">${renderRichText(s)}</li>`).join('')}
+              </ol>
+            ` : `
+              <p class="text-xs text-slate-500 dark:text-slate-400 italic">Try solving mentally first, then click "Show Step-by-Step Solution" to verify.</p>
+            `}
+          </div>
+        </div>
+
+        <!-- Prev / Next Chapter Footer -->
+        <div class="flex items-center justify-between pt-2">
+          <button id="prevChapterBtn" type="button" ${ch.id === 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            ← Previous Chapter
+          </button>
+          <button id="nextChapterBtn" type="button" ${ch.id === CHAPTERS.length ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg bg-navy-700 text-white dark:bg-blue-600 text-xs font-semibold disabled:opacity-40 hover:bg-navy-800 dark:hover:bg-blue-700 transition">
+            Next Chapter →
+          </button>
+        </div>
+      `;
+
+      document.getElementById('toggleRevisedBtn').addEventListener('click', () => {
+        if (state.revisedIds.includes(ch.id)) {
+          state.revisedIds = state.revisedIds.filter(id => id !== ch.id);
+          showToast(`Chapter ${ch.num} marked pending`);
+        } else {
+          state.revisedIds.push(ch.id);
+          showToast(`Chapter ${ch.num} marked revised!`);
+        }
+        saveState();
+        renderStudyGuide();
+      });
+
+      document.getElementById('toggleBookmarkBtn').addEventListener('click', () => {
+        if (state.bookmarkedIds.includes(ch.id)) {
+          state.bookmarkedIds = state.bookmarkedIds.filter(id => id !== ch.id);
+          showToast(`Removed bookmark`);
+        } else {
+          state.bookmarkedIds.push(ch.id);
+          showToast(`Bookmarked Chapter ${ch.num}`);
+        }
+        saveState();
+        renderStudyGuide();
+      });
+
+      document.getElementById('toggleSolutionBtn').addEventListener('click', () => {
+        state.showSolution = !state.showSolution;
+        renderChapterDetail();
+        refreshIcons();
+      });
+
+      document.getElementById('prevChapterBtn').addEventListener('click', () => {
+        if (ch.id > 1) {
+          state.selectedChapterId = ch.id - 1;
+          state.showSolution = false;
+          renderStudyGuide();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      document.getElementById('nextChapterBtn').addEventListener('click', () => {
+        if (ch.id < CHAPTERS.length) {
+          state.selectedChapterId = ch.id + 1;
+          state.showSolution = false;
+          renderStudyGuide();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    }
+
+    // ==================== TAB 2: CHEAT SHEET & CALCULATOR ====================
+    function fmtNum(val) {
+      if (!Number.isFinite(val)) return 'N/A';
+      return Number.isInteger(val) ? String(val) : val.toFixed(2);
+    }
+
+    function renderCalculator() {
+      const plusBtn = document.getElementById('calcSignPlus');
+      const minusBtn = document.getElementById('calcSignMinus');
+      plusBtn.className = state.calcSign === 'plus'
+        ? 'px-3 py-1.5 transition bg-navy-700 text-white dark:bg-blue-600'
+        : 'px-3 py-1.5 transition bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300';
+      minusBtn.className = state.calcSign === 'minus'
+        ? 'px-3 py-1.5 transition bg-navy-700 text-white dark:bg-blue-600'
+        : 'px-3 py-1.5 transition bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300';
+
+      const k = parseFloat(state.calcK);
+      const valid = Number.isFinite(k);
+      const isPlus = state.calcSign === 'plus';
+
+      const p2 = valid ? (isPlus ? k * k - 2 : k * k + 2) : NaN;
+      const p3 = valid ? (isPlus ? k * k * k - 3 * k : k * k * k + 3 * k) : NaN;
+      const signSwitchInner = valid ? (isPlus ? k * k - 4 : k * k + 4) : NaN;
+      const signSwitch = signSwitchInner >= 0 ? Math.sqrt(signSwitchInner) : NaN;
+      const p4 = valid ? p2 * p2 - 2 : NaN;
+      const p5 = valid ? p2 * p3 - k : NaN;
+
+      const items = [
+        { label: "x^2 + \\frac{1}{x^2}", val: fmtNum(p2), rule: isPlus ? "k² − 2" : "k² + 2" },
+        { label: isPlus ? "x^3 + \\frac{1}{x^3}" : "x^3 - \\frac{1}{x^3}", val: fmtNum(p3), rule: isPlus ? "k³ − 3k" : "k³ + 3k" },
+        { label: isPlus ? "x - \\frac{1}{x}" : "x + \\frac{1}{x}", val: Number.isNaN(signSwitch) ? "Complex" : fmtNum(signSwitch), rule: isPlus ? "√(k² − 4)" : "√(k² + 4)" },
+        { label: "x^4 + \\frac{1}{x^4}", val: fmtNum(p4), rule: "(x² + 1/x²)² − 2" },
+        { label: isPlus ? "x^5 + \\frac{1}{x^5}" : "x^5 - \\frac{1}{x^5}", val: fmtNum(p5), rule: "(p2)(p3) − k" }
+      ];
+
+      document.getElementById('calcOutputGrid').innerHTML = items.map(it => `
+        <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3 text-center">
+          <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">${renderTex(it.label, false)}</div>
+          <div class="text-lg font-extrabold text-navy-700 dark:text-blue-300">${escapeHtml(it.val)}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(it.rule)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderCheatSheetGrid() {
+      const grid = document.getElementById('cheatSheetGrid');
+      grid.innerHTML = CHAPTERS.map(ch => `
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-navy-100 dark:border-slate-800">
+            <h3 class="text-sm font-bold text-navy-700 dark:text-blue-200">${ch.num}. ${escapeHtml(ch.title)}</h3>
+            <button data-goto-ch="${ch.id}" type="button" class="cs-goto-btn text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline shrink-0">Study →</button>
+          </div>
+          <div class="space-y-2 flex-1">
+            ${ch.formulas.map(f => `
+              <div class="math-scroll text-xs sm:text-sm bg-slate-50 dark:bg-slate-950/60 rounded-lg px-2.5 py-2 border border-slate-100 dark:border-slate-800/80">
+                ${renderTex(f.tex, false)}
+              </div>
+            `).join('')}
+          </div>
+          <div class="mt-2.5 text-xs bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 rounded-lg px-2.5 py-1.5 border border-amber-200/70 dark:border-amber-800/50">
+            <strong>Tip:</strong> ${renderRichText(ch.tip)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== TAB 3: ACTIVE RECALL FLASHCARDS ====================
+    function getActiveFlashcards() {
+      const ordered = state.fcOrder.map(id => FLASHCARDS.find(c => c.id === id)).filter(Boolean);
+      if (state.fcFilter === 'review') {
+        return ordered.filter(c => !state.masteredFcIds.includes(c.id));
+      }
+      return ordered;
+    }
+
+    function renderFlashcards() {
+      const allBtn = document.getElementById('fcFilterAll');
+      const revBtn = document.getElementById('fcFilterReview');
+      allBtn.className = state.fcFilter === 'all'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-navy-700 text-white dark:bg-blue-600'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+      revBtn.className = state.fcFilter === 'review'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-navy-700 text-white dark:bg-blue-600'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+
+      document.getElementById('fcMasteryBadge').textContent = `${state.masteredFcIds.length} / ${FLASHCARDS.length} Mastered`;
+
+      const deck = getActiveFlashcards();
+      const container = document.getElementById('fcCardContainer');
+
+      if (deck.length === 0) {
+        document.getElementById('fcIndexLabel').textContent = '0 / 0';
+        container.innerHTML = `
+          <div class="rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-800 p-8 text-center">
+            <p class="text-base font-bold text-emerald-700 dark:text-emerald-300 mb-1">All 20 Flashcards Mastered!</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Switch back to "All Cards" to review them anytime.</p>
+            <button id="fcBackToAllBtn" type="button" class="px-4 py-2 rounded-lg bg-navy-700 text-white text-xs font-semibold">Show All Cards</button>
+          </div>
+        `;
+        document.getElementById('fcBackToAllBtn').addEventListener('click', () => {
+          state.fcFilter = 'all';
+          state.fcPos = 0;
+          state.fcFlipped = false;
+          renderFlashcards();
+        });
+        return;
+      }
+
+      if (state.fcPos >= deck.length) state.fcPos = 0;
+      const card = deck[state.fcPos];
+      const isMastered = state.masteredFcIds.includes(card.id);
+      document.getElementById('fcIndexLabel').textContent = `${state.fcPos + 1} / ${deck.length}`;
+
+      container.innerHTML = `
+        <div id="fcCardBox" class="cursor-pointer rounded-xl border-2 ${
+          state.fcFlipped
+            ? 'border-navy-600 dark:border-blue-500 bg-navy-50/50 dark:bg-slate-800/60'
+            : 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60'
+        } p-6 min-h-[220px] flex flex-col justify-between transition">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold px-2 py-0.5 rounded bg-navy-100 text-navy-700 dark:bg-slate-800 dark:text-blue-300">${escapeHtml(card.ch)}</span>
+            <span class="font-semibold ${isMastered ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">
+              ${isMastered ? 'Mastered' : (state.fcFlipped ? 'Answer' : 'Tap card to reveal')}
+            </span>
+          </div>
+
+          <div class="my-5 text-center">
+            ${!state.fcFlipped ? `
+              <p class="text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${renderRichText(card.front)}</p>
+            ` : `
+              <div class="math-scroll text-base sm:text-lg font-bold text-navy-700 dark:text-blue-200 mb-3">${renderRichText(card.back)}</div>
+              <p class="text-xs text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 rounded-lg px-3 py-2 inline-block border border-amber-200 dark:border-amber-800/50">${renderRichText(card.hint)}</p>
+            `}
+          </div>
+
+          <div class="text-center">
+            <button id="fcFlipBtn" type="button" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              ${state.fcFlipped ? 'Show Question Again' : 'Reveal Formula'}
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mt-4">
+          <button id="fcAgainBtn" type="button" class="py-2.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-semibold hover:bg-amber-100 dark:hover:bg-amber-900/40 transition">
+            Review Again
+          </button>
+          <button id="fcGotItBtn" type="button" class="py-2.5 rounded-lg bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition">
+            Got It ✓
+          </button>
+        </div>
+      `;
+
+      document.getElementById('fcCardBox').addEventListener('click', () => {
+        state.fcFlipped = !state.fcFlipped;
+        renderFlashcards();
+      });
+
+      document.getElementById('fcAgainBtn').addEventListener('click', () => {
+        state.masteredFcIds = state.masteredFcIds.filter(id => id !== card.id);
+        saveState();
+        state.fcFlipped = false;
+        state.fcPos = (state.fcPos + 1) % deck.length;
+        renderFlashcards();
+      });
+
+      document.getElementById('fcGotItBtn').addEventListener('click', () => {
+        if (!state.masteredFcIds.includes(card.id)) state.masteredFcIds.push(card.id);
+        saveState();
+        state.fcFlipped = false;
+        const nextDeck = getActiveFlashcards();
+        if (nextDeck.length > 0) state.fcPos = state.fcFilter === 'review' ? (state.fcPos % nextDeck.length) : ((state.fcPos + 1) % nextDeck.length);
+        renderFlashcards();
+      });
+    }
+
+    // ==================== TAB 4: QUICK DRILL ====================
+    function renderDrill() {
+      const score = Object.entries(state.drillAnswers).reduce((acc, [i, chosen]) => {
+        return acc + (DRILL_QUESTIONS[Number(i)].ans === chosen ? 1 : 0);
+      }, 0);
+      document.getElementById('drillScoreBadge').textContent = `Score: ${score} / ${DRILL_QUESTIONS.length}`;
+
+      const item = DRILL_QUESTIONS[state.drillIdx];
+      const chosen = state.drillAnswers[state.drillIdx];
+      const answered = typeof chosen === 'number';
+      const container = document.getElementById('drillContainer');
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
+          <span class="font-bold text-navy-700 dark:text-blue-300">Question ${state.drillIdx + 1} of ${DRILL_QUESTIONS.length}</span>
+          <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold">${escapeHtml(item.ch)}</span>
+        </div>
+
+        <p class="text-base font-semibold text-slate-900 dark:text-slate-100 mb-4 leading-relaxed">${renderRichText(item.q)}</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+          ${item.options.map((opt, idx) => {
+            let cls = 'border-slate-200 dark:border-slate-700 hover:border-navy-600 dark:hover:border-blue-400 bg-slate-50/70 dark:bg-slate-950/50';
+            if (answered) {
+              if (idx === item.ans) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200';
+              else if (idx === chosen) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
+              else cls = 'border-slate-200 dark:border-slate-800 opacity-60';
+            }
+            return `
+              <button data-opt="${idx}" type="button" ${answered ? 'disabled' : ''} class="drill-opt-btn text-left px-4 py-3 rounded-xl border-2 text-sm font-medium transition flex items-center gap-2.5 ${cls}">
+                <span class="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                <span>${renderRichText(opt)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${answered ? `
+          <div class="rounded-xl p-3.5 mb-4 text-sm ${
+            chosen === item.ans
+              ? 'bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
+              : 'bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'
+          }">
+            <div class="font-bold mb-1">${chosen === item.ans ? 'Correct!' : 'Not quite — review the shortcut:'}</div>
+            <div class="leading-relaxed">${renderRichText(item.exp)}</div>
+          </div>
+        ` : ''}
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+          <button id="drillPrevBtn" type="button" ${state.drillIdx === 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition">← Previous</button>
+          <button id="drillNextBtn" type="button" ${state.drillIdx === DRILL_QUESTIONS.length - 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg bg-navy-700 text-white dark:bg-blue-600 text-xs font-semibold disabled:opacity-40 hover:bg-navy-800 dark:hover:bg-blue-700 transition">Next Question →</button>
+        </div>
+      `;
+
+      container.querySelectorAll('.drill-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.drillAnswers[state.drillIdx] = Number(btn.dataset.opt);
+          renderDrill();
+        });
+      });
+
+      document.getElementById('drillPrevBtn').addEventListener('click', () => {
+        if (state.drillIdx > 0) { state.drillIdx--; renderDrill(); }
+      });
+
+      document.getElementById('drillNextBtn').addEventListener('click', () => {
+        if (state.drillIdx < DRILL_QUESTIONS.length - 1) { state.drillIdx++; renderDrill(); }
+      });
+    }
+
+    // ==================== EVENT WIRING ====================
+    function wireEvents() {
+      document.getElementById('mainTabs').addEventListener('click', e => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        state.tab = btn.dataset.tab;
+        renderTabs();
+        if (state.tab === 'study') renderStudyGuide();
+        if (state.tab === 'cheatsheet') { renderCalculator(); renderCheatSheetGrid(); }
+        if (state.tab === 'flashcards') renderFlashcards();
+        if (state.tab === 'drill') renderDrill();
+        refreshIcons();
+      });
+
+      document.getElementById('chapterSearch').addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        renderStudyGuide();
+      });
+
+      document.getElementById('chapterFilters').addEventListener('click', e => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        state.chapterFilter = btn.dataset.filter;
+        renderStudyGuide();
+      });
+
+      document.getElementById('chapterList').addEventListener('click', e => {
+        const btn = e.target.closest('.ch-select-btn');
+        if (!btn) return;
+        state.selectedChapterId = Number(btn.dataset.chid);
+        state.showSolution = false;
+        renderStudyGuide();
+      });
+
+      document.getElementById('cheatSheetGrid').addEventListener('click', e => {
+        const btn = e.target.closest('.cs-goto-btn');
+        if (!btn) return;
+        state.selectedChapterId = Number(btn.dataset.gotoCh);
+        state.showSolution = false;
+        state.tab = 'study';
+        renderTabs();
+        renderStudyGuide();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('calcSignPlus').addEventListener('click', () => { state.calcSign = 'plus'; renderCalculator(); });
+      document.getElementById('calcSignMinus').addEventListener('click', () => { state.calcSign = 'minus'; renderCalculator(); });
+      document.getElementById('calcKInput').addEventListener('input', e => { state.calcK = e.target.value; renderCalculator(); });
+
+      document.getElementById('fcFilterAll').addEventListener('click', () => { state.fcFilter = 'all'; state.fcPos = 0; state.fcFlipped = false; renderFlashcards(); });
+      document.getElementById('fcFilterReview').addEventListener('click', () => { state.fcFilter = 'review'; state.fcPos = 0; state.fcFlipped = false; renderFlashcards(); });
+      document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+        for (let i = state.fcOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [state.fcOrder[i], state.fcOrder[j]] = [state.fcOrder[j], state.fcOrder[i]];
+        }
+        state.fcPos = 0;
+        state.fcFlipped = false;
+        renderFlashcards();
+        showToast('Flashcards shuffled');
+      });
+      document.getElementById('fcPrevBtn').addEventListener('click', () => {
+        const len = getActiveFlashcards().length;
+        if (len > 0) { state.fcPos = (state.fcPos - 1 + len) % len; state.fcFlipped = false; renderFlashcards(); }
+      });
+      document.getElementById('fcNextBtn').addEventListener('click', () => {
+        const len = getActiveFlashcards().length;
+        if (len > 0) { state.fcPos = (state.fcPos + 1) % len; state.fcFlipped = false; renderFlashcards(); }
+      });
+
+      document.getElementById('drillRestartBtn').addEventListener('click', () => {
+        state.drillIdx = 0;
+        state.drillAnswers = {};
+        renderDrill();
+        showToast('Drill restarted');
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        saveState();
+        applyTheme();
+      });
+
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        state.revisedIds = [];
+        state.bookmarkedIds = [];
+        state.masteredFcIds = [];
+        state.drillAnswers = {};
+        state.drillIdx = 0;
+        saveState();
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+        renderStudyGuide();
+        renderFlashcards();
+        renderDrill();
+        showToast('Progress reset');
+      });
+    }
+
+    // ==================== INIT ====================
+    loadState();
+    applyTheme();
+    wireEvents();
+    renderTabs();
+    renderStudyGuide();
+    renderCalculator();
+    renderCheatSheetGrid();
+    renderFlashcards();
+    renderDrill();
+    refreshIcons();
+  </script>
+</body>
+</html>

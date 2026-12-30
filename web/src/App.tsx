@@ -18,6 +18,7 @@ const VaultPage = lazyWithRetry(() => import('@/pages/Vault').then((m) => ({ def
 const MistakesPage = lazyWithRetry(() => import('@/pages/Mistakes').then((m) => ({ default: m.MistakesPage })));
 const OwsPage = lazyWithRetry(() => import('@/pages/Ows').then((m) => ({ default: m.OwsPage })));
 const QuantPlanPage = lazyWithRetry(() => import('@/pages/QuantPlan').then((m) => ({ default: m.QuantPlanPage })));
+const AlgebraRevisionPage = lazyWithRetry(() => import('@/pages/AlgebraRevision').then((m) => ({ default: m.AlgebraRevisionPage })));
 const WhiteboardPage = lazyWithRetry(() => import('@/pages/Whiteboard').then((m) => ({ default: m.WhiteboardPage })));
 
 function RouteFallback() {
@@ -51,6 +52,7 @@ export function App() {
             <Suspense fallback={<RouteFallback />}>
               <Routes>
                 <Route path="board" element={<Suspense fallback={<RouteFallback />}><WhiteboardPage /></Suspense>} />
+                <Route path="algebra-revision" element={<Suspense fallback={<RouteFallback />}><AlgebraRevisionPage /></Suspense>} />
                 <Route element={<Layout />}>
                   <Route index element={<Dashboard />} />
                   <Route path="practice" element={<Suspense fallback={<RouteFallback />}><PracticePage /></Suspense>} />

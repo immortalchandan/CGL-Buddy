@@ -577,6 +577,27 @@ export function VaultPage() {
 
       {tab === 'formulas' && (
         <section className="tab-panel-enter studio-card overflow-hidden">
+          <div
+            className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-3 sm:px-5"
+            style={{ backgroundColor: 'var(--accent-bg)' }}
+          >
+            <div className="min-w-0">
+              <div className="text-xs font-bold" style={{ color: 'var(--text)' }}>
+                Complete Algebra Revision Guide (14 Chapters)
+              </div>
+              <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                Worked examples · Rishtedaar Calculator · 20 Flashcards · 10-Q Formula Drill
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/algebra-revision')}
+              className="btn-cta inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold"
+            >
+              Open Guide
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] p-4 sm:p-5">
             <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
               <Search

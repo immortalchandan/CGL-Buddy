@@ -50,6 +50,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg}'],
         cleanupOutdatedCaches: true,
+        navigateFallbackDenylist: [/algebra-revision\.html/i],
         runtimeCaching: [
           {
             urlPattern: /\/mocks\/.*\.json(?:\?.*)?$/i,
