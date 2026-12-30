@@ -216,6 +216,33 @@ export function buildReelsDeck(
     for (const ep of ch.episodes) {
       for (const c of ep.cards) {
         if (opts.onlyTwins ? c.type !== 'twin' : c.type !== 'swipe' && c.type !== 'twin') continue;
+        // Expand v3.5 3-card swipe stacks into individual Reels cards (819 real cards!)
+        if (c.type === 'swipe' && c.cards && c.cards.length > 1) {
+          c.cards.forEach((sc, sIdx) => {
+            const subId = `${c.id}#${sIdx}`;
+            const k = cardSrsKey(ep.id, subId);
+            const srs = srsMap[k];
+            const isTrap = Boolean(srs?.trap || revengeMap[k]);
+            const subCard: GsSwipeCard = {
+              id: subId,
+              type: 'swipe',
+              badge: c.badge,
+              pyq: c.pyq,
+              factKey: sc.factKey,
+              statement_en: sc.statement_en,
+              statement_hi: sc.statement_hi,
+              answer: sc.answer,
+              punch_en: sc.punch_en,
+              punch_hi: sc.punch_hi,
+            };
+            const item = toDeckItem(ch, ep, subCard, isTrap);
+            if (isTrap) traps.push(item);
+            else if (srs && srs.nextAt <= now) due.push(item);
+            else if (!srs) unseen.push(item);
+            else fresh.push(item);
+          });
+          continue;
+        }
         const k = cardSrsKey(ep.id, c.id);
         const srs = srsMap[k];
         const isTrap = Boolean(srs?.trap || revengeMap[k]);

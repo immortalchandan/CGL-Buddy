@@ -46,6 +46,17 @@ import {
 import { getTtsState, isTtsSupported, speakText, stopSpeech, subscribeTts } from '@/lib/naturalTts';
 import { VoicePickerButton } from '@/components/VoicePickerButton';
 import { emitToast } from '@/components/ToastHost';
+import {
+  BucketSortCardView,
+  ClozeMcqCardView,
+  FlashPeekCardView,
+  MnemonicCardView,
+  OddOneCardView,
+  RecallPingCardView,
+  RevengeRoundCardView,
+  SpotLieCardView,
+  SwipeStackCardView,
+} from '@/components/GsV35Activities';
 
 interface CardOutcome {
   done: boolean;
@@ -429,9 +440,11 @@ function TwinCardView({
  * =========================== */
 function OrderCardView({
   card,
+  lang,
   onDone,
 }: {
   card: GsOrderCard;
+  lang: 'en' | 'hi';
   onDone: (missed: boolean) => void;
 }) {
   const shuffled = useMemo(
@@ -465,7 +478,9 @@ function OrderCardView({
     <div className="space-y-3">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="text-[15.5px] font-bold tracking-tight">{card.prompt}</h3>
+          <h3 className="text-[15.5px] font-bold tracking-tight">
+          {lang === 'hi' && card.prompt_hi ? card.prompt_hi : card.prompt_en ?? card.prompt}
+        </h3>
           <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
             Placed {placed.length} / {card.items.length} · Tap #1 (earliest) → #{card.items.length}
           </p>
@@ -508,9 +523,16 @@ function OrderCardView({
                 </span>
                 <div className="min-w-0">
                   <div className="text-[13.5px] font-semibold leading-snug">{it.label}</div>
-                  {isPlaced && it.sub && (
-                    <div className="text-[11px] font-bold" style={{ color: 'var(--success)' }}>{it.sub}</div>
-                  )}
+                  {(() => {
+                    const subTxt = lang === 'hi' && it.sub_hi ? it.sub_hi : it.sub_en ?? it.sub;
+                    const alwaysShow = Boolean(it.sub_en || it.sub_hi);
+                    if (!subTxt || (!alwaysShow && !isPlaced)) return null;
+                    return (
+                      <div className="text-[11px] font-semibold" style={{ color: isPlaced ? 'var(--success)' : 'var(--text-secondary)' }}>
+                        {subTxt}
+                      </div>
+                    );
+                  })()}
                 </div>
               </div>
               {isWrong && (
@@ -656,14 +678,23 @@ function SwipeCardView({
  * =========================== */
 function MatchCardView({
   card,
+  lang,
   onDone,
 }: {
   card: GsMatchCard;
+  lang: 'en' | 'hi';
   onDone: (missed: boolean) => void;
 }) {
   const rightOrder = useMemo(
-    () => deterministicShuffle(card.pairs.map((p, i) => ({ label: p.right, origIdx: i })), `${card.id}-r`),
-    [card]
+    () =>
+      deterministicShuffle(
+        card.pairs.map((p, i) => ({
+          label: lang === 'hi' && p.right_hi ? p.right_hi : p.right_en ?? p.right,
+          origIdx: i,
+        })),
+        `${card.id}-r`
+      ),
+    [card, lang]
   );
   const [selLeft, setSelLeft] = useState<number | null>(null);
   const [matched, setMatched] = useState<number[]>([]);
@@ -687,7 +718,9 @@ function MatchCardView({
   return (
     <div className="space-y-3">
       <div>
-        <h3 className="text-[15.5px] font-bold tracking-tight">{card.prompt}</h3>
+        <h3 className="text-[15.5px] font-bold tracking-tight">
+          {lang === 'hi' && card.prompt_hi ? card.prompt_hi : card.prompt_en ?? card.prompt}
+        </h3>
         <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
           Tap left, then matching right · {matched.length} / {card.pairs.length} snapped
         </p>
@@ -1015,9 +1048,11 @@ export function GsEpisodePlayer({
 
   const [idx, setIdx] = useState(0);
   const [outcomes, setOutcomes] = useState<Record<string, CardOutcome>>({});
+  const [missedFactKeys, setMissedFactKeys] = useState<string[]>([]);
   const [shaky, setShaky] = useState<Record<string, boolean>>({});
   const [sureMap, setSureMap] = useState<Record<string, boolean>>({});
   const [trapFlashId, setTrapFlashId] = useState<string | null>(null);
+  const stepRailRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const cardStartRef = useRef<number>(performance.now());
   const [finished, setFinished] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(initialSheetOpen);
@@ -1031,21 +1066,32 @@ export function GsEpisodePlayer({
   const curOutcome = curCard ? outcomes[curCard.id] : undefined;
   const canAdvance = Boolean(curOutcome?.done);
 
-  // Stop any active narration when changing cards, toggling sheet, or closing player
+  // Stop any active narration & keep active step pill smoothly centered in rail
   useEffect(() => {
     cardStartRef.current = performance.now();
+    stepRailRefs.current[idx]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     stopSpeech();
     return () => stopSpeech();
   }, [idx, sheetOpen, finished]);
 
-  const markOutcome = (cardId: string, missed: boolean) => {
+  const markOutcome = (cardId: string, missed: boolean, extraMissedFactKeys?: string[]) => {
     const ms = Math.max(250, Math.round(performance.now() - cardStartRef.current));
     const alreadyDone = Boolean(outcomes[cardId]?.done);
     setOutcomes((prev) => {
       if (prev[cardId]?.done) return prev;
       return { ...prev, [cardId]: { done: true, missed } };
     });
-    if (!alreadyDone && curItem && curCard && curCard.type !== 'learn' && onStealthResult) {
+    if (extraMissedFactKeys && extraMissedFactKeys.length > 0) {
+      setMissedFactKeys((prev) => {
+        const next = new Set(prev);
+        for (const k of extraMissedFactKeys) next.add(k);
+        return Array.from(next);
+      });
+    } else if (missed && curCard?.factKey) {
+      const fk = curCard.factKey;
+      setMissedFactKeys((prev) => (prev.includes(fk) ? prev : [...prev, fk]));
+    }
+    if (!alreadyDone && curItem && curCard && curCard.type !== 'learn' && curCard.type !== 'mnemonic' && curCard.type !== 'revenge' && onStealthResult) {
       const res = onStealthResult({
         episodeId: curItem.episodeId,
         cardId,
@@ -1155,10 +1201,10 @@ export function GsEpisodePlayer({
                 <button
                   type="button"
                   onClick={() => onChangeLang('en')}
-                  className="rounded px-1.5 py-0.5"
+                  className="rounded px-1.5 py-0.5 transition-colors"
                   style={{
-                    backgroundColor: lang === 'en' ? 'var(--accent)' : 'transparent',
-                    color: lang === 'en' ? '#fff' : 'var(--text-muted)',
+                    backgroundColor: lang === 'en' ? 'var(--cta-bg)' : 'transparent',
+                    color: lang === 'en' ? 'var(--cta-ink)' : 'var(--text-muted)',
                   }}
                 >
                   EN
@@ -1166,10 +1212,10 @@ export function GsEpisodePlayer({
                 <button
                   type="button"
                   onClick={() => onChangeLang('hi')}
-                  className="rounded px-1.5 py-0.5"
+                  className="rounded px-1.5 py-0.5 transition-colors"
                   style={{
-                    backgroundColor: lang === 'hi' ? 'var(--accent)' : 'transparent',
-                    color: lang === 'hi' ? '#fff' : 'var(--text-muted)',
+                    backgroundColor: lang === 'hi' ? 'var(--cta-bg)' : 'transparent',
+                    color: lang === 'hi' ? 'var(--cta-ink)' : 'var(--text-muted)',
                   }}
                 >
                   HI
@@ -1201,16 +1247,71 @@ export function GsEpisodePlayer({
           </div>
 
           {!finished && !sheetOpen && (
-            <div className="mt-2.5 flex items-center gap-2">
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
-                <div
-                  className="h-full rounded-full transition-[width] duration-300"
-                  style={{ width: `${Math.round(((idx + (canAdvance ? 1 : 0)) / Math.max(1, deck.length)) * 100)}%`, backgroundColor: subjectAccent }}
-                />
+            <div className="mt-2.5 space-y-2">
+              <div className="flex items-center gap-2">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                  <div
+                    className="h-full rounded-full transition-[width] duration-300"
+                    style={{
+                      width: `${Math.round(((idx + (canAdvance ? 1 : 0)) / Math.max(1, deck.length)) * 100)}%`,
+                      background: `linear-gradient(90deg, ${subjectAccent}, #10b981)`,
+                    }}
+                  />
+                </div>
+                <span className="tabular-nums text-[10.5px] font-bold" style={{ color: 'var(--text-muted)' }}>
+                  {idx + 1}/{deck.length}
+                </span>
               </div>
-              <span className="tabular-nums text-[10.5px] font-bold" style={{ color: 'var(--text-muted)' }}>
-                {idx + 1}/{deck.length}
-              </span>
+              {!revengeMode && deck.length > 5 && (
+                <div className="chip-scroll-fade no-scrollbar flex items-center gap-1 overflow-x-auto pb-0.5 pr-6">
+                  {deck.map((d, i) => {
+                    const st = outcomes[d.card.id];
+                    const active = i === idx;
+                    const label = d.card.pill || `${i + 1}`;
+                    return (
+                      <button
+                        key={d.card.id}
+                        ref={(el) => { stepRailRefs.current[i] = el; }}
+                        type="button"
+                        onClick={() => { setIdx(i); setReportOpen(false); }}
+                        className="inline-flex h-6 shrink-0 items-center gap-1 rounded-full border px-2 text-[10px] font-semibold whitespace-nowrap transition-all"
+                        style={{
+                          borderColor: active
+                            ? subjectAccent
+                            : st?.done
+                              ? st.missed
+                                ? 'var(--danger-border)'
+                                : 'var(--success-border)'
+                              : 'var(--border)',
+                          backgroundColor: active
+                            ? 'var(--cta-bg)'
+                            : st?.done
+                              ? st.missed
+                                ? 'var(--danger-bg)'
+                                : 'var(--success-bg)'
+                              : 'var(--surface-2)',
+                          color: active
+                            ? 'var(--cta-ink)'
+                            : st?.done
+                              ? st.missed
+                                ? 'var(--danger)'
+                                : 'var(--success)'
+                              : 'var(--text-muted)',
+                        }}
+                      >
+                        {st?.done && !active && (
+                          <span
+                            className="h-1.5 w-1.5 rounded-full"
+                            style={{ backgroundColor: st.missed ? '#f43f5e' : '#10b981' }}
+                            aria-hidden="true"
+                          />
+                        )}
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
         </header>
@@ -1499,12 +1600,36 @@ export function GsEpisodePlayer({
                 </div>
               )}
               {curCard.type === 'learn' && <LearnCardView key={curCard.id} card={curCard} lang={lang} onDone={(m) => markOutcome(curCard.id, m)} />}
+              {curCard.type === 'mnemonic' && <MnemonicCardView key={curCard.id} card={curCard} lang={lang} onComplete={(r) => markOutcome(curCard.id, r.missed, r.missedFactKeys)} />}
               {curCard.type === 'twin' && <TwinCardView key={curCard.id} card={curCard} onDone={(m) => markOutcome(curCard.id, m)} />}
-              {curCard.type === 'order' && <OrderCardView key={curCard.id} card={curCard} onDone={(m) => markOutcome(curCard.id, m)} />}
-              {curCard.type === 'swipe' && <SwipeCardView key={curCard.id} card={curCard} lang={lang} onDone={(m) => markOutcome(curCard.id, m)} />}
-              {curCard.type === 'match' && <MatchCardView key={curCard.id} card={curCard} onDone={(m) => markOutcome(curCard.id, m)} />}
-              {curCard.type === 'cloze' && <ClozeCardView key={curCard.id} card={curCard} onDone={(m) => markOutcome(curCard.id, m)} />}
+              {curCard.type === 'order' && <OrderCardView key={curCard.id} card={curCard} lang={lang} onDone={(m) => markOutcome(curCard.id, m)} />}
+              {curCard.type === 'swipe' && (
+                curCard.cards && curCard.cards.length > 1
+                  ? <SwipeStackCardView key={curCard.id} card={curCard} lang={lang} onComplete={(r) => markOutcome(curCard.id, r.missed, r.missedFactKeys)} />
+                  : <SwipeCardView key={curCard.id} card={curCard} lang={lang} onDone={(m) => markOutcome(curCard.id, m)} />
+              )}
+              {curCard.type === 'spot_lie' && <SpotLieCardView key={curCard.id} card={curCard} lang={lang} onComplete={(r) => markOutcome(curCard.id, r.missed, r.missedFactKeys)} />}
+              {curCard.type === 'bucket' && <BucketSortCardView key={curCard.id} card={curCard} lang={lang} onComplete={(r) => markOutcome(curCard.id, r.missed, r.missedFactKeys)} />}
+              {curCard.type === 'match' && <MatchCardView key={curCard.id} card={curCard} lang={lang} onDone={(m) => markOutcome(curCard.id, m)} />}
+              {curCard.type === 'cloze' && (
+                curCard.items && curCard.items.length > 0
+                  ? <ClozeMcqCardView key={curCard.id} cardId={curCard.id} items={curCard.items} lang={lang} onComplete={(r) => markOutcome(curCard.id, r.missed, r.missedFactKeys)} />
+                  : <ClozeCardView key={curCard.id} card={curCard} onDone={(m) => markOutcome(curCard.id, m)} />
+              )}
               {curCard.type === 'blitz' && <BlitzCardView key={curCard.id} card={curCard} onDone={(m) => markOutcome(curCard.id, m)} />}
+              {curCard.type === 'odd_one' && <OddOneCardView key={curCard.id} card={curCard} lang={lang} onComplete={(r) => markOutcome(curCard.id, r.missed, r.missedFactKeys)} />}
+              {curCard.type === 'flash_peek' && <FlashPeekCardView key={curCard.id} card={curCard} lang={lang} onComplete={(r) => markOutcome(curCard.id, r.missed, r.missedFactKeys)} />}
+              {curCard.type === 'recall_ping' && <RecallPingCardView key={curCard.id} card={curCard} lang={lang} onComplete={(r) => markOutcome(curCard.id, r.missed, r.missedFactKeys)} />}
+              {curCard.type === 'revenge' && (
+                <RevengeRoundCardView
+                  key={curCard.id}
+                  card={curCard}
+                  factBank={episode.fact_bank}
+                  missedFactKeys={missedFactKeys}
+                  lang={lang}
+                  onComplete={(r) => markOutcome(curCard.id, r.missed, r.missedFactKeys)}
+                />
+              )}
               {curOutcome?.done && curOutcome.missed && chapter.mnemonic && curCard.type !== 'learn' && !revengeMode && (
                 <div
                   className="rounded-xl border px-3.5 py-2.5 text-[12px] leading-relaxed"

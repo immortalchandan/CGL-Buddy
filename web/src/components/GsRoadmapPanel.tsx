@@ -593,7 +593,11 @@ export function GsRoadmapPanel() {
       {/* Unified Executive Summary Card (Single Calm Focal Point — Zero KPI Box Soup) */}
       <section
         data-spotlight
-        className="studio-card hero-surface relative grid overflow-hidden lg:grid-cols-[minmax(0,1.5fr)_minmax(290px,1fr)]"
+        className="studio-card hero-surface hero-sheen relative grid overflow-hidden lg:grid-cols-[minmax(0,1.52fr)_minmax(290px,1fr)]"
+        style={{
+          background:
+            'radial-gradient(540px circle at 8% -15%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 58%), radial-gradient(460px circle at 95% 110%, rgba(16,185,129,0.10), transparent 55%), var(--surface)',
+        }}
       >
         <span
           className="pointer-events-none absolute bottom-5 left-0 top-5 w-[3px] rounded-r-full"
@@ -605,8 +609,11 @@ export function GsRoadmapPanel() {
         <div className="flex flex-col justify-between gap-4 p-5 pl-6 sm:p-6 sm:pl-7">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-                {v2Index ? `${v2Index.liveSummary} · Interactive` : 'Interactive GS v2'}
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                <span className="rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}>
+                  v3.5
+                </span>
+                {v2Index ? `${v2Index.liveSummary} · 14-step loop` : 'Interactive GS v3.5'}
               </span>
               <span
                 className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums"
@@ -621,13 +628,13 @@ export function GsRoadmapPanel() {
               </span>
             </div>
 
-            <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-[26px]">
+            <h2 className="mt-2.5 text-2xl font-bold tracking-tight sm:text-[27px]">
               {nextHeroChapter ? nextHeroChapter.title : 'GS Multi-Episode Roadmap'}
             </h2>
 
             {v2Index && (
               <p className="mt-1.5 text-[13px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-                {v2Index.totalEpisodes} episodes · {v2Index.totalCards} cards · {v2Index.totalSheetFacts} cheat facts
+                {v2Index.totalEpisodes} episodes · {v2Index.totalCards.toLocaleString('en-IN')} activities · {v2Index.totalSheetFacts} cheat facts
               </p>
             )}
           </div>
@@ -742,23 +749,30 @@ export function GsRoadmapPanel() {
             setStealthSubject('all');
             setStealthMode('reels');
           }}
-          className="studio-card flex items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:border-[var(--accent)]"
+          className="studio-card group flex items-center justify-between gap-3 px-4 py-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
+          style={{
+            background: 'radial-gradient(220px circle at 0% 50%, rgba(99,102,241,0.10), transparent 72%), var(--surface)',
+          }}
         >
           <div className="flex min-w-0 items-center gap-3">
             <span
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-              style={{ backgroundColor: 'rgba(99,102,241,0.14)', color: '#818cf8' }}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
+              style={{
+                borderColor: 'rgba(99,102,241,0.28)',
+                background: 'linear-gradient(135deg, rgba(99,102,241,0.22), rgba(129,140,248,0.08))',
+                color: '#818cf8',
+              }}
             >
               <Layers className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <div className="truncate text-[13px] font-bold">Reels Feed</div>
-              <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                546 Myth &amp; Twin cards
+              <div className="truncate text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                {v2Index ? `${(v2Index.totalSwipeCards + v2Index.totalEpisodes).toLocaleString('en-IN')} Myth & Twin` : '1,092 Myth & Twin'}
               </div>
             </div>
           </div>
-          <ChevronRight className="h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
+          <ChevronRight className="h-4 w-4 shrink-0 opacity-50 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </button>
 
         <button
@@ -767,29 +781,39 @@ export function GsRoadmapPanel() {
             setStealthSubject('all');
             setStealthMode('twins');
           }}
-          className="studio-card flex items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:border-[var(--accent)]"
+          className="studio-card group flex items-center justify-between gap-3 px-4 py-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
+          style={{
+            background: 'radial-gradient(220px circle at 0% 50%, rgba(244,63,94,0.10), transparent 72%), var(--surface)',
+          }}
         >
           <div className="flex min-w-0 items-center gap-3">
             <span
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-              style={{ backgroundColor: 'rgba(244,63,94,0.14)', color: '#fb7185' }}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
+              style={{
+                borderColor: 'rgba(244,63,94,0.28)',
+                background: 'linear-gradient(135deg, rgba(244,63,94,0.22), rgba(251,113,133,0.08))',
+                color: '#fb7185',
+              }}
             >
               <Swords className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <div className="truncate text-[13px] font-bold">Confusion Pairs</div>
-              <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                273 Trap Killer lookalikes
+              <div className="truncate text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                {v2Index ? `${v2Index.totalTwinRounds} Trap Killer rounds` : '592 Trap Killer rounds'}
               </div>
             </div>
           </div>
-          <ChevronRight className="h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
+          <ChevronRight className="h-4 w-4 shrink-0 opacity-50 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </button>
 
         <button
           type="button"
           onClick={() => setCommuteOpen(true)}
-          className="studio-card flex items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:border-[var(--accent)]"
+          className="studio-card group flex items-center justify-between gap-3 px-4 py-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
+          style={{
+            background: 'radial-gradient(220px circle at 0% 50%, rgba(16,185,129,0.10), transparent 72%), var(--surface)',
+          }}
         >
           <div className="flex min-w-0 items-center gap-3">
             <span
