@@ -434,29 +434,27 @@ html[data-theme="sepia"][data-accent="slate"] {
     animation: shimmer 1.4s ease-in-out infinite;
   }
   .page-enter {
-    animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: pageEnter 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .tab-panel-enter {
-    animation: tabPanelEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: tabPanelEnter 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .motion-stagger > * {
-    animation: pageEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .motion-stagger > *:nth-child(1) { animation-delay: 20ms; }
-  .motion-stagger > *:nth-child(2) { animation-delay: 65ms; }
-  .motion-stagger > *:nth-child(3) { animation-delay: 110ms; }
-  .motion-stagger > *:nth-child(4) { animation-delay: 155ms; }
-  .motion-stagger > *:nth-child(n+5) { animation-delay: 195ms; }
-  .grid-stagger > * {
     animation: pageEnter 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+  .motion-stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .motion-stagger > *:nth-child(2) { animation-delay: 20ms; }
+  .motion-stagger > *:nth-child(3) { animation-delay: 40ms; }
+  .motion-stagger > *:nth-child(4) { animation-delay: 60ms; }
+  .motion-stagger > *:nth-child(n+5) { animation-delay: 75ms; }
+  .grid-stagger > * {
+    animation: pageEnter 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
   .grid-stagger > *:nth-child(1) { animation-delay: 0ms; }
-  .grid-stagger > *:nth-child(2) { animation-delay: 12ms; }
-  .grid-stagger > *:nth-child(3) { animation-delay: 24ms; }
-  .grid-stagger > *:nth-child(4) { animation-delay: 36ms; }
-  .grid-stagger > *:nth-child(5) { animation-delay: 48ms; }
-  .grid-stagger > *:nth-child(6) { animation-delay: 60ms; }
-  .grid-stagger > *:nth-child(n+7) { animation-delay: 70ms; }
+  .grid-stagger > *:nth-child(2) { animation-delay: 8ms; }
+  .grid-stagger > *:nth-child(3) { animation-delay: 16ms; }
+  .grid-stagger > *:nth-child(4) { animation-delay: 24ms; }
+  .grid-stagger > *:nth-child(n+5) { animation-delay: 32ms; }
   .route-progress {
     transform-origin: left center;
     animation: routeProgress 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -876,7 +874,7 @@ html[data-theme="dark"] .q-scan-img {
 }
 
 @keyframes pageEnter {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0.88; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 

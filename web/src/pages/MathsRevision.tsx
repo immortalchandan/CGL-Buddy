@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Layers } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
@@ -57,6 +57,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
   const [searchParams] = useSearchParams();
   const theme = useAppStore((s) => s.theme);
   const iframeTheme = theme === 'dark' ? 'dark' : 'light';
+  const [loaded, setLoaded] = useState(false);
 
   const chId = useMemo(() => {
     const rawCh = Number(searchParams.get('ch') || defaultCh || 0);
@@ -67,7 +68,8 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
   }, [searchParams, defaultCh]);
 
   const practiceTopic = CHAPTER_TO_PRACTICE_TOPIC[chId] ?? 'Algebra';
-  const iframeSrc = `./complete-maths-revision.html#theme=${iframeTheme}&ch=${chId}`;
+  const iframeSrc = `./complete-maths-revision.html#theme=${iframeTheme}&ch=${chId}&embedded=1`;
+  const standaloneHref = `./complete-maths-revision.html#theme=${iframeTheme}&ch=${chId}`;
 
   useEffect(() => {
     document.title = 'Concepts — CGL-Buddy';
@@ -92,7 +94,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
             <span className="hidden sm:inline">Back</span>
           </button>
           <div className="min-w-0">
-            <h1 className="truncate text-sm font-bold tracking-tight">Complete Maths Revision</h1>
+            <h1 className="truncate text-sm font-bold tracking-tight">Concepts</h1>
             <p className="hidden truncate text-[10.5px] sm:block" style={{ color: 'var(--text-muted)' }}>
               16 Chapters · 106 Sub-Topics · 52 Flashcards · 27-Q Drill
             </p>
@@ -111,10 +113,10 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
             <span>Practice Qs</span>
           </button>
           <a
-            href={iframeSrc}
+            href={standaloneHref}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Open Complete Maths Revision in new tab"
+            aria-label="Open Concepts in new tab"
             title="Open standalone tab"
             className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg"
           >
@@ -123,11 +125,29 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
         </div>
       </header>
 
-      <iframe
-        title="Complete Maths Revision — 16 Chapters · 106 Sub-Topics"
-        src={iframeSrc}
-        className="w-full flex-1 border-0"
-      />
+      <div className="relative flex-1 overflow-hidden">
+        {!loaded && (
+          <div
+            className="absolute inset-0 z-10 flex flex-col gap-4 p-4 sm:p-6"
+            style={{ backgroundColor: 'var(--bg)' }}
+            aria-busy="true"
+            aria-label="Loading Concepts guide"
+          >
+            <div className="skeleton h-10 w-full max-w-md rounded-xl" />
+            <div className="grid flex-1 gap-4 lg:grid-cols-12">
+              <div className="skeleton hidden rounded-2xl lg:col-span-4 lg:block" />
+              <div className="skeleton rounded-2xl lg:col-span-8" />
+            </div>
+          </div>
+        )}
+        <iframe
+          title="Concepts — 16 Chapters · 106 Sub-Topics"
+          src={iframeSrc}
+          onLoad={() => setLoaded(true)}
+          className="h-full w-full border-0 transition-opacity duration-200"
+          style={{ opacity: loaded ? 1 : 0 }}
+        />
+      </div>
     </div>
   );
 }

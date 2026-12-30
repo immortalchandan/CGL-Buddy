@@ -482,7 +482,7 @@ export function VaultPage() {
                             else if (targetSubj === 'Quant') params.set('book', 'aditya');
                             navigate(`/practice?${params.toString()}`);
                           }}
-                          className="btn-ghost inline-flex items-center gap-1 rounded-none border-r px-2 py-1 text-[11px] font-semibold"
+                          className="btn-ghost inline-flex min-h-[30px] items-center gap-1 rounded-none border-r px-2.5 py-1 text-[11px] font-semibold"
                           style={{ borderColor: 'var(--border)', color: 'var(--accent)' }}
                         >
                           Revise
@@ -504,7 +504,7 @@ export function VaultPage() {
                               shortcut: 'shortcut' in p ? p.shortcut : undefined,
                             })
                           }
-                          className="btn-ghost inline-flex items-center gap-1 rounded-none border-r px-2 py-1 text-[11px] font-medium"
+                          className="btn-ghost inline-flex min-h-[30px] items-center gap-1 rounded-none border-r px-2.5 py-1 text-[11px] font-medium"
                           style={{ borderColor: 'var(--border)' }}
                         >
                           <Star
@@ -518,7 +518,7 @@ export function VaultPage() {
                         <button
                           type="button"
                           onClick={() => void copyFormulaText(`${p.q}\n${p.opts.map((o, oi) => `${String.fromCharCode(65 + oi)}) ${o}`).join('\n')}`, 'Question copied')}
-                          className="btn-ghost inline-flex items-center gap-1 rounded-none border-r px-2 py-1 text-[11px] font-medium"
+                          className="btn-ghost inline-flex min-h-[30px] items-center gap-1 rounded-none border-r px-2.5 py-1 text-[11px] font-medium"
                           style={{ borderColor: 'var(--border)' }}
                           aria-label="Copy question"
                           title="Copy question & options"
@@ -529,7 +529,7 @@ export function VaultPage() {
                         <button
                           type="button"
                           onClick={() => setOpenSol((prev) => ({ ...prev, [p.id]: !prev[p.id] }))}
-                          className="btn-ghost rounded-none px-2.5 py-1 text-[11px] font-semibold"
+                          className="btn-ghost min-h-[30px] rounded-none px-2.5 py-1 text-[11px] font-semibold"
                         >
                           {isOpen ? 'Hide Answer' : 'Show Answer'}
                         </button>
