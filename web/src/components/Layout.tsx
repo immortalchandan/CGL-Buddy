@@ -8,6 +8,7 @@ import {
   BookOpen,
   RotateCcw,
   BookMarked,
+  GraduationCap,
   Search,
   Sun,
   Moon,
@@ -38,6 +39,7 @@ type NavItem = {
 const STUDY_NAV: NavItem[] = [
   { to: '/', label: 'Dashboard', mob: 'Home', icon: LayoutDashboard, end: true },
   { to: '/quant-plan', label: 'Roadmap', mob: 'Roadmap', icon: Compass },
+  { to: '/maths-revision', label: 'Concepts', mob: 'Concepts', icon: GraduationCap },
   { to: '/practice', label: 'Topic Practice', mob: 'Practice', icon: Layers },
   { to: '/mocks', label: 'Mock Tests', mob: 'Mocks', icon: FileCheck2 },
 ];
@@ -49,8 +51,11 @@ const BUILD_NAV: NavItem[] = [
   { to: '/ows', label: 'Blackbook OWS', mob: 'OWS', icon: BookMarked },
 ];
 
-// Keep mobile bottom dock strictly at 7 icons (Roadmap lives in topbar on mobile, sidebar on desktop)
-const MOBILE_NAV: NavItem[] = [...STUDY_NAV.filter((i) => i.to !== '/quant-plan'), ...BUILD_NAV];
+// Keep mobile bottom dock strictly at 7 icons (Roadmap & Concepts live in topbar on mobile, sidebar on desktop)
+const MOBILE_NAV: NavItem[] = [
+  ...STUDY_NAV.filter((i) => i.to !== '/quant-plan' && i.to !== '/maths-revision'),
+  ...BUILD_NAV,
+];
 
 const ROUTE_TITLES: Record<string, string> = {
   '/': 'Dashboard',
@@ -61,6 +66,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/mistakes': 'Mistake Vault',
   '/ows': 'Blackbook OWS',
   '/quant-plan': 'Quant Roadmap',
+  '/maths-revision': 'Concepts',
 };
 
 const prefetchedRoutes = new Set<string>();
@@ -74,6 +80,7 @@ function prefetchRoute(to: string) {
   else if (to === '/mistakes') void import('@/pages/Mistakes');
   else if (to === '/ows') void import('@/pages/Ows');
   else if (to === '/quant-plan') void import('@/pages/QuantPlan');
+  else if (to === '/maths-revision') void import('@/pages/MathsRevision');
   else if (to === '/board') void import('@/pages/Whiteboard');
 }
 
@@ -472,6 +479,15 @@ export function Layout() {
               title="Roadmap (Quant & GS)"
             >
               <Compass className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+            </NavLink>
+            <NavLink
+              to="/maths-revision"
+              onPointerDown={() => prefetchRoute('/maths-revision')}
+              className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg lg:hidden"
+              aria-label="Open Concepts (Maths Revision)"
+              title="Concepts (16 Chapters)"
+            >
+              <GraduationCap className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} aria-hidden="true" />
             </NavLink>
             <NavLink
               to="/board"

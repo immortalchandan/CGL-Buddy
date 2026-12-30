@@ -70,7 +70,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
   const iframeSrc = `./complete-maths-revision.html#theme=${iframeTheme}&ch=${chId}`;
 
   useEffect(() => {
-    document.title = 'Complete Maths Revision — CGL-Buddy';
+    document.title = 'Concepts — CGL-Buddy';
   }, []);
 
   return (
