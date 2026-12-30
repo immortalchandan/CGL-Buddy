@@ -114,6 +114,11 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
   const timeSpentRef = useRef<number[][]>(resume?.timeSpent ?? paper.sections.map((s) => s.questions.map(() => 0)));
   const qEnterRef = useRef<number>(Date.now());
   const finishedRef = useRef(false);
+  const questionScrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    questionScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [qIdx, secIdx]);
 
   const curSec = paper.sections[secIdx];
   const curQ = curSec?.questions[qIdx];
@@ -312,9 +317,12 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
       const k = e.key.toLowerCase();
       if (k === '1' || k === 'a') selectOption(0);
       else if (k === '2' || k === 'b') selectOption(1);
-      else if (k === '3') selectOption(2);
+      else if (k === '3' || k === 'c') selectOption(2);
       else if (k === '4' || k === 'd') selectOption(3);
-      else if (k === 'c') clearResponse();
+      else if (k === 'x' || e.key === 'Backspace') {
+        e.preventDefault();
+        clearResponse();
+      }
       else if (k === 'm') markAndNext();
       else if (e.key === 'ArrowRight' || k === 'n') saveAndNext();
       else if (e.key === 'ArrowLeft' || k === 'p') goToQuestion(qIdx - 1);
@@ -450,7 +458,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                 key={k}
                 type="button"
                 onClick={() => setFontScale(k)}
-                className="rounded px-1.5 py-0.5 text-[10.5px] font-bold"
+                className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded px-1.5 py-0.5 text-[10.5px] font-bold sm:min-h-0 sm:min-w-0"
                 style={{
                   backgroundColor: fontScale === k ? 'rgba(255,255,255,0.22)' : 'transparent',
                   color: '#fff',
@@ -466,7 +474,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
             aria-label="Toggle rough sheet"
             aria-pressed={roughOpen}
             title="Toggle Rough Sheet scratchpad"
-            className="inline-flex h-7 items-center gap-1 rounded border border-white/30 px-2 text-xs font-semibold text-white hover:bg-white/10"
+            className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center gap-1 rounded border border-white/30 px-2 text-xs font-semibold text-white hover:bg-white/10 sm:h-7 sm:min-h-0 sm:min-w-0"
             style={roughOpen ? { backgroundColor: 'rgba(255,255,255,0.22)' } : undefined}
           >
             <PenTool className="h-3.5 w-3.5" aria-hidden="true" />
@@ -485,7 +493,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           <button
             type="button"
             onClick={onExit}
-            className="rounded border border-white/30 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/10"
+            className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded border border-white/30 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/10 sm:min-h-0 sm:min-w-0"
           >
             Exit
           </button>
@@ -535,7 +543,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                   {secDone}/{secTotal}
                 </span>
                 <span
-                  className="rounded border px-3 py-1 font-mono text-sm font-bold tabular-nums transition-colors"
+                  className="relative rounded border px-3 py-1 font-mono text-sm font-bold tabular-nums transition-colors"
                   style={
                     isLow
                       ? { backgroundColor: '#fef2f2', color: '#b91c1c', borderColor: '#f87171' }
@@ -548,6 +556,12 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                           }
                   }
                 >
+                  {isLow && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-px rounded border-2 border-red-500 motion-safe:animate-pulse"
+                    />
+                  )}
                   Time Left: {fmtClock(timeLeft)}
                 </span>
               </>
@@ -580,7 +594,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
             <span>Marks: +{paper.pos}, −{paper.neg}</span>
           </div>
 
-          <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
+          <div ref={questionScrollRef} className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
             {curQ?.passage && (
               <div className="mb-4 max-h-56 overflow-y-auto rounded-lg border border-blue-200 bg-slate-50 p-3.5 text-slate-800 sm:max-h-64 sm:p-4">
                 <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[10.5px] font-bold uppercase tracking-wider text-blue-900">
@@ -701,6 +715,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
               <button
                 type="button"
                 onClick={clearResponse}
+                title="Clear Response (X or Backspace)"
                 className="rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-100"
               >
                 Clear Response

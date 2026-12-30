@@ -36,15 +36,56 @@ export function emitToast(
 
 export function ToastHost() {
   const [items, setItems] = useState<ToastItem[]>([]);
-  const timersRef = useRef<Map<number, number>>(new Map());
+  const [pausedIds, setPausedIds] = useState<Set<number>>(() => new Set());
+  const timersRef = useRef<Map<number, { timerId: number | null; remaining: number; startedAt: number }>>(new Map());
 
   const dismiss = (id: number) => {
-    const tid = timersRef.current.get(id);
-    if (tid) {
-      window.clearTimeout(tid);
-      timersRef.current.delete(id);
-    }
+    const entry = timersRef.current.get(id);
+    if (entry?.timerId) window.clearTimeout(entry.timerId);
+    timersRef.current.delete(id);
+    setPausedIds((prev) => {
+      if (!prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
     setItems((prev) => prev.filter((x) => x.id !== id));
+  };
+
+  const pause = (id: number) => {
+    const entry = timersRef.current.get(id);
+    if (!entry || entry.timerId === null) return;
+    window.clearTimeout(entry.timerId);
+    entry.timerId = null;
+    entry.remaining = Math.max(150, entry.remaining - (Date.now() - entry.startedAt));
+    setPausedIds((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+  };
+
+  const resume = (id: number) => {
+    const entry = timersRef.current.get(id);
+    if (!entry || entry.timerId !== null) return;
+    entry.startedAt = Date.now();
+    entry.timerId = window.setTimeout(() => {
+      timersRef.current.delete(id);
+      setPausedIds((prev) => {
+        if (!prev.has(id)) return prev;
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+      setItems((prev) => prev.filter((x) => x.id !== id));
+    }, entry.remaining);
+    setPausedIds((prev) => {
+      if (!prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
   };
 
   useEffect(() => {
@@ -57,16 +98,18 @@ export function ToastHost() {
         ...prev.slice(-2),
         { id, message: detail.message, tone: detail.tone ?? 'info', action: detail.action, durationMs: dur },
       ]);
-      const tid = window.setTimeout(() => {
+      const timerId = window.setTimeout(() => {
         timersRef.current.delete(id);
         setItems((prev) => prev.filter((x) => x.id !== id));
       }, dur);
-      timersRef.current.set(id, tid);
+      timersRef.current.set(id, { timerId, remaining: dur, startedAt: Date.now() });
     };
     window.addEventListener(EVENT_NAME, onToast);
     return () => {
       window.removeEventListener(EVENT_NAME, onToast);
-      timersRef.current.forEach((t) => window.clearTimeout(t));
+      timersRef.current.forEach((entry) => {
+        if (entry.timerId !== null) window.clearTimeout(entry.timerId);
+      });
       timersRef.current.clear();
     };
   }, []);
@@ -82,13 +125,28 @@ export function ToastHost() {
       {items.map((t) => {
         const Icon = t.tone === 'success' ? CheckCircle2 : t.tone === 'warning' ? AlertCircle : Info;
         const accent = t.tone === 'success' ? 'var(--success)' : t.tone === 'warning' ? 'var(--warning)' : 'var(--accent)';
+        const borderTone =
+          t.tone === 'success'
+            ? 'var(--success-border)'
+            : t.tone === 'warning'
+              ? 'var(--warning-border)'
+              : 'var(--border-strong)';
+        const isPaused = pausedIds.has(t.id);
         return (
           <div
             key={t.id}
-            className="toast-enter pointer-events-auto relative flex items-center gap-2 overflow-hidden rounded-xl border px-3.5 py-2.5 text-xs font-medium shadow-lg"
+            onClick={() => dismiss(t.id)}
+            onMouseEnter={() => pause(t.id)}
+            onMouseLeave={() => resume(t.id)}
+            onFocus={() => pause(t.id)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) resume(t.id);
+            }}
+            title="Click to dismiss"
+            className="toast-enter pointer-events-auto relative flex cursor-pointer items-center gap-2 overflow-hidden rounded-xl border px-3.5 py-2.5 text-xs font-medium"
             style={{
               backgroundColor: 'var(--surface)',
-              borderColor: 'var(--border-strong)',
+              borderColor: borderTone,
               boxShadow: `inset 3px 0 0 ${accent}, var(--shadow)`,
               color: 'var(--text)',
             }}
@@ -98,7 +156,8 @@ export function ToastHost() {
             {t.action && (
               <button
                 type="button"
-                onClick={() => {
+                onClick={(e) => {
+                  e.stopPropagation();
                   t.action?.onClick();
                   dismiss(t.id);
                 }}
@@ -114,7 +173,11 @@ export function ToastHost() {
             )}
             <span
               className="toast-progress pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left opacity-65"
-              style={{ backgroundColor: accent, animationDuration: `${t.durationMs}ms` }}
+              style={{
+                backgroundColor: accent,
+                animationDuration: `${t.durationMs}ms`,
+                animationPlayState: isPaused ? 'paused' : 'running',
+              }}
               aria-hidden="true"
             />
           </div>

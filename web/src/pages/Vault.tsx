@@ -206,11 +206,12 @@ export function VaultPage() {
           e.preventDefault();
           const card = quizDeck[quizIdx];
           setQuizMiss((m) => m + 1);
-          if (quizDeck.filter((x) => x.formula === card.formula).length < 2) {
+          const willRequeue = quizDeck.filter((x) => x.formula === card.formula).length < 2;
+          if (willRequeue) {
             setQuizDeck((d) => [...d, card]);
           }
           setQuizReveal(false);
-          if (quizIdx + 1 >= quizDeck.length) setQuizDone(true);
+          if (!willRequeue && quizIdx + 1 >= quizDeck.length) setQuizDone(true);
           else setQuizIdx((i) => i + 1);
         } else if (quizReveal && e.key === '2') {
           e.preventDefault();

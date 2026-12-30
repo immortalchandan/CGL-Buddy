@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Lightbulb,
   Sparkles,
@@ -11,6 +12,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { CbtFinishedPayload } from '@/components/CbtRunner';
+import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { SolutionCard } from '@/components/SolutionCard';
 import { renderMathText } from '@/lib/mathFormat';
 import { mapMockSubjectToPractice, mapMockTopicToChapter } from '@/lib/similarQuestions';
@@ -112,6 +114,19 @@ export function MockQuestionReviewer({
   const [viewMode, setViewMode] = useState<'focus' | 'list'>('focus');
   const [cursor, setCursor] = useState(0);
   const [pickedTags, setPickedTags] = useState<Record<string, MistakeTag>>({});
+  const [insightsOpen, setInsightsOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
+  const paletteRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const bar = paletteRef.current;
+    if (!bar) return;
+    const activeEl = bar.querySelector<HTMLButtonElement>('[data-rev-pal-active="true"]');
+    if (!activeEl) return;
+    const targetLeft = activeEl.offsetLeft - bar.clientWidth / 2 + activeEl.offsetWidth / 2;
+    bar.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  }, [cursor, viewMode, filter, subjFilter]);
 
   const subjects = useMemo(
     () => Array.from(new Set(report.items.map((it) => it.subject))),
@@ -330,251 +345,268 @@ export function MockQuestionReviewer({
                 : 'Showing full list view.'}
             </p>
           </div>
-          <div
-            className="inline-flex rounded-lg border p-0.5"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-            role="group"
-            aria-label="Analysis layout mode"
-          >
-            {([
-              ['focus', '1 Q Focus'],
-              ['list', 'Full List'],
-            ] as const).map(([m, lbl]) => (
-              <button
-                key={m}
-                type="button"
-                aria-pressed={viewMode === m}
-                onClick={() => setViewMode(m)}
-                className="rounded-md px-2.5 py-1 text-[11px] font-semibold"
-                style={{
-                  backgroundColor: viewMode === m ? 'var(--cta-bg)' : 'transparent',
-                  color: viewMode === m ? 'var(--cta-ink)' : 'var(--text-secondary)',
-                }}
-              >
-                {lbl}
-              </button>
-            ))}
-          </div>
+          <SegmentedTabs
+            ariaLabel="Analysis layout mode"
+            size="sm"
+            value={viewMode}
+            onChange={setViewMode}
+            items={[
+              { value: 'focus', label: '1 Q Focus' },
+              { value: 'list', label: 'Full List' },
+            ]}
+          />
         </div>
 
-        {/* Error-Cause Breakdown Bar (only when there are missed or skipped Qs) */}
-        {missedCount > 0 && (
-          <div
-            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
-          >
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-              <span className="mr-1 font-semibold" style={{ color: 'var(--text-muted)' }}>
-                Marks lost by cause:
-              </span>
-              {(['Silly', 'Formula', 'Concept', 'Time', 'Untagged'] as const).map((k) => {
-                const entry = causeBreakdown[k];
-                const isTag = k !== 'Untagged';
-                return (
-                  <button
-                    key={k}
-                    type="button"
-                    disabled={entry.count === 0}
-                    onClick={() => {
-                      if (entry.firstIdx >= 0) jumpToGlobalIdx(entry.firstIdx);
-                    }}
-                    className="tabular-nums rounded-full border px-2 py-0.5 font-semibold transition-opacity disabled:opacity-45 hover:opacity-85"
-                    style={{
-                      borderColor: entry.count > 0 && isTag ? 'var(--accent)' : 'var(--border)',
-                      backgroundColor: entry.count > 0 && isTag ? 'var(--accent-bg)' : 'var(--surface)',
-                      color: entry.count > 0 && isTag ? 'var(--accent)' : 'var(--text-secondary)',
-                    }}
-                    title={entry.count > 0 ? `Jump to first ${k} question` : `No ${k} questions`}
-                  >
-                    {k} {entry.count}
-                    {entry.lost > 0 ? ` (−${entry.lost.toFixed(1)})` : ''}
-                  </button>
-                );
-              })}
-            </div>
-            {(() => {
-              const priorityItem =
-                causeBreakdown.Concept.firstItem ??
-                causeBreakdown.Formula.firstItem ??
-                causeBreakdown.Time.firstItem ??
-                causeBreakdown.Untagged.firstItem;
-              if (!priorityItem) return null;
-              const target = renderReviseTarget(priorityItem);
-              return (
-                <button
-                  type="button"
-                  onClick={() => onReviseType(target.pSubj, target.pTopic, priorityItem.question.bookPattern)}
-                  className="text-[11px] font-semibold transition-opacity hover:opacity-80"
-                  style={{ color: 'var(--accent)' }}
-                >
-                  Fix top weak Type →
-                </button>
-              );
-            })()}
-          </div>
-        )}
-
-        {/* Post-Test Time Bleed Spotlight (top 3 wrong/skipped Qs >= 60s; never shown during CBT) */}
-        {timeBleedItems.length > 0 && (
-          <div
-            className="flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-[11px]"
-            style={{
-              borderColor: 'var(--danger-border, var(--border))',
-              backgroundColor: 'var(--danger-bg)',
-            }}
-          >
-            <span className="inline-flex items-center gap-1 font-bold" style={{ color: 'var(--danger)' }}>
-              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              Time bleed:
-            </span>
-            {timeBleedItems.map(({ it, idx, skipped, lost }) => (
-              <button
-                key={it.question.id}
-                type="button"
-                onClick={() => jumpToGlobalIdx(idx)}
-                className="tabular-nums rounded-full border px-2.5 py-0.5 font-semibold transition-opacity hover:opacity-85"
-                style={{
-                  borderColor: it.timeSpent >= 90 ? 'var(--danger)' : 'var(--warning)',
-                  backgroundColor: 'var(--surface)',
-                  color: 'var(--text)',
-                }}
-                title={`${it.question.topic} · ${skipped ? 'Skipped' : 'Wrong'} after ${it.timeSpent.toFixed(0)}s`}
-              >
-                Q{idx + 1} · {it.timeSpent.toFixed(0)}s {skipped ? 'skip' : 'wrong'} (−{lost.toFixed(1)})
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Post-Test Weakest 3 Types Strip (1-tap revise into Topic Practice) */}
-        {weakestTypes.length > 0 && (
-          <div
-            className="flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-[11px]"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-          >
-            <span className="font-bold" style={{ color: 'var(--text-secondary)' }}>
-              Weakest types:
-            </span>
-            {weakestTypes.map((wt) => (
-              <button
-                key={`${wt.subject}-${wt.topic}-${wt.pattern}`}
-                type="button"
-                onClick={() => onReviseType(wt.subject, wt.topic, wt.pattern !== wt.topic ? wt.pattern : undefined)}
-                className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                style={{
-                  borderColor: 'var(--border-strong)',
-                  backgroundColor: 'var(--surface)',
-                  color: 'var(--text)',
-                }}
-                title={`Revise ${wt.topic} · ${wt.pattern}`}
-              >
-                <span className="max-w-[160px] truncate">{wt.pattern}</span>
-                <span className="tabular-nums opacity-70">({wt.wrongOrSkip}/{wt.total} missed)</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Interactive Time-vs-Accuracy Scatter Strip */}
-        {report.items.length >= 2 && (
-          <div className="space-y-1">
-            <div className="flex items-center justify-between text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
-              <span>Time vs outcome map (click any dot to jump)</span>
-              <span className="tabular-nums">0s → {maxPlotSec}s · dashed = 36s target</span>
-            </div>
-            <div
-              className="rounded-xl border px-2 py-1.5"
-              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+        {(missedCount > 0 || timeBleedItems.length > 0 || weakestTypes.length > 0 || report.items.length >= 2) && (
+          <div className="space-y-2.5">
+            <button
+              type="button"
+              onClick={() => setInsightsOpen((v) => !v)}
+              aria-expanded={insightsOpen}
+              className="btn-subtle flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-left text-xs font-semibold"
             >
-              <svg
-                viewBox="0 0 600 54"
-                className="h-[54px] w-full overflow-visible"
-                role="img"
-                aria-label="Scatter strip of question response time versus accuracy"
-              >
-                {/* Lane baselines */}
-                <line x1="22" y1="12" x2="588" y2="12" stroke="var(--border)" strokeWidth="1" strokeDasharray="2 3" />
-                <line x1="22" y1="27" x2="588" y2="27" stroke="var(--border)" strokeWidth="1" strokeDasharray="2 3" />
-                <line x1="22" y1="42" x2="588" y2="42" stroke="var(--border)" strokeWidth="1" strokeDasharray="2 3" />
-                {/* 36s target line */}
-                {(() => {
-                  const tx = 22 + (Math.min(36, maxPlotSec) / maxPlotSec) * 566;
-                  return (
-                    <g>
-                      <line x1={tx} y1="2" x2={tx} y2="52" stroke="var(--accent)" strokeWidth="1" strokeDasharray="3 3" opacity="0.65" />
-                      <text x={tx + 4} y="9" fontSize="8" fill="var(--accent)" fontFamily="monospace">36s</text>
-                    </g>
-                  );
-                })()}
-                <text x="4" y="15" fontSize="8" fill="var(--success)" fontWeight="600">✓</text>
-                <text x="4" y="30" fontSize="8" fill="var(--danger)" fontWeight="600">✕</text>
-                <text x="4" y="45" fontSize="8" fill="var(--text-muted)" fontWeight="600">–</text>
-                {report.items.map((it, idx) => {
-                  const skipped = it.userAns === null;
-                  const ok = it.userAns === it.question.ans;
-                  const baseX = 22 + (Math.min(maxPlotSec, Math.max(0.5, it.timeSpent)) / maxPlotSec) * 566;
-                  const spreadX = it.timeSpent < 2 ? (idx % 5) * 3.2 : 0;
-                  const jitterY = ((idx % 3) - 1) * 1.6;
-                  const cx = Math.min(586, baseX + spreadX);
-                  const cy = (ok ? 12 : skipped ? 42 : 27) + jitterY;
-                  const isActive = viewMode === 'focus' && current?.idx === idx;
-                  const fill = ok ? 'var(--success)' : skipped ? 'var(--text-muted)' : 'var(--danger)';
-                  return (
-                    <circle
-                      key={`dot-${it.question.id}-${idx}`}
-                      cx={cx}
-                      cy={cy}
-                      r={isActive ? 6.2 : 4.3}
-                      fill={fill}
-                      stroke={isActive ? 'var(--text)' : 'var(--surface)'}
-                      strokeWidth={isActive ? 2 : 1.1}
-                      opacity={isActive ? 1 : 0.85}
-                      className="cursor-pointer transition-all hover:opacity-100"
-                      onClick={() => jumpToGlobalIdx(idx)}
+              <span className="truncate">
+                Insights
+                <span className="ml-2 font-normal tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  {missedCount > 0 ? `${missedCount} missed` : '0 missed'}
+                  {slowCount > 0 ? ` · ${slowCount} slow` : ''}
+                  {timeBleedItems.length > 0 ? ` · ${timeBleedItems.length} time bleed` : ''}
+                </span>
+              </span>
+              <ChevronDown
+                className={`h-4 w-4 shrink-0 transition-transform duration-200 ${insightsOpen ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {insightsOpen && (
+              <div className="space-y-2.5">
+                {/* Error-Cause Breakdown Bar (only when there are missed or skipped Qs) */}
+                {missedCount > 0 && (
+                  <div
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2"
+                    style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                  >
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                      <span className="mr-1 font-semibold" style={{ color: 'var(--text-muted)' }}>
+                        Marks lost by cause:
+                      </span>
+                      {(['Silly', 'Formula', 'Concept', 'Time', 'Untagged'] as const).map((k) => {
+                        const entry = causeBreakdown[k];
+                        const isTag = k !== 'Untagged';
+                        return (
+                          <button
+                            key={k}
+                            type="button"
+                            disabled={entry.count === 0}
+                            onClick={() => {
+                              if (entry.firstIdx >= 0) jumpToGlobalIdx(entry.firstIdx);
+                            }}
+                            className="tabular-nums rounded-full border px-2 py-0.5 font-semibold transition-opacity disabled:opacity-45 hover:opacity-85"
+                            style={{
+                              borderColor: entry.count > 0 && isTag ? 'var(--accent)' : 'var(--border)',
+                              backgroundColor: entry.count > 0 && isTag ? 'var(--accent-bg)' : 'var(--surface)',
+                              color: entry.count > 0 && isTag ? 'var(--accent)' : 'var(--text-secondary)',
+                            }}
+                            title={entry.count > 0 ? `Jump to first ${k} question` : `No ${k} questions`}
+                          >
+                            {k} {entry.count}
+                            {entry.lost > 0 ? ` (−${entry.lost.toFixed(1)})` : ''}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {(() => {
+                      const priorityItem =
+                        causeBreakdown.Concept.firstItem ??
+                        causeBreakdown.Formula.firstItem ??
+                        causeBreakdown.Time.firstItem ??
+                        causeBreakdown.Untagged.firstItem;
+                      if (!priorityItem) return null;
+                      const target = renderReviseTarget(priorityItem);
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => onReviseType(target.pSubj, target.pTopic, priorityItem.question.bookPattern)}
+                          className="text-[11px] font-semibold transition-opacity hover:opacity-80"
+                          style={{ color: 'var(--accent)' }}
+                        >
+                          Fix top weak Type →
+                        </button>
+                      );
+                    })()}
+                  </div>
+                )}
+
+                {/* Post-Test Time Bleed Spotlight (top 3 wrong/skipped Qs >= 60s; never shown during CBT) */}
+                {timeBleedItems.length > 0 && (
+                  <div
+                    className="flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-[11px]"
+                    style={{
+                      borderColor: 'var(--danger-border, var(--border))',
+                      backgroundColor: 'var(--danger-bg)',
+                    }}
+                  >
+                    <span className="inline-flex items-center gap-1 font-bold" style={{ color: 'var(--danger)' }}>
+                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                      Time bleed:
+                    </span>
+                    {timeBleedItems.map(({ it, idx, skipped, lost }) => (
+                      <button
+                        key={it.question.id}
+                        type="button"
+                        onClick={() => jumpToGlobalIdx(idx)}
+                        className="tabular-nums rounded-full border px-2.5 py-0.5 font-semibold transition-opacity hover:opacity-85"
+                        style={{
+                          borderColor: it.timeSpent >= 90 ? 'var(--danger)' : 'var(--warning)',
+                          backgroundColor: 'var(--surface)',
+                          color: 'var(--text)',
+                        }}
+                        title={`${it.question.topic} · ${skipped ? 'Skipped' : 'Wrong'} after ${it.timeSpent.toFixed(0)}s`}
+                      >
+                        Q{idx + 1} · {it.timeSpent.toFixed(0)}s {skipped ? 'skip' : 'wrong'} (−{lost.toFixed(1)})
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Post-Test Weakest 3 Types Strip (1-tap revise into Topic Practice) */}
+                {weakestTypes.length > 0 && (
+                  <div
+                    className="flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-[11px]"
+                    style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                  >
+                    <span className="font-bold" style={{ color: 'var(--text-secondary)' }}>
+                      Weakest types:
+                    </span>
+                    {weakestTypes.map((wt) => (
+                      <button
+                        key={`${wt.subject}-${wt.topic}-${wt.pattern}`}
+                        type="button"
+                        onClick={() => onReviseType(wt.subject, wt.topic, wt.pattern !== wt.topic ? wt.pattern : undefined)}
+                        className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        style={{
+                          borderColor: 'var(--border-strong)',
+                          backgroundColor: 'var(--surface)',
+                          color: 'var(--text)',
+                        }}
+                        title={`Revise ${wt.topic} · ${wt.pattern}`}
+                      >
+                        <span className="max-w-[160px] truncate">{wt.pattern}</span>
+                        <span className="tabular-nums opacity-70">({wt.wrongOrSkip}/{wt.total} missed)</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Interactive Time-vs-Accuracy Scatter Strip */}
+                {report.items.length >= 2 && (
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                      <span>Time vs outcome map (tap any dot to jump)</span>
+                      <span className="tabular-nums">0s → {maxPlotSec}s · dashed = 36s</span>
+                    </div>
+                    <div
+                      className="rounded-xl border px-2.5 py-2"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
                     >
-                      <title>{`Q${idx + 1}: ${it.timeSpent.toFixed(1)}s · ${skipped ? 'Skipped' : ok ? 'Right' : 'Wrong'}`}</title>
-                    </circle>
-                  );
-                })}
-              </svg>
-            </div>
+                      <div className="flex items-center gap-2">
+                        <div className="flex shrink-0 flex-col justify-between gap-2 text-[11px] font-bold leading-none sm:hidden" aria-hidden="true">
+                          <span style={{ color: 'var(--success)' }}>✓</span>
+                          <span style={{ color: 'var(--danger)' }}>✕</span>
+                          <span style={{ color: 'var(--text-muted)' }}>–</span>
+                        </div>
+                        <svg
+                          viewBox="0 0 600 54"
+                          preserveAspectRatio="xMidYMid meet"
+                          className="h-[68px] w-full overflow-visible sm:h-[58px]"
+                          role="img"
+                          aria-label="Scatter strip of question response time versus accuracy"
+                        >
+                          <line x1="22" y1="12" x2="588" y2="12" stroke="var(--border)" strokeWidth="1" strokeDasharray="2 3" />
+                          <line x1="22" y1="27" x2="588" y2="27" stroke="var(--border)" strokeWidth="1" strokeDasharray="2 3" />
+                          <line x1="22" y1="42" x2="588" y2="42" stroke="var(--border)" strokeWidth="1" strokeDasharray="2 3" />
+                          {(() => {
+                            const tx = 22 + (Math.min(36, maxPlotSec) / maxPlotSec) * 566;
+                            return (
+                              <g>
+                                <line x1={tx} y1="2" x2={tx} y2="52" stroke="var(--accent)" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.7" />
+                                <text x={tx + 4} y="9" fontSize="11" fill="var(--accent)" fontFamily="monospace" className="hidden sm:block">36s</text>
+                              </g>
+                            );
+                          })()}
+                          <text x="4" y="16" fontSize="11" fill="var(--success)" fontWeight="600" className="hidden sm:block">✓</text>
+                          <text x="4" y="31" fontSize="11" fill="var(--danger)" fontWeight="600" className="hidden sm:block">✕</text>
+                          <text x="4" y="46" fontSize="11" fill="var(--text-muted)" fontWeight="600" className="hidden sm:block">–</text>
+                          {report.items.map((it, idx) => {
+                            const skipped = it.userAns === null;
+                            const ok = it.userAns === it.question.ans;
+                            const baseX = 22 + (Math.min(maxPlotSec, Math.max(0.5, it.timeSpent)) / maxPlotSec) * 566;
+                            const spreadX = it.timeSpent < 2 ? (idx % 5) * 3.2 : 0;
+                            const jitterY = ((idx % 3) - 1) * 1.6;
+                            const cx = Math.min(586, baseX + spreadX);
+                            const cy = (ok ? 12 : skipped ? 42 : 27) + jitterY;
+                            const isActive = viewMode === 'focus' && current?.idx === idx;
+                            const fill = ok ? 'var(--success)' : skipped ? 'var(--text-muted)' : 'var(--danger)';
+                            return (
+                              <circle
+                                key={`dot-${it.question.id}-${idx}`}
+                                cx={cx}
+                                cy={cy}
+                                r={isActive ? 6.4 : 4.5}
+                                fill={fill}
+                                stroke={isActive ? 'var(--text)' : 'var(--surface)'}
+                                strokeWidth={isActive ? 2 : 1.1}
+                                opacity={isActive ? 1 : 0.85}
+                                className="cursor-pointer transition-all hover:opacity-100"
+                                onClick={() => jumpToGlobalIdx(idx)}
+                              >
+                                <title>{`Q${idx + 1}: ${it.timeSpent.toFixed(1)}s · ${skipped ? 'Skipped' : ok ? 'Right' : 'Wrong'}`}</title>
+                              </circle>
+                            );
+                          })}
+                        </svg>
+                      </div>
+                      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums sm:hidden" style={{ color: 'var(--text-secondary)' }}>
+                        <span>
+                          <span style={{ color: 'var(--success)' }}>✓ {report.correct}</span>
+                          {' · '}
+                          <span style={{ color: 'var(--danger)' }}>✕ {report.wrong}</span>
+                          {' · '}
+                          <span style={{ color: 'var(--text-muted)' }}>– {report.skipped}</span>
+                        </span>
+                        <span style={{ color: 'var(--accent)' }}>Dashed = 36s target</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div
-            className="inline-flex max-w-full flex-nowrap overflow-x-auto rounded-lg border p-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-          >
-            {([
-              ['all', `All (${report.items.length})`],
-              ['wrong', `Wrong (${report.wrong})`],
-              ['skipped', `Skip (${report.skipped})`],
-              ['slow', `Slow (${slowCount})`],
-              ['correct', `Right (${report.correct})`],
-            ] as const).map(([key, lbl]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setFilter(key)}
-                className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold"
-                style={{
-                  backgroundColor: filter === key ? 'var(--surface)' : 'transparent',
-                  color: filter === key ? 'var(--text)' : 'var(--text-secondary)',
-                }}
-              >
-                {lbl}
-              </button>
-            ))}
-          </div>
+          <SegmentedTabs
+            ariaLabel="Filter questions by status"
+            size="sm"
+            value={filter}
+            onChange={setFilter}
+            items={[
+              { value: 'all', label: `All (${report.items.length})` },
+              { value: 'wrong', label: `Wrong (${report.wrong})` },
+              { value: 'skipped', label: `Skip (${report.skipped})` },
+              { value: 'slow', label: `Slow (${slowCount})` },
+              { value: 'correct', label: `Right (${report.correct})` },
+            ]}
+          />
 
           {subjects.length > 1 && (
             <select
               aria-label="Filter review by subject"
               value={subjFilter}
               onChange={(e) => setSubjFilter(e.target.value)}
-              className="input-studio px-2.5 py-1 text-[11.5px]"
+              className="input-studio px-2.5 py-1 text-base sm:text-xs"
             >
               <option value="">All Subjects</option>
               {subjects.map((s) => (
@@ -586,7 +618,12 @@ export function MockQuestionReviewer({
 
         {/* Question Jump Palette (Focus Mode) */}
         {viewMode === 'focus' && filtered.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-1" role="navigation" aria-label="Question review palette">
+          <div
+            ref={paletteRef}
+            className="chip-scroll-fade no-scrollbar relative flex flex-nowrap gap-1.5 overflow-x-auto pb-1 pt-1 md:flex-wrap md:overflow-visible md:pb-0 md:[mask-image:none]"
+            role="navigation"
+            aria-label="Question review palette"
+          >
             {filtered.map(({ it, idx }, fi) => {
               const skipped = it.userAns === null;
               const ok = it.userAns === it.question.ans;
@@ -606,9 +643,10 @@ export function MockQuestionReviewer({
                 <button
                   key={`${it.question.id}-${idx}`}
                   type="button"
+                  data-rev-pal-active={active ? 'true' : undefined}
                   onClick={() => setCursor(fi)}
                   title={`Q${idx + 1} · ${skipped ? 'Skipped' : ok ? 'Right' : 'Wrong'}${isSlow ? ' · Slow' : ''}`}
-                  className="inline-flex h-7 min-w-[28px] items-center justify-center rounded-md border px-1.5 font-mono text-[11px] font-bold tabular-nums transition-transform hover:scale-105"
+                  className="inline-flex h-8 min-w-[32px] shrink-0 items-center justify-center rounded-md border px-1.5 font-mono text-[11px] font-bold tabular-nums transition-transform hover:scale-105 md:h-7 md:min-w-[28px]"
                   style={{
                     backgroundColor: bg,
                     color: fg,
@@ -808,7 +846,7 @@ export function MockQuestionReviewer({
                   </p>
 
                   {/* Options */}
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
                     {it.question.opts.map((opt, oi) => {
                       const isRight = oi === it.question.ans;
                       const isUserPick = oi === it.userAns;
@@ -919,7 +957,7 @@ export function MockQuestionReviewer({
                       placeholder="Write what tripped you up or the shortcut trick (autosaves)…"
                       value={questionNotes[it.question.id] ?? ''}
                       onChange={(e) => onSetNote(it.question.id, e.target.value)}
-                      className="input-studio w-full px-3 py-2 text-xs"
+                      className="input-studio w-full px-3 py-2 text-base sm:text-xs"
                     />
                   </div>
                 </div>

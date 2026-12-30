@@ -297,101 +297,39 @@ export function FriendInviteHost() {
       ? hunterName
       : session?.email?.split('@')[0] || 'Friend';
 
-  if (friendReq && !invite) {
-    const handleAcceptFriend = () => {
-      if (!session?.userId) return;
-      useAppStore.getState().addFavoriteFriend({ userId: friendReq.fromUserId, name: friendReq.fromName });
-      void pushCloudProgress(true);
+  const handleAcceptFriend = () => {
+    if (!friendReq || !session?.userId) return;
+    useAppStore.getState().addFavoriteFriend({ userId: friendReq.fromUserId, name: friendReq.fromName });
+    void pushCloudProgress(true);
+    void sendFriendReply({
+      toUserId: friendReq.fromUserId,
+      fromUserId: session.userId,
+      fromName: myDisplayName,
+      status: 'accepted',
+    });
+    emitToast(`${friendReq.fromName} added as friend!`, 'success');
+    setFriendReqs((prev) => prev.filter((x) => x.fromUserId !== friendReq.fromUserId));
+  };
+
+  const handleDeclineFriend = () => {
+    if (!friendReq) return;
+    if (session?.userId) {
       void sendFriendReply({
         toUserId: friendReq.fromUserId,
         fromUserId: session.userId,
         fromName: myDisplayName,
-        status: 'accepted',
+        status: 'declined',
       });
-      emitToast(`${friendReq.fromName} added as friend!`, 'success');
-      setFriendReqs((prev) => prev.filter((x) => x.fromUserId !== friendReq.fromUserId));
-    };
-    const handleDeclineFriend = () => {
-      if (session?.userId) {
-        void sendFriendReply({
-          toUserId: friendReq.fromUserId,
-          fromUserId: session.userId,
-          fromName: myDisplayName,
-          status: 'declined',
-        });
-      }
-      setFriendReqs((prev) => prev.filter((x) => x.fromUserId !== friendReq.fromUserId));
-    };
-    return (
-      <div
-        role="alertdialog"
-        aria-live="assertive"
-        aria-label="Friend request"
-        className={`fixed left-3 right-3 z-[95] mx-auto max-w-sm rounded-2xl border p-3.5 shadow-2xl backdrop-blur-md sm:left-auto sm:right-5 ${
-          isCbtActive ? 'bottom-4' : 'top-[max(0.75rem,env(safe-area-inset-top))]'
-        }`}
-        style={{
-          backgroundColor: 'color-mix(in srgb, var(--surface) 96%, transparent)',
-          borderColor: 'var(--success)',
-          color: 'var(--text)',
-        }}
-      >
-        <div className="flex items-start gap-3">
-          <span
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white"
-            style={{ backgroundColor: 'var(--success)' }}
-          >
-            <UserPlus className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-xs font-bold">
-              {friendReq.fromName} sent a friend request
-              {friendReqs.length > 1 ? ` (1/${friendReqs.length})` : ''}
-            </div>
-            <div className="mt-0.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
-              Accept to collaborate live on whiteboard &amp; questions together.
-            </div>
-            <div className="mt-2.5 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleAcceptFriend}
-                className="btn-cta flex-1 rounded-lg px-3 py-1.5 text-xs font-bold"
-              >
-                Accept
-              </button>
-              <button
-                type="button"
-                onClick={handleDeclineFriend}
-                className="btn-subtle rounded-lg px-3 py-1.5 text-xs font-semibold"
-              >
-                Decline
-              </button>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={handleDeclineFriend}
-            aria-label="Dismiss friend request"
-            className="btn-ghost inline-flex h-6 w-6 shrink-0 items-center justify-center rounded"
-          >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  if (!invite) return null;
+    }
+    setFriendReqs((prev) => prev.filter((x) => x.fromUserId !== friendReq.fromUserId));
+  };
 
   const handleJoin = () => {
-    const myName =
-      hunterName && hunterName !== 'Aspirant'
-        ? hunterName
-        : session?.email?.split('@')[0] || 'Friend';
+    if (!invite) return;
     void sendInviteReply({
       toUserId: invite.fromUserId,
       inviteId: invite.inviteId,
-      fromName: myName,
+      fromName: myDisplayName,
       roomId: invite.roomId,
       status: 'accepted',
     });
@@ -401,14 +339,11 @@ export function FriendInviteHost() {
   };
 
   const handleDecline = () => {
-    const myName =
-      hunterName && hunterName !== 'Aspirant'
-        ? hunterName
-        : session?.email?.split('@')[0] || 'Friend';
+    if (!invite) return;
     void sendInviteReply({
       toUserId: invite.fromUserId,
       inviteId: invite.inviteId,
-      fromName: myName,
+      fromName: myDisplayName,
       roomId: invite.roomId,
       status: 'declined',
     });
@@ -417,60 +352,124 @@ export function FriendInviteHost() {
 
   return (
     <div
-      role="alertdialog"
-      aria-live="assertive"
-      aria-label="Whiteboard collaboration invite"
-      className={`fixed left-3 right-3 z-[95] mx-auto max-w-sm rounded-2xl border p-3.5 shadow-2xl backdrop-blur-md sm:left-auto sm:right-5 ${
+      className={`fixed left-3 right-3 z-[95] mx-auto flex max-w-sm flex-col gap-2 sm:left-auto sm:right-5 ${
         isCbtActive ? 'bottom-4' : 'top-[max(0.75rem,env(safe-area-inset-top))]'
       }`}
-      style={{
-        backgroundColor: 'color-mix(in srgb, var(--surface) 96%, transparent)',
-        borderColor: 'var(--accent)',
-        color: 'var(--text)',
-      }}
     >
-      <div className="flex items-start gap-3">
-        <span
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white"
-          style={{ background: 'linear-gradient(135deg, #2563eb, #7c3aed)' }}
+      {invite && (
+        <div
+          role="alertdialog"
+          aria-live="assertive"
+          aria-label="Whiteboard collaboration invite"
+          className="rounded-2xl border p-3.5 backdrop-blur-md"
+          style={{
+            backgroundColor: 'color-mix(in srgb, var(--surface) 96%, transparent)',
+            borderColor: 'var(--border-strong)',
+            boxShadow: 'var(--shadow-hover)',
+            color: 'var(--text)',
+          }}
         >
-          <PenTool className="h-4 w-4" aria-hidden="true" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="truncate text-xs font-bold">
-            {invite.fromName} invited you to Whiteboard
-          </div>
-          <div className="mt-0.5 truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
-            {invite.topic
-              ? `${invite.topic}${invite.questionNo ? ` · Q${invite.questionNo}` : ''} · Live solve`
-              : `Room ${invite.roomId} · Live collaboration`}
-          </div>
-          <div className="mt-2.5 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleJoin}
-              className="btn-cta flex-1 rounded-lg px-3 py-1.5 text-xs font-bold"
+          <div className="flex items-start gap-3">
+            <span
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
+              style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
             >
-              Join Board
-            </button>
+              <PenTool className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-xs font-bold">
+                {invite.fromName} invited you to Whiteboard
+              </div>
+              <div className="mt-0.5 truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                {invite.topic
+                  ? `${invite.topic}${invite.questionNo ? ` · Q${invite.questionNo}` : ''} · Live solve`
+                  : `Room ${invite.roomId} · Live collaboration`}
+              </div>
+              <div className="mt-2.5 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleJoin}
+                  className="btn-cta flex-1 rounded-lg px-3 py-1.5 text-xs font-bold"
+                >
+                  Join Board
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDecline}
+                  className="btn-subtle rounded-lg px-3 py-1.5 text-xs font-semibold"
+                >
+                  Decline
+                </button>
+              </div>
+            </div>
             <button
               type="button"
               onClick={handleDecline}
-              className="btn-subtle rounded-lg px-3 py-1.5 text-xs font-semibold"
+              aria-label="Dismiss invite"
+              className="btn-ghost inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
             >
-              Decline
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={handleDecline}
-          aria-label="Dismiss invite"
-          className="btn-ghost inline-flex h-6 w-6 shrink-0 items-center justify-center rounded"
+      )}
+
+      {friendReq && (
+        <div
+          role="alertdialog"
+          aria-live="assertive"
+          aria-label="Friend request"
+          className="rounded-2xl border p-3.5 backdrop-blur-md"
+          style={{
+            backgroundColor: 'color-mix(in srgb, var(--surface) 96%, transparent)',
+            borderColor: 'var(--success-border)',
+            boxShadow: 'var(--shadow-hover)',
+            color: 'var(--text)',
+          }}
         >
-          <X className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
-      </div>
+          <div className="flex items-start gap-3">
+            <span
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
+              style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
+            >
+              <UserPlus className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-xs font-bold">
+                {friendReq.fromName} sent a friend request
+                {friendReqs.length > 1 ? ` (1/${friendReqs.length})` : ''}
+              </div>
+              <div className="mt-0.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                Accept to collaborate live on whiteboard &amp; questions together.
+              </div>
+              <div className="mt-2.5 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleAcceptFriend}
+                  className="btn-cta flex-1 rounded-lg px-3 py-1.5 text-xs font-bold"
+                >
+                  Accept
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDeclineFriend}
+                  className="btn-subtle rounded-lg px-3 py-1.5 text-xs font-semibold"
+                >
+                  Decline
+                </button>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={handleDeclineFriend}
+              aria-label="Dismiss friend request"
+              className="btn-ghost inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

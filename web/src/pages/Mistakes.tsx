@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, FileDown, Layers, PenTool, Play, Printer, Star, Trash2, XCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronDown, FileDown, Layers, PenTool, Play, Printer, Star, Trash2, XCircle } from 'lucide-react';
 const RoughSheet = lazy(() => import('@/components/RoughSheet').then((m) => ({ default: m.RoughSheet })));
 import { loadPinnacleBank, loadPyq202526Bank } from '@/lib/banks';
 import { exportMistakesRevisionPdf } from '@/lib/exportMistakesPdf';
@@ -63,8 +63,24 @@ export function MistakesPage() {
   } = useAppStore(
     useShallow((s) => ({ shadows: s.shadows, solvedById: s.solvedById, starredIds: s.starredIds, starredMap: s.starredMap, questionNotes: s.questionNotes, hunterName: s.hunterName, reviewShadow: s.reviewShadow, tagMistake: s.tagMistake, setQuestionNote: s.setQuestionNote, removeShadow: s.removeShadow, toggleStarId: s.toggleStarId })),
   );
-  const [exportingPdf, setExportingPdf] = useState(false);
-  const [exportingCheat, setExportingCheat] = useState(false);
+  const [exportingKind, setExportingKind] = useState<'weak' | 'top20' | 'all' | null>(null);
+  const [exportOpen, setExportOpen] = useState(false);
+  const exportMenuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!exportOpen) return;
+    const onDoc = (e: MouseEvent) => {
+      if (exportMenuRef.current && !exportMenuRef.current.contains(e.target as Node)) setExportOpen(false);
+    };
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExportOpen(false);
+    };
+    document.addEventListener('mousedown', onDoc);
+    document.addEventListener('keydown', onEsc);
+    return () => {
+      document.removeEventListener('mousedown', onDoc);
+      document.removeEventListener('keydown', onEsc);
+    };
+  }, [exportOpen]);
   const isOnline = useOnlineStatus();
   const [tab, setTab] = useState<'mistakes' | 'starred'>('mistakes');
   const [subjFilter, setSubjFilter] = useState(() => {
@@ -368,69 +384,96 @@ export function MistakesPage() {
                     <Play className="h-3 w-3" aria-hidden="true" />
                     Re-attempt {dueCount > 0 ? `Due (${dueCount})` : `All (${filtered.length})`}
                   </button>
-                  <button
-                    type="button"
-                    disabled={exportingCheat}
-                    onClick={async () => {
-                      setExportingCheat(true);
-                      try {
-                        await exportWeakTypesCheatSheetPdf({ hunterName, shadows, solvedById, questionNotes });
-                        emitToast('Exported Weak Types Cheat Sheet PDF', 'success');
-                      } finally {
-                        setExportingCheat(false);
-                      }
-                    }}
-                    className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold disabled:opacity-50"
-                    title="Export 1-page summary of weakest book Types & saved notes"
-                  >
-                    <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
-                    {exportingCheat ? 'Building…' : 'Weak Types PDF'}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={exportingPdf || shadows.length === 0}
-                    onClick={async () => {
-                      setExportingPdf(true);
-                      try {
-                        await exportMistakesRevisionPdf(filtered.slice(0, 20), questionNotes, hunterName);
-                        emitToast(`Exported top ${Math.min(20, filtered.length)} mistakes PDF`, 'success');
-                      } finally {
-                        setExportingPdf(false);
-                      }
-                    }}
-                    className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold disabled:opacity-50"
-                    title="Export compact A4 revision pack of top 20 due mistakes"
-                  >
-                    <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
-                    Top 20 PDF
-                  </button>
-                  <button
-                    type="button"
-                    disabled={exportingPdf || shadows.length === 0}
-                    onClick={async () => {
-                      setExportingPdf(true);
-                      try {
-                        await exportMistakesRevisionPdf(filtered, questionNotes, hunterName);
-                      } finally {
-                        setExportingPdf(false);
-                      }
-                    }}
-                    className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold disabled:opacity-50"
-                    title="Export full booklet with all filtered questions, answers, and solutions"
-                  >
-                    <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
-                    {exportingPdf ? 'Building…' : 'All Mistakes PDF'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => window.print()}
-                    className="btn-subtle hidden items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold sm:inline-flex"
-                    aria-label="Print mistake revision sheet"
-                    title="Print clean A4 revision sheet"
-                  >
-                    <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-                    Print
-                  </button>
+                  <div ref={exportMenuRef} className="relative">
+                    <button
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-expanded={exportOpen}
+                      disabled={exportingKind !== null}
+                      onClick={() => setExportOpen((v) => !v)}
+                      className="btn-subtle inline-flex min-h-[34px] items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold disabled:opacity-50"
+                    >
+                      <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{exportingKind ? 'Building…' : 'Export'}</span>
+                      <ChevronDown className="h-3 w-3 opacity-70" aria-hidden="true" />
+                    </button>
+                    {exportOpen && (
+                      <div
+                        role="menu"
+                        className="absolute right-0 top-[calc(100%+6px)] z-30 min-w-[180px] overflow-hidden rounded-xl border p-1 shadow-lg"
+                        style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-strong)' }}
+                      >
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={async () => {
+                            setExportOpen(false);
+                            setExportingKind('weak');
+                            try {
+                              await exportWeakTypesCheatSheetPdf({ hunterName, shadows, solvedById, questionNotes });
+                              emitToast('Exported Weak Types Cheat Sheet PDF', 'success');
+                            } finally {
+                              setExportingKind(null);
+                            }
+                          }}
+                          className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium hover:bg-[var(--surface-hover)]"
+                        >
+                          <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+                          Weak Types PDF
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          disabled={shadows.length === 0}
+                          onClick={async () => {
+                            setExportOpen(false);
+                            setExportingKind('top20');
+                            try {
+                              await exportMistakesRevisionPdf(filtered.slice(0, 20), questionNotes, hunterName);
+                              emitToast(`Exported top ${Math.min(20, filtered.length)} mistakes PDF`, 'success');
+                            } finally {
+                              setExportingKind(null);
+                            }
+                          }}
+                          className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium hover:bg-[var(--surface-hover)] disabled:opacity-45"
+                        >
+                          <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+                          Top 20 PDF
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          disabled={shadows.length === 0}
+                          onClick={async () => {
+                            setExportOpen(false);
+                            setExportingKind('all');
+                            try {
+                              await exportMistakesRevisionPdf(filtered, questionNotes, hunterName);
+                            } finally {
+                              setExportingKind(null);
+                            }
+                          }}
+                          className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium hover:bg-[var(--surface-hover)] disabled:opacity-45"
+                        >
+                          <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+                          All Mistakes PDF
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setExportOpen(false);
+                            window.print();
+                          }}
+                          className="flex w-full items-center gap-2 rounded-lg border-t px-2.5 py-2 text-left text-xs font-medium hover:bg-[var(--surface-hover)]"
+                          style={{ borderColor: 'var(--border)' }}
+                        >
+                          <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+                          Print sheet
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
 

@@ -8,7 +8,6 @@ import {
   Headphones,
   Pause,
   Play,
-  RotateCcw,
   ShieldAlert,
   Sparkles,
   Trophy,
@@ -88,6 +87,7 @@ export function ReelsFeedModal({
   const [sessionTraps, setSessionTraps] = useState(0);
   const [reangledCount, setReangledCount] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [dragX, setDragX] = useState(0);
 
   const startedAtRef = useRef<number>(performance.now());
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -219,13 +219,31 @@ export function ReelsFeedModal({
     const t = e.touches[0];
     if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
   };
-  const onTouchEnd = (e: React.TouchEvent) => {
-    if (!touchStartRef.current || !card) return;
-    const t = e.changedTouches[0];
+  const onTouchMove = (e: React.TouchEvent) => {
+    if (!touchStartRef.current || !card || answered || !isSwipeCard(card)) return;
+    const t = e.touches[0];
     if (!t) return;
     const dx = t.clientX - touchStartRef.current.x;
     const dy = t.clientY - touchStartRef.current.y;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      setDragX(Math.max(-130, Math.min(130, dx)));
+    }
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (!touchStartRef.current || !card) {
+      setDragX(0);
+      return;
+    }
+    const t = e.changedTouches[0];
+    if (!t) {
+      touchStartRef.current = null;
+      setDragX(0);
+      return;
+    }
+    const dx = t.clientX - touchStartRef.current.x;
+    const dy = t.clientY - touchStartRef.current.y;
     touchStartRef.current = null;
+    setDragX(0);
     if (answered && dy < -55 && Math.abs(dy) > Math.abs(dx)) {
       advance();
       return;
@@ -234,6 +252,10 @@ export function ReelsFeedModal({
       const pickedFact = dx > 0;
       commitAnswer(card.answer === pickedFact, lang === 'hi' ? card.punch_hi : card.punch_en);
     }
+  };
+  const onTouchCancel = () => {
+    touchStartRef.current = null;
+    setDragX(0);
   };
 
   const goalPct = Math.min(100, Math.round((dailyCards / GS_DAILY_MICRO_GOAL) * 100));
@@ -262,7 +284,9 @@ export function ReelsFeedModal({
         style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)', color: 'var(--text)' }}
         onClick={(e) => e.stopPropagation()}
         onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
+        onTouchCancel={onTouchCancel}
       >
         {/* Top Minimal Chrome */}
         <header
@@ -299,8 +323,8 @@ export function ReelsFeedModal({
                   onClick={() => onChangeLang('en')}
                   className="rounded px-1.5 py-0.5"
                   style={{
-                    backgroundColor: lang === 'en' ? 'var(--accent)' : 'transparent',
-                    color: lang === 'en' ? '#fff' : 'var(--text-muted)',
+                    backgroundColor: lang === 'en' ? 'var(--cta-bg)' : 'transparent',
+                    color: lang === 'en' ? 'var(--cta-ink)' : 'var(--text-muted)',
                   }}
                 >
                   EN
@@ -308,10 +332,10 @@ export function ReelsFeedModal({
                 <button
                   type="button"
                   onClick={() => onChangeLang('hi')}
-                  className="rounded px-1.5 py-0.5"
+                  className="rounded px-1.5 py-0.5 transition-colors"
                   style={{
-                    backgroundColor: lang === 'hi' ? 'var(--accent)' : 'transparent',
-                    color: lang === 'hi' ? '#fff' : 'var(--text-muted)',
+                    backgroundColor: lang === 'hi' ? 'var(--cta-bg)' : 'transparent',
+                    color: lang === 'hi' ? 'var(--cta-ink)' : 'var(--text-muted)',
                   }}
                 >
                   HI
@@ -353,7 +377,7 @@ export function ReelsFeedModal({
                     key={s.slug}
                     type="button"
                     onClick={() => onChangeSubjectFilter(s.slug)}
-                    className="h-6 shrink-0 whitespace-nowrap rounded-full border px-2.5 text-[10.5px] font-semibold transition-colors"
+                    className="min-h-[28px] shrink-0 whitespace-nowrap rounded-full border px-2.5 text-[10.5px] font-semibold transition-colors"
                     style={{
                       borderColor: on ? 'var(--accent)' : 'var(--border)',
                       backgroundColor: on ? 'var(--accent-bg)' : 'transparent',
@@ -473,8 +497,13 @@ export function ReelsFeedModal({
                       ? answered.correct
                         ? 'var(--success)'
                         : 'var(--danger)'
-                      : 'var(--border-strong)',
+                      : dragX > 30
+                        ? 'var(--success)'
+                        : dragX < -30
+                          ? 'var(--danger)'
+                          : 'var(--border-strong)',
                     backgroundColor: 'var(--surface)',
+                    transform: dragX ? `translateX(${dragX}px) rotate(${dragX * 0.04}deg)` : undefined,
                   }}
                 >
                   <div className="text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
@@ -490,9 +519,9 @@ export function ReelsFeedModal({
                       onClick={() => commitAnswer(card.answer === false, lang === 'hi' ? card.punch_hi : card.punch_en)}
                       className="flex h-12 items-center justify-center gap-1.5 rounded-xl border text-[13px] font-bold transition-colors disabled:opacity-65"
                       style={{
-                        borderColor: answered && card.answer === false ? 'var(--success)' : 'rgba(244,63,94,0.45)',
-                        backgroundColor: answered && card.answer === false ? 'var(--success-bg)' : 'rgba(244,63,94,0.1)',
-                        color: answered && card.answer === false ? 'var(--success)' : '#fb7185',
+                        borderColor: answered && card.answer === false ? 'var(--success)' : 'var(--danger-border)',
+                        backgroundColor: answered && card.answer === false ? 'var(--success-bg)' : 'var(--danger-bg)',
+                        color: answered && card.answer === false ? 'var(--success)' : 'var(--danger)',
                       }}
                     >
                       <XCircle className="h-4 w-4" aria-hidden="true" />
@@ -504,9 +533,9 @@ export function ReelsFeedModal({
                       onClick={() => commitAnswer(card.answer === true, lang === 'hi' ? card.punch_hi : card.punch_en)}
                       className="flex h-12 items-center justify-center gap-1.5 rounded-xl border text-[13px] font-bold transition-colors disabled:opacity-65"
                       style={{
-                        borderColor: answered && card.answer === true ? 'var(--success)' : 'rgba(16,185,129,0.45)',
-                        backgroundColor: answered && card.answer === true ? 'var(--success-bg)' : 'rgba(16,185,129,0.1)',
-                        color: answered && card.answer === true ? 'var(--success)' : '#34d399',
+                        borderColor: answered && card.answer === true ? 'var(--success)' : 'var(--success-border)',
+                        backgroundColor: answered && card.answer === true ? 'var(--success-bg)' : 'var(--success-bg)',
+                        color: 'var(--success)',
                       }}
                     >
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
@@ -664,9 +693,9 @@ export function ReelsFeedModal({
                   {!answered.correct && item.mnemonic && (
                     <div
                       className="mt-2 border-t pt-2 text-[11.5px] leading-relaxed"
-                      style={{ borderColor: 'rgba(245,158,11,0.32)', color: 'var(--text)' }}
+                      style={{ borderColor: 'var(--warning-border)', color: 'var(--text)' }}
                     >
-                      <span className="font-bold" style={{ color: '#fbbf24' }}>Memory Peg · </span>
+                      <span className="font-bold" style={{ color: 'var(--warning)' }}>Memory Peg · </span>
                       {item.mnemonic}
                     </div>
                   )}
@@ -683,17 +712,39 @@ export function ReelsFeedModal({
             style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
           >
             <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-              {answered ? 'Swipe up or tap Next' : 'No rating buttons · speed tracked silently'}
+              {answered ? 'Swipe up or tap Next' : 'Speed tracked automatically'}
             </span>
             <button
               type="button"
-              onClick={answered ? advance : () => setIdx((i) => Math.min(deck.length - 1, i + 1))}
+              onClick={
+                answered
+                  ? advance
+                  : () => {
+                      if (idx + 1 >= deck.length) {
+                        setFinished(true);
+                        return;
+                      }
+                      setIdx((i) => i + 1);
+                      setTwinRound(0);
+                      setBlitzIdx(0);
+                      setAnswered(null);
+                      setSure(false);
+                      startedAtRef.current = performance.now();
+                    }
+              }
               className={answered ? 'btn-cta inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-bold' : 'btn-subtle inline-flex h-9 items-center gap-1 rounded-xl px-3 text-xs font-semibold'}
             >
               {answered ? (
                 <>
-                  Next <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  {idx + 1 >= deck.length &&
+                  !(isTwinCard(card) && twinRound + 1 < card.rounds.length) &&
+                  !(card.type === 'blitz' && blitzIdx + 1 < (card as GsBlitzCard).questions.length)
+                    ? 'Finish'
+                    : 'Next'}{' '}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </>
+              ) : idx + 1 >= deck.length ? (
+                'Finish'
               ) : (
                 'Skip'
               )}
@@ -726,6 +777,12 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
   const [phase, setPhase] = useState<AudioPhase>('idle');
   const [pauseLeftMs, setPauseLeftMs] = useState(2000);
   const [revealed, setRevealed] = useState(false);
+  const [ttsSpeaking, setTtsSpeaking] = useState(false);
+
+  useEffect(() => {
+    setTtsSpeaking(getTtsState().speaking);
+    return subscribeTts(() => setTtsSpeaking(getTtsState().speaking));
+  }, []);
 
   const phaseRef = useRef<AudioPhase>('idle');
   const playingRef = useRef(false);
@@ -924,7 +981,7 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
                   key={s.slug}
                   type="button"
                   onClick={() => setSubjectSlug(s.slug)}
-                  className="h-6 shrink-0 whitespace-nowrap rounded-full border px-2.5 text-[10.5px] font-semibold transition-colors"
+                  className="min-h-[28px] shrink-0 whitespace-nowrap rounded-full border px-2.5 text-[10.5px] font-semibold transition-colors"
                   style={{
                     borderColor: on ? 'var(--accent)' : 'var(--border)',
                     backgroundColor: on ? 'var(--accent-bg)' : 'transparent',
@@ -1016,9 +1073,16 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
             type="button"
             onClick={togglePlay}
             aria-label={playing ? 'Pause commute audio' : 'Start commute audio'}
-            className="btn-cta inline-flex h-14 w-14 items-center justify-center rounded-full shadow-lg"
+            className="btn-cta relative inline-flex h-14 w-14 items-center justify-center rounded-full shadow-lg"
           >
-            {playing ? <Pause className="h-5 w-5 fill-current" aria-hidden="true" /> : <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />}
+            {playing && ttsSpeaking && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 animate-ping rounded-full opacity-35"
+                style={{ backgroundColor: 'var(--accent)' }}
+              />
+            )}
+            {playing ? <Pause className="relative h-5 w-5 fill-current" aria-hidden="true" /> : <Play className="relative ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />}
           </button>
           <button
             type="button"
@@ -1026,7 +1090,7 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
             aria-label="Next note"
             className="btn-subtle inline-flex h-11 w-11 items-center justify-center rounded-full"
           >
-            <RotateCcw className="h-4 w-4 scale-x-[-1]" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </footer>
       </div>

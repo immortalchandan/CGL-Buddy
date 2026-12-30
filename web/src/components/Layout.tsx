@@ -151,30 +151,6 @@ export function Layout() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
-    let raf = 0;
-    let lastEvent: PointerEvent | null = null;
-    const onMove = (e: PointerEvent) => {
-      lastEvent = e;
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const ev = lastEvent;
-        if (!ev) return;
-        const card = (ev.target as HTMLElement | null)?.closest<HTMLElement>('[data-spotlight]');
-        if (!card) return;
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${Math.round(ev.clientX - rect.left)}px`);
-        card.style.setProperty('--my', `${Math.round(ev.clientY - rect.top)}px`);
-      });
-    };
-    document.addEventListener('pointermove', onMove, { passive: true });
-    return () => {
-      document.removeEventListener('pointermove', onMove);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
       return localStorage.getItem('cgl_sidebar_collapsed') === '1';
@@ -182,6 +158,12 @@ export function Layout() {
       return false;
     }
   });
+  useEffect(() => {
+    document.documentElement.dataset.sidebarCollapsed = collapsed ? '1' : '0';
+    return () => {
+      delete document.documentElement.dataset.sidebarCollapsed;
+    };
+  }, [collapsed]);
   const toggleCollapsed = () => {
     setCollapsed((v) => {
       const next = !v;
@@ -215,7 +197,7 @@ export function Layout() {
   }, []);
 
   const syncDotColor =
-    syncStatus === 'synced' ? '#10b981' : syncStatus === 'syncing' ? '#f59e0b' : syncStatus === 'error' ? '#fb7185' : '#94a3b8';
+    syncStatus === 'synced' ? 'var(--success)' : syncStatus === 'syncing' ? 'var(--warning)' : syncStatus === 'error' ? 'var(--danger)' : 'var(--text-muted)';
 
   const pageTitle =
     pathname === '/gs-plan' ||

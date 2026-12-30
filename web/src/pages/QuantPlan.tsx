@@ -849,7 +849,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                     25 Qs · 15m · unlocks strictly on each scheduled date.
                   </p>
                 </div>
-                {plan.weeklyCheckpoints.length > visibleWeeks.length && (
+                {plan.weeklyCheckpoints.length > 4 && (
                   <button
                     type="button"
                     onClick={() => setShowAllWeeks((v) => !v)}

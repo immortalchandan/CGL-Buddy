@@ -17,7 +17,7 @@ export function QrCodeImage({ value, size = 188 }: { value: string; size?: numbe
     QRCode.toDataURL(value, {
       width: size * 2,
       margin: 2,
-      color: { dark: '#0f172a', light: '#ffffff' },
+      color: { dark: '#090d14', light: '#ffffff' },
     })
       .then((url) => {
         if (alive) setDataUrl(url);
@@ -97,6 +97,15 @@ export function BoardShareModal({
     prevOpenRef.current = open;
   }, [peerName, open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const copyLink = async () => {
@@ -123,14 +132,6 @@ export function BoardShareModal({
       void copyLink();
     }
   };
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
 
   return (
     <div
@@ -161,13 +162,13 @@ export function BoardShareModal({
           </button>
         </div>
 
-        <div className="flex flex-col items-center gap-3 rounded-xl border p-4" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
-          <QrCodeImage value={url} size={172} />
+        <div className="flex flex-col items-center gap-3 py-1">
+          <QrCodeImage value={url} size={176} />
           <div className="text-center">
-            <div className="text-[10.5px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-              Room Code
+            <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
+              Room code
             </div>
-            <div className="mt-0.5 font-mono text-2xl font-extrabold tracking-[0.18em]">
+            <div className="tabular-nums mt-0.5 font-mono text-2xl font-extrabold tracking-[0.18em]">
               {roomId}
             </div>
           </div>
@@ -179,7 +180,7 @@ export function BoardShareModal({
             readOnly
             value={url}
             aria-label="Board share link"
-            className="input-studio min-w-0 flex-1 truncate px-3 py-2 font-mono text-[11px]"
+            className="input-studio h-9 min-w-0 flex-1 truncate px-3 font-mono text-base sm:text-xs"
           />
           <button
             type="button"
@@ -246,7 +247,7 @@ export function BoardShareModal({
         {/* Connected peers & collaborative toggle */}
         <div className="space-y-2 border-t pt-3" style={{ borderColor: 'var(--border)' }}>
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+            <span className="tabular-nums inline-flex items-center gap-1.5 text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
               <Users className="h-3.5 w-3.5" aria-hidden="true" />
               Connected ({peers.length})
             </span>
@@ -256,7 +257,7 @@ export function BoardShareModal({
                 onClick={onToggleLock}
                 className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold"
                 style={{
-                  borderColor: lockedForGuests ? 'var(--warning)' : 'var(--border)',
+                  borderColor: lockedForGuests ? 'var(--warning-border)' : 'var(--border)',
                   backgroundColor: lockedForGuests ? 'var(--warning-bg)' : 'var(--surface-2)',
                   color: lockedForGuests ? 'var(--warning)' : 'var(--text-secondary)',
                 }}
@@ -304,9 +305,9 @@ export function BoardShareModal({
                       title={isFav ? 'Remove friend' : 'Send friend request for mutual invites'}
                       aria-label={isFav ? `Remove friend ${p.name}` : `Add friend ${p.name}`}
                       className="ml-0.5 inline-flex items-center hover:scale-110 transition-transform"
-                      style={{ color: isFav ? '#f59e0b' : 'var(--text-muted)' }}
+                      style={{ color: isFav ? 'var(--warning)' : 'var(--text-muted)' }}
                     >
-                      <Star className="h-3 w-3" fill={isFav ? '#f59e0b' : 'none'} aria-hidden="true" />
+                      <Star className="h-3 w-3" fill={isFav ? 'var(--warning)' : 'none'} aria-hidden="true" />
                     </button>
                   )}
                 </span>
@@ -320,7 +321,7 @@ export function BoardShareModal({
           <div className="space-y-2 border-t pt-3" style={{ borderColor: 'var(--border)' }}>
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                <Star className="h-3.5 w-3.5" style={{ color: '#f59e0b' }} fill="#f59e0b" aria-hidden="true" />
+                <Star className="h-3.5 w-3.5" style={{ color: 'var(--warning)' }} fill="var(--warning)" aria-hidden="true" />
                 Favourite Friends
               </span>
               <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
@@ -345,7 +346,7 @@ export function BoardShareModal({
                       <div className="flex min-w-0 items-center gap-2">
                         <span
                           className="h-2 w-2 shrink-0 rounded-full"
-                          style={{ backgroundColor: isOnline ? '#10b981' : '#94a3b8' }}
+                          style={{ backgroundColor: isOnline ? 'var(--success)' : 'var(--text-muted)' }}
                           title={isOnline ? 'Online now' : 'Offline'}
                           aria-hidden="true"
                         />
@@ -383,9 +384,9 @@ export function BoardShareModal({
                           type="button"
                           onClick={() => removeFavoriteFriend(f.userId)}
                           aria-label={`Remove ${f.name}`}
-                          className="btn-ghost inline-flex h-6 w-6 items-center justify-center rounded"
+                          className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg"
                         >
-                          <X className="h-3 w-3" aria-hidden="true" />
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
                       </div>
                     </div>

@@ -205,10 +205,20 @@ export function OwsPage() {
   const curVocab = filteredVocab[vIdx % Math.max(1, filteredVocab.length)];
   const vocabOpts = useMemo(() => {
     if (!curVocab) return [];
-    // Deterministic rotate so correct option isn't always first
-    const shift = vIdx % curVocab.opts.length;
-    return curVocab.opts.map((text, origIdx) => ({ text, isCorrect: origIdx === 0 }))
-      .map((_, i, arr) => arr[(i + shift) % arr.length]);
+    // Seeded FNV-1a Fisher-Yates shuffle so answer key isn't a predictable diagonal rotation
+    const mapped = curVocab.opts.map((text, origIdx) => ({ text, isCorrect: origIdx === 0 }));
+    const key = `${vIdx}:${curVocab.word ?? curVocab.opts[0] ?? ''}`;
+    let h = 2166136261;
+    for (let i = 0; i < key.length; i++) {
+      h ^= key.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    for (let i = mapped.length - 1; i > 0; i--) {
+      h = Math.imul(h ^ (h >>> 15), 2246822507);
+      const j = (h >>> 0) % (i + 1);
+      [mapped[i], mapped[j]] = [mapped[j], mapped[i]];
+    }
+    return mapped;
   }, [curVocab, vIdx]);
 
   function rateCard(rating: 'forgot' | 'hard' | 'good') {

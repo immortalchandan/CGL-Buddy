@@ -77,7 +77,7 @@ export function UpdateBanner() {
 
   return (
     <div
-      className="reveal-pop topbar-glass fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-4 right-4 z-[96] flex items-center justify-between gap-3 rounded-[14px] border px-3.5 py-2.5 text-xs shadow-lg sm:right-auto lg:bottom-5 lg:left-[calc(236px+1.25rem)]"
+      className="reveal-pop topbar-glass fixed left-1/2 top-[calc(3.85rem+env(safe-area-inset-top))] z-[96] flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-xs lg:bottom-5 lg:left-[calc(var(--sidebar-w,216px)+1.25rem)] lg:top-auto lg:w-auto lg:max-w-none lg:translate-x-0"
       style={{
         borderColor: 'var(--border-strong)',
         boxShadow: 'inset 3px 0 0 var(--accent), var(--shadow)',

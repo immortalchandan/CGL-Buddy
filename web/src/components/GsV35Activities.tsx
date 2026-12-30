@@ -79,7 +79,7 @@ export function MnemonicCardView({
             navigator.clipboard?.writeText(`${card.code}: ${hook}`).catch(() => {});
             emitToast('Memory hook copied', 'success');
           }}
-          className="inline-flex h-7 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-semibold"
+          className="inline-flex min-h-[30px] items-center gap-1 rounded-lg border px-2.5 text-[11px] font-semibold"
           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--text-secondary)' }}
         >
           <Copy className="h-3 w-3" aria-hidden="true" />
@@ -187,9 +187,9 @@ export function SwipeStackCardView({
                 width: i === idx ? 18 : 8,
                 backgroundColor:
                   results[i] === 'ok'
-                    ? '#10b981'
+                    ? 'var(--success)'
                     : results[i] === 'miss'
-                      ? '#f43f5e'
+                      ? 'var(--danger)'
                       : i === idx
                         ? 'var(--accent)'
                         : 'var(--surface-2)',
@@ -229,16 +229,16 @@ export function SwipeStackCardView({
             const correctOpt = val === cur.answer;
             let border = 'var(--border)';
             let bg = 'var(--surface)';
-            let color = val ? '#10b981' : '#f43f5e';
+            let color = val ? 'var(--success)' : 'var(--danger)';
             if (picked !== null) {
               if (correctOpt) {
-                border = '#10b981';
-                bg = 'rgba(16,185,129,0.16)';
-                color = '#10b981';
+                border = 'var(--success)';
+                bg = 'var(--success-bg)';
+                color = 'var(--success)';
               } else if (selected) {
-                border = '#f43f5e';
-                bg = 'rgba(244,63,94,0.16)';
-                color = '#f43f5e';
+                border = 'var(--danger)';
+                bg = 'var(--danger-bg)';
+                color = 'var(--danger)';
               } else {
                 color = 'var(--text-muted)';
               }
@@ -337,14 +337,14 @@ export function SpotLieCardView({
           let bg = 'var(--surface-2)';
           if (picked !== null) {
             if (isLie) {
-              border = '#f43f5e';
-              bg = 'rgba(244,63,94,0.12)';
+              border = 'var(--danger)';
+              bg = 'var(--danger-bg)';
             } else if (isSel) {
-              border = '#f59e0b';
-              bg = 'rgba(245,158,11,0.10)';
+              border = 'var(--warning)';
+              bg = 'var(--warning-bg)';
             } else {
-              border = 'rgba(16,185,129,0.35)';
-              bg = 'rgba(16,185,129,0.06)';
+              border = 'var(--success-border)';
+              bg = 'color-mix(in srgb, var(--success-bg) 60%, transparent)';
             }
           }
           return (
@@ -365,12 +365,13 @@ export function SpotLieCardView({
               <span className="min-w-0 flex-1 font-medium">{lang === 'hi' ? st.hi : st.en}</span>
               {picked !== null && (
                 <span
-                  className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
                   style={{
-                    backgroundColor: isLie ? 'rgba(244,63,94,0.2)' : 'rgba(16,185,129,0.16)',
-                    color: isLie ? '#fb7185' : '#10b981',
+                    backgroundColor: isLie ? 'var(--danger-bg)' : 'var(--success-bg)',
+                    color: isLie ? 'var(--danger)' : 'var(--success)',
                   }}
                 >
+                  {isLie ? <XCircle className="h-3 w-3" aria-hidden="true" /> : <CheckCircle2 className="h-3 w-3" aria-hidden="true" />}
                   {isLie ? 'Lie / Trap' : 'True'}
                 </span>
               )}
@@ -486,11 +487,11 @@ export function BucketSortCardView({
               onClick={() => choose(bIdx)}
               className="flex min-h-[120px] flex-col rounded-xl border p-3 text-left transition-all active:scale-[0.98]"
               style={{
-                borderColor: flashOk ? '#10b981' : flashMiss ? '#f43f5e' : 'var(--border)',
+                borderColor: flashOk ? 'var(--success)' : flashMiss ? 'var(--danger)' : 'var(--border)',
                 backgroundColor: flashOk
-                  ? 'rgba(16,185,129,0.14)'
+                  ? 'var(--success-bg)'
                   : flashMiss
-                    ? 'rgba(244,63,94,0.14)'
+                    ? 'var(--danger-bg)'
                     : 'var(--surface-2)',
               }}
             >
@@ -503,8 +504,8 @@ export function BucketSortCardView({
                     key={pi}
                     className="rounded-md px-2 py-0.5 text-[11px] font-semibold"
                     style={{
-                      backgroundColor: p.ok ? 'rgba(16,185,129,0.16)' : 'rgba(244,63,94,0.16)',
-                      color: p.ok ? '#10b981' : '#fb7185',
+                      backgroundColor: p.ok ? 'var(--success-bg)' : 'var(--danger-bg)',
+                      color: p.ok ? 'var(--success)' : 'var(--danger)',
                     }}
                   >
                     {p.ok ? '✓ ' : '✗ '}{p.label}
@@ -587,8 +588,8 @@ export function ClozeMcqCardView({
           let border = 'var(--border)';
           let bg = 'var(--surface-2)';
           if (picked !== null) {
-            if (isAns) { border = '#10b981'; bg = 'rgba(16,185,129,0.14)'; }
-            else if (isSel) { border = '#f43f5e'; bg = 'rgba(244,63,94,0.14)'; }
+            if (isAns) { border = 'var(--success)'; bg = 'var(--success-bg)'; }
+            else if (isSel) { border = 'var(--danger)'; bg = 'var(--danger-bg)'; }
           }
           return (
             <button
@@ -596,10 +597,12 @@ export function ClozeMcqCardView({
               type="button"
               disabled={picked !== null}
               onClick={() => pick(origIdx)}
-              className="rounded-xl border px-3.5 py-3 text-left text-[13px] font-semibold transition-all hover:border-[var(--border-strong)]"
+              className="flex items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-left text-[13px] font-semibold transition-all hover:border-[var(--border-strong)]"
               style={{ borderColor: border, backgroundColor: bg }}
             >
-              {txt}
+              <span>{txt}</span>
+              {picked !== null && isAns && <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
+              {picked !== null && isSel && !isAns && <XCircle className="h-4 w-4 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
             </button>
           );
         })}
@@ -658,9 +661,9 @@ export function OddOneCardView({
           let border = 'var(--border)';
           let bg = 'var(--surface-2)';
           if (picked !== null) {
-            if (isOdd) { border = '#f43f5e'; bg = 'rgba(244,63,94,0.14)'; }
-            else if (isSel) { border = '#f59e0b'; bg = 'rgba(245,158,11,0.10)'; }
-            else { border = 'rgba(16,185,129,0.32)'; bg = 'rgba(16,185,129,0.06)'; }
+            if (isOdd) { border = 'var(--danger)'; bg = 'var(--danger-bg)'; }
+            else if (isSel) { border = 'var(--warning)'; bg = 'var(--warning-bg)'; }
+            else { border = 'var(--success-border)'; bg = 'color-mix(in srgb, var(--success-bg) 60%, transparent)'; }
           }
           return (
             <button
@@ -673,7 +676,8 @@ export function OddOneCardView({
             >
               <span>{lang === 'hi' ? it.hi : it.en}</span>
               {picked !== null && (
-                <span className="mt-1 text-[10px] font-bold uppercase" style={{ color: isOdd ? '#fb7185' : '#10b981' }}>
+                <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold uppercase" style={{ color: isOdd ? 'var(--danger)' : 'var(--success)' }}>
+                  {isOdd ? <XCircle className="h-3 w-3" aria-hidden="true" /> : <CheckCircle2 className="h-3 w-3" aria-hidden="true" />}
                   {isOdd ? 'Odd One' : 'Group'}
                 </span>
               )}
@@ -713,6 +717,7 @@ export function FlashPeekCardView({
 }) {
   const peekMs = Math.max(1800, card.peek_ms || 3000);
   const [phase, setPhase] = useState<'peek' | 'quiz' | 'done'>('peek');
+  const [peekCycle, setPeekCycle] = useState(0);
   const [leftMs, setLeftMs] = useState(peekMs);
   const [targetIdx, setTargetIdx] = useState(0);
   const [solved, setSolved] = useState<Record<number, boolean>>({});
@@ -726,6 +731,10 @@ export function FlashPeekCardView({
     setSolved({});
     setMissedKeys([]);
     setFlashWrong(null);
+  }, [card.id, peekMs]);
+
+  useEffect(() => {
+    if (phase !== 'peek') return;
     const end = Date.now() + peekMs;
     const t = window.setInterval(() => {
       const rem = Math.max(0, end - Date.now());
@@ -736,7 +745,7 @@ export function FlashPeekCardView({
       }
     }, 60);
     return () => window.clearInterval(t);
-  }, [card.id, peekMs]);
+  }, [card.id, peekMs, peekCycle, phase]);
 
   // Build 6-choice shuffled grid (4 real clues + 2 extra distractors — zero elimination leak!)
   const choices = useMemo(() => {
@@ -789,27 +798,31 @@ export function FlashPeekCardView({
               : `Match the hidden clue for "${activeItem?.label}"`}
         </p>
         {phase === 'peek' ? (
-          <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold tabular-nums" style={{ backgroundColor: 'rgba(245,158,11,0.16)', color: 'var(--warning)' }}>
-            <Eye className="h-3 w-3" aria-hidden="true" />
-            {(leftMs / 1000).toFixed(1)}s
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold tabular-nums" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
+              <Eye className="h-3 w-3" aria-hidden="true" />
+              {(leftMs / 1000).toFixed(1)}s
+            </span>
+            <button
+              type="button"
+              onClick={() => setPhase('quiz')}
+              className="btn-subtle min-h-[28px] rounded-lg px-2.5 text-[11px] font-semibold"
+            >
+              Ready — show now
+            </button>
+          </div>
         ) : (
           <button
             type="button"
             onClick={() => {
-              setPhase('peek');
               setLeftMs(peekMs);
               setTargetIdx(0);
               setSolved({});
               setMissedKeys([]);
-              const end = Date.now() + peekMs;
-              const t = window.setInterval(() => {
-                const rem = Math.max(0, end - Date.now());
-                setLeftMs(rem);
-                if (rem <= 0) { window.clearInterval(t); setPhase('quiz'); }
-              }, 60);
+              setPhase('peek');
+              setPeekCycle((c) => c + 1);
             }}
-            className="btn-subtle inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold"
+            className="btn-subtle inline-flex min-h-[28px] items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
             Re-flash
@@ -819,7 +832,7 @@ export function FlashPeekCardView({
 
       {phase === 'peek' && (
         <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
-          <div className="h-full rounded-full transition-[width] duration-75" style={{ width: `${pct}%`, background: 'linear-gradient(90deg, #f59e0b, #ef4444)' }} />
+          <div className="h-full rounded-full transition-[width] duration-75" style={{ width: `${pct}%`, background: 'linear-gradient(90deg, var(--warning), var(--danger))' }} />
         </div>
       )}
 
@@ -833,9 +846,9 @@ export function FlashPeekCardView({
               key={g.label}
               className="rounded-xl border p-3 transition-all"
               style={{
-                borderColor: solved[i] ? '#10b981' : isTarget ? 'var(--accent)' : 'var(--border)',
+                borderColor: solved[i] ? 'var(--success)' : isTarget ? 'var(--accent)' : 'var(--border)',
                 backgroundColor: solved[i]
-                  ? 'rgba(16,185,129,0.10)'
+                  ? 'var(--success-bg)'
                   : isTarget
                     ? 'var(--accent-bg)'
                     : 'var(--surface-2)',
@@ -873,8 +886,8 @@ export function FlashPeekCardView({
                 onClick={() => chooseClue(c)}
                 className="rounded-xl border px-3 py-2.5 text-left text-[12px] font-semibold transition-all hover:border-[var(--border-strong)] active:scale-[0.98]"
                 style={{
-                  borderColor: flashWrong === c.key ? '#f43f5e' : 'var(--border)',
-                  backgroundColor: flashWrong === c.key ? 'rgba(244,63,94,0.16)' : 'var(--surface)',
+                  borderColor: flashWrong === c.key ? 'var(--danger)' : 'var(--border)',
+                  backgroundColor: flashWrong === c.key ? 'var(--danger-bg)' : 'var(--surface)',
                 }}
               >
                 {c.text}
@@ -979,8 +992,16 @@ export function RecallPingCardView({
             </span>
           </div>
           <span className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
-            Think silently — answer unlocks in a moment
+            Think silently — or reveal whenever ready
           </span>
+          <button
+            type="button"
+            onClick={() => setPhase('revealed')}
+            className="btn-subtle mt-1 inline-flex min-h-[32px] items-center gap-1.5 rounded-lg px-3 text-[11.5px] font-semibold"
+          >
+            <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+            Ready — show now
+          </button>
         </div>
       )}
 
@@ -1016,8 +1037,8 @@ export function RecallPingCardView({
             <button
               type="button"
               onClick={() => grade(true)}
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl text-xs font-bold text-white"
-              style={{ backgroundColor: '#10b981' }}
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl text-xs font-bold"
+              style={{ backgroundColor: 'var(--success)', color: 'var(--bg)' }}
             >
               <Check className="h-4 w-4" aria-hidden="true" />
               Got It!
@@ -1078,6 +1099,15 @@ export function RevengeRoundCardView({
   const [fixed, setFixed] = useState(0);
   const doneRef = useRef(false);
 
+  // Stabilize option order per card & drill key (never reshuffle on re-render!)
+  const optsByKey = useMemo(() => {
+    const map: Record<string, string[]> = {};
+    for (const d of drills) {
+      map[d.key] = deterministicShuffle([d.a, ...d.distractors], `${card.id}-${d.key}-opts`);
+    }
+    return map;
+  }, [card.id, drills]);
+
   useEffect(() => {
     if (drills.length === 0 && !doneRef.current) {
       doneRef.current = true;
@@ -1092,12 +1122,12 @@ export function RevengeRoundCardView({
         className="rounded-2xl border p-6 text-center sm:p-8"
         style={{
           borderColor: 'var(--success-border)',
-          background: 'radial-gradient(400px circle at 50% 0%, rgba(16,185,129,0.16), transparent 65%), var(--surface-2)',
+          background: 'radial-gradient(400px circle at 50% 0%, color-mix(in srgb, var(--success) 16%, transparent), transparent 65%), var(--surface-2)',
         }}
       >
         <div
           className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl"
-          style={{ backgroundColor: 'rgba(16,185,129,0.18)', color: 'var(--success)' }}
+          style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
         >
           <Trophy className="h-6 w-6" aria-hidden="true" />
         </div>
@@ -1110,7 +1140,7 @@ export function RevengeRoundCardView({
   }
 
   const cur = drills[idx];
-  const opts = deterministicShuffle([cur.a, ...cur.distractors], `${card.id}-${cur.key}-opts`);
+  const opts = optsByKey[cur.key] ?? [cur.a, ...cur.distractors];
 
   const choose = (val: string) => {
     if (picked !== null) return;
@@ -1144,8 +1174,8 @@ export function RevengeRoundCardView({
           let border = 'var(--border)';
           let bg = 'var(--surface-2)';
           if (picked !== null) {
-            if (isAns) { border = '#10b981'; bg = 'rgba(16,185,129,0.14)'; }
-            else if (isSel) { border = '#f43f5e'; bg = 'rgba(244,63,94,0.14)'; }
+            if (isAns) { border = 'var(--success)'; bg = 'var(--success-bg)'; }
+            else if (isSel) { border = 'var(--danger)'; bg = 'var(--danger-bg)'; }
           }
           return (
             <button
@@ -1153,14 +1183,25 @@ export function RevengeRoundCardView({
               type="button"
               disabled={picked !== null}
               onClick={() => choose(opt)}
-              className="rounded-xl border px-3.5 py-2.5 text-left text-[13px] font-semibold transition-all hover:border-[var(--border-strong)]"
+              className="flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-[13px] font-semibold transition-all hover:border-[var(--border-strong)]"
               style={{ borderColor: border, backgroundColor: bg }}
             >
-              {opt}
+              <span>{opt}</span>
+              {picked !== null && isAns && <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
+              {picked !== null && isSel && !isAns && <XCircle className="h-4 w-4 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
             </button>
           );
         })}
       </div>
+      {picked !== null && picked !== cur.a && (
+        <div
+          className="rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
+          style={{ borderColor: 'var(--danger-border)', backgroundColor: 'var(--danger-bg)' }}
+        >
+          <strong style={{ color: 'var(--danger)' }}>Correct match: </strong>
+          <span style={{ color: 'var(--text)' }}>{cur.a}</span>
+        </div>
+      )}
       {picked !== null && idx + 1 < drills.length && (
         <button
           type="button"

@@ -100,12 +100,20 @@ interface GsEpisodePlayerProps {
 }
 
 const TILE_COLORS: Record<string, { border: string; bg: string; fg: string }> = {
-  sky: { border: 'rgba(14,165,233,0.45)', bg: 'rgba(14,165,233,0.12)', fg: '#38bdf8' },
-  amber: { border: 'rgba(245,158,11,0.45)', bg: 'rgba(245,158,11,0.12)', fg: '#fbbf24' },
-  emerald: { border: 'rgba(16,185,129,0.45)', bg: 'rgba(16,185,129,0.12)', fg: '#34d399' },
-  indigo: { border: 'rgba(99,102,241,0.45)', bg: 'rgba(99,102,241,0.12)', fg: '#818cf8' },
-  violet: { border: 'rgba(139,92,246,0.45)', bg: 'rgba(139,92,246,0.12)', fg: '#a78bfa' },
-  rose: { border: 'rgba(244,63,94,0.45)', bg: 'rgba(244,63,94,0.12)', fg: '#fb7185' },
+  sky: {
+    border: 'color-mix(in srgb, #0284c7 36%, transparent)',
+    bg: 'color-mix(in srgb, #0284c7 11%, transparent)',
+    fg: 'color-mix(in srgb, #0284c7 72%, var(--text))',
+  },
+  amber: { border: 'var(--warning-border)', bg: 'var(--warning-bg)', fg: 'var(--warning)' },
+  emerald: { border: 'var(--success-border)', bg: 'var(--success-bg)', fg: 'var(--success)' },
+  indigo: { border: 'var(--border-strong)', bg: 'var(--accent-bg)', fg: 'var(--accent)' },
+  violet: {
+    border: 'color-mix(in srgb, #7c3aed 36%, transparent)',
+    bg: 'color-mix(in srgb, #7c3aed 11%, transparent)',
+    fg: 'color-mix(in srgb, #7c3aed 72%, var(--text))',
+  },
+  rose: { border: 'var(--danger-border)', bg: 'var(--danger-bg)', fg: 'var(--danger)' },
 };
 
 function TileIcon({ name, color }: { name: string; color: string }) {
@@ -181,7 +189,7 @@ function SpeakPill({
         speakText(text, { key: speakKey, lang, mode: 'prose' });
       }}
       aria-label={active ? 'Stop narration' : label}
-      className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border px-2 text-[10.5px] font-semibold transition-colors"
+      className="inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-md border px-2.5 text-[10.5px] font-semibold transition-colors"
       style={{
         borderColor: active ? 'var(--accent)' : 'var(--border)',
         backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
@@ -287,17 +295,17 @@ function LearnCardView({
                       <div className="mt-0.5 text-[11.5px] leading-snug" style={{ color: 'var(--text-muted)' }}>
                         {formatGsNote(t.cue)}
                       </div>
+                      {t.pyq && (
+                        <span
+                          className="mt-1.5 inline-block rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums"
+                          style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+                        >
+                          {t.pyq}
+                        </span>
+                      )}
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2 pt-0.5">
-                    {t.pyq && (
-                      <span
-                        className="hidden rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums sm:inline"
-                        style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
-                      >
-                        {t.pyq}
-                      </span>
-                    )}
                     <ChevronDown
                       className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
                       style={{ color: isOpen ? palette.fg : 'var(--text-muted)' }}
@@ -305,16 +313,6 @@ function LearnCardView({
                     />
                   </div>
                 </div>
-                {t.pyq && (
-                  <div className="mt-2 pl-10 sm:hidden">
-                    <span
-                      className="inline-block rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums"
-                      style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
-                    >
-                      {t.pyq}
-                    </span>
-                  </div>
-                )}
               </button>
               {isOpen && (
                 <div
@@ -631,9 +629,9 @@ function SwipeCardView({
           onClick={() => decide(false)}
           className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border text-sm font-bold disabled:opacity-70"
           style={{
-            borderColor: picked === false ? (card.answer === false ? 'var(--success)' : 'var(--danger)') : 'rgba(244,63,94,0.45)',
-            backgroundColor: picked === false ? (card.answer === false ? 'var(--success-bg)' : 'var(--danger-bg)') : 'rgba(244,63,94,0.08)',
-            color: picked === false ? (card.answer === false ? 'var(--success)' : 'var(--danger)') : '#fb7185',
+            borderColor: picked === false ? (card.answer === false ? 'var(--success)' : 'var(--danger)') : 'var(--danger-border)',
+            backgroundColor: picked === false ? (card.answer === false ? 'var(--success-bg)' : 'var(--danger-bg)') : 'color-mix(in srgb, var(--danger-bg) 70%, transparent)',
+            color: picked === false ? (card.answer === false ? 'var(--success)' : 'var(--danger)') : 'var(--danger)',
           }}
         >
           <XCircle className="h-4 w-4" aria-hidden="true" />
@@ -645,9 +643,9 @@ function SwipeCardView({
           onClick={() => decide(true)}
           className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border text-sm font-bold disabled:opacity-70"
           style={{
-            borderColor: picked === true ? (card.answer === true ? 'var(--success)' : 'var(--danger)') : 'rgba(16,185,129,0.45)',
-            backgroundColor: picked === true ? (card.answer === true ? 'var(--success-bg)' : 'var(--danger-bg)') : 'rgba(16,185,129,0.08)',
-            color: picked === true ? (card.answer === true ? 'var(--success)' : 'var(--danger)') : '#34d399',
+            borderColor: picked === true ? (card.answer === true ? 'var(--success)' : 'var(--danger)') : 'var(--success-border)',
+            backgroundColor: picked === true ? (card.answer === true ? 'var(--success-bg)' : 'var(--danger-bg)') : 'color-mix(in srgb, var(--success-bg) 70%, transparent)',
+            color: picked === true ? (card.answer === true ? 'var(--success)' : 'var(--danger)') : 'var(--success)',
           }}
         >
           <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
@@ -1119,11 +1117,14 @@ export function GsEpisodePlayer({
     const passedIds: string[] = [];
     for (const d of deck) {
       const o = outcomes[d.card.id];
-      const isMissed = Boolean(o?.missed || shaky[d.card.id]);
+      // Do NOT award XP or count skipped cards as clean passes
+      if (!o?.done) continue;
+      const isMissed = Boolean(o.missed || shaky[d.card.id]);
       if (isMissed) missedIds.push(d.card.id);
       else passedIds.push(d.card.id);
     }
-    const xpGain = deck.length * 10 + passedIds.length * 5;
+    const attempted = missedIds.length + passedIds.length;
+    const xpGain = attempted * 10 + passedIds.length * 5;
     setFinished(true);
     if (!revengeMode) {
       onComplete({ xpGain, missedCardIds: missedIds, passedCardIds: passedIds });
@@ -1158,8 +1159,10 @@ export function GsEpisodePlayer({
     [chapter.cheat_sheet, sheetFilter, episodeIndex, revengeMode]
   );
 
-  const missedTotal = deck.filter((d) => outcomes[d.card.id]?.missed || shaky[d.card.id]).length;
-  const xpDisplay = deck.length * 10 + (deck.length - missedTotal) * 5;
+  const attemptedTotal = deck.filter((d) => outcomes[d.card.id]?.done).length;
+  const missedTotal = deck.filter((d) => outcomes[d.card.id]?.done && (outcomes[d.card.id]?.missed || shaky[d.card.id])).length;
+  const passedTotal = Math.max(0, attemptedTotal - missedTotal);
+  const xpDisplay = attemptedTotal * 10 + passedTotal * 5;
 
   return createPortal(
     <div
@@ -1182,12 +1185,15 @@ export function GsEpisodePlayer({
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <span
-                className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
-                style={{ backgroundColor: revengeMode ? subjectAccent || '#f43f5e' : subjectAccent }}
+                className="hidden shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold sm:inline-flex"
+                style={{
+                  backgroundColor: revengeMode ? 'var(--danger)' : subjectAccent,
+                  color: revengeMode ? 'var(--bg)' : '#ffffff',
+                }}
               >
                 {revengeMode ? revengeMode.modeLabel || 'Revenge' : subjectName}
               </span>
-              <span className="truncate text-xs font-bold">
+              <span className="truncate text-[12.5px] font-bold sm:text-xs">
                 {revengeMode ? revengeMode.modeHeader || `${deck.length} Shaky Cards` : curItem?.label || episode.short_title}
               </span>
             </div>
@@ -1254,7 +1260,7 @@ export function GsEpisodePlayer({
                     className="h-full rounded-full transition-[width] duration-300"
                     style={{
                       width: `${Math.round(((idx + (canAdvance ? 1 : 0)) / Math.max(1, deck.length)) * 100)}%`,
-                      background: `linear-gradient(90deg, ${subjectAccent}, #10b981)`,
+                      background: `linear-gradient(90deg, ${subjectAccent}, var(--success))`,
                     }}
                   />
                 </div>
@@ -1274,7 +1280,7 @@ export function GsEpisodePlayer({
                         ref={(el) => { stepRailRefs.current[i] = el; }}
                         type="button"
                         onClick={() => { setIdx(i); setReportOpen(false); }}
-                        className="inline-flex h-6 shrink-0 items-center gap-1 rounded-full border px-2 text-[10px] font-semibold whitespace-nowrap transition-all"
+                        className="inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-full border px-2.5 text-[10.5px] font-semibold whitespace-nowrap transition-all"
                         style={{
                           borderColor: active
                             ? subjectAccent
@@ -1302,7 +1308,7 @@ export function GsEpisodePlayer({
                         {st?.done && !active && (
                           <span
                             className="h-1.5 w-1.5 rounded-full"
-                            style={{ backgroundColor: st.missed ? '#f43f5e' : '#10b981' }}
+                            style={{ backgroundColor: st.missed ? 'var(--danger)' : 'var(--success)' }}
                             aria-hidden="true"
                           />
                         )}
@@ -1433,7 +1439,7 @@ export function GsEpisodePlayer({
                   <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>XP Earned</div>
                 </div>
                 <div className="border-x" style={{ borderColor: 'var(--border)' }}>
-                  <div className="tabular-nums text-lg font-bold">{deck.length - missedTotal}/{deck.length}</div>
+                  <div className="tabular-nums text-lg font-bold">{passedTotal}/{deck.length}</div>
                   <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>Clean First Try</div>
                 </div>
                 <div>
@@ -1532,7 +1538,7 @@ export function GsEpisodePlayer({
                     onClick={() => setReportOpen((v) => !v)}
                     aria-label="Report issue with card"
                     title="Report wrong fact or typo"
-                    className="btn-ghost inline-flex h-6 w-6 items-center justify-center rounded-md border"
+                    className="btn-ghost inline-flex min-h-[28px] min-w-[28px] items-center justify-center rounded-md border"
                     style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
                   >
                     <Flag className="h-3 w-3" aria-hidden="true" />
@@ -1590,12 +1596,12 @@ export function GsEpisodePlayer({
                 <div
                   className="rounded-xl border px-3.5 py-2.5 text-[12px] leading-relaxed"
                   style={{
-                    borderColor: 'rgba(245,158,11,0.38)',
-                    backgroundColor: 'rgba(245,158,11,0.08)',
+                    borderColor: 'var(--warning-border)',
+                    backgroundColor: 'var(--warning-bg)',
                     color: 'var(--text)',
                   }}
                 >
-                  <span className="font-bold" style={{ color: '#fbbf24' }}>Memory Peg · </span>
+                  <span className="font-bold" style={{ color: 'var(--warning)' }}>Memory Peg · </span>
                   {chapter.mnemonic}
                 </div>
               )}
@@ -1634,12 +1640,12 @@ export function GsEpisodePlayer({
                 <div
                   className="rounded-xl border px-3.5 py-2.5 text-[12px] leading-relaxed"
                   style={{
-                    borderColor: 'rgba(245,158,11,0.38)',
-                    backgroundColor: 'rgba(245,158,11,0.08)',
+                    borderColor: 'var(--warning-border)',
+                    backgroundColor: 'var(--warning-bg)',
                     color: 'var(--text)',
                   }}
                 >
-                  <span className="font-bold" style={{ color: '#fbbf24' }}>Memory Peg · </span>
+                  <span className="font-bold" style={{ color: 'var(--warning)' }}>Memory Peg · </span>
                   {chapter.mnemonic}
                 </div>
               )}
@@ -1665,10 +1671,7 @@ export function GsEpisodePlayer({
             <button
               type="button"
               onClick={() => {
-                if (!canAdvance) {
-                  // Allow gentle skip after confirmation or just let learner finish learn cards fast
-                  markOutcome(curCard.id, false);
-                }
+                // Skipping never marks the card as cleanly passed or awards XP
                 handleNext();
               }}
               className={canAdvance ? 'btn-cta inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-bold' : 'btn-subtle inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-semibold'}
@@ -1679,7 +1682,7 @@ export function GsEpisodePlayer({
                 </>
               ) : (
                 <>
-                  {canAdvance ? 'Continue' : 'Skip →'}
+                  {canAdvance ? 'Continue' : 'Skip for now'}
                   {canAdvance && <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
                 </>
               )}
