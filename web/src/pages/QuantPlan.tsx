@@ -472,7 +472,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                 <button
                   type="button"
                   onClick={() => setSection('weekly')}
-                  className="flex min-h-[36px] w-full items-center justify-between gap-2 text-left text-xs transition-colors hover:text-[var(--accent)] lg:min-h-0"
+                  className="flex min-h-[36px] w-full items-center justify-between gap-2 text-left text-xs transition-colors hover:text-[var(--accent)] xl:min-h-[32px]"
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
@@ -741,7 +741,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                         <button
                                           type="button"
                                           onClick={() => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(ch.topic)}&book=aditya`)}
-                                          className="underline-offset-2 transition-colors hover:text-[var(--accent)] hover:underline"
+                                          className="inline-flex min-h-[32px] items-center underline-offset-2 transition-colors hover:text-[var(--accent)] hover:underline xl:min-h-0"
                                           title={`Practice ${ch.pyq2526Total} CGL PYQ book questions`}
                                         >
                                           CGL PYQ {ch.pyq2526Solved}/{ch.pyq2526Total}
@@ -782,7 +782,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                               <div className="flex shrink-0 flex-wrap items-center gap-2">
                                 {!ch.isMastered && (
                                   <div
-                                    className="inline-flex min-h-[40px] lg:min-h-[34px] items-center overflow-hidden rounded-lg border"
+                                    className="inline-flex h-10 items-center overflow-hidden rounded-lg border xl:h-9"
                                     style={{ borderColor: ch.isCustomDays ? 'var(--accent)' : 'var(--border)', backgroundColor: 'var(--bg)' }}
                                     title={ch.isCustomDays ? `Custom ${ch.daysAllocated}d (auto: ${ch.recommendedDays}d)` : 'Auto-packed day span'}
                                   >
@@ -791,7 +791,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                       aria-label={`Decrease days for ${ch.topic}`}
                                       disabled={ch.daysAllocated <= 1}
                                       onClick={() => adjustChapterDays(ch.topic, ch.daysAllocated - 1, ch.recommendedDays)}
-                                      className="inline-flex h-full min-w-[32px] items-center justify-center px-2 text-xs font-semibold hover:bg-[var(--surface-hover)] disabled:opacity-30"
+                                      className="inline-flex h-full min-w-[36px] items-center justify-center px-2 text-sm font-semibold hover:bg-[var(--surface-hover)] disabled:opacity-30 xl:min-w-[32px]"
                                     >
                                       −
                                     </button>
@@ -806,7 +806,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                       aria-label={`Increase days for ${ch.topic}`}
                                       disabled={ch.daysAllocated >= 30}
                                       onClick={() => adjustChapterDays(ch.topic, ch.daysAllocated + 1, ch.recommendedDays)}
-                                      className="inline-flex h-full min-w-[32px] items-center justify-center px-2 text-xs font-semibold hover:bg-[var(--surface-hover)] disabled:opacity-30"
+                                      className="inline-flex h-full min-w-[36px] items-center justify-center px-2 text-sm font-semibold hover:bg-[var(--surface-hover)] disabled:opacity-30 xl:min-w-[32px]"
                                     >
                                       +
                                     </button>

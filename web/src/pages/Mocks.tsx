@@ -1923,7 +1923,7 @@ export function Mocks() {
                   placeholder="Search papers…"
                   value={paperQuery}
                   onChange={(e) => setPaperQuery(e.target.value)}
-                  className="input-studio w-full py-1.5 pl-8 pr-2.5 text-[11.5px]"
+                  className="input-studio min-h-[36px] w-full py-1.5 pl-8 pr-2.5 text-base sm:text-xs xl:min-h-[32px]"
                 />
               </div>
               {filterChips.length > 2 && (
@@ -1936,7 +1936,7 @@ export function Mocks() {
                     key={k}
                     type="button"
                     onClick={() => setTierFilter(k)}
-                    className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                    className="min-h-[34px] shrink-0 whitespace-nowrap rounded-md px-3 py-1 text-[11px] font-semibold xl:min-h-[30px]"
                     style={{
                       backgroundColor: tierFilter === k ? 'var(--surface)' : 'transparent',
                       color: tierFilter === k ? 'var(--text)' : 'var(--text-secondary)',
@@ -1962,7 +1962,7 @@ export function Mocks() {
                     key={k}
                     type="button"
                     onClick={() => setAttemptFilter(k)}
-                    className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                    className="min-h-[34px] shrink-0 whitespace-nowrap rounded-md px-3 py-1 text-[11px] font-semibold xl:min-h-[30px]"
                     style={{
                       backgroundColor: attemptFilter === k ? 'var(--surface)' : 'transparent',
                       color: attemptFilter === k ? 'var(--text)' : 'var(--text-secondary)',
@@ -2391,7 +2391,7 @@ export function Mocks() {
                         type="button"
                         aria-pressed={chCount === n}
                         onClick={() => setChCount(n)}
-                        className="rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                        className="min-h-[34px] whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold xl:min-h-[30px]"
                         style={{
                           backgroundColor: chCount === n ? 'var(--surface)' : 'transparent',
                           color: chCount === n ? 'var(--text)' : 'var(--text-secondary)',
@@ -2414,7 +2414,7 @@ export function Mocks() {
                       key={s}
                       type="button"
                       onClick={() => setChSubj(s)}
-                      className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                      className="min-h-[34px] shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold xl:min-h-[30px]"
                       style={{
                         backgroundColor: chSubj === s ? 'var(--surface)' : 'transparent',
                         color: chSubj === s ? 'var(--text)' : 'var(--text-secondary)',
@@ -2436,7 +2436,7 @@ export function Mocks() {
                     placeholder="Filter chapters…"
                     value={chQuery}
                     onChange={(e) => setChQuery(e.target.value)}
-                    className="input-studio w-full py-1.5 pl-8 pr-2.5 text-[11.5px]"
+                    className="input-studio min-h-[36px] w-full py-1.5 pl-8 pr-2.5 text-base sm:text-xs xl:min-h-[32px]"
                   />
                 </div>
               </div>
@@ -2650,7 +2650,7 @@ export function Mocks() {
                         on ? (prev.length > 1 ? prev.filter((x) => x !== s) : prev) : [...prev, s]
                       )
                     }
-                    className="rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors"
+                    className="min-h-[38px] rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors xl:min-h-[34px]"
                     style={{
                       backgroundColor: on ? 'var(--cta-bg)' : 'var(--bg)',
                       color: on ? 'var(--cta-ink)' : 'var(--text-secondary)',
@@ -2696,7 +2696,7 @@ export function Mocks() {
                     setAutoPace(next);
                     if (next) setMinsPerSubj(Math.max(1, Math.ceil(perSubj * 0.6)));
                   }}
-                  className="rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors"
+                  className="inline-flex min-h-[32px] items-center rounded-md px-2.5 py-0.5 text-[11px] font-semibold transition-colors xl:min-h-[26px]"
                   style={{
                     backgroundColor: autoPace ? 'var(--accent-bg)' : 'var(--surface-2)',
                     color: autoPace ? 'var(--accent)' : 'var(--text-muted)',
@@ -2741,7 +2741,7 @@ export function Mocks() {
                   </button>
                 )}
               </div>
-              <div className="flex max-h-28 flex-wrap gap-1.5 overflow-y-auto rounded-xl border p-2.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+              <div className="flex max-h-40 flex-wrap gap-1.5 overflow-y-auto rounded-xl border p-2.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
                 {ADITYA_CHAPTERS.map((ch) => {
                   const on = customQuantCh.includes(ch.topic);
                   return (
@@ -2753,7 +2753,7 @@ export function Mocks() {
                           on ? prev.filter((x) => x !== ch.topic) : [...prev, ch.topic]
                         )
                       }
-                      className="rounded-lg border px-2 py-1 text-[10.5px] font-semibold transition-colors"
+                      className="min-h-[34px] rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors xl:min-h-[28px] xl:px-2 xl:text-[10.5px]"
                       style={{
                         borderColor: on ? 'var(--accent)' : 'var(--border)',
                         backgroundColor: on ? 'var(--accent-bg)' : 'var(--surface)',
@@ -2846,7 +2846,7 @@ export function Mocks() {
                       type="button"
                       aria-pressed={on}
                       onClick={() => setCustomQFilter(val)}
-                      className="rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                      className="min-h-[34px] whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors xl:min-h-[30px]"
                       style={{
                         backgroundColor: on ? 'var(--surface)' : 'transparent',
                         color: on ? 'var(--text)' : 'var(--text-secondary)',
@@ -2879,7 +2879,7 @@ export function Mocks() {
                       type="button"
                       aria-pressed={on}
                       onClick={() => setCustomYearRange(val)}
-                      className="rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                      className="min-h-[34px] whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors xl:min-h-[30px]"
                       style={{
                         backgroundColor: on ? 'var(--surface)' : 'transparent',
                         color: on ? 'var(--text)' : 'var(--text-secondary)',
@@ -2912,7 +2912,7 @@ export function Mocks() {
                       type="button"
                       aria-pressed={on}
                       onClick={() => setCustomWeakWeighted(val)}
-                      className="rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                      className="min-h-[34px] whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors xl:min-h-[30px]"
                       style={{
                         backgroundColor: on ? 'var(--surface)' : 'transparent',
                         color: on ? 'var(--text)' : 'var(--text-secondary)',

@@ -738,7 +738,7 @@ export function GsRoadmapPanel() {
           <button
             type="button"
             onClick={() => setView('today')}
-            className="flex w-full items-center justify-between gap-2 text-left text-xs transition-colors hover:text-[var(--accent)]"
+            className="flex min-h-[36px] w-full items-center justify-between gap-2 text-left text-xs transition-colors hover:text-[var(--accent)]"
             style={{ color: 'var(--text-secondary)' }}
           >
             <span
@@ -754,14 +754,14 @@ export function GsRoadmapPanel() {
       </section>
 
       {/* Zero-Friction Micro-Revision Strip (Reels · Confusion Pairs · Commute Audio) */}
-      <section className="flex gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
+      <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
         <button
           type="button"
           onClick={() => {
             setStealthSubject('all');
             setStealthMode('reels');
           }}
-          className="studio-card group flex min-w-[235px] shrink-0 items-center justify-between gap-3 px-4 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] sm:min-w-0"
+          className="studio-card group flex min-w-0 items-center justify-between gap-2.5 px-3.5 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] lg:px-4"
           style={{
             background: 'radial-gradient(220px circle at 0% 50%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 72%), var(--surface)',
           }}
@@ -797,7 +797,7 @@ export function GsRoadmapPanel() {
             setStealthSubject('all');
             setStealthMode('twins');
           }}
-          className="studio-card group flex min-w-[235px] shrink-0 items-center justify-between gap-3 px-4 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] sm:min-w-0"
+          className="studio-card group flex min-w-0 items-center justify-between gap-2.5 px-3.5 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] lg:px-4"
           style={{
             background: 'radial-gradient(220px circle at 0% 50%, color-mix(in srgb, var(--danger) 11%, transparent), transparent 72%), var(--surface)',
           }}
@@ -830,7 +830,7 @@ export function GsRoadmapPanel() {
         <button
           type="button"
           onClick={() => setCommuteOpen(true)}
-          className="studio-card group flex min-w-[235px] shrink-0 items-center justify-between gap-3 px-4 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] sm:min-w-0"
+          className="studio-card group flex min-w-0 items-center justify-between gap-2.5 px-3.5 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] lg:px-4"
           style={{
             background: 'radial-gradient(220px circle at 0% 50%, color-mix(in srgb, var(--success) 11%, transparent), transparent 72%), var(--surface)',
           }}

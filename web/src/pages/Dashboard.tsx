@@ -443,11 +443,12 @@ export function Dashboard() {
                 <button
                   type="button"
                   onClick={() => setEditingDate(true)}
-                  className="inline-flex min-h-[40px] items-center rounded px-0.5 font-semibold underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--accent)] lg:min-h-0"
+                  className="inline-flex min-h-[40px] items-center gap-1 rounded px-0.5 font-semibold underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--accent)] xl:min-h-0"
                   style={{ color: 'var(--text)' }}
                   title={`Target date: ${targetExamDate} (click to edit)`}
                 >
-                  <span className="tabular-nums">{daysLeft}</span> days
+                  <span className="tabular-nums">{daysLeft}</span>
+                  <span>days</span>
                 </button>
               )}
               <span className="ml-1">to SSC CGL</span>

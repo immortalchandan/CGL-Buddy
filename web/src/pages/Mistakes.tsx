@@ -362,7 +362,7 @@ export function MistakesPage() {
                           key={t || 'all'}
                           type="button"
                           onClick={() => setTagFilter(t)}
-                          className="tabular-nums rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                          className="min-h-[34px] tabular-nums rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors xl:min-h-[28px]"
                           style={{
                             borderColor: active ? 'var(--accent)' : 'var(--border)',
                             backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
@@ -560,7 +560,7 @@ export function MistakesPage() {
                                 shortcut: s.shortcut,
                               })
                             }
-                            className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-opacity hover:opacity-85"
+                            className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-opacity hover:opacity-85 xl:min-h-[30px]"
                             style={{
                               borderColor: 'var(--border-strong)',
                               backgroundColor: 'var(--accent-bg)',

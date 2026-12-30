@@ -2259,7 +2259,7 @@ export function PracticePage() {
                 setMasteryFilter('all');
                 setShowAllChapters(false);
               }}
-              className="group relative min-w-[138px] shrink-0 rounded-2xl border px-3 py-2.5 text-left transition-all hover:border-[var(--border-strong)] sm:min-w-0 sm:p-3.5"
+              className="group relative min-w-[126px] shrink-0 rounded-2xl border px-3 py-2.5 text-left transition-all hover:border-[var(--border-strong)] sm:min-w-0 sm:p-3.5"
               style={{
                 backgroundColor: activeSubj ? 'var(--surface)' : 'var(--bg)',
                 borderColor: activeSubj ? s.color : 'var(--border)',
@@ -2315,7 +2315,7 @@ export function PracticePage() {
                     setShowAllChapters(false);
                     setLoadErr(null);
                   }}
-                  className="flex min-h-[36px] flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs lg:min-h-0"
+                  className="flex min-h-[38px] flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs xl:min-h-[32px]"
                   style={{
                     backgroundColor: quantBook === 'pyq2526' ? 'var(--surface)' : 'transparent',
                     color: quantBook === 'pyq2526' ? 'var(--text)' : 'var(--text-secondary)',
@@ -2335,7 +2335,7 @@ export function PracticePage() {
                     setShowAllChapters(false);
                     setLoadErr(null);
                   }}
-                  className="flex min-h-[36px] flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs lg:min-h-0"
+                  className="flex min-h-[38px] flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs xl:min-h-[32px]"
                   style={{
                     backgroundColor: quantBook === 'pinnacle' ? 'var(--surface)' : 'transparent',
                     color: quantBook === 'pinnacle' ? 'var(--text)' : 'var(--text-secondary)',
@@ -2355,7 +2355,7 @@ export function PracticePage() {
                     setShowAllChapters(false);
                     setLoadErr(null);
                   }}
-                  className="flex min-h-[36px] flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs lg:min-h-0"
+                  className="flex min-h-[38px] flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs xl:min-h-[32px]"
                   style={{
                     backgroundColor: quantBook === 'aditya' ? 'var(--surface)' : 'transparent',
                     color: quantBook === 'aditya' ? 'var(--text)' : 'var(--text-secondary)',
@@ -2540,7 +2540,7 @@ export function PracticePage() {
                   type="button"
                   aria-pressed={quantSort === key}
                   onClick={() => setQuantSort(key)}
-                  className="min-h-[36px] rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors lg:min-h-0"
+                  className="min-h-[36px] rounded-lg px-3 py-1 text-[11px] font-semibold transition-colors xl:min-h-[30px]"
                   style={{
                     backgroundColor: quantSort === key ? 'var(--surface)' : 'transparent',
                     color: quantSort === key ? 'var(--text)' : 'var(--text-secondary)',

@@ -315,7 +315,7 @@ export function OwsPage() {
               }}
               aria-pressed={mostRepeatedFirst}
               title="Toggle flashcard deck order"
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors hover:brightness-110 lg:min-h-0 lg:px-2.5"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors hover:brightness-110 xl:min-h-[30px] xl:px-2.5"
               style={{
                 borderColor: mostRepeatedFirst ? 'var(--accent)' : 'var(--border)',
                 backgroundColor: mostRepeatedFirst ? 'var(--accent-bg)' : 'var(--bg)',
@@ -338,7 +338,7 @@ export function OwsPage() {
                 setQPick(null);
                 setQScore(0);
               }}
-              className="btn-subtle min-h-[36px] rounded-lg px-3 py-1 text-[11.5px] font-semibold lg:min-h-0"
+              className="btn-subtle min-h-[36px] rounded-lg px-3 py-1 text-[11.5px] font-semibold xl:min-h-[30px]"
             >
               {quizActive ? 'Back to Flashcards' : '10-Q Quiz Mode'}
             </button>
