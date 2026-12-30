@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   useNavigate,
@@ -327,7 +328,9 @@ export function Mocks() {
     shadows = [],
     tagMistake,
     setQuestionNote,
-  } = useAppStore();
+  } = useAppStore(
+    useShallow((s) => ({ tierMode: s.tierMode, hunterName: s.hunterName, session: s.session, mockHistory: s.mockHistory, mockReports: s.mockReports, customRotation: s.customRotation, typeSrs: s.typeSrs, quantPlan: s.quantPlan, targetExamDate: s.targetExamDate, streak: s.streak, saveMockAttempt: s.saveMockAttempt, saveMockReport: s.saveMockReport, recordCustomRotation: s.recordCustomRotation, recordTypeSrsBatch: s.recordTypeSrsBatch, starredIds: s.starredIds, toggleStarId: s.toggleStarId, solvedById: s.solvedById, patternStats: s.patternStats, toggleChapterMastered: s.toggleChapterMastered, chapterResume: s.chapterResume, questionNotes: s.questionNotes, shadows: s.shadows, tagMistake: s.tagMistake, setQuestionNote: s.setQuestionNote })),
+  );
 
   const [mode, setMode] = useState<DailyMode>('FULL');
   const [dateStr, setDateStr] = useState(() => getIstDateStr(0));
@@ -1600,11 +1603,11 @@ export function Mocks() {
                   : ''}
               </p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
               <button
                 type="button"
                 onClick={() => setScheduleOpen((v) => !v)}
-                className="btn-subtle inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold sm:min-h-0 sm:px-2.5"
+                className="btn-subtle inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold sm:px-2.5 lg:min-h-0"
               >
                 <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                 Schedule
@@ -1613,7 +1616,7 @@ export function Mocks() {
                 value={dateStr}
                 onChange={(e) => setDateStr(e.target.value)}
                 aria-label="Select daily paper date"
-                className="input-studio min-h-[40px] px-3 py-1.5 text-xs font-medium sm:min-h-0"
+                className="input-studio min-h-[40px] min-w-0 flex-1 truncate px-3 py-1.5 text-xs font-medium sm:flex-none lg:min-h-0"
               >
                 {dates.map((d, i) => {
                   const label = formatDisplayDate(d);
@@ -1705,16 +1708,16 @@ export function Mocks() {
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div
-              className="inline-flex rounded-xl border p-1"
-              style={{ backgroundColor: 'var(--surface-2)', borderColor: 'var(--border)' }}
+              className="grid w-full grid-cols-3 rounded-xl border p-1 sm:inline-flex sm:w-auto"
+              style={{ backgroundColor: 'var(--seg-track-bg, var(--surface-2))', borderColor: 'var(--border)' }}
               role="tablist"
               aria-label="Daily paper mode"
             >
               {([
-                ['FULL', 'Full Mock'],
-                ['QUANT', 'Daily Quant'],
-                ['REASONING', 'Daily Reasoning'],
-              ] as const).map(([m, label]) => {
+                ['FULL', 'Full Mock', 'Full Mock'],
+                ['QUANT', 'Daily Quant', 'Quant'],
+                ['REASONING', 'Daily Reasoning', 'Reasoning'],
+              ] as const).map(([m, label, shortLabel]) => {
                 const active = mode === m;
                 return (
                   <button
@@ -1723,13 +1726,15 @@ export function Mocks() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setMode(m)}
-                    className="rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors"
+                    className="min-h-[36px] truncate rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors sm:px-3 lg:min-h-0"
                     style={{
-                      backgroundColor: active ? 'var(--surface)' : 'transparent',
-                      color: active ? 'var(--text)' : 'var(--text-secondary)',
+                      backgroundColor: active ? 'var(--seg-active-bg, var(--surface))' : 'transparent',
+                      color: active ? 'var(--seg-active-ink, var(--text))' : 'var(--text-secondary)',
+                      boxShadow: active ? 'var(--seg-active-shadow, var(--shadow-sm))' : 'none',
                     }}
                   >
-                    {label}
+                    <span className="sm:hidden">{shortLabel}</span>
+                    <span className="hidden sm:inline">{label}</span>
                   </button>
                 );
               })}
@@ -1738,7 +1743,7 @@ export function Mocks() {
               type="button"
               disabled={launching}
               onClick={launchDaily}
-              className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold disabled:opacity-50"
+              className="btn-cta inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold disabled:opacity-50 sm:min-h-0 sm:w-auto"
             >
               <Play className="h-3.5 w-3.5" aria-hidden="true" />
               {launching ? 'Loading Paper…' : `Start ${spec.shortLabel} (${spec.totalQs} Qs · ${spec.mins}m)`}
@@ -1781,7 +1786,7 @@ export function Mocks() {
               <button
                 type="button"
                 onClick={() => refetch()}
-                className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+                className="btn-subtle inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold lg:min-h-0"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin' : ''}`} aria-hidden="true" />
                 Refresh

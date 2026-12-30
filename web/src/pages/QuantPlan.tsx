@@ -27,6 +27,7 @@ import {
 import { exportQuantPlanPdf } from '@/lib/exportQuantPlanPdf';
 import { computeQuantMemoryLoop } from '@/lib/quantRetention';
 import { type QuantPlanPace, getIstDateStr } from '@/lib/types';
+import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
 import { emitToast } from '@/components/ToastHost';
 import { RoadmapRivalsCard } from '@/components/RoadmapRivalsCard';
@@ -62,7 +63,9 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
     mockHistory = [],
     typeSrs,
     togglePatternFlag,
-  } = useAppStore();
+  } = useAppStore(
+    useShallow((s) => ({ hunterName: s.hunterName, quantPlan: s.quantPlan, setQuantPlan: s.setQuantPlan, targetExamDate: s.targetExamDate, streak: s.streak, solvedById: s.solvedById, patternStats: s.patternStats, mockHistory: s.mockHistory, typeSrs: s.typeSrs, togglePatternFlag: s.togglePatternFlag })),
+  );
 
   const [exportingPdf, setExportingPdf] = useState(false);
   const [section, setSection] = useState<PlanSection>(() => (focusRivals ? 'insights' : 'syllabus'));
@@ -188,7 +191,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="inline-flex items-center gap-1 text-xs font-medium transition-colors hover:text-[var(--accent)] lg:hidden"
+          className="inline-flex min-h-[36px] items-center gap-1 text-xs font-medium transition-colors hover:text-[var(--accent)] lg:hidden"
           style={{ color: 'var(--text-muted)' }}
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -439,7 +442,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                 <button
                   type="button"
                   onClick={() => setSection('weekly')}
-                  className="flex w-full items-center justify-between gap-2 text-left text-xs transition-colors hover:text-[var(--accent)]"
+                  className="flex min-h-[36px] w-full items-center justify-between gap-2 text-left text-xs transition-colors hover:text-[var(--accent)] lg:min-h-0"
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
@@ -478,7 +481,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                     role="tab"
                     aria-selected={on}
                     onClick={() => setSection(key)}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors lg:h-8 lg:min-h-0"
                     style={{
                       backgroundColor: on ? 'var(--surface-2)' : 'transparent',
                       color: on ? 'var(--text)' : 'var(--text-secondary)',
@@ -500,8 +503,8 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
 
             <div className="flex flex-wrap items-center gap-2">
               <div
-                className="inline-flex h-9 items-center rounded-xl border p-0.5"
-                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+                className="inline-flex items-center rounded-xl border p-0.5"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--seg-track-bg, var(--surface-2))' }}
                 role="group"
                 aria-label="Quant roadmap pace"
               >
@@ -516,10 +519,11 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                         setQuantPlan({ startDate: plan.config.startDate, pace: p });
                         emitToast(`${PACE_SPECS[p].label} · ${PACE_SPECS[p].qsPerDay} Qs/day`, 'info');
                       }}
-                      className="h-8 rounded-lg px-2.5 text-[11.5px] font-semibold transition-colors"
+                      className="min-h-[36px] rounded-lg px-2.5 text-[11.5px] font-semibold transition-colors lg:h-8 lg:min-h-0"
                       style={{
-                        backgroundColor: active ? 'var(--cta-bg)' : 'transparent',
-                        color: active ? 'var(--cta-ink)' : 'var(--text-secondary)',
+                        backgroundColor: active ? 'var(--seg-active-bg, var(--surface))' : 'transparent',
+                        color: active ? 'var(--seg-active-ink, var(--text))' : 'var(--text-secondary)',
+                        boxShadow: active ? 'var(--seg-active-shadow, var(--shadow-sm))' : 'none',
                       }}
                       title={PACE_SPECS[p].tagline}
                     >

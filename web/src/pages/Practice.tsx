@@ -37,6 +37,7 @@ import { useOnlineFriendsStore } from '@/lib/friendInvites';
 import { QUANT_PHASES } from '@/lib/quantPlan';
 import { useWakeLock } from '@/hooks/useWakeLock';
 import { type MistakeTag } from '@/lib/types';
+import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
 
 const EMPTY_FRIENDS: ReadonlyArray<{ userId: string; name: string; addedAt: number }> = [];
@@ -82,7 +83,9 @@ export function PracticePage() {
     tagMistake,
     setQuestionNote,
     toggleStarId,
-  } = useAppStore();
+  } = useAppStore(
+    useShallow((s) => ({ solvedById: s.solvedById, starredIds: s.starredIds, questionNotes: s.questionNotes, quantBook: s.quantBook, setQuantBook: s.setQuantBook, chapterResume: s.chapterResume, setChapterResume: s.setChapterResume, recordAnswer: s.recordAnswer, recordTypeSrsBatch: s.recordTypeSrsBatch, tagMistake: s.tagMistake, setQuestionNote: s.setQuestionNote, toggleStarId: s.toggleStarId })),
+  );
 
   const [subject, setSubject] = useState<PracticeSubject>('Quant');
   const [chapterQuery, setChapterQuery] = useState('');
@@ -2170,7 +2173,7 @@ export function PracticePage() {
 
       {/* Unified 5-Subject Syllabus Selector (replaces duplicate strip + pill row) */}
       <div
-        className="grid grid-cols-2 gap-2.5 md:grid-cols-5"
+        className="flex flex-nowrap gap-2 overflow-x-auto pb-1 no-scrollbar sm:grid sm:grid-cols-2 sm:gap-2.5 sm:overflow-visible sm:pb-0 md:grid-cols-5"
         role="tablist"
         aria-label="Subject"
       >
@@ -2198,7 +2201,7 @@ export function PracticePage() {
                 setMasteryFilter('all');
                 setShowAllChapters(false);
               }}
-              className={`group relative rounded-2xl border p-3.5 text-left transition-all hover:border-[var(--border-strong)] ${s.id === 'Computer' ? 'col-span-2 sm:col-span-1' : ''}`}
+              className="group relative min-w-[138px] shrink-0 rounded-2xl border px-3 py-2.5 text-left transition-all hover:border-[var(--border-strong)] sm:min-w-0 sm:p-3.5"
               style={{
                 backgroundColor: activeSubj ? 'var(--surface)' : 'var(--bg)',
                 borderColor: activeSubj ? s.color : 'var(--border)',
@@ -2254,7 +2257,7 @@ export function PracticePage() {
                     setShowAllChapters(false);
                     setLoadErr(null);
                   }}
-                  className="flex flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs"
+                  className="flex min-h-[36px] flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs lg:min-h-0"
                   style={{
                     backgroundColor: quantBook === 'pyq2526' ? 'var(--surface)' : 'transparent',
                     color: quantBook === 'pyq2526' ? 'var(--text)' : 'var(--text-secondary)',
@@ -2274,7 +2277,7 @@ export function PracticePage() {
                     setShowAllChapters(false);
                     setLoadErr(null);
                   }}
-                  className="flex flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs"
+                  className="flex min-h-[36px] flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs lg:min-h-0"
                   style={{
                     backgroundColor: quantBook === 'pinnacle' ? 'var(--surface)' : 'transparent',
                     color: quantBook === 'pinnacle' ? 'var(--text)' : 'var(--text-secondary)',
@@ -2294,7 +2297,7 @@ export function PracticePage() {
                     setShowAllChapters(false);
                     setLoadErr(null);
                   }}
-                  className="flex flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs"
+                  className="flex min-h-[36px] flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs lg:min-h-0"
                   style={{
                     backgroundColor: quantBook === 'aditya' ? 'var(--surface)' : 'transparent',
                     color: quantBook === 'aditya' ? 'var(--text)' : 'var(--text-secondary)',
@@ -2327,7 +2330,7 @@ export function PracticePage() {
                     key={m}
                     type="button"
                     onClick={() => setQueueMode(m)}
-                    className="touch-seg rounded-lg px-2.5 py-1 text-[11.5px] font-semibold transition-colors"
+                    className="touch-seg min-h-[36px] rounded-lg px-2.5 py-1 text-[11.5px] font-semibold transition-colors lg:min-h-0"
                     style={{
                       backgroundColor: on ? 'var(--surface)' : 'transparent',
                       color: on ? 'var(--text)' : 'var(--text-secondary)',
@@ -2341,7 +2344,7 @@ export function PracticePage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+            <span className="hidden text-[11.5px] sm:inline" style={{ color: 'var(--text-muted)' }}>
               {subject === 'Quant'
                 ? quantBook === 'aditya'
                   ? 'Type-wise SSC CGL PYQs · Solve freely & stop anytime'
@@ -2365,7 +2368,7 @@ export function PracticePage() {
                         key={yr}
                         type="button"
                         onClick={() => setPyqYearFilter(yr)}
-                        className="rounded-md px-2 py-0.5 font-mono text-[10.5px] font-semibold transition-colors"
+                        className="min-h-[36px] rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors lg:min-h-0 lg:px-2 lg:py-0.5"
                         style={{
                           backgroundColor: on ? 'var(--surface)' : 'transparent',
                           color: on ? 'var(--text)' : 'var(--text-secondary)',
@@ -2379,7 +2382,7 @@ export function PracticePage() {
                 <button
                   type="button"
                   onClick={() => setShiftPickerOpen((v) => !v)}
-                  className="btn-subtle h-7 rounded-lg px-2.5 text-[11px] font-semibold"
+                  className="btn-subtle min-h-[36px] rounded-lg px-2.5 text-[11px] font-semibold lg:h-7 lg:min-h-0"
                 >
                   {shiftPickerOpen ? 'Hide Shifts' : 'Full Shifts (101)'}
                 </button>
@@ -2466,7 +2469,7 @@ export function PracticePage() {
               placeholder="Filter chapters…"
               value={chapterQuery}
               onChange={(e) => setChapterQuery(e.target.value)}
-              className="input-studio w-full py-2 pl-9 pr-3 text-xs"
+              className="input-studio min-h-[38px] w-full py-2 pl-9 pr-3 text-xs lg:min-h-0"
             />
           </div>
           {subject === 'Quant' && (
@@ -2485,7 +2488,7 @@ export function PracticePage() {
                   type="button"
                   aria-pressed={quantSort === key}
                   onClick={() => setQuantSort(key)}
-                  className="rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                  className="min-h-[36px] rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors lg:min-h-0"
                   style={{
                     backgroundColor: quantSort === key ? 'var(--surface)' : 'transparent',
                     color: quantSort === key ? 'var(--text)' : 'var(--text-secondary)',
@@ -2515,7 +2518,7 @@ export function PracticePage() {
                 key={m}
                 type="button"
                 onClick={() => setMasteryFilter(m)}
-                className="tabular-nums rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                className="tabular-nums min-h-[36px] rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors lg:min-h-0"
                 style={{
                   backgroundColor: masteryFilter === m ? 'var(--surface)' : 'transparent',
                   color: masteryFilter === m ? 'var(--text)' : 'var(--text-secondary)',
@@ -2662,7 +2665,7 @@ export function PracticePage() {
                 <button
                   type="button"
                   onClick={() => setShowAllChapters((v) => !v)}
-                  className="btn-subtle rounded-xl px-4 py-2 text-xs font-semibold"
+                  className="btn-subtle min-h-[38px] rounded-xl px-4 py-2 text-xs font-semibold lg:min-h-0"
                 >
                   {showAllChapters ? 'Show fewer chapters' : `Show all ${filteredChapters.length} chapters`}
                 </button>

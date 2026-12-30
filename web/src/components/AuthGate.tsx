@@ -1,5 +1,6 @@
+import { useShallow } from 'zustand/react/shallow';
 import { type ReactNode, useEffect, useState } from 'react';
-import { Eye, EyeOff, Lock, RefreshCw, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, RefreshCw, ShieldCheck } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { pullCloudProgress, pushCloudProgress, resetCloudSyncGuard } from '@/lib/cloudSync';
 import { forceRefreshApp, formatBuildLabel } from '@/lib/appRefresh';
@@ -39,7 +40,9 @@ export function AuthGate({ children }: AuthGateProps) {
     setAuthOpen,
     theme,
     setTheme,
-  } = useAppStore();
+  } = useAppStore(
+    useShallow((s) => ({ session: s.session, authChecked: s.authChecked, setSession: s.setSession, setAuthChecked: s.setAuthChecked, setUsername: s.setUsername, setUsernamePromptOpen: s.setUsernamePromptOpen, setAuthOpen: s.setAuthOpen, theme: s.theme, setTheme: s.setTheme })),
+  );
 
   const [mode, setMode] = useState<'signin' | 'signup' | 'reset'>('signin');
   const [nameInput, setNameInput] = useState('');
@@ -315,13 +318,7 @@ export function AuthGate({ children }: AuthGateProps) {
               </p>
             </div>
           </div>
-          <span
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
-          >
-            <Lock className="h-2.5 w-2.5" aria-hidden="true" />
-            Sign in required
-          </span>
+
         </div>
 
         {/* Copy */}
@@ -337,7 +334,7 @@ export function AuthGate({ children }: AuthGateProps) {
         {/* Mode Switcher */}
         <div
           className="grid grid-cols-2 gap-1 rounded-xl border p-1"
-          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--seg-track-bg, var(--surface-2))' }}
           role="tablist"
           aria-label="Authentication mode"
         >
@@ -353,8 +350,9 @@ export function AuthGate({ children }: AuthGateProps) {
               }}
               className="min-h-[40px] rounded-lg py-2 text-xs font-semibold transition-colors"
               style={{
-                backgroundColor: mode === m ? 'var(--surface)' : 'transparent',
-                color: mode === m ? 'var(--text)' : 'var(--text-secondary)',
+                backgroundColor: mode === m ? 'var(--seg-active-bg, var(--surface))' : 'transparent',
+                color: mode === m ? 'var(--seg-active-ink, var(--text))' : 'var(--text-secondary)',
+                boxShadow: mode === m ? 'var(--seg-active-shadow, var(--shadow-sm))' : 'none',
               }}
             >
               {m === 'signin' ? 'Sign In' : 'Create Account'}
@@ -515,9 +513,9 @@ export function AuthGate({ children }: AuthGateProps) {
                   onClick={() => setTheme(val)}
                   className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border py-2 text-[11px] font-semibold transition-colors hover:border-[var(--border-strong)]"
                   style={{
-                    borderColor: active ? 'var(--accent)' : 'var(--border-strong)',
-                    backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
-                    color: 'var(--text)',
+                    borderColor: active ? 'var(--accent)' : 'var(--border)',
+                    backgroundColor: active ? 'var(--accent-bg)' : 'transparent',
+                    color: active ? 'var(--text)' : 'var(--text-secondary)',
                   }}
                 >
                   <span

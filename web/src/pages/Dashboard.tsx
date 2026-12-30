@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Play, RefreshCw, Zap } from 'lucide-react';
 import { forceRefreshApp } from '@/lib/appRefresh';
@@ -14,7 +15,7 @@ import { computeQuantPlan, formatShortDate } from '@/lib/quantPlan';
 import { GS_SUBJECT_BY_ID, computeGsPlan } from '@/lib/gsPlan';
 import { summarizeTypeSrs } from '@/lib/typeSrs';
 import { CountUp } from '@/components/CountUp';
-import { RoadmapRivalsCard } from '@/components/RoadmapRivalsCard';
+const RoadmapRivalsCard = lazy(() => import('@/components/RoadmapRivalsCard').then((m) => ({ default: m.RoadmapRivalsCard })));
 import { emitToast } from '@/components/ToastHost';
 
 function greetingForNow(): string {
@@ -57,7 +58,9 @@ export function Dashboard() {
     dismissTip,
     balancedPlan = false,
     setBalancedPlan,
-  } = useAppStore();
+  } = useAppStore(
+    useShallow((s) => ({ hunterName: s.hunterName, streak: s.streak, streakFreezeCount: s.streakFreezeCount, tierMode: s.tierMode, targetExamDate: s.targetExamDate, setTargetExamDate: s.setTargetExamDate, targetTier2Cutoff: s.targetTier2Cutoff, setTargetTier2Cutoff: s.setTargetTier2Cutoff, totalSolved: s.totalSolved, totalCorrect: s.totalCorrect, totalTimeSec: s.totalTimeSec, todaySolvedDate: s.todaySolvedDate, todaySolvedCount: s.todaySolvedCount, projectedTier2: s.projectedTier2, mockHistory: s.mockHistory, patternStats: s.patternStats, shadows: s.shadows, owsProgress: s.owsProgress, solvedById: s.solvedById, dailyActivity: s.dailyActivity, focusedMinutesByDate: s.focusedMinutesByDate, chapterResume: s.chapterResume, quantPlan: s.quantPlan, gsPlan: s.gsPlan, gsV2: s.gsV2, typeSrs: s.typeSrs, tipDismissed: s.tipDismissed, dismissTip: s.dismissTip, balancedPlan: s.balancedPlan, setBalancedPlan: s.setBalancedPlan })),
+  );
 
   const [editingGoal, setEditingGoal] = useState(false);
   const [editingDate, setEditingDate] = useState(false);
@@ -372,7 +375,6 @@ export function Dashboard() {
   ];
 
   const doneCount = steps.filter((s) => s.done).length;
-  const firstTodoIdx = steps.findIndex((s) => !s.done);
   const progressPct = Math.round((doneCount / Math.max(1, steps.length)) * 100);
 
   // SVG daily ring math
@@ -381,7 +383,7 @@ export function Dashboard() {
   const dashOffset = circ * (1 - targetPct / 100);
 
   return (
-    <div className="page-enter space-y-6">
+    <div className="page-enter space-y-5">
       {/* Calm Editorial Greeting Header (single readiness line, zero pill clutter) */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -413,7 +415,7 @@ export function Dashboard() {
                 <button
                   type="button"
                   onClick={() => setEditingDate(true)}
-                  className="rounded px-0.5 font-semibold underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--accent)]"
+                  className="inline-flex min-h-[36px] items-center rounded px-0.5 font-semibold underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--accent)] lg:min-h-0"
                   style={{ color: 'var(--text)' }}
                   title={`Target date: ${targetExamDate} (click to edit)`}
                 >
@@ -452,7 +454,7 @@ export function Dashboard() {
             onClick={() => void forceRefreshApp()}
             title="Refresh app & pull latest updates"
             aria-label="Refresh app"
-            className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-full"
+            className="btn-subtle inline-flex h-9 w-9 items-center justify-center rounded-full lg:h-8 lg:w-8"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -489,7 +491,7 @@ export function Dashboard() {
           <button
             type="button"
             onClick={dismissTip}
-            className="btn-subtle rounded-lg px-3 py-1 text-xs font-semibold"
+            className="btn-subtle min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold lg:min-h-0 lg:py-1"
           >
             Got it
           </button>
@@ -637,7 +639,7 @@ export function Dashboard() {
                 className="h-full transition-[width] duration-300"
                 style={{
                   width: `${targetPct}%`,
-                  background: 'linear-gradient(90deg, var(--accent), var(--success))',
+                  backgroundColor: 'var(--accent)',
                 }}
               />
             </div>
@@ -671,7 +673,7 @@ export function Dashboard() {
                   <button
                     type="button"
                     onClick={() => navigate('/quant-plan')}
-                    className="btn-subtle inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold"
+                    className="btn-subtle inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold lg:min-h-0"
                   >
                     Roadmap
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -688,8 +690,7 @@ export function Dashboard() {
             </div>
 
             <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
-              {steps.map((s, idx) => {
-                const isNext = idx === firstTodoIdx;
+              {steps.map((s) => {
                 return (
                   <div
                     key={s.title}
@@ -734,7 +735,7 @@ export function Dashboard() {
                         e.stopPropagation();
                         navigate(s.to);
                       }}
-                      className={`${isNext ? 'btn-cta' : 'btn-subtle'} shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold`}
+                      className="btn-subtle min-h-[36px] shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold lg:min-h-0"
                     >
                       {s.cta}
                     </button>
@@ -826,7 +827,7 @@ export function Dashboard() {
                       setGoalDraft(String(targetTier2Cutoff));
                       setEditingGoal(true);
                     }}
-                    className="whitespace-nowrap text-[11px] font-semibold hover:underline"
+                    className="inline-flex min-h-[36px] items-center whitespace-nowrap text-[11px] font-semibold hover:underline lg:min-h-0"
                     style={{ color: 'var(--accent)' }}
                   >
                     Goal {targetTier2Cutoff}
@@ -886,7 +887,9 @@ export function Dashboard() {
         {/* Right Glanceable Column */}
         <div className="motion-stagger space-y-4">
           {/* Prominent Live Roadmap Rivals Card (always visible right on Dashboard!) */}
-          <RoadmapRivalsCard plan={qPlan} compact />
+          <Suspense fallback={<div className="studio-card p-4"><div className="skeleton h-20 w-full" /></div>}>
+            <RoadmapRivalsCard plan={qPlan} compact />
+          </Suspense>
 
           {/* Compact Today's GS Fatman 2026 + 2-Min Rescue Card */}
           <div className="studio-card flex w-full flex-col gap-2.5 p-4">
@@ -896,7 +899,7 @@ export function Dashboard() {
               className="group flex w-full flex-col gap-1.5 text-left"
             >
               <div className="flex w-full items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
+                <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
                   GS · Fatman 2026
                 </span>
                 <span className="tabular-nums text-[11px] font-bold" style={{ color: gsDailyCards >= GS_DAILY_MICRO_GOAL ? 'var(--success)' : 'var(--accent)' }}>
@@ -914,14 +917,14 @@ export function Dashboard() {
             <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
               <div
                 className="h-full rounded-full transition-[width] duration-300"
-                style={{ width: `${Math.min(100, Math.round((gsDailyCards / GS_DAILY_MICRO_GOAL) * 100))}%`, background: 'linear-gradient(90deg, var(--accent), var(--success))' }}
+                style={{ width: `${Math.min(100, Math.round((gsDailyCards / GS_DAILY_MICRO_GOAL) * 100))}%`, backgroundColor: 'var(--accent)' }}
               />
             </div>
             <div className="flex items-center gap-2 pt-0.5">
               <button
                 type="button"
                 onClick={() => navigate('/gs-plan?mode=rescue')}
-                className="btn-cta inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg text-[11.5px] font-semibold"
+                className="btn-subtle inline-flex min-h-[36px] flex-1 items-center justify-center gap-1 rounded-lg text-xs font-semibold lg:h-8 lg:min-h-0"
               >
                 <Zap className="h-3.5 w-3.5" aria-hidden="true" />
                 2-Min Rescue
@@ -929,7 +932,7 @@ export function Dashboard() {
               <button
                 type="button"
                 onClick={() => navigate('/gs-plan?mode=reels')}
-                className="btn-subtle h-8 rounded-lg px-3 text-[11.5px] font-semibold"
+                className="btn-subtle min-h-[36px] rounded-lg px-3 text-xs font-semibold lg:h-8 lg:min-h-0"
               >
                 Reels
               </button>

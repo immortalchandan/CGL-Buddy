@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Layout } from '@/components/Layout';
 import { AuthGate } from '@/components/AuthGate';
-import { AuthModal } from '@/components/AuthModal';
+import { useAppStore } from '@/store/useAppStore';
 import { FriendInviteHost } from '@/components/FriendInviteHost';
 import { UpdateBanner } from '@/components/UpdateBanner';
 import { ToastHost } from '@/components/ToastHost';
@@ -20,6 +20,17 @@ const OwsPage = lazyWithRetry(() => import('@/pages/Ows').then((m) => ({ default
 const QuantPlanPage = lazyWithRetry(() => import('@/pages/QuantPlan').then((m) => ({ default: m.QuantPlanPage })));
 const MathsRevisionPage = lazyWithRetry(() => import('@/pages/MathsRevision').then((m) => ({ default: m.MathsRevisionPage })));
 const WhiteboardPage = lazyWithRetry(() => import('@/pages/Whiteboard').then((m) => ({ default: m.WhiteboardPage })));
+const LazyAuthModal = lazyWithRetry(() => import('@/components/AuthModal').then((m) => ({ default: m.AuthModal })));
+
+function LazyAuthModalHost() {
+  const open = useAppStore((st) => st.authOpen || st.usernamePromptOpen);
+  if (!open) return null;
+  return (
+    <Suspense fallback={null}>
+      <LazyAuthModal />
+    </Suspense>
+  );
+}
 
 function RouteFallback() {
   return (
@@ -68,7 +79,7 @@ export function App() {
                 </Route>
               </Routes>
             </Suspense>
-            <AuthModal />
+            <LazyAuthModalHost />
             <FriendInviteHost />
           </AuthGate>
           <ToastHost />

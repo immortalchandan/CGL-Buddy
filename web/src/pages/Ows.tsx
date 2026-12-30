@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowUpDown, Search, Volume2 } from 'lucide-react';
+import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
 import { getIstDateStr } from '@/lib/types';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
@@ -38,7 +39,9 @@ function speakWord(word: string, rate = 0.92) {
 }
 
 export function OwsPage() {
-  const { owsProgress = {}, recordOwsReview } = useAppStore();
+  const { owsProgress = {}, recordOwsReview } = useAppStore(
+    useShallow((s) => ({ owsProgress: s.owsProgress, recordOwsReview: s.recordOwsReview })),
+  );
   const [tab, setTab] = useState<'study' | 'vocab' | 'bank'>('study');
   const [cardIdx, setCardIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -302,7 +305,7 @@ export function OwsPage() {
               }}
               aria-pressed={mostRepeatedFirst}
               title="Toggle flashcard deck order"
-              className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors hover:brightness-110"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors hover:brightness-110 lg:min-h-0 lg:px-2.5"
               style={{
                 borderColor: mostRepeatedFirst ? 'var(--accent)' : 'var(--border)',
                 backgroundColor: mostRepeatedFirst ? 'var(--accent-bg)' : 'var(--bg)',
@@ -325,7 +328,7 @@ export function OwsPage() {
                 setQPick(null);
                 setQScore(0);
               }}
-              className="btn-subtle rounded-lg px-3 py-1 text-[11.5px] font-semibold"
+              className="btn-subtle min-h-[36px] rounded-lg px-3 py-1 text-[11.5px] font-semibold lg:min-h-0"
             >
               {quizActive ? 'Back to Flashcards' : '10-Q Quiz Mode'}
             </button>

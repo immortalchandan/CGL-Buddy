@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { supabase } from '@/lib/supabase';
-import { sanitizeRoomCode } from '@/lib/whiteboardSync';
+import { sanitizeRoomCode } from '@/lib/roomCode';
 
 export interface OnlineFriendEntry {
   userId: string;

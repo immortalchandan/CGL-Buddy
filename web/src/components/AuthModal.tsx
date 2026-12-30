@@ -4,6 +4,7 @@ import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { supabase } from '@/lib/supabase';
 import { pullCloudProgress, pushCloudProgress, resetCloudSyncGuard } from '@/lib/cloudSync';
 import { forceRefreshApp, formatBuildLabel } from '@/lib/appRefresh';
+import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
 
 export function AuthModal() {
@@ -20,7 +21,9 @@ export function AuthModal() {
     setUsername,
     syncStatus,
     lastSyncTs,
-  } = useAppStore();
+  } = useAppStore(
+    useShallow((s) => ({ theme: s.theme, setTheme: s.setTheme, authOpen: s.authOpen, setAuthOpen: s.setAuthOpen, usernamePromptOpen: s.usernamePromptOpen, setUsernamePromptOpen: s.setUsernamePromptOpen, session: s.session, setSession: s.setSession, hunterName: s.hunterName, setUsername: s.setUsername, syncStatus: s.syncStatus, lastSyncTs: s.lastSyncTs })),
+  );
 
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [nameInput, setNameInput] = useState('');
@@ -28,7 +31,9 @@ export function AuthModal() {
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const { accent = 'indigo', setAccent } = useAppStore();
+  const { accent = 'indigo', setAccent } = useAppStore(
+    useShallow((s) => ({ accent: s.accent, setAccent: s.setAccent })),
+  );
   const applyAccent = (next: 'indigo' | 'emerald' | 'slate') => {
     setAccent(next);
   };

@@ -53,7 +53,7 @@ export function SegmentedTabs<T extends string>({
     <div
       ref={wrapRef}
       className={`relative inline-flex max-w-full flex-nowrap gap-0.5 sm:gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-[12px] border ${size === 'sm' ? 'p-0.5' : 'p-1'}`}
-      style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+      style={{ backgroundColor: 'var(--seg-track-bg, var(--surface-2))', borderColor: 'var(--border)' }}
       role="tablist"
       aria-label={ariaLabel}
     >
@@ -62,8 +62,8 @@ export function SegmentedTabs<T extends string>({
           aria-hidden="true"
           className={`pointer-events-none absolute left-0 rounded-[8px] ${size === 'sm' ? 'bottom-0.5 top-0.5' : 'bottom-1 top-1'}`}
           style={{
-            backgroundColor: 'var(--cta-bg)',
-            boxShadow: 'var(--btn-cta-shadow)',
+            backgroundColor: 'var(--seg-active-bg, var(--surface))',
+            boxShadow: 'var(--seg-active-shadow, var(--shadow-sm))',
             transform: `translateX(${indicator.x}px)`,
             width: `${indicator.w}px`,
             transition: indicator.ready
@@ -85,11 +85,11 @@ export function SegmentedTabs<T extends string>({
             aria-selected={active}
             onClick={() => onChange(item.value)}
             className={`relative z-10 shrink-0 whitespace-nowrap rounded-[8px] font-semibold transition-colors duration-150 ${
-              size === 'sm' ? 'px-2.5 py-1 text-[11px]' : 'px-2.5 py-1.5 text-[11.5px] sm:px-3 sm:text-xs'
+              size === 'sm' ? 'min-h-[36px] px-2.5 py-1 text-[11px] lg:min-h-0' : 'min-h-[36px] px-2.5 py-1.5 text-[11.5px] sm:px-3 sm:text-xs lg:min-h-0'
             }`}
             style={{
               backgroundColor: 'transparent',
-              color: active ? 'var(--cta-ink)' : 'var(--text-secondary)',
+              color: active ? 'var(--seg-active-ink, var(--text))' : 'var(--text-secondary)',
             }}
           >
             {item.label}

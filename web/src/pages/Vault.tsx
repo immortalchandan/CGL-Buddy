@@ -14,6 +14,7 @@ import {
 } from '@/lib/banks';
 import { renderMathText } from '@/lib/mathFormat';
 import { SolutionCard } from '@/components/SolutionCard';
+import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { ScrollTopButton } from '@/components/ScrollTopButton';
@@ -110,7 +111,9 @@ function shuffleSlice<T>(arr: T[], count: number): T[] {
 
 export function VaultPage() {
   const navigate = useNavigate();
-  const { starredIds = [], toggleStarId, pinnedFormulas = [], togglePinnedFormula } = useAppStore();
+  const { starredIds = [], toggleStarId, pinnedFormulas = [], togglePinnedFormula } = useAppStore(
+    useShallow((s) => ({ starredIds: s.starredIds, toggleStarId: s.toggleStarId, pinnedFormulas: s.pinnedFormulas, togglePinnedFormula: s.togglePinnedFormula })),
+  );
   const [tab, setTab] = useState<'pyq' | 'formulas' | 'news'>('pyq');
   const [pyqSource, setPyqSource] = useState<'pinnacle' | 'aditya' | 'pyq2526'>('pyq2526');
   const [pyqSubj, setPyqSubj] = useState<PracticeSubject>(() => {
@@ -342,7 +345,7 @@ export function VaultPage() {
                     setTopicFilter('');
                     setLimit(20);
                   }}
-                  className="touch-seg flex flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs"
+                  className="touch-seg flex min-h-[36px] flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs lg:min-h-0"
                   style={{
                     backgroundColor: pyqSource === src ? 'var(--surface)' : 'transparent',
                     color: pyqSource === src ? 'var(--text)' : 'var(--text-secondary)',
@@ -394,17 +397,17 @@ export function VaultPage() {
                 ref={searchInputRef}
                 type="search"
                 aria-label="Search PYQs"
-                placeholder={`Search ${pyqSource === 'aditya' ? pyqSubj : pyqSource === 'pyq2526' ? '25-26 PYQ' : 'Pinnacle'} keyword or topic…`}
+                placeholder={`Search ${pyqSource === 'aditya' ? pyqSubj : pyqSource === 'pyq2526' ? '25-26 PYQ' : 'Pinnacle'}…`}
                 value={qText}
                 onChange={(e) => { setQText(e.target.value); setLimit(20); }}
-                className="input-studio w-full py-2 pl-9 pr-3 text-xs"
+                className="input-studio min-h-[38px] w-full py-2 pl-9 pr-3 text-xs lg:min-h-0"
               />
             </div>
             <select
               aria-label="Filter by chapter"
               value={topicFilter}
               onChange={(e) => { setTopicFilter(e.target.value); setLimit(20); }}
-              className="input-studio px-3 py-2 text-xs"
+              className="input-studio min-h-[38px] px-3 py-2 text-xs lg:min-h-0"
             >
               <option value="">All Chapters</option>
               {chapterOptions.map((c) => (
@@ -453,7 +456,7 @@ export function VaultPage() {
                 return (
                   <div
                     key={p.id}
-                    className={`space-y-2 px-4 py-4 text-xs transition-colors sm:px-5 ${isOpen ? '' : 'hover:bg-[var(--surface-hover)]'}`}
+                    className={`cv-auto space-y-2 px-4 py-4 text-xs transition-colors sm:px-5 ${isOpen ? '' : 'hover:bg-[var(--surface-hover)]'}`}
                     style={isOpen ? { backgroundColor: 'var(--bg)' } : undefined}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2 sm:flex-nowrap">
@@ -484,7 +487,7 @@ export function VaultPage() {
                             else if (targetSubj === 'Quant') params.set('book', 'aditya');
                             navigate(`/practice?${params.toString()}`);
                           }}
-                          className="btn-ghost inline-flex min-h-[30px] items-center gap-1 rounded-none border-r px-2.5 py-1 text-[11px] font-semibold"
+                          className="btn-ghost inline-flex min-h-[36px] lg:min-h-[30px] items-center gap-1 rounded-none border-r px-2.5 py-1 text-[11px] font-semibold"
                           style={{ borderColor: 'var(--border)', color: 'var(--accent)' }}
                         >
                           Revise
@@ -506,7 +509,7 @@ export function VaultPage() {
                               shortcut: 'shortcut' in p ? p.shortcut : undefined,
                             })
                           }
-                          className="btn-ghost inline-flex min-h-[30px] items-center gap-1 rounded-none border-r px-2.5 py-1 text-[11px] font-medium"
+                          className="btn-ghost inline-flex min-h-[36px] lg:min-h-[30px] items-center gap-1 rounded-none border-r px-2.5 py-1 text-[11px] font-medium"
                           style={{ borderColor: 'var(--border)' }}
                         >
                           <Star
@@ -520,7 +523,7 @@ export function VaultPage() {
                         <button
                           type="button"
                           onClick={() => void copyFormulaText(`${p.q}\n${p.opts.map((o, oi) => `${String.fromCharCode(65 + oi)}) ${o}`).join('\n')}`, 'Question copied')}
-                          className="btn-ghost inline-flex min-h-[30px] items-center gap-1 rounded-none border-r px-2.5 py-1 text-[11px] font-medium"
+                          className="btn-ghost inline-flex min-h-[36px] lg:min-h-[30px] items-center gap-1 rounded-none border-r px-2.5 py-1 text-[11px] font-medium"
                           style={{ borderColor: 'var(--border)' }}
                           aria-label="Copy question"
                           title="Copy question & options"
@@ -531,7 +534,7 @@ export function VaultPage() {
                         <button
                           type="button"
                           onClick={() => setOpenSol((prev) => ({ ...prev, [p.id]: !prev[p.id] }))}
-                          className="btn-ghost min-h-[30px] rounded-none px-2.5 py-1 text-[11px] font-semibold"
+                          className="btn-ghost min-h-[36px] lg:min-h-[30px] rounded-none px-2.5 py-1 text-[11px] font-semibold"
                         >
                           {isOpen ? 'Hide Answer' : 'Show Answer'}
                         </button>
@@ -568,7 +571,7 @@ export function VaultPage() {
               <button
                 type="button"
                 onClick={() => setLimit((l) => l + 20)}
-                className="btn-subtle rounded-lg px-3.5 py-2 text-xs font-semibold"
+                className="btn-subtle min-h-[38px] rounded-lg px-3.5 py-2 text-xs font-semibold lg:min-h-0"
               >
                 Load 20 More ({(filteredPyqs.length - limit).toLocaleString('en-IN')} left)
               </button>

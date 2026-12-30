@@ -1,3 +1,5 @@
+import { generateRoomCode, sanitizeRoomCode } from '@/lib/roomCode';
+export { generateRoomCode, sanitizeRoomCode };
 import type { RealtimeChannel, SupabaseClient } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
 
@@ -375,7 +377,6 @@ export const MATH_QUICK_SYMBOLS = [
   '∞',
 ] as const;
 
-const ROOM_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const ROOM_DRAFT_PREFIX = 'cgl_wb_room_';
 const RECENT_ROOMS_KEY = 'cgl_wb_recent_v1';
 const PEER_ID_KEY = 'cgl_wb_peer_id';
@@ -384,24 +385,7 @@ const MAX_ELEMENTS = 1500;
 const MAX_POINTS_PER_STROKE = 900;
 const MAX_TEXT_LEN = 1200;
 
-export function generateRoomCode(len = 6): string {
-  const arr = new Uint8Array(len);
-  if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
-    crypto.getRandomValues(arr);
-  } else {
-    for (let i = 0; i < len; i++) arr[i] = Math.floor(Math.random() * 256);
-  }
-  let out = '';
-  for (let i = 0; i < len; i++) {
-    out += ROOM_ALPHABET[arr[i] % ROOM_ALPHABET.length];
-  }
-  return out;
-}
-
-export function sanitizeRoomCode(raw: string | null | undefined): string {
-  if (!raw) return '';
-  return raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
-}
+// generateRoomCode & sanitizeRoomCode moved to @/lib/roomCode
 
 export function makeElementId(): string {
   return `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;

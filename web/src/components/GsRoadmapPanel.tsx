@@ -41,6 +41,7 @@ import {
 } from '@/lib/gsV2Data';
 import { type GsPlanPace, getIstDateStr } from '@/lib/types';
 import { pullCloudProgress, pushCloudProgress } from '@/lib/cloudSync';
+import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
 import { emitToast } from '@/components/ToastHost';
 import {
@@ -88,7 +89,9 @@ export function GsRoadmapPanel() {
     recordGsV2RevengeResult,
     recordGsStealthCard,
     submitGsV2CardReport,
-  } = useAppStore();
+  } = useAppStore(
+    useShallow((s) => ({ gsPlan: s.gsPlan, gsV2: s.gsV2, syncStatus: s.syncStatus, lastSyncTs: s.lastSyncTs, session: s.session, setGsPlanMeta: s.setGsPlanMeta, toggleGsChapterDone: s.toggleGsChapterDone, advanceGsChapterPages: s.advanceGsChapterPages, reviewGsChapter: s.reviewGsChapter, setGsChapterNote: s.setGsChapterNote, setGsV2Lang: s.setGsV2Lang, completeGsV2Episode: s.completeGsV2Episode, recordGsV2RevengeResult: s.recordGsV2RevengeResult, recordGsStealthCard: s.recordGsStealthCard, submitGsV2CardReport: s.submitGsV2CardReport })),
+  );
   const todayStr = getIstDateStr();
   const lang = gsV2?.lang ?? 'en';
 
@@ -517,7 +520,7 @@ export function GsRoadmapPanel() {
                   }
                 }}
                 title="Click to sync GS progress across devices now"
-                className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold transition-opacity hover:opacity-85 disabled:opacity-60"
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-opacity hover:opacity-85 disabled:opacity-60 lg:min-h-0 lg:px-2 lg:py-0.5 lg:text-[10.5px]"
                 style={{
                   borderColor: syncStatus === 'error' ? 'var(--danger)' : 'var(--border)',
                   backgroundColor: 'var(--surface)',
@@ -539,8 +542,8 @@ export function GsRoadmapPanel() {
 
         <div className="flex shrink-0 flex-wrap items-center gap-2">
           <div
-            className="inline-flex h-9 items-center rounded-xl border p-0.5"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+            className="inline-flex items-center rounded-xl border p-0.5"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--seg-track-bg, var(--surface-2))' }}
             role="group"
             aria-label="Card language"
           >
@@ -550,10 +553,11 @@ export function GsRoadmapPanel() {
                 type="button"
                 aria-pressed={lang === l}
                 onClick={() => setGsV2Lang(l)}
-                className="h-8 rounded-lg px-2.5 text-[11.5px] font-semibold transition-colors"
+                className="min-h-[36px] rounded-lg px-2.5 text-[11.5px] font-semibold transition-colors lg:h-8 lg:min-h-0"
                 style={{
-                  backgroundColor: lang === l ? 'var(--cta-bg)' : 'transparent',
-                  color: lang === l ? 'var(--cta-ink)' : 'var(--text-secondary)',
+                  backgroundColor: lang === l ? 'var(--seg-active-bg, var(--surface))' : 'transparent',
+                  color: lang === l ? 'var(--seg-active-ink, var(--text))' : 'var(--text-secondary)',
+                  boxShadow: lang === l ? 'var(--seg-active-shadow, var(--shadow-sm))' : 'none',
                 }}
               >
                 {l === 'en' ? 'EN' : 'Hinglish'}
@@ -562,8 +566,8 @@ export function GsRoadmapPanel() {
           </div>
 
           <div
-            className="inline-flex h-9 items-center rounded-xl border p-0.5"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+            className="inline-flex items-center rounded-xl border p-0.5"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--seg-track-bg, var(--surface-2))' }}
             role="group"
             aria-label="GS daily reading pace"
           >
@@ -576,10 +580,11 @@ export function GsRoadmapPanel() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setGsPlanMeta({ pace: pId })}
-                  className="h-8 rounded-lg px-2.5 text-[11.5px] font-semibold transition-colors"
+                  className="min-h-[36px] rounded-lg px-2.5 text-[11.5px] font-semibold transition-colors lg:h-8 lg:min-h-0"
                   style={{
-                    backgroundColor: active ? 'var(--cta-bg)' : 'transparent',
-                    color: active ? 'var(--cta-ink)' : 'var(--text-secondary)',
+                    backgroundColor: active ? 'var(--seg-active-bg, var(--surface))' : 'transparent',
+                    color: active ? 'var(--seg-active-ink, var(--text))' : 'var(--text-secondary)',
+                    boxShadow: active ? 'var(--seg-active-shadow, var(--shadow-sm))' : 'none',
                   }}
                 >
                   {sp.shortLabel}

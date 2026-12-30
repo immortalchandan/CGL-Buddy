@@ -7,8 +7,14 @@ html[data-theme="dark"] {
   --surface: #101622;
   --surface-2: #161e2e;
   --surface-hover: #1b2436;
+  --surface-hero: #131b2b;
   --input-bg: #0c111a;
-  --border: rgba(148, 163, 184, 0.105);
+  --seg-track-bg: #0c111a;
+  --seg-active-bg: #1c2638;
+  --seg-active-ink: #eef2f7;
+  --seg-active-shadow: 0 1px 3px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-hero: 0 2px 4px rgba(0, 0, 0, 0.28), 0 18px 42px -16px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.065);
+  --border: rgba(148, 163, 184, 0.09);
   --border-strong: rgba(129, 140, 248, 0.42);
   --hairline-top: inset 0 1px 0 rgba(255, 255, 255, 0.045);
   --glass-bg: rgba(12, 17, 26, 0.78);
@@ -55,8 +61,14 @@ html[data-theme="light"] {
   --surface: #ffffff;
   --surface-2: #f1f3f7;
   --surface-hover: #e9edf3;
+  --surface-hero: #ffffff;
   --input-bg: #f6f8fb;
-  --border: rgba(15, 23, 42, 0.085);
+  --seg-track-bg: #eef1f5;
+  --seg-active-bg: #ffffff;
+  --seg-active-ink: #0f172a;
+  --seg-active-shadow: 0 1px 3px rgba(15, 23, 42, 0.09), 0 1px 1px rgba(15, 23, 42, 0.05);
+  --shadow-hero: 0 2px 4px rgba(15, 23, 42, 0.04), 0 14px 34px -14px rgba(15, 23, 42, 0.11), var(--hairline-top);
+  --border: rgba(15, 23, 42, 0.075);
   --border-strong: rgba(79, 70, 229, 0.34);
   --hairline-top: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   --glass-bg: rgba(255, 255, 255, 0.82);
@@ -103,8 +115,14 @@ html[data-theme="sepia"] {
   --surface: #fcf8ef;
   --surface-2: #ebe3d1;
   --surface-hover: #e4dbc7;
+  --surface-hero: #fdfaf2;
   --input-bg: #eee7d8;
-  --border: rgba(62, 47, 30, 0.145);
+  --seg-track-bg: #eae1cf;
+  --seg-active-bg: #fdfaf2;
+  --seg-active-ink: #271f16;
+  --seg-active-shadow: 0 1px 3px rgba(62, 47, 30, 0.11), inset 0 1px 0 rgba(255, 252, 245, 0.9);
+  --shadow-hero: 0 2px 4px rgba(62, 47, 30, 0.05), 0 14px 32px -14px rgba(62, 47, 30, 0.13), var(--hairline-top);
+  --border: rgba(62, 47, 30, 0.12);
   --border-strong: rgba(67, 56, 202, 0.38);
   --hairline-top: inset 0 1px 0 rgba(255, 252, 245, 0.9);
   --glass-bg: rgba(252, 248, 239, 0.84);
@@ -276,8 +294,8 @@ html[data-theme="sepia"][data-accent="slate"] {
 
 .nav-item-active {
   background-color: var(--nav-active-bg);
-  border: 1px solid var(--nav-active-border);
-  box-shadow: inset 2.5px 0 0 var(--accent), var(--hairline-top);
+  border: 1px solid transparent;
+  box-shadow: inset 2px 0 0 var(--accent);
   color: var(--text);
   font-weight: 600;
 }
@@ -320,7 +338,9 @@ html[data-theme="sepia"][data-accent="slate"] {
 }
 
 .hero-surface {
+  background-color: var(--surface-hero, var(--surface));
   background-image: var(--hero-glow);
+  box-shadow: var(--shadow-hero, var(--shadow));
 }
 
 .studio-subcard {
@@ -473,18 +493,7 @@ html[data-theme="sepia"][data-accent="slate"] {
     position: relative;
   }
   .hero-sheen::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.045) 50%, transparent 65%);
-    background-size: 260% 100%;
-    animation: heroSheen 9s ease-in-out infinite;
-  }
-  html[data-theme="light"] .hero-sheen::before,
-  html[data-theme="sepia"] .hero-sheen::before {
-    background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.38) 50%, transparent 65%);
-    background-size: 260% 100%;
+    content: none;
   }
   body::before {
     content: "";
@@ -496,13 +505,7 @@ html[data-theme="sepia"][data-accent="slate"] {
     background:
       radial-gradient(46% 58% at 22% 18%, var(--accent-wash), transparent 72%),
       radial-gradient(38% 50% at 78% 12%, var(--accent-bg), transparent 76%);
-    opacity: 0.62;
-  }
-  @media (min-width: 768px) {
-    body::before {
-      will-change: transform;
-      animation: auroraDrift 22s ease-in-out infinite alternate;
-    }
+    opacity: 0.48;
   }
   html[data-theme="light"] body::before,
   html[data-theme="sepia"] body::before {
@@ -589,7 +592,7 @@ html[data-theme="sepia"][data-accent="slate"] {
     background-color: var(--surface-hover) !important;
     transform: translateX(3px);
   }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .studio-spotlight {
       position: relative;
     }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -21,9 +21,9 @@ import {
   Compass,
   WifiOff,
 } from 'lucide-react';
-import { CommandPalette } from '@/components/CommandPalette';
 import { FocusTimer } from '@/components/FocusTimer';
-import { ShortcutModal } from '@/components/ShortcutModal';
+const CommandPalette = lazy(() => import('@/components/CommandPalette').then((m) => ({ default: m.CommandPalette })));
+const ShortcutModal = lazy(() => import('@/components/ShortcutModal').then((m) => ({ default: m.ShortcutModal })));
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { loadMockIndex } from '@/lib/mockBuilder';
 import { getIstDateStr } from '@/lib/types';
@@ -152,7 +152,7 @@ export function Layout() {
   }, []);
 
   useEffect(() => {
-    if (!window.matchMedia?.('(hover: hover)').matches) return;
+    if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
     let raf = 0;
     let lastEvent: PointerEvent | null = null;
     const onMove = (e: PointerEvent) => {
@@ -287,7 +287,7 @@ export function Layout() {
         <nav className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto no-scrollbar" aria-label="Main Modules">
           {!collapsed && (
             <div
-              className="px-2.5 pb-1.5 pt-2 text-[10.5px] font-semibold uppercase tracking-[0.06em]"
+              className="px-2.5 pb-1 pt-2 text-[11px] font-medium"
               style={{ color: 'var(--text-muted)' }}
             >
               Study
@@ -326,7 +326,7 @@ export function Layout() {
 
           {!collapsed && (
             <div
-              className="mt-4 border-t border-[var(--border)] px-2.5 pb-1.5 pt-4 text-[10.5px] font-semibold uppercase tracking-[0.06em]"
+              className="mt-4 border-t border-[var(--border)] px-2.5 pb-1 pt-3.5 text-[11px] font-medium"
               style={{ color: 'var(--text-muted)' }}
             >
               Build &amp; revise
@@ -403,21 +403,19 @@ export function Layout() {
           aria-label={collapsed ? 'Live Whiteboard' : undefined}
           title={collapsed ? 'Live Whiteboard (Stylus & Collab)' : 'Open collaborative phone/friend whiteboard'}
           className={({ isActive }) =>
-            `group mb-1.5 flex items-center rounded-xl border py-2 text-xs font-semibold transition-colors ${
+            `group mb-1.5 flex items-center rounded-[10px] py-2 text-[13px] transition-colors ${
               collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
-            } ${isActive ? 'nav-item-active' : 'btn-subtle'}`
+            } ${isActive ? 'nav-item-active' : 'nav-item-idle font-medium'}`
           }
-          style={{ borderColor: 'var(--border)' }}
         >
-          <PenTool className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+          <PenTool className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
           {!collapsed && <span className="min-w-0 flex-1 truncate">Live Whiteboard</span>}
           {!collapsed && (
             <span
-              className="rounded px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide"
-              style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
-            >
-              Live
-            </span>
+              className="h-1.5 w-1.5 shrink-0 rounded-full"
+              style={{ backgroundColor: 'var(--accent)' }}
+              aria-hidden="true"
+            />
           )}
         </NavLink>
 
@@ -491,7 +489,7 @@ export function Layout() {
           <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             {!isOnline && (
               <span
-                className="hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold sm:inline-flex"
+                className="hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold sm:inline-flex lg:hidden"
                 style={{ borderColor: 'var(--warning-border)', backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
                 title="Working offline — progress saves locally and syncs automatically when reconnected"
               >
@@ -551,8 +549,7 @@ export function Layout() {
             <button
               type="button"
               onClick={cycleTheme}
-              className="btn-ghost inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-xs font-medium tabular-nums sm:h-10 sm:w-10 lg:h-8 lg:w-8 xl:w-auto xl:min-w-[82px] xl:justify-start xl:gap-1.5 xl:px-2.5"
-              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+              className="btn-ghost inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-medium tabular-nums sm:h-10 sm:w-10 lg:h-8 lg:w-8 xl:w-auto xl:min-w-[78px] xl:justify-start xl:gap-1.5 xl:px-2.5"
               aria-label={`Switch theme (current: ${themeLabel}, cycles Dark → Paper → Sepia)`}
               title={`Theme: ${themeLabel} · next: ${theme === 'dark' ? 'Paper' : theme === 'light' ? 'Sepia' : 'Dark'}`}
             >
@@ -633,12 +630,20 @@ export function Layout() {
           );
         })}
       </nav>
-      <CommandPalette
-        open={cmdOpen}
-        onClose={() => setCmdOpen(false)}
-        onOpenShortcuts={() => setKeysOpen(true)}
-      />
-      <ShortcutModal open={keysOpen} onClose={() => setKeysOpen(false)} />
+      {cmdOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            open={cmdOpen}
+            onClose={() => setCmdOpen(false)}
+            onOpenShortcuts={() => setKeysOpen(true)}
+          />
+        </Suspense>
+      )}
+      {keysOpen && (
+        <Suspense fallback={null}>
+          <ShortcutModal open={keysOpen} onClose={() => setKeysOpen(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }

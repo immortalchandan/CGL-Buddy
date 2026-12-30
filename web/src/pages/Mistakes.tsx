@@ -14,6 +14,7 @@ import { SolutionCard } from '@/components/SolutionCard';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { useWakeLock } from '@/hooks/useWakeLock';
 import { type MistakeTag, type StarredSnapshot } from '@/lib/types';
+import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { emitToast } from '@/components/ToastHost';
@@ -59,7 +60,9 @@ export function MistakesPage() {
     setQuestionNote,
     removeShadow,
     toggleStarId,
-  } = useAppStore();
+  } = useAppStore(
+    useShallow((s) => ({ shadows: s.shadows, solvedById: s.solvedById, starredIds: s.starredIds, starredMap: s.starredMap, questionNotes: s.questionNotes, hunterName: s.hunterName, reviewShadow: s.reviewShadow, tagMistake: s.tagMistake, setQuestionNote: s.setQuestionNote, removeShadow: s.removeShadow, toggleStarId: s.toggleStarId })),
+  );
   const [exportingPdf, setExportingPdf] = useState(false);
   const [exportingCheat, setExportingCheat] = useState(false);
   const isOnline = useOnlineStatus();
@@ -310,7 +313,7 @@ export function MistakesPage() {
               <button
                 type="button"
                 onClick={() => navigate('/practice')}
-                className="btn-cta mt-4 rounded-xl px-4 py-2 text-xs font-semibold"
+                className="btn-cta mt-4 min-h-[40px] rounded-xl px-4 py-2 text-xs font-semibold lg:min-h-0"
               >
                 Start Topic Practice →
               </button>
@@ -674,7 +677,7 @@ export function MistakesPage() {
               <button
                 type="button"
                 onClick={() => navigate('/practice')}
-                className="btn-cta mt-4 rounded-xl px-4 py-2 text-xs font-semibold"
+                className="btn-cta mt-4 min-h-[40px] rounded-xl px-4 py-2 text-xs font-semibold lg:min-h-0"
               >
                 Start Topic Practice →
               </button>

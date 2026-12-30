@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play, RotateCcw } from 'lucide-react';
+import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { renderMathText } from '@/lib/mathFormat';
@@ -183,7 +184,9 @@ function genMathQ(mode: DrillMode): CalcQuestion {
 }
 
 export function SpeedPage() {
-  const { gymBestQpm = 0, setGymBestQpm, speedBests = {}, setSpeedModeBest } = useAppStore();
+  const { gymBestQpm = 0, setGymBestQpm, speedBests = {}, setSpeedModeBest } = useAppStore(
+    useShallow((s) => ({ gymBestQpm: s.gymBestQpm, setGymBestQpm: s.setGymBestQpm, speedBests: s.speedBests, setSpeedModeBest: s.setSpeedModeBest })),
+  );
   const [tab, setTab] = useState<'calc' | 'dest'>('calc');
   const [drillMode, setDrillMode] = useState<DrillMode>(() => {
     try {
@@ -381,7 +384,7 @@ export function SpeedPage() {
             pulseState === 'ok' ? 'flash-ok' : pulseState === 'err' ? 'flash-err' : ''
           }`}
         >
-          <div className="flex flex-wrap justify-center gap-1.5" role="group" aria-label="Drill category">
+          <div className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1 no-scrollbar sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0" role="group" aria-label="Drill category">
             {([
               ['mix', 'All Mix'],
               ['pctOf', '% of Num'],
@@ -407,7 +410,7 @@ export function SpeedPage() {
                     setDrillMode(id);
                     setCurQ(genMathQ(id));
                   }}
-                  className="rounded-full border px-2.5 py-1 text-[11.5px] font-semibold disabled:opacity-50"
+                  className="min-h-[36px] shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-[11.5px] font-semibold disabled:opacity-50 lg:min-h-0 lg:px-2.5"
                   style={{
                     borderColor: on ? 'var(--accent)' : 'var(--border)',
                     backgroundColor: on ? 'var(--accent-bg)' : 'var(--bg)',

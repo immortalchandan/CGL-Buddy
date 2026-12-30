@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Crown, Flame, PenTool, Star, UserPlus, Users } from 'lucide-react';
+import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { emitToast } from '@/components/ToastHost';
 import {
   ROADMAP_RIVALS_BOOK,
@@ -11,7 +12,7 @@ import {
   type OnlineFriendEntry,
 } from '@/lib/friendInvites';
 import type { ComputedQuantPlan } from '@/lib/quantPlan';
-import { generateRoomCode } from '@/lib/whiteboardSync';
+import { generateRoomCode } from '@/lib/roomCode';
 import { useAppStore } from '@/store/useAppStore';
 
 const EMPTY_FRIENDS: ReadonlyArray<{ userId: string; name: string; addedAt: number }> = [];
@@ -189,40 +190,17 @@ export function RoadmapRivalsCard({
           </p>
         </div>
 
-        <div
-          className="inline-flex rounded-xl border p-0.5"
-          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-          role="tablist"
-          aria-label="Sort rivals"
-        >
-          {(
-            [
-              { id: 'chapter', label: 'Chapter' },
-              { id: 'today', label: 'Today' },
-              { id: 'streak', label: 'Streak' },
-            ] as const
-          ).map((tab) => {
-            const on = sortBy === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={on}
-                onClick={() => setSortPersisted(tab.id)}
-                className={`rounded-lg font-semibold transition-colors ${
-                  compact ? 'px-2 py-0.5 text-[10.5px]' : 'px-2.5 py-1 text-[11px]'
-                }`}
-                style={{
-                  backgroundColor: on ? 'var(--cta-bg)' : 'transparent',
-                  color: on ? 'var(--cta-ink)' : 'var(--text-secondary)',
-                }}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+        <SegmentedTabs<RivalSort>
+          size="sm"
+          ariaLabel="Sort rivals"
+          value={sortBy}
+          onChange={setSortPersisted}
+          items={[
+            { value: 'chapter', label: 'Chapter' },
+            { value: 'today', label: 'Today' },
+            { value: 'streak', label: 'Streak' },
+          ]}
+        />
       </div>
 
       <div className="divide-y divide-[var(--border)]">
@@ -258,8 +236,8 @@ export function RoadmapRivalsCard({
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
-                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10.5px] font-extrabold tabular-nums" style={{ backgroundColor: 'var(--surface-2)', color: idx === 0 ? 'var(--warning)' : 'var(--text-muted)' }}>
-                      {idx === 0 ? <Crown className="h-3 w-3" aria-hidden="true" /> : idx + 1}
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10.5px] font-extrabold tabular-nums" style={{ backgroundColor: 'var(--surface-2)', color: idx === 0 && comparableOthers.length > 0 ? 'var(--warning)' : 'var(--text-muted)' }}>
+                      {idx === 0 && comparableOthers.length > 0 ? <Crown className="h-3 w-3" aria-hidden="true" /> : idx + 1}
                     </span>
                     <span
                       className="h-2 w-2 shrink-0 rounded-full"
@@ -300,10 +278,10 @@ export function RoadmapRivalsCard({
                     className="h-full rounded-full transition-[width] duration-300"
                     style={{
                       width: `${Math.max(barPct > 0 ? 3 : 0, barPct)}%`,
-                      background: isMe
-                        ? 'linear-gradient(90deg, var(--accent), #10b981)'
+                      backgroundColor: isMe
+                        ? 'var(--accent)'
                         : idx === 0
-                          ? 'linear-gradient(90deg, #f59e0b, #ef4444)'
+                          ? 'var(--warning)'
                           : 'var(--text-muted)',
                     }}
                   />

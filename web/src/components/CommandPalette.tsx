@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { ADITYA_CHAPTERS, PYQ_2025_26_COUNT_MAP } from '@/lib/banks';
+import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
 
 interface CmdItem {
@@ -22,7 +23,9 @@ export function CommandPalette({
   onOpenShortcuts?: () => void;
 }) {
   const navigate = useNavigate();
-  const { cycleTheme, solvedById = {}, accent = 'indigo', setAccent } = useAppStore();
+  const { cycleTheme, solvedById = {}, accent = 'indigo', setAccent } = useAppStore(
+    useShallow((s) => ({ cycleTheme: s.cycleTheme, solvedById: s.solvedById, accent: s.accent, setAccent: s.setAccent })),
+  );
   const [query, setQuery] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
