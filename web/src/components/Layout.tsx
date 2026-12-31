@@ -580,15 +580,15 @@ export function Layout() {
           id="main-content"
           className={`mx-auto w-full ${
             pathname === '/maths-revision' || pathname === '/algebra-revision' ? 'max-w-[1440px]' : 'max-w-[1200px]'
-          } pb-[calc(5.5rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-4 sm:px-6 md:px-7 lg:pb-10 lg:pt-5`}
+          } pb-[calc(6.5rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-4 sm:px-6 md:px-7 lg:pb-10 lg:pt-5`}
         >
           <Outlet />
         </main>
       </div>
 
-      {/* Tablet Portrait & Mobile Bottom Dock */}
+      {/* Floating Apple Liquid Glass Capsule Dock (iOS 26 style) */}
       <nav
-        className="bottom-dock-glass fixed inset-x-0 bottom-0 z-30 flex items-center justify-around pb-[max(0.45rem,env(safe-area-inset-bottom))] pl-[max(0.25rem,env(safe-area-inset-left))] pr-[max(0.25rem,env(safe-area-inset-right))] pt-1.5 md:px-4 md:pt-2 lg:hidden"
+        className="bottom-dock-glass fixed inset-x-2.5 bottom-[max(0.6rem,env(safe-area-inset-bottom))] z-30 mx-auto flex max-w-[560px] items-center justify-around rounded-[28px] px-1.5 py-1.5 sm:inset-x-4 md:px-2.5 md:py-2 lg:hidden"
         aria-label="Mobile Navigation"
       >
         {MOBILE_NAV.map((item) => {
@@ -602,22 +602,17 @@ export function Layout() {
                 hapticTap(6);
                 prefetchRoute(item.to);
               }}
-              className="detent-press touch-target relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[10px] px-1 py-1.5 text-[10px] font-medium transition-colors md:gap-1 md:py-2 md:text-[11px]"
+              className={({ isActive }) =>
+                `detent-press touch-target relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[22px] px-1 py-1.5 text-[10px] transition-[background-color,color,transform] duration-200 md:gap-1 md:py-2 md:text-[11px] ${
+                  isActive ? 'liquid-dock-pill font-semibold' : 'font-medium'
+                }`
+              }
               style={({ isActive }) => ({
-                backgroundColor: isActive ? 'var(--accent-bg)' : 'transparent',
-                color: isActive ? 'var(--text)' : 'var(--text-muted)',
-                fontWeight: isActive ? 600 : 500,
+                color: isActive ? 'var(--text)' : 'var(--text-secondary)',
               })}
             >
-              {({ isActive }) => (
+              {() => (
                 <>
-                  {isActive && (
-                    <span
-                      className="absolute top-0 h-[2px] w-5 rounded-b-full"
-                      style={{ backgroundColor: 'var(--accent)' }}
-                      aria-hidden="true"
-                    />
-                  )}
                   <item.icon className="h-4 w-4 shrink-0 md:h-[18px] md:w-[18px]" aria-hidden="true" />
                   {count > 0 && (
                     <span
