@@ -280,7 +280,7 @@ export function MistakesPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Mistake Vault</h1>
+            <h1 className="text-[24px] font-medium tracking-tight sm:text-[26px]">Mistake Vault</h1>
             {!isOnline && (
               <span
                 className="rounded-full border px-2 py-0.5 text-[10px] font-bold"
@@ -501,25 +501,20 @@ export function MistakesPage() {
                       style={open ? { backgroundColor: 'var(--bg)' } : undefined}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                          <span
-                            className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
-                            style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
-                          >
+                        <div className="flex min-w-0 flex-wrap items-center gap-2">
+                          <span className="text-[11.5px] font-medium" style={{ color: 'var(--text-secondary)' }}>
                             {s.subject || 'Quant'} · {s.pattern || 'Practice'}
                           </span>
+                          <span className="opacity-35" aria-hidden="true">·</span>
                           <span
-                            className="tabular-nums rounded-full border px-2 py-0.5 text-[10.5px] font-semibold"
-                            style={{
-                              borderColor: streak >= 1 ? 'var(--success)' : 'var(--border)',
-                              color: streak >= 1 ? 'var(--success)' : 'var(--text-muted)',
-                            }}
+                            className="tabular-nums font-mono text-[11px]"
+                            style={{ color: streak >= 1 ? 'var(--success)' : 'var(--text-muted)' }}
                           >
                             {streak}/2 cleared
                           </span>
                           {s.mistakeTag && (
                             <span
-                              className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
+                              className="rounded-md px-1.5 py-0.5 text-[10.5px] font-medium"
                               style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
                             >
                               {s.mistakeTag}
@@ -527,9 +522,8 @@ export function MistakesPage() {
                           )}
                           {s.lastSec !== undefined && (
                             <span
-                              className="tabular-nums rounded-full border px-2 py-0.5 text-[10.5px] font-semibold"
+                              className="tabular-nums font-mono text-[11px]"
                               style={{
-                                borderColor: 'var(--border)',
                                 color:
                                   s.prevSec !== undefined && s.lastSec < s.prevSec
                                     ? 'var(--success)'
@@ -538,7 +532,7 @@ export function MistakesPage() {
                             >
                               {s.prevSec !== undefined
                                 ? `${s.prevSec.toFixed(0)}s → ${s.lastSec.toFixed(0)}s`
-                                : `Prev ${s.lastSec.toFixed(0)}s`}
+                                : `${s.lastSec.toFixed(0)}s`}
                             </span>
                           )}
                         </div>
@@ -591,7 +585,7 @@ export function MistakesPage() {
                           </button>
                         </div>
                       </div>
-                      <p className="text-[13.5px] font-medium leading-relaxed">{renderMathText(s.q)}</p>
+                      <p className="editorial-measure text-[14px] font-normal leading-relaxed">{renderMathText(s.q)}</p>
 
                       {open && (
                         <div className="space-y-2.5 pt-1">

@@ -308,7 +308,7 @@ export function VaultPage() {
     <div className="page-enter space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">PYQs &amp; Formulas</h1>
+          <h1 className="text-[24px] font-medium tracking-tight sm:text-[26px]">PYQs &amp; Formulas</h1>
           <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
             Search 25-26 PYQ, Pinnacle &amp; <span className="cgl-pyq">CGL PYQ</span>, shortcuts, and GS News.
           </p>
@@ -399,7 +399,7 @@ export function VaultPage() {
                 ref={searchInputRef}
                 type="search"
                 aria-label="Search PYQs"
-                placeholder={`Search ${pyqSource === 'aditya' ? pyqSubj : pyqSource === 'pyq2526' ? '25-26 PYQ' : 'Pinnacle'}…`}
+                placeholder={`Search ${pyqSource === 'aditya' ? pyqSubj : pyqSource === 'pyq2526' ? '25-26 PYQ' : 'Pinnacle'}`}
                 value={qText}
                 onChange={(e) => { setQText(e.target.value); setLimit(20); }}
                 className="input-studio min-h-[38px] w-full py-2 pl-9 pr-3 text-xs lg:min-h-0"
@@ -547,7 +547,7 @@ export function VaultPage() {
                         />
                       </div>
                     ) : (
-                      <p className="whitespace-pre-line text-[13.5px] font-medium leading-relaxed">{renderMathText(p.q)}</p>
+                      <p className="editorial-measure whitespace-pre-line text-[14px] font-normal leading-relaxed">{renderMathText(p.q)}</p>
                     )}
                     {isOpen && (
                       <div className="space-y-1.5 pt-1 text-xs">
@@ -611,7 +611,7 @@ export function VaultPage() {
                 ref={formulaSearchRef}
                 type="search"
                 aria-label="Search formulas"
-                placeholder="Search topic or formula… (/)"
+                placeholder="Search topic or formula (/)"
                 value={fQuery}
                 onChange={(e) => setFQuery(e.target.value)}
                 className="input-studio w-full py-2 pl-9 pr-3 text-base sm:text-xs"

@@ -501,7 +501,7 @@ export function GsRoadmapPanel() {
       {/* Clean Page Header (matches Quant Roadmap 1-to-1) */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">GS Roadmap</h1>
+          <h1 className="text-[24px] font-medium tracking-tight sm:text-[26px]">GS Roadmap</h1>
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
             <span>
               Fatman 2026 · {GS_SUBJECTS.length} subjects · {plan.totalChapters} chapters · {plan.totalPages} pages

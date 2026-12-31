@@ -225,7 +225,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Dashboard
               </button>
-              <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Quant Roadmap</h1>
+              <h1 className="text-[24px] font-medium tracking-tight sm:text-[26px]">Quant Roadmap</h1>
               <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
                 25-26 PYQ · {plan.totalQs.toLocaleString()} questions · Auto-adjusts from {formatShortDate(plan.config.startDate)}
               </p>

@@ -237,7 +237,7 @@ export function OwsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Blackbook OWS</h1>
+            <h1 className="text-[24px] font-medium tracking-tight sm:text-[26px]">Blackbook OWS</h1>
             {!isOnline && (
               <span
                 className="rounded-full border px-2 py-0.5 text-[10px] font-bold"
@@ -275,7 +275,7 @@ export function OwsPage() {
           <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
             {dueCount > 0 ? 'Due today' : 'Today’s queue'}
           </div>
-          <div className="font-display tabular-nums mt-1 text-[22px] font-bold leading-none">
+          <div className="font-display tabular-nums mt-1.5 text-[26px] font-medium leading-none">
             <CountUp value={dueCount > 0 ? dueCount : activeDeck.length} />
           </div>
         </div>
@@ -283,7 +283,7 @@ export function OwsPage() {
           <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
             Memorized
           </div>
-          <div className="font-display tabular-nums mt-1 text-[22px] font-bold leading-none">
+          <div className="font-display tabular-nums mt-1.5 text-[26px] font-medium leading-none">
             <CountUp value={memorizedCount} />
           </div>
         </div>
@@ -291,7 +291,7 @@ export function OwsPage() {
           <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
             Word bank
           </div>
-          <div className="font-display tabular-nums mt-1 text-[22px] font-bold leading-none">
+          <div className="font-display tabular-nums mt-1.5 text-[26px] font-medium leading-none">
             <CountUp value={ows.length} locale />
           </div>
         </div>
@@ -553,16 +553,13 @@ export function OwsPage() {
                 </div>
               )}
               <div
-                className="hidden items-center justify-center gap-3 border-t pt-2.5 text-xs lg:flex"
+                className="hidden items-center justify-center gap-4 border-t pt-3 text-xs lg:flex"
                 style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
               >
-                <span>Space Reveal</span>
-                <span>·</span>
-                <span>1 Forgot</span>
-                <span>·</span>
-                <span>2 Hard</span>
-                <span>·</span>
-                <span>3 Knew It</span>
+                <span className="inline-flex items-center gap-1.5"><kbd className="kbd-hint">Space</kbd> Reveal</span>
+                <span className="inline-flex items-center gap-1.5"><kbd className="kbd-hint">1</kbd> Forgot</span>
+                <span className="inline-flex items-center gap-1.5"><kbd className="kbd-hint">2</kbd> Hard</span>
+                <span className="inline-flex items-center gap-1.5"><kbd className="kbd-hint">3</kbd> Knew it</span>
               </div>
             </div>
           )}

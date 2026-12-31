@@ -363,7 +363,7 @@ export function SpeedPage() {
     <div className="page-enter space-y-4 overflow-x-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Speed &amp; Skills</h1>
+          <h1 className="text-[24px] font-medium tracking-tight sm:text-[26px]">Speed &amp; Skills</h1>
           <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
             SSC calculation drills and Tier-2 DEST typing exam simulator.
           </p>
@@ -462,7 +462,7 @@ export function SpeedPage() {
                 </div>
               </div>
             </div>
-            <div className="h-1 w-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+            <div className="h-[2px] w-full" style={{ backgroundColor: 'var(--surface-2)' }}>
               <div
                 className="h-full transition-[width] duration-700 ease-linear"
                 style={{

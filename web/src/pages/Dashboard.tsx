@@ -601,7 +601,7 @@ export function Dashboard() {
                 >
                   {chapterResume ? 'Continue where you left off' : 'Recommended next step'}
                 </div>
-                <h2 className="text-lg font-bold sm:text-[19px]">
+                <h2 className="text-[19px] font-medium tracking-tight sm:text-[21px]">
                   {chapterResume ? (
                     chapterResume.subject === 'Quant' ? (
                       chapterResume.quantBook === 'pinnacle' ? (
@@ -686,7 +686,7 @@ export function Dashboard() {
             <div className="px-4 pt-4 pb-3.5 sm:px-6 sm:pt-6 sm:pb-4">
               <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <h2 className="text-[15.5px] font-bold tracking-tight">Today&apos;s Study Plan</h2>
+                  <h2 className="text-[15.5px] font-medium tracking-tight">Today&apos;s Study Plan</h2>
                   <p className="tabular-nums text-xs" style={{ color: 'var(--text-muted)' }}>
                     {doneCount} of {steps.length} done · {qPlan.spec.shortLabel} track ({qPlan.spec.qsPerDay} Qs/day)
                   </p>
@@ -813,7 +813,7 @@ export function Dashboard() {
               <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
                 Questions solved
               </div>
-              <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">
+              <div className="font-display tabular-nums mt-2 text-[26px] font-medium leading-none">
                 <CountUp value={totalSolved} />
               </div>
               <div className="mt-1.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
@@ -824,7 +824,7 @@ export function Dashboard() {
               <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
                 Avg solve speed
               </div>
-              <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">{avgSec}s</div>
+              <div className="font-display tabular-nums mt-2 text-[26px] font-medium leading-none">{avgSec}s</div>
               <div className="mt-1.5 whitespace-nowrap text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
                 Target ≤36s / Q
               </div>
@@ -891,7 +891,7 @@ export function Dashboard() {
                   </button>
                 )}
               </div>
-              <div className="font-display tabular-nums mt-1.5 flex flex-wrap items-center gap-1 text-[22px] font-bold leading-none">
+              <div className="font-display tabular-nums mt-2 flex flex-wrap items-center gap-1 text-[26px] font-medium leading-none">
                 <span>{hasMock ? <CountUp value={projectedTier2} /> : '—'}</span>
                 <span className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>/ 390</span>
                 {mockTrendBadge && (
@@ -939,8 +939,8 @@ export function Dashboard() {
               <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
                 Quant chapters
               </div>
-              <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">
-                <CountUp value={qPlan.masteredCount} /> <span className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>/ 26</span>
+              <div className="font-display tabular-nums mt-2 text-[26px] font-medium leading-none">
+                <CountUp value={qPlan.masteredCount} /> <span className="text-[11px] font-normal" style={{ color: 'var(--text-muted)' }}>/ 26</span>
               </div>
               <div className="mt-1.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
                 {dueShadows} due mistakes
@@ -1030,7 +1030,7 @@ export function Dashboard() {
                     </span>
                   )}
                 </div>
-                <div className="tabular-nums mt-0.5 text-lg font-bold tracking-tight">
+                <div className="tabular-nums mt-1 text-[22px] font-medium leading-none tracking-tight">
                   {roadmapToday} / {qTarget} Qs
                 </div>
                 <div className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>

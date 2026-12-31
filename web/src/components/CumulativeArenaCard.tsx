@@ -52,11 +52,11 @@ export function CumulativeArenaCard({
               <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
               Daily Cumulative Challenge
             </div>
-            <h2 className="mt-1 text-base font-bold tracking-tight">Unlock Today&apos;s Shared Quant Test</h2>
+            <h2 className="mt-1 text-base font-medium tracking-tight">Shared Daily Quant Test</h2>
             <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
               {excludedOngoing
-                ? `Your only marked chapter (${excludedOngoing}) is still ongoing — finish it or mark another completed chapter to unlock today's challenge.`
-                : 'Complete any Quant chapter below (≥80% solved or Mark mastered — even outside roadmap order, e.g. Algebra or Geometry) to unlock your daily 25-Q challenge + leaderboard.'}
+                ? `Your only marked chapter (${excludedOngoing}) is still ongoing — finish it or mark another completed chapter to join today's challenge.`
+                : 'Complete any Quant chapter below (≥80% solved or Mark mastered) to join the 25-Q challenge and leaderboard.'}
             </p>
           </div>
         </div>

@@ -1080,7 +1080,7 @@ export function Mocks() {
                         {norm.shift} shift (revealed post-submit)
                       </span>
                     </div>
-                    <h1 className="tabular-nums mt-1 text-2xl font-bold tracking-tight sm:text-[26px]">
+                    <h1 className="tabular-nums mt-1 text-2xl font-medium tracking-tight sm:text-[26px]">
                       <CountUp value={report.rawScore} decimals={2} />{' '}
                       <span className="text-base font-medium" style={{ color: 'var(--text-muted)' }}>
                         / {report.maxScore}
@@ -1522,7 +1522,7 @@ export function Mocks() {
   return (
     <div className="page-enter space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Mock Tests</h1>
+        <h1 className="text-[24px] font-medium tracking-tight sm:text-[26px]">Mock Tests</h1>
         <SegmentedTabs
           ariaLabel="Mock Tests sections"
           value={tab}
@@ -1599,12 +1599,9 @@ export function Mocks() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base font-bold tracking-tight">Daily Ranked Papers</h2>
-                <span
-                  className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                  style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
-                >
-                  2027 Pattern · Detailed Sols
+                <h2 className="text-base font-medium tracking-tight">Daily Ranked Papers</h2>
+                <span className="text-[11px] font-normal" style={{ color: 'var(--text-muted)' }}>
+                  2027 pattern · detailed solutions
                 </span>
               </div>
               <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -1807,7 +1804,7 @@ export function Mocks() {
 
             {rows.length === 0 ? (
               <p className="py-4 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>
-                No ranked attempts yet for {formatDisplayDate(dateStr)} · {spec.shortLabel}. Be the first!
+                No ranked attempts yet for {formatDisplayDate(dateStr)} · {spec.shortLabel}
               </p>
             ) : (
               <div className="overflow-x-auto">
@@ -1920,7 +1917,7 @@ export function Mocks() {
                 <input
                   type="search"
                   aria-label="Search mock papers"
-                  placeholder="Search papers…"
+                  placeholder="Search papers"
                   value={paperQuery}
                   onChange={(e) => setPaperQuery(e.target.value)}
                   className="input-studio min-h-[36px] w-full py-1.5 pl-8 pr-2.5 text-base sm:text-xs xl:min-h-[32px]"
@@ -2044,8 +2041,8 @@ export function Mocks() {
             <>
             {nextUnattempted && attemptFilter !== 'ATTEMPTED' && (
               <div
-                className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-2.5 text-xs sm:px-6"
-                style={{ backgroundColor: 'var(--accent-bg)' }}
+                className="relative flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-2.5 text-xs sm:px-6"
+                style={{ backgroundColor: 'var(--surface-2)', boxShadow: 'inset 2px 0 0 var(--accent)' }}
               >
                 <span className="truncate font-medium" style={{ color: 'var(--text)' }}>
                   <span className="mr-1.5 font-semibold" style={{ color: 'var(--accent)' }}>Up next</span>
@@ -2433,7 +2430,7 @@ export function Mocks() {
                   <input
                     type="search"
                     aria-label="Filter chapters"
-                    placeholder="Filter chapters…"
+                    placeholder="Filter chapters"
                     value={chQuery}
                     onChange={(e) => setChQuery(e.target.value)}
                     className="input-studio min-h-[36px] w-full py-1.5 pl-8 pr-2.5 text-base sm:text-xs xl:min-h-[32px]"

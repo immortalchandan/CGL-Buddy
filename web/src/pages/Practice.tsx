@@ -799,7 +799,7 @@ export function PracticePage() {
             <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
               Session complete · {sessionLabel}
             </div>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight tabular-nums">
+            <h1 className="mt-1 text-2xl font-medium tracking-tight tabular-nums">
               {acc >= 80 ? 'Sharp Work!' : acc >= 50 ? 'Solid Progress!' : 'Great Warm-Up!'}
             </h1>
             <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
@@ -1792,7 +1792,7 @@ export function PracticePage() {
               <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                 {pendingChapter.subject} · {types.length} types
               </div>
-              <h1 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
+              <h1 className="mt-1 text-xl font-medium tracking-tight sm:text-2xl">
                 {pendingChapter.topic}
               </h1>
               <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
@@ -2072,7 +2072,7 @@ export function PracticePage() {
               </svg>
             ) : null;
           })()}
-          <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Topic Practice</h1>
+          <h1 className="text-[24px] font-medium tracking-tight sm:text-[26px]">Topic Practice</h1>
         </div>
         <button
           type="button"
@@ -2508,7 +2508,7 @@ export function PracticePage() {
             <input
               type="search"
               aria-label="Filter chapters"
-              placeholder="Filter chapters…"
+              placeholder="Filter chapters"
               value={chapterQuery}
               onChange={(e) => setChapterQuery(e.target.value)}
               className="input-studio min-h-[40px] w-full py-2 pl-9 pr-3 text-base sm:text-xs lg:min-h-[36px]"
