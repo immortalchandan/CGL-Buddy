@@ -11,7 +11,7 @@
     <link rel="manifest" href="./manifest.json" />
     <link rel="preconnect" href="https://oqkqwszcmvvjcpbgqdsk.supabase.co" crossorigin />
     <link rel="dns-prefetch" href="https://oqkqwszcmvvjcpbgqdsk.supabase.co" />
-    <meta name="theme-color" content="#0b0f17" />
+    <meta name="theme-color" content="#0b0d12" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -25,7 +25,7 @@
             ? st.theme
             : (localStorage.getItem('cgl_theme') || 'dark');
           document.documentElement.setAttribute('data-theme', t);
-          var bg = t === 'light' ? '#f3f5f8' : t === 'sepia' ? '#f3ede0' : '#0b0f17';
+          var bg = t === 'light' ? '#e7ebf2' : t === 'sepia' ? '#efe9dc' : '#0b0d12';
           document.documentElement.style.backgroundColor = bg;
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', bg);
@@ -36,15 +36,6 @@
     </script>
   </head>
   <body>
-    <svg width="0" height="0" style="position:fixed;pointer-events:none" aria-hidden="true">
-      <defs>
-        <filter id="liquid-glass-lens" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.022" numOctaves="2" seed="7" result="noise" />
-          <feGaussianBlur in="noise" stdDeviation="2.4" result="smoothNoise" />
-          <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="6" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </defs>
-    </svg>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
