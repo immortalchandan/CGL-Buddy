@@ -413,7 +413,7 @@ export function SpeedPage() {
                     setDrillMode(id);
                     setCurQ(genMathQ(id));
                   }}
-                  className="min-h-[36px] shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-[11.5px] font-semibold disabled:opacity-50 xl:min-h-0 xl:px-2.5"
+                  className="min-h-[36px] shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-[11.5px] font-semibold disabled:opacity-50 xl:min-h-[32px] xl:px-2.5"
                   style={{
                     borderColor: on ? 'var(--accent)' : 'var(--border)',
                     backgroundColor: on ? 'var(--accent-bg)' : 'var(--bg)',

@@ -538,7 +538,7 @@ export function Dashboard() {
           <button
             type="button"
             onClick={dismissTip}
-            className="btn-subtle min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-semibold lg:min-h-0 lg:py-1"
+            className="btn-subtle min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-semibold lg:min-h-[32px] lg:py-1"
           >
             Got it
           </button>
@@ -898,7 +898,7 @@ export function Dashboard() {
                       setGoalDraft(String(targetTier2Cutoff));
                       setEditingGoal(true);
                     }}
-                    className="inline-flex min-h-[40px] items-center whitespace-nowrap text-[11px] font-semibold hover:underline lg:min-h-0"
+                    className="inline-flex min-h-[40px] items-center whitespace-nowrap text-[11px] font-semibold hover:underline lg:min-h-[28px]"
                     style={{ color: 'var(--accent)' }}
                   >
                     Goal {targetTier2Cutoff}

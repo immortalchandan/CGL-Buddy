@@ -741,7 +741,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                         <button
                                           type="button"
                                           onClick={() => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(ch.topic)}&book=aditya`)}
-                                          className="inline-flex min-h-[32px] items-center underline-offset-2 transition-colors hover:text-[var(--accent)] hover:underline xl:min-h-0"
+                                          className="inline-flex min-h-[32px] items-center underline-offset-2 transition-colors hover:text-[var(--accent)] hover:underline xl:min-h-[28px]"
                                           title={`Practice ${ch.pyq2526Total} CGL PYQ book questions`}
                                         >
                                           CGL PYQ {ch.pyq2526Solved}/{ch.pyq2526Total}
