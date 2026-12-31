@@ -25,6 +25,7 @@ import { FocusTimer } from '@/components/FocusTimer';
 const CommandPalette = lazy(() => import('@/components/CommandPalette').then((m) => ({ default: m.CommandPalette })));
 const ShortcutModal = lazy(() => import('@/components/ShortcutModal').then((m) => ({ default: m.ShortcutModal })));
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
+import { hapticTap } from '@/lib/appRefresh';
 import { loadMockIndex } from '@/lib/mockBuilder';
 import { getIstDateStr } from '@/lib/types';
 import { useShallow } from 'zustand/react/shallow';
@@ -216,6 +217,22 @@ export function Layout() {
     const rafId = requestAnimationFrame(resetScroll);
     return () => cancelAnimationFrame(rafId);
   }, [pathname, search]);
+
+  // Automatic iOS sheet-style Stack Recede when any modal/dialog/drawer mounts
+  useEffect(() => {
+    if (typeof MutationObserver === 'undefined') return;
+    const syncModalFlag = () => {
+      const hasDialog = Boolean(document.querySelector('[role="dialog"]'));
+      document.documentElement.dataset.modalOpen = hasDialog ? '1' : '0';
+    };
+    syncModalFlag();
+    const mo = new MutationObserver(syncModalFlag);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      mo.disconnect();
+      delete document.documentElement.dataset.modalOpen;
+    };
+  }, []);
 
   useEffect(() => {
     document.title = `${pageTitle} — CGL-Buddy`;
@@ -441,7 +458,7 @@ export function Layout() {
       </aside>
 
       {/* Main Content Area (no padding transition so fixed sidebar never overlaps on breakpoint switch) */}
-      <div className={collapsed ? 'lg:pl-[68px]' : 'lg:pl-[216px] xl:pl-[236px]'}>
+      <div data-app-stack className={collapsed ? 'lg:pl-[68px]' : 'lg:pl-[216px] xl:pl-[236px]'}>
         {/* Frosted Sticky Topbar (safe-area aware for iPhone Dynamic Island & landscape) */}
         <header
           className="topbar-glass sticky top-0 z-20 flex min-h-[calc(3.5rem+env(safe-area-inset-top))] items-center justify-between gap-2 pb-1.5 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.375rem,env(safe-area-inset-top))] transition-[border-color,box-shadow] duration-150 sm:px-6"
@@ -581,8 +598,11 @@ export function Layout() {
               key={item.to}
               to={item.to}
               end={item.end}
-              onPointerDown={() => prefetchRoute(item.to)}
-              className="touch-target relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[10px] px-1 py-1.5 text-[10px] font-medium transition-colors md:gap-1 md:py-2 md:text-[11px]"
+              onPointerDown={() => {
+                hapticTap(6);
+                prefetchRoute(item.to);
+              }}
+              className="detent-press touch-target relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[10px] px-1 py-1.5 text-[10px] font-medium transition-colors md:gap-1 md:py-2 md:text-[11px]"
               style={({ isActive }) => ({
                 backgroundColor: isActive ? 'var(--accent-bg)' : 'transparent',
                 color: isActive ? 'var(--text)' : 'var(--text-muted)',

@@ -34,10 +34,10 @@ function LazyAuthModalHost() {
 
 function RouteFallback() {
   return (
-    <div className="space-y-4 py-2" aria-busy="true" aria-label="Loading view">
+    <div className="skeleton-handoff space-y-4 py-2" aria-busy="true" aria-label="Loading view">
       <div className="skeleton h-10 w-56" />
       <div className="skeleton h-32 w-full" />
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="skeleton h-24 w-full" />
         <div className="skeleton h-24 w-full" />
       </div>

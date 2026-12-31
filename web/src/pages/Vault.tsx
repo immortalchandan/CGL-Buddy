@@ -17,6 +17,7 @@ import { SolutionCard } from '@/components/SolutionCard';
 import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
+import { LiquidHeart } from '@/components/LiquidHeart';
 import { ScrollTopButton } from '@/components/ScrollTopButton';
 
 type TricksMap = Record<string, Array<[string, string, string]>>;
@@ -494,9 +495,10 @@ export function VaultPage() {
                           Revise
                           <ArrowRight className="h-3 w-3" aria-hidden="true" />
                         </button>
-                        <button
-                          type="button"
-                          onClick={() =>
+                        <LiquidHeart
+                          variant="star"
+                          active={starred}
+                          onToggle={() =>
                             toggleStarId(p.id, {
                               id: p.id,
                               subject: pyqSource === 'aditya' ? pyqSubj : 'Quant',
@@ -510,17 +512,11 @@ export function VaultPage() {
                               shortcut: 'shortcut' in p ? p.shortcut : undefined,
                             })
                           }
-                          className="btn-ghost inline-flex min-h-[36px] lg:min-h-[30px] items-center gap-1 rounded-none border-r px-2.5 py-1 text-[11px] font-medium"
-                          style={{ borderColor: 'var(--border)' }}
-                        >
-                          <Star
-                            className="h-3 w-3"
-                            fill={starred ? 'currentColor' : 'none'}
-                            style={{ color: starred ? 'var(--warning)' : 'inherit' }}
-                            aria-hidden="true"
-                          />
-                          {starred ? 'Starred' : 'Star'}
-                        </button>
+                          label={starred ? 'Starred' : 'Star'}
+                          iconClassName="h-3 w-3"
+                          className="btn-ghost min-h-[36px] lg:min-h-[30px] rounded-none border-r px-2.5 py-1 text-[11px] font-medium"
+                          ariaLabel={starred ? 'Remove star' : 'Star question'}
+                        />
                         <button
                           type="button"
                           onClick={() => void copyFormulaText(`${p.q}\n${p.opts.map((o, oi) => `${String.fromCharCode(65 + oi)}) ${o}`).join('\n')}`, 'Question copied')}

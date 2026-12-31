@@ -2,7 +2,9 @@ import { useShallow } from 'zustand/react/shallow';
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Play, RefreshCw, Zap } from 'lucide-react';
-import { forceRefreshApp } from '@/lib/appRefresh';
+import { forceRefreshApp, hapticTap } from '@/lib/appRefresh';
+import { runViewTransition } from '@/lib/viewTransition';
+import { useVelocityTilt } from '@/hooks/useVelocityTilt';
 import { loadPyq202526Bank, prefetchQuantChapter } from '@/lib/banks';
 import { loadGsV2Index, type GsV2Index } from '@/lib/gsV2Data';
 import { GS_DAILY_MICRO_GOAL } from '@/lib/gsStealthSrs';
@@ -27,6 +29,11 @@ function greetingForNow(): string {
 
 export function Dashboard() {
   const navigate = useNavigate();
+  const heroTiltRef = useVelocityTilt<HTMLElement>({ maxDeg: 2.2 });
+  const go = (to: string) => {
+    hapticTap(6);
+    runViewTransition(() => navigate(to));
+  };
   const {
     hunterName,
     streak,
@@ -66,6 +73,7 @@ export function Dashboard() {
   const [editingDate, setEditingDate] = useState(false);
   const [goalDraft, setGoalDraft] = useState(String(targetTier2Cutoff));
   const toggleBalancedPlan = () => {
+    hapticTap(8);
     setBalancedPlan(!balancedPlan);
   };
   const [hoverHeatDay, setHoverHeatDay] = useState<{ date: string; count: number } | null>(null);
@@ -581,9 +589,10 @@ export function Dashboard() {
 
           {/* Recommended Next Step / Continue Focus Card */}
           <section
+            ref={heroTiltRef}
             data-spotlight
             aria-label="Recommended next study step"
-            className="studio-card hero-surface studio-spotlight relative overflow-hidden p-4 pl-5 sm:p-6 sm:pl-7"
+            className="studio-card hero-surface studio-spotlight velocity-tilt relative overflow-hidden p-4 pl-5 sm:p-6 sm:pl-7"
           >
             <span
               className="pointer-events-none absolute bottom-5 left-0 top-5 w-[3px] rounded-r-full"
@@ -736,8 +745,8 @@ export function Dashboard() {
                   <button
                     key={s.title}
                     type="button"
-                    onClick={() => navigate(s.to)}
-                    className={`flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)] sm:px-6 ${s.done ? 'bg-[var(--success-bg)]' : ''}`}
+                    onClick={() => go(s.to)}
+                    className={`detent-press flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)] sm:px-6 ${s.done ? 'bg-[var(--success-bg)]' : ''}`}
                   >
                     <div className="flex min-w-0 flex-1 items-start gap-3">
                       <span
@@ -1052,7 +1061,7 @@ export function Dashboard() {
                   className="transition-[stroke-dashoffset] duration-700 ease-out motion-reduce:transition-none"
                 />
                 <text x="22" y="25.5" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--text)" className="font-display tabular-nums">
-                  <CountUp value={targetPct} suffix="%" />
+                  {targetPct}%
                 </text>
               </svg>
               <span className="sr-only">{targetPct}% of daily goal complete</span>

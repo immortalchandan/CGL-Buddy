@@ -33,6 +33,7 @@ import { hapticTap } from '@/lib/appRefresh';
 import { renderMathText } from '@/lib/mathFormat';
 import { SolutionCard } from '@/components/SolutionCard';
 import { RoughSheet } from '@/components/RoughSheet';
+import { LiquidHeart } from '@/components/LiquidHeart';
 import { useOnlineFriendsStore } from '@/lib/friendInvites';
 import { QUANT_PHASES } from '@/lib/quantPlan';
 import { useWakeLock } from '@/hooks/useWakeLock';
@@ -1234,9 +1235,10 @@ export function PracticePage() {
               <PenTool className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Rough</span>
             </button>
-            <button
-              type="button"
-              onClick={() =>
+            <LiquidHeart
+              variant="star"
+              active={isStarred}
+              onToggle={() =>
                 toggleStarId(currentQ.id, {
                   id: currentQ.id,
                   subject: currentQ.subject,
@@ -1249,22 +1251,10 @@ export function PracticePage() {
                   shortcut: currentQ.shortcut,
                 })
               }
-              className="btn-ghost inline-flex h-10 w-10 items-center justify-center rounded-xl border sm:h-9 sm:w-9"
-              aria-label={isStarred ? 'Remove star' : 'Star question'}
-              aria-pressed={isStarred}
+              className="btn-ghost h-10 w-10 rounded-xl border sm:h-9 sm:w-9"
+              ariaLabel={isStarred ? 'Remove star' : 'Star question'}
               title={isStarred ? 'Starred (S)' : 'Star (S)'}
-              style={{
-                borderColor: isStarred ? 'var(--warning)' : 'var(--border)',
-                backgroundColor: isStarred ? 'var(--warning-bg)' : 'var(--surface)',
-                color: isStarred ? 'var(--warning)' : 'var(--text-muted)',
-              }}
-            >
-              <Star
-                className="h-3.5 w-3.5"
-                fill={isStarred ? 'currentColor' : 'none'}
-                aria-hidden="true"
-              />
-            </button>
+            />
           </div>
         </header>
 

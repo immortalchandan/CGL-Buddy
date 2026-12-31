@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { hapticTap } from '@/lib/appRefresh';
 
 export interface SegmentedTabItem<T extends string> {
   value: T;
@@ -13,7 +14,7 @@ interface SegmentedTabsProps<T extends string> {
   size?: 'sm' | 'md';
 }
 
-/** Shared accessible segmented pill bar with a GPU-gliding active indicator pill and coarse-pointer ergonomics. */
+/** Shared accessible segmented pill bar with spring-gliding active pill, keyboard nav, and haptic detents. */
 export function SegmentedTabs<T extends string>({
   items,
   value,
@@ -49,6 +50,18 @@ export function SegmentedTabs<T extends string>({
     return () => ro.disconnect();
   }, [measure]);
 
+  const handleKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const delta = e.key === 'ArrowRight' ? 1 : -1;
+    const nextIdx = (idx + delta + items.length) % items.length;
+    const nextItem = items[nextIdx];
+    if (!nextItem) return;
+    hapticTap(6);
+    onChange(nextItem.value);
+    btnRefs.current[nextIdx]?.focus();
+  };
+
   return (
     <div
       ref={wrapRef}
@@ -64,10 +77,10 @@ export function SegmentedTabs<T extends string>({
           style={{
             backgroundColor: 'var(--seg-active-bg, var(--surface))',
             boxShadow: 'var(--seg-active-shadow, var(--shadow-sm))',
-            transform: `translateX(${indicator.x}px)`,
+            transform: `translate3d(${indicator.x}px, 0, 0)`,
             width: `${indicator.w}px`,
             transition: indicator.ready
-              ? 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1)'
+              ? 'transform 300ms var(--ease-spring-bouncy, cubic-bezier(0.34, 1.45, 0.64, 1)), width 280ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1))'
               : 'none',
           }}
         />
@@ -83,8 +96,13 @@ export function SegmentedTabs<T extends string>({
             type="button"
             role="tab"
             aria-selected={active}
-            onClick={() => onChange(item.value)}
-            className={`relative z-10 shrink-0 whitespace-nowrap rounded-[8px] font-semibold transition-colors duration-150 ${
+            tabIndex={active ? 0 : -1}
+            onKeyDown={(e) => handleKeyDown(e, i)}
+            onClick={() => {
+              if (!active) hapticTap(6);
+              onChange(item.value);
+            }}
+            className={`detent-press relative z-10 shrink-0 whitespace-nowrap rounded-[8px] font-semibold transition-colors duration-150 ${
               size === 'sm' ? 'min-h-[36px] px-2.5 py-1 text-[11px] xl:min-h-0' : 'min-h-[36px] px-2.5 py-1.5 text-[11.5px] sm:px-3 sm:text-xs xl:min-h-0'
             }`}
             style={{
