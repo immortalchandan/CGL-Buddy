@@ -1303,8 +1303,8 @@
         </div>
 
         <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-          <button id="prevChapterBtn" type="button" ${ch.id === 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition">← Previous Chapter</button>
-          <button id="nextChapterBtn" type="button" ${ch.id === CHAPTERS.length ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg bg-navy-700 text-white dark:bg-blue-600 text-xs font-semibold disabled:opacity-40 hover:bg-navy-800 dark:hover:bg-blue-700 transition">Next Chapter →</button>
+          <button id="prevChapterBtn" type="button" ${ch.id === 1 && subIdx === 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition">${subIdx > 0 ? '← Prev Sub-Topic' : '← Previous Chapter'}</button>
+          <button id="nextChapterBtn" type="button" ${ch.id === CHAPTERS.length && subIdx === ch.subtopics.length - 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg bg-navy-700 text-white dark:bg-blue-600 text-xs font-semibold disabled:opacity-40 hover:bg-navy-800 dark:hover:bg-blue-700 transition">${subIdx < ch.subtopics.length - 1 ? 'Next Sub-Topic →' : 'Next Chapter →'}</button>
         </div>
       `;
 
@@ -1374,15 +1374,36 @@
         if (subIdx < ch.subtopics.length - 1) { state.selectedSubByChapter[ch.id] = subIdx + 1; renderChapterDetail(); refreshIcons(); }
       });
       document.getElementById('prevChapterBtn').addEventListener('click', () => {
-        if (ch.id > 1) { state.selectedChapterId = ch.id - 1; renderStudyGuide(); requestScrollTop(); }
+        if (subIdx > 0) {
+          state.selectedSubByChapter[ch.id] = subIdx - 1;
+          renderChapterDetail();
+          refreshIcons();
+          requestScrollTop();
+        } else if (ch.id > 1) {
+          const prevCh = CHAPTERS.find(c => c.id === ch.id - 1);
+          state.selectedChapterId = ch.id - 1;
+          if (prevCh) state.selectedSubByChapter[prevCh.id] = Math.max(0, prevCh.subtopics.length - 1);
+          renderStudyGuide();
+          requestScrollTop();
+        }
       });
       document.getElementById('nextChapterBtn').addEventListener('click', () => {
-        if (ch.id < CHAPTERS.length) { state.selectedChapterId = ch.id + 1; renderStudyGuide(); requestScrollTop(); }
+        if (subIdx < ch.subtopics.length - 1) {
+          state.selectedSubByChapter[ch.id] = subIdx + 1;
+          renderChapterDetail();
+          refreshIcons();
+          requestScrollTop();
+        } else if (ch.id < CHAPTERS.length) {
+          state.selectedChapterId = ch.id + 1;
+          state.selectedSubByChapter[ch.id + 1] = 0;
+          renderStudyGuide();
+          requestScrollTop();
+        }
       });
       const mobPrev = document.getElementById('mobPrevChBtn');
       const mobNext = document.getElementById('mobNextChBtn');
-      if (mobPrev) mobPrev.disabled = ch.id <= 1;
-      if (mobNext) mobNext.disabled = ch.id >= CHAPTERS.length;
+      if (mobPrev) mobPrev.disabled = ch.id <= 1 && subIdx <= 0;
+      if (mobNext) mobNext.disabled = ch.id >= CHAPTERS.length && subIdx >= ch.subtopics.length - 1;
       notifyParentState();
     }
 
@@ -1732,16 +1753,20 @@
       const mobSel = document.getElementById('mobileChapterSelect');
       if (mobSel) mobSel.addEventListener('change', e => {
         state.selectedChapterId = Number(e.target.value);
+        const sb = document.getElementById('chapterSidebar');
+        const tb = document.getElementById('toggleChapterListBtn');
+        if (sb) sb.classList.add('hidden');
+        if (tb) tb.setAttribute('aria-expanded', 'false');
         renderStudyGuide();
         requestScrollTop();
       });
       const mobPrev = document.getElementById('mobPrevChBtn');
       const mobNext = document.getElementById('mobNextChBtn');
       if (mobPrev) mobPrev.addEventListener('click', () => {
-        if (state.selectedChapterId > 1) { state.selectedChapterId -= 1; renderStudyGuide(); requestScrollTop(); }
+        document.getElementById('prevChapterBtn')?.click();
       });
       if (mobNext) mobNext.addEventListener('click', () => {
-        if (state.selectedChapterId < CHAPTERS.length) { state.selectedChapterId += 1; renderStudyGuide(); requestScrollTop(); }
+        document.getElementById('nextChapterBtn')?.click();
       });
       document.getElementById('cancelResetBtn').addEventListener('click', () => { resetModal.classList.add('hidden'); resetModal.classList.remove('flex'); });
       document.getElementById('confirmResetBtn').addEventListener('click', () => {
