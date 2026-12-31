@@ -59,7 +59,7 @@ html[data-theme="dark"] {
   --hairline-top: inset 0 1px 0 rgba(255, 255, 255, 0.24);
   --border: rgba(255, 255, 255, 0.16);
   --border-strong: rgba(255, 255, 255, 0.30);
-  --glass-bg: rgba(18, 22, 32, 0.52);
+  --glass-bg: rgba(15, 18, 26, 0.78);
   --card-glass: rgba(24, 28, 40, 0.48);
   --overlay-glass: rgba(18, 22, 32, 0.72);
   --dock-bg: rgba(20, 24, 34, 0.74);
@@ -138,7 +138,7 @@ html[data-theme="light"] {
   --hairline-top: inset 0 1px 0 #ffffff;
   --border: rgba(255, 255, 255, 0.78);
   --border-strong: rgba(15, 23, 42, 0.16);
-  --glass-bg: rgba(255, 255, 255, 0.56);
+  --glass-bg: rgba(248, 250, 252, 0.80);
   --card-glass: rgba(255, 255, 255, 0.58);
   --overlay-glass: rgba(255, 255, 255, 0.78);
   --dock-bg: rgba(255, 255, 255, 0.80);
@@ -393,8 +393,8 @@ html[data-theme="sepia"][data-accent="slate"] {
 .topbar-glass {
   background-color: var(--glass-bg);
   background-image: var(--liquid-sheen);
-  backdrop-filter: blur(28px) saturate(205%) brightness(1.05);
-  -webkit-backdrop-filter: blur(28px) saturate(205%) brightness(1.05);
+  backdrop-filter: blur(32px) saturate(210%) brightness(1.04);
+  -webkit-backdrop-filter: blur(32px) saturate(210%) brightness(1.04);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--specular-rim), var(--ao-contact);
 }
