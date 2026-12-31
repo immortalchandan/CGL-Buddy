@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Crown, Flame, PenTool, Star, UserPlus, Users } from 'lucide-react';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { emitToast } from '@/components/ToastHost';
+import { pushCloudProgress } from '@/lib/cloudSync';
 import {
   ROADMAP_RIVALS_BOOK,
   sendFriendRequest,
@@ -56,6 +57,26 @@ export function RoadmapRivalsCard({
   };
   const [nudgedId, setNudgedId] = useState<string | null>(null);
   const [pendingFriendIds, setPendingFriendIds] = useState<Record<string, boolean>>({});
+  const [confirmUnfriendId, setConfirmUnfriendId] = useState<string | null>(null);
+  const unfriendTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const onReply = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ userId?: string }>).detail;
+      if (!detail?.userId) return;
+      setPendingFriendIds((prev) => {
+        if (!prev[detail.userId!]) return prev;
+        const next = { ...prev };
+        delete next[detail.userId!];
+        return next;
+      });
+    };
+    window.addEventListener('cgl:friend-reply', onReply);
+    return () => {
+      window.removeEventListener('cgl:friend-reply', onReply);
+      if (unfriendTimerRef.current) window.clearTimeout(unfriendTimerRef.current);
+    };
+  }, []);
 
   const session = useAppStore((s) => s.session);
   const hunterName = useAppStore((s) => s.hunterName);
@@ -330,15 +351,37 @@ export function RoadmapRivalsCard({
                       <button
                         type="button"
                         onClick={() => {
+                          if (confirmUnfriendId !== r.userId) {
+                            setConfirmUnfriendId(r.userId);
+                            if (unfriendTimerRef.current) window.clearTimeout(unfriendTimerRef.current);
+                            unfriendTimerRef.current = window.setTimeout(() => {
+                              setConfirmUnfriendId((cur) => (cur === r.userId ? null : cur));
+                            }, 3500);
+                            return;
+                          }
+                          if (unfriendTimerRef.current) window.clearTimeout(unfriendTimerRef.current);
+                          setConfirmUnfriendId(null);
+                          setPendingFriendIds((prev) => {
+                            if (!prev[r.userId]) return prev;
+                            const next = { ...prev };
+                            delete next[r.userId];
+                            return next;
+                          });
                           removeFavoriteFriend(r.userId);
+                          void pushCloudProgress(true);
                           emitToast(`Removed ${r.name} from friends.`, 'info');
                         }}
-                        title="Remove friend"
-                        aria-label={`Remove friend ${r.name}`}
-                        className="btn-subtle inline-flex min-h-[40px] min-w-[40px] lg:min-h-[34px] lg:min-w-[34px] items-center justify-center rounded-lg"
-                        style={{ color: 'var(--warning)' }}
+                        title={confirmUnfriendId === r.userId ? 'Tap again to remove friend' : 'Remove friend'}
+                        aria-label={confirmUnfriendId === r.userId ? `Confirm remove friend ${r.name}` : `Remove friend ${r.name}`}
+                        className="btn-subtle inline-flex min-h-[40px] min-w-[40px] lg:min-h-[34px] lg:min-w-[34px] items-center justify-center gap-1 rounded-lg px-2 text-[11px] font-semibold"
+                        style={
+                          confirmUnfriendId === r.userId
+                            ? { color: 'var(--danger, #fb7185)', borderColor: 'var(--danger, #fb7185)' }
+                            : { color: 'var(--warning)' }
+                        }
                       >
-                        <Star className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" />
+                        <Star className="h-3.5 w-3.5" fill={confirmUnfriendId === r.userId ? 'none' : 'currentColor'} aria-hidden="true" />
+                        {confirmUnfriendId === r.userId && <span>Remove?</span>}
                       </button>
                       <button
                         type="button"
@@ -382,6 +425,15 @@ export function RoadmapRivalsCard({
                           emitToast(`Could not reach ${r.name}.`, 'warning');
                         } else {
                           emitToast(`Friend request sent to ${r.name}!`, 'success');
+                          // Clear pending state after 30s if no reply arrives so user can retry.
+                          window.setTimeout(() => {
+                            setPendingFriendIds((prev) => {
+                              if (!prev[r.userId]) return prev;
+                              const next = { ...prev };
+                              delete next[r.userId];
+                              return next;
+                            });
+                          }, 30_000);
                         }
                       }}
                       title="Send friend request before live collaboration"

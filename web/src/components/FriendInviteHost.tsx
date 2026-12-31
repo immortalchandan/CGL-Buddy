@@ -202,8 +202,23 @@ export function FriendInviteHost() {
       .on('broadcast', { event: 'friend_req' }, ({ payload }) => {
         if (!payload?.fromUserId) return;
         const fromId = String(payload.fromUserId);
-        const friends = useAppStore.getState().favoriteFriends ?? [];
-        if (friends.some((f) => f.userId === fromId)) return;
+        const st = useAppStore.getState();
+        const friends = st.favoriteFriends ?? [];
+        if (friends.some((f) => f.userId === fromId)) {
+          // Sender may have removed us and is now re-adding us: auto-reply accepted
+          // so they are not silently stuck on "Pending" forever.
+          const myId = st.session?.userId;
+          if (myId && myId !== fromId) {
+            const myName = (st.hunterName || st.session?.email?.split('@')[0] || 'Aspirant').slice(0, 24);
+            void sendFriendReply({
+              toUserId: fromId,
+              fromUserId: myId,
+              fromName: myName,
+              status: 'accepted',
+            });
+          }
+          return;
+        }
         const nextReq: FriendRequestPayload = {
           reqId: String(payload.reqId || Date.now()),
           fromUserId: fromId,
@@ -216,9 +231,15 @@ export function FriendInviteHost() {
       })
       .on('broadcast', { event: 'friend_reply' }, ({ payload }) => {
         if (!payload?.fromUserId || !payload?.fromName) return;
+        const fromId = String(payload.fromUserId);
         const who = String(payload.fromName).slice(0, 24);
+        window.dispatchEvent(
+          new CustomEvent('cgl:friend-reply', {
+            detail: { userId: fromId, status: payload.status },
+          })
+        );
         if (payload.status === 'accepted') {
-          useAppStore.getState().addFavoriteFriend({ userId: String(payload.fromUserId), name: who });
+          useAppStore.getState().addFavoriteFriend({ userId: fromId, name: who });
           void pushCloudProgress(true);
           emitToast(`${who} accepted your friend request! You can now invite them.`, 'success');
         } else if (payload.status === 'declined') {
