@@ -846,7 +846,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                 <div>
                   <h2 className="text-[15px] font-semibold">Weekly Checkpoint Schedule</h2>
                   <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                    25 Qs · 15m · unlocks strictly on each scheduled date.
+                    25 Qs · 15m · unlocks strictly on each scheduled date
                   </p>
                 </div>
                 {plan.weeklyCheckpoints.length > 4 && (
@@ -859,62 +859,89 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                   </button>
                 )}
               </div>
-              <div className="grid grid-cols-1 gap-px bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
-                {visibleWeeks.map((w) => (
-                  <div
-                    key={w.week}
-                    className="flex flex-col justify-between gap-3 bg-[var(--surface)] p-4 sm:p-5"
-                    style={{ backgroundColor: w.doneDate ? 'var(--success-bg)' : w.isCurrent ? 'var(--accent-bg)' : undefined }}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold">Week {w.week}</span>
-                        <span
-                          className="tabular-nums text-[11px] font-semibold"
-                          style={{
-                            color: w.doneDate ? 'var(--success)' : w.isTestDay ? 'var(--accent)' : 'var(--text-muted)',
-                          }}
-                        >
-                          {w.doneDate ? `${w.bestPct ?? 0}%` : w.isTestDay ? 'Live today' : formatShortDate(w.endDate)}
-                        </span>
+              <div className="divide-y divide-[var(--border)]">
+                {visibleWeeks.map((w) => {
+                  const statusColor = w.doneDate
+                    ? 'var(--success)'
+                    : w.isTestDay || w.isCurrent
+                      ? 'var(--accent)'
+                      : 'var(--text-muted)';
+                  return (
+                    <div
+                      key={w.week}
+                      className="flex flex-col gap-3 px-5 py-4 transition-colors sm:flex-row sm:items-center sm:justify-between sm:px-6"
+                      style={{
+                        backgroundColor: w.doneDate
+                          ? 'var(--success-bg)'
+                          : w.isCurrent
+                            ? 'var(--accent-bg)'
+                            : 'transparent',
+                        boxShadow: w.isCurrent && !w.doneDate ? 'inset 2.5px 0 0 var(--accent)' : undefined,
+                      }}
+                    >
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-[14px] font-semibold">Week {w.week}</span>
+                          <span
+                            className="text-[11px] font-medium tabular-nums"
+                            style={{ color: statusColor }}
+                          >
+                            {w.doneDate
+                              ? `Completed · ${w.bestPct ?? 0}%`
+                              : w.isTestDay
+                                ? 'Live today'
+                                : w.isCurrent
+                                  ? 'Active week'
+                                  : 'Upcoming'}
+                          </span>
+                          <span className="text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                            · {w.chapters.length} {w.chapters.length === 1 ? 'chapter' : 'chapters'}
+                          </span>
+                        </div>
+                        <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                          {w.chapters.join(' · ')}
+                        </p>
                       </div>
-                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                        {w.chapters.join(', ')}
-                      </p>
+
+                      <div className="shrink-0">
+                        {w.doneDate ? (
+                          <div
+                            className="inline-flex min-h-[34px] items-center justify-center rounded-lg border px-3 text-[11px] font-semibold tabular-nums"
+                            style={{ borderColor: 'var(--success)', color: 'var(--success)' }}
+                          >
+                            Done {formatShortDate(w.doneDate)}
+                          </div>
+                        ) : w.isTestDay ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              launchMultiChapterTest({
+                                prefix: w.testIdPrefix,
+                                title: `Weekly Quant Test · Week ${w.week}`,
+                                chapters: w.chapters,
+                              })
+                            }
+                            className="btn-cta min-h-[40px] lg:min-h-[34px] rounded-lg px-4 text-xs font-semibold"
+                          >
+                            Start Test (25 Qs)
+                          </button>
+                        ) : (
+                          <div
+                            className="inline-flex min-h-[34px] items-center justify-center gap-1.5 rounded-lg border px-3 text-[11px] font-medium tabular-nums"
+                            style={{
+                              borderColor: 'var(--border)',
+                              backgroundColor: 'var(--surface-2)',
+                              color: 'var(--text-secondary)',
+                            }}
+                          >
+                            <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
+                            {w.isPastDate ? `Closed ${formatShortDate(w.endDate)}` : `Opens ${formatShortDate(w.endDate)}`}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                    {w.doneDate ? (
-                      <div
-                        className="rounded-lg border px-2.5 py-1.5 text-center text-[11px] font-semibold"
-                        style={{ borderColor: 'var(--success)', color: 'var(--success)' }}
-                      >
-                        Done {formatShortDate(w.doneDate)}
-                      </div>
-                    ) : w.isTestDay ? (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          launchMultiChapterTest({
-                            prefix: w.testIdPrefix,
-                            title: `Weekly Quant Test · Week ${w.week}`,
-                            chapters: w.chapters,
-                          })
-                        }
-                        className="btn-subtle min-h-[40px] lg:min-h-[36px] w-full rounded-lg text-xs font-semibold"
-                        style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)', borderColor: 'color-mix(in srgb, var(--accent) 32%, var(--border))' }}
-                      >
-                        Start Test (25 Qs)
-                      </button>
-                    ) : (
-                      <div
-                        className="flex h-8 items-center justify-center gap-1.5 rounded-lg border text-[11px] font-medium tabular-nums"
-                        style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-muted)' }}
-                      >
-                        <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
-                        {w.isPastDate ? `Closed ${formatShortDate(w.endDate)}` : `Opens ${formatShortDate(w.endDate)}`}
-                      </div>
-                    )}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </section>
           )}
