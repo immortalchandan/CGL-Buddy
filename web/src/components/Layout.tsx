@@ -222,7 +222,7 @@ export function Layout() {
   useEffect(() => {
     if (typeof MutationObserver === 'undefined') return;
     const syncModalFlag = () => {
-      const hasDialog = Boolean(document.querySelector('[role="dialog"]'));
+      const hasDialog = Boolean(document.querySelector('[role="dialog"]:not([data-no-stack-recede])'));
       document.documentElement.dataset.modalOpen = hasDialog ? '1' : '0';
     };
     syncModalFlag();

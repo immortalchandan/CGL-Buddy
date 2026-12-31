@@ -779,8 +779,8 @@ export function RoughSheet({
       ? 'rgba(255, 255, 255, 0.86)'
       : '#ffffff'
     : peek
-      ? 'color-mix(in srgb, var(--surface) 84%, transparent)'
-      : 'var(--surface)';
+      ? 'color-mix(in srgb, var(--surface-solid, #13161c) 82%, transparent)'
+      : 'var(--surface-solid, #13161c)';
 
   const borderCol = forceLight ? '#cbd5e1' : 'var(--border-strong)';
   const textCol = forceLight ? '#0f172a' : 'var(--text)';
@@ -796,6 +796,7 @@ export function RoughSheet({
     <aside
       role="dialog"
       aria-label="Rough Sheet scratchpad"
+      data-no-stack-recede="1"
       onKeyDown={(e) => e.stopPropagation()}
       onTransitionEnd={undefined}
       className={`fixed z-[70] flex flex-col overflow-hidden overscroll-none border shadow-2xl transition-[width,height] duration-200 ${
@@ -1492,7 +1493,7 @@ export function RoughSheet({
             <div
               className="absolute bottom-2 left-2.5 right-2.5 z-30 space-y-2.5 rounded-2xl border p-3 shadow-2xl backdrop-blur-xl sm:hidden"
               style={{
-                backgroundColor: forceLight ? 'rgba(255,255,255,0.95)' : 'color-mix(in srgb, var(--surface) 95%, transparent)',
+                backgroundColor: forceLight ? 'rgba(255,255,255,0.95)' : 'color-mix(in srgb, var(--surface-solid, #13161c) 95%, transparent)',
                 borderColor: borderCol,
               }}
             >
@@ -1638,7 +1639,7 @@ export function RoughSheet({
             <div
               className="absolute bottom-2 left-2.5 right-2.5 z-30 space-y-2.5 rounded-2xl border p-3 shadow-2xl backdrop-blur-xl sm:hidden"
               style={{
-                backgroundColor: forceLight ? 'rgba(255,255,255,0.95)' : 'color-mix(in srgb, var(--surface) 95%, transparent)',
+                backgroundColor: forceLight ? 'rgba(255,255,255,0.95)' : 'color-mix(in srgb, var(--surface-solid, #13161c) 95%, transparent)',
                 borderColor: borderCol,
               }}
             >
