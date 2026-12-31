@@ -1073,7 +1073,7 @@ export function Mocks() {
                         Mock report · {report.paper.title}
                       </span>
                       <span
-                        className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
+                        className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                         style={{ backgroundColor: shiftColor.bg, color: shiftColor.fg }}
                         title="Hidden during exam — revealed only after submit to mirror real SSC shifts"
                       >
@@ -1682,7 +1682,7 @@ export function Mocks() {
                             {formatDisplayDate(d)}
                           </span>
                           {isToday && (
-                            <span className="rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold" style={{ backgroundColor: 'var(--surface)', color: 'var(--accent)' }}>
+                            <span className="rounded-full px-1.5 py-0.5 text-[11px] font-semibold" style={{ backgroundColor: 'var(--surface)', color: 'var(--accent)' }}>
                               Today
                             </span>
                           )}
@@ -1842,7 +1842,7 @@ export function Mocks() {
                         >
                           <td className="py-2 pr-3 font-semibold">
                             {medalStyle ? (
-                              <span className="inline-flex h-5 min-w-[26px] items-center justify-center rounded-full px-1.5 text-[10.5px] font-semibold" style={medalStyle}>
+                              <span className="inline-flex h-5 min-w-[26px] items-center justify-center rounded-full px-1.5 text-[11px] font-semibold" style={medalStyle}>
                                 #{i + 1}
                               </span>
                             ) : (
@@ -1853,7 +1853,7 @@ export function Mocks() {
                             <span className={isMe ? 'font-semibold' : undefined}>{r.display_name || 'Aspirant'}</span>
                             {isMe && (
                               <span
-                                className="ml-1.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold"
+                                className="ml-1.5 rounded-full px-1.5 py-0.5 text-[11px] font-semibold"
                                 style={{ backgroundColor: 'var(--surface)', color: 'var(--accent)' }}
                               >
                                 You
@@ -2151,7 +2151,7 @@ export function Mocks() {
                             </span>
                             {best && (
                               <span
-                                className="inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-semibold tabular-nums"
+                                className="inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[11px] font-semibold tabular-nums"
                                 style={{
                                   backgroundColor: best.accuracy >= 70 ? 'var(--success-bg)' : 'var(--accent-bg)',
                                   borderColor: best.accuracy >= 70 ? 'var(--success-border)' : 'var(--border-strong)',
@@ -2468,7 +2468,7 @@ export function Mocks() {
                             <span className="text-[13px] font-semibold leading-snug">{ch.topic}</span>
                             {isMastered && (
                               <span
-                                className="rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold"
+                                className="rounded-full px-1.5 py-0.5 text-[11px] font-semibold"
                                 style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
                               >
                                 {isDueNext ? 'Due test' : 'Mastered'}
@@ -2536,7 +2536,7 @@ export function Mocks() {
                           <button
                             type="button"
                             onClick={() => toggleChapterMastered(chSubj, ch.topic)}
-                            className="shrink-0 text-[10.5px] font-semibold transition-opacity hover:opacity-80"
+                            className="shrink-0 text-[11px] font-semibold transition-opacity hover:opacity-80"
                             style={{ color: manualMastered ? 'var(--success)' : 'var(--text-muted)' }}
                           >
                             {manualMastered ? 'Mastered ✓' : 'Mark mastered'}
@@ -2750,7 +2750,7 @@ export function Mocks() {
                           on ? prev.filter((x) => x !== ch.topic) : [...prev, ch.topic]
                         )
                       }
-                      className="min-h-[34px] rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors xl:min-h-[28px] xl:px-2 xl:text-[10.5px]"
+                      className="min-h-[34px] rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors xl:min-h-[28px] xl:px-2 xl:text-[11px]"
                       style={{
                         borderColor: on ? 'var(--accent)' : 'var(--border)',
                         backgroundColor: on ? 'var(--accent-bg)' : 'var(--surface)',
@@ -2767,7 +2767,7 @@ export function Mocks() {
                   className="mt-2 rounded-xl border px-3 py-2"
                   style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
                 >
-                  <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1 text-[10.5px]">
+                  <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1 text-[11px]">
                     <span className="font-semibold" style={{ color: 'var(--text)' }}>
                       2026/27 Quant Weightage Blueprint ({perSubj} Qs · {customWeakWeighted ? 'Weak-Weighted' : 'PYQ Book Only'})
                     </span>
@@ -2786,7 +2786,7 @@ export function Mocks() {
                       return (
                         <span
                           key={item.topic}
-                          className="rounded-md border px-1.5 py-0.5 text-[10px] font-medium tabular-nums"
+                          className="rounded-md border px-1.5 py-0.5 text-[11px] font-medium tabular-nums"
                           style={{
                             borderColor: boosted ? 'var(--accent)' : 'var(--border)',
                             backgroundColor: boosted ? 'var(--accent-bg)' : 'var(--surface)',
@@ -3063,7 +3063,7 @@ export function Mocks() {
                                 type="button"
                                 aria-pressed={histMetric === m}
                                 onClick={() => setHistMetric(m)}
-                                className="rounded px-1.5 py-0.5 text-[10px] font-semibold"
+                                className="rounded px-1.5 py-0.5 text-[11px] font-semibold"
                                 style={{
                                   backgroundColor: histMetric === m ? 'var(--surface-2)' : 'transparent',
                                   color: histMetric === m ? 'var(--text)' : 'var(--text-muted)',
@@ -3073,7 +3073,7 @@ export function Mocks() {
                               </button>
                             ))}
                           </div>
-                          <span className="text-[10.5px]" style={{ color: 'var(--success)' }}>
+                          <span className="text-[11px]" style={{ color: 'var(--success)' }}>
                             — — 74% target
                           </span>
                         </div>
@@ -3242,7 +3242,7 @@ export function Mocks() {
                                       sol: '',
                                     })
                                   }
-                                  className="btn-subtle rounded-md px-2 py-0.5 text-[10.5px] font-semibold"
+                                  className="btn-subtle rounded-md px-2 py-0.5 text-[11px] font-semibold"
                                 >
                                   Drill
                                 </button>
@@ -3275,7 +3275,7 @@ export function Mocks() {
                           key={k}
                           type="button"
                           onClick={() => setHistSort(k)}
-                          className="rounded-md px-2 py-0.5 text-[10.5px] font-semibold"
+                          className="rounded-md px-2 py-0.5 text-[11px] font-semibold"
                           style={{
                             backgroundColor: histSort === k ? 'var(--surface)' : 'transparent',
                             color: histSort === k ? 'var(--text)' : 'var(--text-secondary)',
@@ -3325,7 +3325,7 @@ export function Mocks() {
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="text-[13.5px] font-semibold">{h.title || 'Mock Test'}</span>
                               <span
-                                className="rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold"
+                                className="rounded-full px-1.5 py-0.5 text-[11px] font-semibold"
                                 style={{
                                   backgroundColor: hasFull ? 'var(--accent-bg)' : 'var(--surface-2)',
                                   color: hasFull ? 'var(--accent)' : 'var(--text-muted)',

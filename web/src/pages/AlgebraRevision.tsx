@@ -32,7 +32,7 @@ export function AlgebraRevisionPage() {
           </button>
           <div className="min-w-0">
             <h1 className="truncate text-sm font-semibold tracking-tight">Algebra Revision</h1>
-            <p className="hidden truncate text-[10.5px] sm:block" style={{ color: 'var(--text-muted)' }}>
+            <p className="hidden truncate text-[11px] sm:block" style={{ color: 'var(--text-muted)' }}>
               14 Chapters · Rishtedaar Calculator · 20 Flashcards · 10-Q Drill
             </p>
           </div>

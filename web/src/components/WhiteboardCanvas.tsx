@@ -1827,7 +1827,7 @@ export function WhiteboardCanvas({
                   Delete
                 </button>
               )}
-              <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+              <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
                 Ctrl+↵ save
               </span>
             </div>

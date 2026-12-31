@@ -189,7 +189,7 @@ function SpeakPill({
         speakText(text, { key: speakKey, lang, mode: 'prose' });
       }}
       aria-label={active ? 'Stop narration' : label}
-      className="inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-md border px-2.5 text-[10.5px] font-semibold transition-colors"
+      className="inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-md border px-2.5 text-[11px] font-semibold transition-colors"
       style={{
         borderColor: active ? 'var(--accent)' : 'var(--border)',
         backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
@@ -297,7 +297,7 @@ function LearnCardView({
                       </div>
                       {t.pyq && (
                         <span
-                          className="mt-1.5 inline-block rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums"
+                          className="mt-1.5 inline-block rounded-md px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums"
                           style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
                         >
                           {t.pyq}
@@ -368,7 +368,7 @@ function TwinCardView({
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-[16px] font-semibold tracking-tight">{card.title}</h3>
-        <span className="tabular-nums rounded-full px-2 py-0.5 text-[10.5px] font-semibold" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
+        <span className="tabular-nums rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
           Round {roundIdx + 1} / {card.rounds.length}
         </span>
       </div>
@@ -487,7 +487,7 @@ function OrderCardView({
           <button
             type="button"
             onClick={() => setPlaced([])}
-            className="btn-subtle rounded-lg px-2 py-1 text-[10.5px] font-semibold"
+            className="btn-subtle rounded-lg px-2 py-1 text-[11px] font-semibold"
           >
             Reset
           </button>
@@ -534,7 +534,7 @@ function OrderCardView({
                 </div>
               </div>
               {isWrong && (
-                <span className="shrink-0 text-[10.5px] font-semibold" style={{ color: 'var(--danger)' }}>
+                <span className="shrink-0 text-[11px] font-semibold" style={{ color: 'var(--danger)' }}>
                   Try earlier
                 </span>
               )}
@@ -614,7 +614,7 @@ function SwipeCardView({
           transform: dragX ? `translateX(${dragX}px) rotate(${dragX * 0.04}deg)` : undefined,
         }}
       >
-        <div className="mb-2 text-[10.5px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+        <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
           Swipe left = Myth · Swipe right = Fact
         </div>
         <p className="text-[15.5px] font-semibold leading-relaxed sm:text-[17px]">
@@ -1185,7 +1185,7 @@ export function GsEpisodePlayer({
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <span
-                className="hidden shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold sm:inline-flex"
+                className="hidden shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold sm:inline-flex"
                 style={{
                   backgroundColor: revengeMode ? 'var(--danger)' : subjectAccent,
                   color: revengeMode ? 'var(--bg)' : '#ffffff',
@@ -1200,7 +1200,7 @@ export function GsEpisodePlayer({
             <div className="flex shrink-0 items-center gap-1.5">
               {/* Live EN / Hinglish toggle */}
               <div
-                className="inline-flex rounded-lg border p-0.5 text-[10px] font-semibold"
+                className="inline-flex rounded-lg border p-0.5 text-[11px] font-semibold"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
                 title="Switch English / Hinglish explanations"
               >
@@ -1264,7 +1264,7 @@ export function GsEpisodePlayer({
                     }}
                   />
                 </div>
-                <span className="tabular-nums text-[10.5px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+                <span className="tabular-nums text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
                   {idx + 1}/{deck.length}
                 </span>
               </div>
@@ -1280,7 +1280,7 @@ export function GsEpisodePlayer({
                         ref={(el) => { stepRailRefs.current[i] = el; }}
                         type="button"
                         onClick={() => { setIdx(i); setReportOpen(false); }}
-                        className="inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-full border px-2.5 text-[10.5px] font-semibold whitespace-nowrap transition-[color,background-color,border-color,opacity,transform]"
+                        className="inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-full border px-2.5 text-[11px] font-semibold whitespace-nowrap transition-[color,background-color,border-color,opacity,transform]"
                         style={{
                           borderColor: active
                             ? subjectAccent
@@ -1333,7 +1333,7 @@ export function GsEpisodePlayer({
                     {chapter.pages} · {chapter.cheat_sheet.length} high-yield facts (100% syllabus coverage)
                   </p>
                 </div>
-                <div className="inline-flex rounded-lg border p-0.5 text-[10.5px] font-semibold" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
+                <div className="inline-flex rounded-lg border p-0.5 text-[11px] font-semibold" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
                   <button
                     type="button"
                     onClick={() => setSheetFilter('ep')}
@@ -1436,15 +1436,15 @@ export function GsEpisodePlayer({
               <div className="grid grid-cols-3 gap-2 rounded-xl border p-3.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
                 <div>
                   <div className="tabular-nums text-lg font-semibold" style={{ color: 'var(--success)' }}>+{xpDisplay}</div>
-                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>XP Earned</div>
+                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>XP Earned</div>
                 </div>
                 <div className="border-x" style={{ borderColor: 'var(--border)' }}>
                   <div className="tabular-nums text-lg font-semibold">{passedTotal}/{deck.length}</div>
-                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>Clean First Try</div>
+                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Clean First Try</div>
                 </div>
                 <div>
                   <div className="tabular-nums text-lg font-semibold" style={{ color: missedTotal > 0 ? 'var(--warning)' : 'var(--success)' }}>{missedTotal}</div>
-                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>To Revenge</div>
+                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>To Revenge</div>
                 </div>
               </div>
               <VoicePickerButton lang={lang} compact />
@@ -1478,14 +1478,14 @@ export function GsEpisodePlayer({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span
-                    className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
+                    className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider"
                     style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                   >
                     {curCard.badge}
                   </span>
                   {curCard.pyq && (
                     <span
-                      className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                      className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                       style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
                     >
                       {curCard.pyq}
@@ -1499,7 +1499,7 @@ export function GsEpisodePlayer({
                       aria-pressed={Boolean(sureMap[curCard.id])}
                       onClick={() => setSureMap((p) => ({ ...p, [curCard.id]: !p[curCard.id] }))}
                       title="Mark Sure before answering — getting it wrong auto-tags a Personal Trap"
-                      className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[10.5px] font-semibold"
+                      className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold"
                       style={{
                         borderColor: sureMap[curCard.id] ? 'var(--warning)' : 'var(--border)',
                         backgroundColor: sureMap[curCard.id] ? 'var(--warning-bg)' : 'transparent',
@@ -1512,7 +1512,7 @@ export function GsEpisodePlayer({
                   )}
                   {trapFlashId === curCard.id && (
                     <span
-                      className="rounded-md px-1.5 py-0.5 text-[10px] font-semibold"
+                      className="rounded-md px-1.5 py-0.5 text-[11px] font-semibold"
                       style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
                     >
                       Trap tagged
@@ -1523,7 +1523,7 @@ export function GsEpisodePlayer({
                     aria-pressed={Boolean(shaky[curCard.id])}
                     onClick={() => setShaky((p) => ({ ...p, [curCard.id]: !p[curCard.id] }))}
                     title="Send card to Revenge Queue for extra recall"
-                    className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[10.5px] font-semibold"
+                    className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold"
                     style={{
                       borderColor: shaky[curCard.id] ? 'var(--warning)' : 'var(--border)',
                       backgroundColor: shaky[curCard.id] ? 'var(--warning-bg)' : 'transparent',
@@ -1555,7 +1555,7 @@ export function GsEpisodePlayer({
                         key={r}
                         type="button"
                         onClick={() => setReportReason(r)}
-                        className="rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
+                        className="rounded-md border px-2 py-0.5 text-[11px] font-semibold"
                         style={{
                           borderColor: reportReason === r ? 'var(--accent)' : 'var(--border)',
                           backgroundColor: reportReason === r ? 'var(--accent-bg)' : 'var(--surface)',

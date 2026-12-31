@@ -674,7 +674,7 @@ export function SpeedPage() {
                 Verdict: {errNum <= 5 ? 'QUALIFIED (UR ≤ 5% error threshold)' : errNum <= 7 ? 'QUALIFIED (OBC/EWS ≤ 7% error threshold)' : 'Retry needed (> 7% errors)'} · {wpm} WPM · {accuracyPct} accuracy
               </span>
               <span
-                className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
+                className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                 style={{
                   backgroundColor: 'var(--surface)',
                   color: wpm >= 35 ? 'var(--success)' : wpm >= 27 ? 'var(--warning)' : 'var(--text-muted)',

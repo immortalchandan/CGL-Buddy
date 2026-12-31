@@ -240,7 +240,7 @@ export function OwsPage() {
             <h1 className="text-[24px] font-medium tracking-tight sm:text-[26px]">Blackbook OWS</h1>
             {!isOnline && (
               <span
-                className="rounded-full border px-2 py-0.5 text-[10px] font-semibold"
+                className="rounded-full border px-2 py-0.5 text-[11px] font-semibold"
                 style={{
                   borderColor: 'var(--warning-border)',
                   backgroundColor: 'var(--warning-bg)',
@@ -510,7 +510,7 @@ export function OwsPage() {
                       <button
                         type="button"
                         onClick={() => setSpeechRate((r) => (r === 0.92 ? 0.75 : 0.92))}
-                        className="btn-subtle rounded-lg px-2 py-1 font-mono text-[10.5px] font-semibold"
+                        className="btn-subtle rounded-lg px-2 py-1 font-mono text-[11px] font-semibold"
                         title="Toggle pronunciation speed"
                       >
                         {speechRate === 0.75 ? '0.75×' : '1×'}
@@ -547,7 +547,7 @@ export function OwsPage() {
                       Knew It
                     </button>
                   </div>
-                  <div className="text-[10.5px] lg:hidden" style={{ color: 'var(--text-muted)' }}>
+                  <div className="text-[11px] lg:hidden" style={{ color: 'var(--text-muted)' }}>
                     Tip: swipe left (Forgot) or right (Knew It) on touch devices
                   </div>
                 </div>
@@ -717,7 +717,7 @@ export function OwsPage() {
                     <span className="text-[13.5px] font-semibold">{w[1]}</span>
                     <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{w[2]}</span>
                     <span
-                      className="rounded px-1.5 py-0.5 text-[10.5px] font-semibold tabular-nums"
+                      className="rounded px-1.5 py-0.5 text-[11px] font-semibold tabular-nums"
                       style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                     >
                       {w[4]}R

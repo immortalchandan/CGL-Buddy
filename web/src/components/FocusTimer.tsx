@@ -238,7 +238,7 @@ export function FocusTimer() {
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
-          <p className="text-center text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-center text-[11px]" style={{ color: 'var(--text-muted)' }}>
             Completed sessions auto-log to your Dashboard.
           </p>
         </div>

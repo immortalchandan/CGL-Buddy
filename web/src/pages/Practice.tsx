@@ -943,7 +943,7 @@ export function PracticePage() {
                           <button
                             type="button"
                             onClick={() => startSession(`${sessionLabel} · Retry`, tb.wrongQs)}
-                            className="rounded-md px-1.5 py-0.5 text-[10px] font-semibold"
+                            className="rounded-md px-1.5 py-0.5 text-[11px] font-semibold"
                             style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
                           >
                             Retry {tb.wrongQs.length}
@@ -1302,7 +1302,7 @@ export function PracticePage() {
                   </span>
                   {currentQ.qNum && (
                     <span
-                      className="shrink-0 whitespace-nowrap rounded-md border px-1.5 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums"
+                      className="shrink-0 whitespace-nowrap rounded-md border px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums"
                       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
                       title="Question number in chapter book order"
                     >
@@ -1311,7 +1311,7 @@ export function PracticePage() {
                   )}
                   {currentQ.year && (
                     <span
-                      className="shrink-0 whitespace-nowrap rounded-md px-1.5 py-0.5 font-mono text-[10.5px] font-medium tabular-nums"
+                      className="shrink-0 whitespace-nowrap rounded-md px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums"
                       style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
                     >
                       {currentQ.year}
@@ -1324,7 +1324,7 @@ export function PracticePage() {
                   </p>
                 )}
               </div>
-              <div className="flex shrink-0 items-center gap-1.5 font-mono text-[10.5px] font-semibold tabular-nums">
+              <div className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] font-semibold tabular-nums">
                 <span
                   className="rounded-full px-2 py-0.5"
                   style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
@@ -1954,7 +1954,7 @@ export function PracticePage() {
                       <span className="text-[13.5px] font-semibold leading-snug">{t.pattern}</span>
                       {tDone && (
                         <span
-                          className="rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold"
+                          className="rounded-full px-1.5 py-0.5 text-[11px] font-semibold"
                           style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
                         >
                           Done ✓
@@ -1979,7 +1979,7 @@ export function PracticePage() {
                       </span>
                       {t.wrong > 0 && (
                         <span
-                          className="rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold tabular-nums"
+                          className="rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums"
                           style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
                         >
                           {t.wrong} wrong
@@ -2271,7 +2271,7 @@ export function PracticePage() {
                   />
                   {s.id}
                 </span>
-                <span className="tabular-nums font-mono text-[10.5px] font-semibold" style={{ color: activeSubj ? s.color : 'var(--text-muted)' }}>
+                <span className="tabular-nums font-mono text-[11px] font-semibold" style={{ color: activeSubj ? s.color : 'var(--text-muted)' }}>
                   {totalRaw > 0 ? `${pct}%` : solved}
                 </span>
               </div>
@@ -2318,7 +2318,7 @@ export function PracticePage() {
                   }}
                 >
                   <span className="whitespace-nowrap">25-26 PYQ</span>
-                  <span className="text-[10px] opacity-80 sm:text-xs">({PYQ_2025_26_TOTAL.toLocaleString()})</span>
+                  <span className="text-[11px] opacity-80 sm:text-xs">({PYQ_2025_26_TOTAL.toLocaleString()})</span>
                 </button>
                 <button
                   type="button"
@@ -2338,7 +2338,7 @@ export function PracticePage() {
                   }}
                 >
                   <span className="whitespace-nowrap">Pinnacle</span>
-                  <span className="text-[10px] opacity-80 sm:text-xs">(1,190)</span>
+                  <span className="text-[11px] opacity-80 sm:text-xs">(1,190)</span>
                 </button>
                 <button
                   type="button"
@@ -2358,7 +2358,7 @@ export function PracticePage() {
                   }}
                 >
                   <span className="cgl-pyq whitespace-nowrap">CGL PYQ</span>
-                  <span className="text-[10px] opacity-80 sm:text-xs">({adityaTotalQs.toLocaleString()})</span>
+                  <span className="text-[11px] opacity-80 sm:text-xs">({adityaTotalQs.toLocaleString()})</span>
                 </button>
               </div>
             ) : (
@@ -2483,7 +2483,7 @@ export function PracticePage() {
                       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
                     >
                       <span className="truncate">{shiftName}</span>
-                      <span className="shrink-0 font-mono text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                      <span className="shrink-0 font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
                         {sqs.length}Q
                       </span>
                     </button>
@@ -2653,13 +2653,13 @@ export function PracticePage() {
                     }}
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 text-[10.5px]">
+                      <div className="flex items-center justify-between gap-2 text-[11px]">
                         <span className="font-mono font-semibold tabular-nums" style={{ color: 'var(--text-muted)' }}>
                           {String(chIdx + 1).padStart(2, '0')}
                         </span>
                         {isDone ? (
                           <span
-                            className="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
+                            className="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-semibold"
                             style={{ color: 'var(--success)' }}
                           >
                             <CheckCircle2 className="h-3 w-3" aria-hidden="true" />

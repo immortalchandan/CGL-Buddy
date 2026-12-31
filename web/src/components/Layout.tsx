@@ -354,7 +354,7 @@ export function Layout() {
                 {!collapsed && <span className="min-w-0 flex-1 truncate">{item.label}</span>}
                 {count > 0 && !collapsed && (
                   <span
-                    className="tabular-nums rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
+                    className="tabular-nums rounded-full px-1.5 py-0.5 text-[11px] font-semibold"
                     style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                     title={item.to === '/mistakes' ? `${count} due · ${shadows.length} total saved` : `${count} due today`}
                   >
@@ -536,7 +536,7 @@ export function Layout() {
                 <span className="hidden md:inline">Search</span>
               </span>
               <kbd
-                className="hidden rounded border px-1.5 py-0.5 font-sans text-[10px] font-medium md:inline"
+                className="hidden rounded border px-1.5 py-0.5 font-sans text-[11px] font-medium md:inline"
                 style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
               >
                 ⌘K
@@ -603,7 +603,7 @@ export function Layout() {
                 prefetchRoute(item.to);
               }}
               className={({ isActive }) =>
-                `detent-press touch-target relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[22px] px-1 py-1.5 text-[10px] transition-[background-color,color,transform] duration-200 md:gap-1 md:py-2 md:text-[11px] ${
+                `detent-press touch-target relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[22px] px-1 py-1.5 text-[11px] transition-[background-color,color,transform] duration-200 md:gap-1 md:py-2 md:text-[11px] ${
                   isActive ? 'liquid-dock-pill font-semibold' : 'font-medium'
                 }`
               }
@@ -616,7 +616,7 @@ export function Layout() {
                   <item.icon className="h-4 w-4 shrink-0 md:h-[18px] md:w-[18px]" aria-hidden="true" />
                   {count > 0 && (
                     <span
-                      className="tabular-nums absolute right-1.5 top-0.5 h-3.5 min-w-[14px] rounded-full px-1 text-center text-[9px] font-semibold leading-[14px]"
+                      className="tabular-nums absolute right-1.5 top-0.5 h-3.5 min-w-[14px] rounded-full px-1 text-center text-[11px] font-semibold leading-[14px]"
                       style={{ backgroundColor: 'var(--accent)', color: 'var(--cta-ink)' }}
                     >
                       {count > 9 ? '9+' : count}

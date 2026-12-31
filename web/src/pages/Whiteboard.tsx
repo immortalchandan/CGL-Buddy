@@ -247,7 +247,7 @@ export function WhiteboardPage() {
                   >
                     <div className="min-w-0">
                       <div className="font-mono font-semibold tracking-wider">{r.roomId}</div>
-                      <div className="truncate text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+                      <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
                         {r.label}
                       </div>
                     </div>
@@ -1094,7 +1094,7 @@ function ActiveWhiteboardRoom({
           <button
             type="button"
             onClick={() => setShareOpen(true)}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 text-[10.5px] font-semibold shadow-xs transition-transform active:scale-95 sm:gap-1.5 sm:px-2.5 sm:text-[11.5px]"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 text-[11px] font-semibold shadow-xs transition-transform active:scale-95 sm:gap-1.5 sm:px-2.5 sm:text-[11.5px]"
             style={{
               borderColor: board.theme === 'dark' ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.12)',
               backgroundColor: board.theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.04)',
@@ -1112,7 +1112,7 @@ function ActiveWhiteboardRoom({
             <span className="font-mono tracking-[0.04em] sm:tracking-[0.1em]">{roomId}</span>
           </button>
           <span
-            className="hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold sm:inline-flex"
+            className="hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold sm:inline-flex"
             style={{
               borderColor: board.theme === 'dark' ? 'rgba(255,255,255,0.09)' : 'rgba(15,23,42,0.09)',
               backgroundColor: board.theme === 'dark' ? 'rgba(255,255,255,0.04)' : 'rgba(15,23,42,0.03)',
@@ -1141,7 +1141,7 @@ function ActiveWhiteboardRoom({
           >
             <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
-          <span className="min-w-[28px] text-center text-[10.5px] font-semibold tabular-nums sm:min-w-[38px] sm:text-[11px]">
+          <span className="min-w-[28px] text-center text-[11px] font-semibold tabular-nums sm:min-w-[38px] sm:text-[11px]">
             {board.activePage + 1}/{board.pages.length}
           </span>
           <button
@@ -1268,7 +1268,7 @@ function ActiveWhiteboardRoom({
                               />
                               <span className="truncate">{f.name}</span>
                             </span>
-                            <span className="shrink-0 text-[10.5px] font-semibold" style={{ color: 'var(--accent)' }}>
+                            <span className="shrink-0 text-[11px] font-semibold" style={{ color: 'var(--accent)' }}>
                               Invite
                             </span>
                           </button>
@@ -1351,7 +1351,7 @@ function ActiveWhiteboardRoom({
         >
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-semibold" style={{ color: 'var(--accent)' }}>
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold" style={{ color: 'var(--accent)' }}>
                 <span>
                   {[curPage.question.subject, curPage.question.topic, curPage.question.questionNo ? `Q${curPage.question.questionNo}` : '']
                     .filter(Boolean)
@@ -1359,7 +1359,7 @@ function ActiveWhiteboardRoom({
                 </span>
                 {typeof curPage.question.navIdx === 'number' && typeof curPage.question.navTotal === 'number' && (
                   <span
-                    className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums"
+                    className="rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums"
                     style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
                   >
                     {curPage.question.navIdx + 1}/{curPage.question.navTotal}
@@ -1367,7 +1367,7 @@ function ActiveWhiteboardRoom({
                 )}
                 {savedRecForQ && (
                   <span
-                    className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
+                    className="rounded-full px-1.5 py-0.5 text-[11px] font-semibold"
                     style={{
                       backgroundColor: savedRecForQ.ok ? 'var(--success-bg)' : 'var(--danger-bg)',
                       color: savedRecForQ.ok ? 'var(--success)' : 'var(--danger)',
@@ -1381,7 +1381,7 @@ function ActiveWhiteboardRoom({
                   <button
                     type="button"
                     onClick={() => setAuthOpen(true)}
-                    className="rounded-full border px-2 py-0.5 text-[10px] font-semibold hover:opacity-85"
+                    className="rounded-full border px-2 py-0.5 text-[11px] font-semibold hover:opacity-85"
                     style={{ borderColor: 'var(--warning)', backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
                     title="Sign in so your individual question progress saves across devices"
                   >
@@ -1389,7 +1389,7 @@ function ActiveWhiteboardRoom({
                   </button>
                 ) : (
                   <span
-                    className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
+                    className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[11px] font-semibold"
                     style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
                     title={`Saving to ${session.email} (${syncStatus})`}
                   >
@@ -1415,7 +1415,7 @@ function ActiveWhiteboardRoom({
                   return (
                     <span
                       key={pa.peerId}
-                      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold"
+                      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold"
                       style={{
                         borderColor: isOk ? 'var(--success)' : isBad ? 'var(--danger)' : pa.color,
                         backgroundColor: isOk ? 'var(--success-bg)' : isBad ? 'var(--danger-bg)' : 'var(--surface-2)',
@@ -1508,7 +1508,7 @@ function ActiveWhiteboardRoom({
                     <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
                       {typeof curPage.question.ans === 'number' && (
                         <span
-                          className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
+                          className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                           style={{
                             backgroundColor: myChoice === curPage.question.ans ? 'var(--success-bg)' : 'var(--danger-bg)',
                             color: myChoice === curPage.question.ans ? 'var(--success)' : 'var(--danger)',
@@ -1549,7 +1549,7 @@ function ActiveWhiteboardRoom({
                     type="button"
                     disabled={curPage.question.navIdx === 0}
                     onClick={() => handleRoomQuestionNav(-1)}
-                    className="btn-subtle inline-flex h-7 items-center gap-0.5 rounded-md px-2 text-[10.5px] font-semibold disabled:opacity-35"
+                    className="btn-subtle inline-flex h-7 items-center gap-0.5 rounded-md px-2 text-[11px] font-semibold disabled:opacity-35"
                     title="Move room to previous question"
                     aria-label="Previous question"
                   >
@@ -1564,7 +1564,7 @@ function ActiveWhiteboardRoom({
                       curPage.question.navIdx + 1 >= curPage.question.navTotal
                     }
                     onClick={() => handleRoomQuestionNav(1)}
-                    className="btn-cta inline-flex h-7 items-center gap-0.5 rounded-md px-2 text-[10.5px] font-semibold disabled:opacity-35"
+                    className="btn-cta inline-flex h-7 items-center gap-0.5 rounded-md px-2 text-[11px] font-semibold disabled:opacity-35"
                     title="Move everyone to next question"
                     aria-label="Next question"
                   >
@@ -1671,7 +1671,7 @@ function ActiveWhiteboardRoom({
         <button
           type="button"
           onClick={onSwitchLobby}
-          className="absolute left-2.5 top-2.5 z-10 hidden items-center gap-1 rounded-lg border px-2 py-1 text-[10.5px] font-semibold opacity-75 transition-opacity hover:opacity-100 md:inline-flex"
+          className="absolute left-2.5 top-2.5 z-10 hidden items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold opacity-75 transition-opacity hover:opacity-100 md:inline-flex"
           style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
         >
           <Share2 className="h-3 w-3" aria-hidden="true" />
@@ -1685,7 +1685,7 @@ function ActiveWhiteboardRoom({
             style={{ backgroundColor: 'var(--surface)', borderColor: 'rgba(255,59,48,0.45)' }}
           >
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: '#ff3b30', boxShadow: '0 0 8px #ff3b30' }} aria-hidden="true" />
-            <span className="mr-0.5 text-[10.5px] font-semibold" style={{ color: 'var(--danger)' }}>
+            <span className="mr-0.5 text-[11px] font-semibold" style={{ color: 'var(--danger)' }}>
               <span className="sm:hidden">Fade:</span>
               <span className="hidden sm:inline">Laser fades:</span>
             </span>
@@ -1696,7 +1696,7 @@ function ActiveWhiteboardRoom({
                   key={ms}
                   type="button"
                   onClick={() => setVanishTtlMs(ms)}
-                  className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold tabular-nums transition-colors"
+                  className="rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums transition-colors"
                   style={{
                     backgroundColor: on ? '#ff3b30' : 'var(--surface-2)',
                     color: on ? '#ffffff' : 'var(--text-secondary)',
@@ -1726,7 +1726,7 @@ function ActiveWhiteboardRoom({
                     setShapesOpen(false);
                     setMobileMoreOpen(false);
                   }}
-                  className="inline-flex h-10 w-10 flex-col items-center justify-center rounded-xl text-[9px] font-semibold"
+                  className="inline-flex h-10 w-10 flex-col items-center justify-center rounded-xl text-[11px] font-semibold"
                   style={{
                     backgroundColor: active ? 'var(--accent-bg)' : 'transparent',
                     color: active ? 'var(--accent)' : 'var(--text-secondary)',
@@ -1923,7 +1923,7 @@ function ActiveWhiteboardRoom({
                       setShapesOpen(false);
                       setMobileMoreOpen(false);
                     }}
-                    className="relative inline-flex h-11 min-w-[60px] flex-col items-center justify-center gap-0.5 rounded-[14px] border px-2 text-[9.5px] font-semibold leading-none transition-[color,background-color,border-color,opacity,transform] duration-150 active:scale-95"
+                    className="relative inline-flex h-11 min-w-[60px] flex-col items-center justify-center gap-0.5 rounded-[14px] border px-2 text-[11px] font-semibold leading-none transition-[color,background-color,border-color,opacity,transform] duration-150 active:scale-95"
                     style={{
                       backgroundColor: active
                         ? t.accent
@@ -2157,7 +2157,7 @@ function ActiveWhiteboardRoom({
                   type="button"
                   onClick={handleCyclePaper}
                   title="Cycle paper grid"
-                  className="btn-subtle inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[10.5px] font-semibold capitalize"
+                  className="btn-subtle inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[11px] font-semibold capitalize"
                 >
                   <Grid3X3 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="hidden xl:inline">{curPage.paper}</span>

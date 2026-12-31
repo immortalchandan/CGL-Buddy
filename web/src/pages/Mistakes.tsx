@@ -289,7 +289,7 @@ export function MistakesPage() {
             <h1 className="text-[24px] font-medium tracking-tight sm:text-[26px]">Mistake Vault</h1>
             {!isOnline && (
               <span
-                className="rounded-full border px-2 py-0.5 text-[10px] font-semibold"
+                className="rounded-full border px-2 py-0.5 text-[11px] font-semibold"
                 style={{
                   borderColor: 'var(--warning-border)',
                   backgroundColor: 'var(--warning-bg)',
@@ -520,7 +520,7 @@ export function MistakesPage() {
                           </span>
                           {s.mistakeTag && (
                             <span
-                              className="rounded-md px-1.5 py-0.5 text-[10.5px] font-medium"
+                              className="rounded-md px-1.5 py-0.5 text-[11px] font-medium"
                               style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
                             >
                               {s.mistakeTag}

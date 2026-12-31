@@ -364,7 +364,7 @@ export function SpotLieCardView({
               <span className="min-w-0 flex-1 font-medium">{lang === 'hi' ? st.hi : st.en}</span>
               {picked !== null && (
                 <span
-                  className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase"
                   style={{
                     backgroundColor: isLie ? 'var(--danger-bg)' : 'var(--success-bg)',
                     color: isLie ? 'var(--danger)' : 'var(--success)',
@@ -675,7 +675,7 @@ export function OddOneCardView({
             >
               <span>{lang === 'hi' ? it.hi : it.en}</span>
               {picked !== null && (
-                <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold uppercase" style={{ color: isOdd ? 'var(--danger)' : 'var(--success)' }}>
+                <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold uppercase" style={{ color: isOdd ? 'var(--danger)' : 'var(--success)' }}>
                   {isOdd ? <XCircle className="h-3 w-3" aria-hidden="true" /> : <CheckCircle2 className="h-3 w-3" aria-hidden="true" />}
                   {isOdd ? 'Odd One' : 'Group'}
                 </span>
@@ -874,7 +874,7 @@ export function FlashPeekCardView({
       {/* 6 Shuffled Choices (4 Real + 2 Extra Traps) */}
       {phase === 'quiz' && (
         <div className="space-y-2">
-          <div className="text-[10.5px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+          <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
             6 Choices (includes 2 extra traps)
           </div>
           <div className="grid grid-cols-2 gap-2">

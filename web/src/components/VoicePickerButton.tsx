@@ -55,7 +55,7 @@ export function VoicePickerButton({ lang = 'en', compact = false }: VoicePickerB
         aria-label="Choose natural voice and speed"
         title="Voice settings (picks Natural/Enhanced voices)"
         className={`btn-subtle inline-flex items-center gap-1 rounded-lg font-semibold ${
-          compact ? 'h-7 px-2 text-[10.5px]' : 'h-8 px-2.5 text-[11px]'
+          compact ? 'h-7 px-2 text-[11px]' : 'h-8 px-2.5 text-[11px]'
         }`}
       >
         <span className="max-w-[78px] truncate">{shortName}</span>
@@ -94,7 +94,7 @@ export function VoicePickerButton({ lang = 'en', compact = false }: VoicePickerB
                   key={sp}
                   type="button"
                   onClick={() => saveRate(sp)}
-                  className="h-7 flex-1 rounded-lg border font-mono text-[10.5px] font-semibold transition-colors"
+                  className="h-7 flex-1 rounded-lg border font-mono text-[11px] font-semibold transition-colors"
                   style={{
                     borderColor: on ? 'var(--accent)' : 'var(--border)',
                     backgroundColor: on ? 'var(--accent-bg)' : 'var(--bg)',
@@ -141,7 +141,7 @@ export function VoicePickerButton({ lang = 'en', compact = false }: VoicePickerB
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-semibold">{rv.label}</div>
                       {rv.tier !== 'standard' && (
-                        <div className="text-[9.5px] font-semibold uppercase tracking-wide" style={{ color: rv.tier === 'neural' ? 'var(--success)' : 'var(--accent)' }}>
+                        <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: rv.tier === 'neural' ? 'var(--success)' : 'var(--accent)' }}>
                           {rv.tier === 'neural' ? 'Natural Neural' : 'Enhanced'}
                         </div>
                       )}
@@ -153,7 +153,7 @@ export function VoicePickerButton({ lang = 'en', compact = false }: VoicePickerB
             </div>
           )}
 
-          <p className="mt-2 border-t pt-2 text-[10px] leading-snug" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}>
+          <p className="mt-2 border-t pt-2 text-[11px] leading-snug" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}>
             {isIos
               ? 'Best on iPhone: Settings → Accessibility → Spoken Content → Voices → download Enhanced voice.'
               : 'Best quality: Microsoft Edge (Online Natural voices) or Chrome Google UK/US voices.'}

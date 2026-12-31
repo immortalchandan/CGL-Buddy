@@ -532,14 +532,15 @@ html[data-theme="sepia"] .liquid-dock-pill {
   background-color: var(--cta-bg);
   color: var(--cta-ink);
   border-radius: var(--r-ctrl);
-  box-shadow: var(--btn-cta-shadow);
-  transition: background-color var(--dur-fast) var(--ease-spring), transform 120ms var(--ease-spring), opacity var(--dur-fast) ease;
+  box-shadow: var(--btn-cta-shadow), var(--ao-contact);
+  transition: background-color var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-spring), transform 120ms var(--ease-spring), opacity var(--dur-fast) ease;
 }
 .btn-cta:hover:not(:disabled) {
   background-color: var(--cta-hover);
+  box-shadow: var(--btn-cta-shadow), 0 4px 12px -4px rgba(0, 0, 0, 0.28);
 }
 .btn-cta:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: scale(0.975);
 }
 
 .btn-subtle {
@@ -547,14 +548,16 @@ html[data-theme="sepia"] .liquid-dock-pill {
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: var(--r-ctrl);
-  transition: background-color var(--dur-fast) var(--ease-spring), border-color var(--dur-fast) var(--ease-spring), transform 120ms var(--ease-spring);
+  box-shadow: var(--hairline-top);
+  transition: background-color var(--dur-fast) var(--ease-spring), border-color var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-spring), transform 120ms var(--ease-spring);
 }
 .btn-subtle:hover:not(:disabled) {
   background-color: var(--surface-hover);
   border-color: var(--border-strong);
+  box-shadow: var(--hairline-top), var(--ao-contact);
 }
 .btn-subtle:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: scale(0.975);
 }
 
 .btn-ghost {

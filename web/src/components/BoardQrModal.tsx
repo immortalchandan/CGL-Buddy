@@ -255,7 +255,7 @@ export function BoardShareModal({
               <button
                 type="button"
                 onClick={onToggleLock}
-                className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold"
+                className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold"
                 style={{
                   borderColor: lockedForGuests ? 'var(--warning-border)' : 'var(--border)',
                   backgroundColor: lockedForGuests ? 'var(--warning-bg)' : 'var(--surface-2)',
@@ -279,7 +279,7 @@ export function BoardShareModal({
                 >
                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: p.color }} aria-hidden="true" />
                   {p.name}
-                  <span className="text-[9.5px] uppercase" style={{ color: 'var(--text-muted)' }}>
+                  <span className="text-[11px] uppercase" style={{ color: 'var(--text-muted)' }}>
                     {p.device}
                   </span>
                   {canFav && p.userId && (
@@ -324,7 +324,7 @@ export function BoardShareModal({
                 <Star className="h-3.5 w-3.5" style={{ color: 'var(--warning)' }} fill="var(--warning)" aria-hidden="true" />
                 Favourite Friends
               </span>
-              <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+              <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
                 Direct invite — no code
               </span>
             </div>
@@ -351,7 +351,7 @@ export function BoardShareModal({
                           aria-hidden="true"
                         />
                         <span className="truncate font-semibold">{f.name}</span>
-                        <span className="text-[10px]" style={{ color: isOnline ? 'var(--success)' : 'var(--text-muted)' }}>
+                        <span className="text-[11px]" style={{ color: isOnline ? 'var(--success)' : 'var(--text-muted)' }}>
                           {isOnline ? 'Online' : 'Offline'}
                         </span>
                       </div>
@@ -375,7 +375,7 @@ export function BoardShareModal({
                               ok ? 'success' : 'warning'
                             );
                           }}
-                          className="btn-cta inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[10.5px] font-semibold disabled:opacity-50"
+                          className="btn-cta inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold disabled:opacity-50"
                         >
                           <Send className="h-3 w-3" aria-hidden="true" />
                           {busy ? 'Sending…' : 'Invite'}

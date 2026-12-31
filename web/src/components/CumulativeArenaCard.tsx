@@ -125,7 +125,7 @@ export function CumulativeArenaCard({
             </span>
             {myRow && (
               <span
-                className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                 style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
               >
                 Rank #{myRank} today
@@ -246,7 +246,7 @@ export function CumulativeArenaCard({
                     <span className="truncate font-semibold">
                       {r.display_name || 'Aspirant'}
                       {isMe && (
-                        <span className="ml-1.5 text-[10px] font-semibold" style={{ color: 'var(--accent)' }}>
+                        <span className="ml-1.5 text-[11px] font-semibold" style={{ color: 'var(--accent)' }}>
                           (You)
                         </span>
                       )}

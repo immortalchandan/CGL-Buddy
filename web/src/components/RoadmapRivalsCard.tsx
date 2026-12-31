@@ -191,14 +191,14 @@ export function RoadmapRivalsCard({
             <Users className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
             <h2 className={compact ? 'text-[14px] font-semibold' : 'text-[15px] font-semibold'}>Roadmap Rivals</h2>
             <span
-              className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+              className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
               style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
             >
               25-26 PYQ
             </span>
             {Object.keys(onlineById).length > 1 && (
               <span
-                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold"
                 style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
               >
                 <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--success)' }} aria-hidden="true" />
@@ -276,11 +276,11 @@ export function RoadmapRivalsCard({
                     <span className="truncate text-xs font-semibold">
                       {isMe ? (r.name === 'You' ? 'You' : `${r.name} (You)`) : r.name}
                     </span>
-                    <span className="truncate rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
+                    <span className="truncate rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
                       {r.activeChapter || 'Quant'}
                     </span>
                     {!isOnline && (
-                      <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                      <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
                         {relTime(r.ts)}
                       </span>
                     )}
@@ -290,7 +290,7 @@ export function RoadmapRivalsCard({
                       {primaryStat}
                     </span>
                     {!compact && !isLegacyPeer && (
-                      <span className="hidden text-[10px] sm:inline" style={{ color: 'var(--text-muted)' }}>
+                      <span className="hidden text-[11px] sm:inline" style={{ color: 'var(--text-muted)' }}>
                         · {r.masteredCount ?? 0}/{plan.totalChapters} ch · {r.totalSolved ?? 0}/{plan.totalQs.toLocaleString('en-IN')} Qs
                       </span>
                     )}

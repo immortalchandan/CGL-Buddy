@@ -369,25 +369,25 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-1.5 text-[11px] text-slate-700">
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-green-700 text-[10px] font-semibold text-white">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-green-700 text-[11px] font-semibold text-white">
             {secCounts.answered}
           </span>
           Answered
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-red-600 text-[10px] font-semibold text-white">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-red-600 text-[11px] font-semibold text-white">
             {secCounts.not_answered}
           </span>
           Not Answered
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-purple-700 text-[10px] font-semibold text-white">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-purple-700 text-[11px] font-semibold text-white">
             {secCounts.marked}
           </span>
           Marked
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded border border-slate-300 bg-slate-100 text-[10px] font-semibold text-slate-900">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded border border-slate-300 bg-slate-100 text-[11px] font-semibold text-slate-900">
             {secCounts.not_visited}
           </span>
           Not Visited
@@ -458,7 +458,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                 key={k}
                 type="button"
                 onClick={() => setFontScale(k)}
-                className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded px-1.5 py-0.5 text-[10.5px] font-semibold sm:min-h-0 sm:min-w-0"
+                className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded px-1.5 py-0.5 text-[11px] font-semibold sm:min-h-0 sm:min-w-0"
                 style={{
                   backgroundColor: fontScale === k ? 'rgba(255,255,255,0.22)' : 'transparent',
                   color: '#fff',
@@ -597,7 +597,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           <div ref={questionScrollRef} className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
             {curQ?.passage && (
               <div className="mb-4 max-h-56 overflow-y-auto rounded-lg border border-blue-200 bg-slate-50 p-3.5 text-slate-800 sm:max-h-64 sm:p-4">
-                <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[10.5px] font-semibold uppercase tracking-wider text-blue-900">
+                <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-blue-900">
                   <span>{curQ.passage.type === 'CLOZE_TEST' ? 'Cloze Test Passage' : 'Reading Comprehension'}</span>
                   {curQ.passage.theme && (
                     <span className="font-medium normal-case tracking-normal text-slate-600">

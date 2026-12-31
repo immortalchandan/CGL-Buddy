@@ -389,7 +389,7 @@ export function GsRoadmapPanel() {
                 </span>
                 {badge && (
                   <span
-                    className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                    className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                     style={{ backgroundColor: badge.bg, color: badge.fg }}
                   >
                     {badge.label}
@@ -397,7 +397,7 @@ export function GsRoadmapPanel() {
                 )}
                 {chRet && rTone && (
                   <span
-                    className="rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums"
+                    className="rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums"
                     style={{ backgroundColor: rTone.bg, color: rTone.fg }}
                     title={`Memory retention ${chRet.retentionPct}% · ${chRet.boxLabel}`}
                   >
@@ -520,7 +520,7 @@ export function GsRoadmapPanel() {
                   }
                 }}
                 title="Click to sync GS progress across devices now"
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-opacity hover:opacity-85 disabled:opacity-60 lg:min-h-0 lg:px-2 lg:py-0.5 lg:text-[10.5px]"
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-opacity hover:opacity-85 disabled:opacity-60 lg:min-h-0 lg:px-2 lg:py-0.5 lg:text-[11px]"
                 style={{
                   borderColor: syncStatus === 'error' ? 'var(--danger)' : 'var(--border)',
                   backgroundColor: 'var(--surface)',
@@ -615,7 +615,7 @@ export function GsRoadmapPanel() {
                 style={{ color: 'var(--text-muted)' }}
                 title="Active-recall engine: read hook → myth/fact swipe → lookalike twins → rapid quiz"
               >
-                <span className="rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}>
+                <span className="rounded-md px-1.5 py-0.5 font-mono text-[11px] font-semibold" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}>
                   v3.5
                 </span>
                 {v2Index ? `${v2Index.liveSummary} · 14-step active recall` : 'Interactive GS · active recall'}
@@ -1086,7 +1086,7 @@ export function GsRoadmapPanel() {
                     <span className="font-mono text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
                       {GS_TIER_META[subj.tier].badge}
                     </span>
-                    <span className="font-mono text-[10.5px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                    <span className="font-mono text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
                       pp. {subj.pageStart}–{subj.pageEnd}
                     </span>
                   </div>
@@ -1215,7 +1215,7 @@ export function GsRoadmapPanel() {
                         >
                           <div className="flex min-w-0 items-center gap-3">
                             <span
-                              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-[10px] font-semibold tabular-nums"
+                              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-[11px] font-semibold tabular-nums"
                               style={{
                                 borderColor: `color-mix(in srgb, ${subj.accent} 40%, transparent)`,
                                 backgroundColor: `color-mix(in srgb, ${subj.accent} 14%, transparent)`,
@@ -1391,7 +1391,7 @@ export function GsRoadmapPanel() {
                       {memoryLoop.interleaveChapters.map((r) => (
                         <span
                           key={r.chapter.id}
-                          className="rounded-md border px-2 py-0.5 text-[10.5px] font-medium"
+                          className="rounded-md border px-2 py-0.5 text-[11px] font-medium"
                           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
                         >
                           {r.chapter.title} · {r.retentionPct}%
@@ -1570,7 +1570,7 @@ export function GsRoadmapPanel() {
                             </span>
                             {r.shakyCount > 0 && (
                               <span
-                                className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums"
+                                className="rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums"
                                 style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
                               >
                                 {r.shakyCount} shaky

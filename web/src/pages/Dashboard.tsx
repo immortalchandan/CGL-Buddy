@@ -910,7 +910,7 @@ export function Dashboard() {
                 <span className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>/ 390</span>
                 {mockTrendBadge && (
                   <span
-                    className="rounded-full px-1.5 py-0.5 font-sans text-[10.5px] font-semibold tabular-nums"
+                    className="rounded-full px-1.5 py-0.5 font-sans text-[11px] font-semibold tabular-nums"
                     style={{
                       backgroundColor: mockTrendBadge.diff >= 0 ? 'var(--success-bg)' : 'var(--danger-bg)',
                       color: mockTrendBadge.diff >= 0 ? 'var(--success)' : 'var(--danger)',

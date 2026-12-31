@@ -298,7 +298,7 @@ export function ReelsFeedModal({
               <div className="flex items-center gap-2">
                 <h2 className="truncate text-[14.5px] font-semibold tracking-tight">{title}</h2>
                 <span
-                  className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums"
+                  className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums"
                   style={{
                     backgroundColor: goalMet ? 'var(--success-bg)' : 'var(--accent-bg)',
                     color: goalMet ? 'var(--success)' : 'var(--accent)',
@@ -315,7 +315,7 @@ export function ReelsFeedModal({
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
               <div
-                className="inline-flex rounded-lg border p-0.5 text-[10px] font-semibold"
+                className="inline-flex rounded-lg border p-0.5 text-[11px] font-semibold"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
               >
                 <button
@@ -363,7 +363,7 @@ export function ReelsFeedModal({
                 }}
               />
             </div>
-            <span className="font-mono text-[10.5px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+            <span className="font-mono text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
               {Math.min(idx + 1, deck.length)}/{deck.length}
             </span>
           </div>
@@ -377,7 +377,7 @@ export function ReelsFeedModal({
                     key={s.slug}
                     type="button"
                     onClick={() => onChangeSubjectFilter(s.slug)}
-                    className="min-h-[28px] shrink-0 whitespace-nowrap rounded-full border px-2.5 text-[10.5px] font-semibold transition-colors"
+                    className="min-h-[28px] shrink-0 whitespace-nowrap rounded-full border px-2.5 text-[11px] font-semibold transition-colors"
                     style={{
                       borderColor: on ? 'var(--accent)' : 'var(--border)',
                       backgroundColor: on ? 'var(--accent-bg)' : 'transparent',
@@ -416,17 +416,17 @@ export function ReelsFeedModal({
                   <div className="text-lg font-semibold tabular-nums" style={{ color: 'var(--success)' }}>
                     {sessionRight}/{sessionSeen}
                   </div>
-                  <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Clean</div>
+                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Clean</div>
                 </div>
                 <div className="border-x" style={{ borderColor: 'var(--border)' }}>
                   <div className="text-lg font-semibold tabular-nums" style={{ color: sessionTraps > 0 ? 'var(--warning)' : 'var(--accent)' }}>
                     {sessionTraps}
                   </div>
-                  <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>New Traps</div>
+                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>New Traps</div>
                 </div>
                 <div>
                   <div className="text-lg font-semibold tabular-nums">{reangledCount}</div>
-                  <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Re-angled</div>
+                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Re-angled</div>
                 </div>
               </div>
               <button
@@ -443,14 +443,14 @@ export function ReelsFeedModal({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex min-w-0 flex-wrap items-center gap-1.5">
                   <span
-                    className="rounded-full px-2 py-0.5 text-[10px] font-semibold text-white"
+                    className="rounded-full px-2 py-0.5 text-[11px] font-semibold text-white"
                     style={{ backgroundColor: subjMeta?.accent ?? 'var(--accent)' }}
                   >
                     {subjMeta?.name ?? item.subjectSlug}
                   </span>
                   {item.isReangle && (
                     <span
-                      className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                      className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                       style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                     >
                       Re-angled
@@ -458,7 +458,7 @@ export function ReelsFeedModal({
                   )}
                   {item.isTrap && (
                     <span
-                      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold"
                       style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
                     >
                       <Flame className="h-2.5 w-2.5" aria-hidden="true" /> Trap
@@ -475,7 +475,7 @@ export function ReelsFeedModal({
                     aria-pressed={sure}
                     onClick={() => setSure((v) => !v)}
                     title="Tag as Sure before answering — missing a Sure answer marks a Personal Trap"
-                    className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-2.5 text-[10.5px] font-semibold transition-colors"
+                    className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-2.5 text-[11px] font-semibold transition-colors"
                     style={{
                       borderColor: sure ? 'var(--warning)' : 'var(--border)',
                       backgroundColor: sure ? 'var(--warning-bg)' : 'var(--surface)',
@@ -506,7 +506,7 @@ export function ReelsFeedModal({
                     transform: dragX ? `translateX(${dragX}px) rotate(${dragX * 0.04}deg)` : undefined,
                   }}
                 >
-                  <div className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
+                  <div className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
                     {answered ? (answered.correct ? 'CORRECT' : 'MYTH BUSTED') : 'SWIPE ← MYTH · FACT →'}
                   </div>
                   <p className="mx-auto max-w-[34ch] text-[18px] font-semibold leading-snug tracking-tight sm:text-[20px]">
@@ -560,7 +560,7 @@ export function ReelsFeedModal({
                       backgroundColor: 'var(--surface)',
                     }}
                   >
-                    <div className="flex items-center justify-between gap-2 text-[10.5px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
                       <span className="uppercase tracking-wider">{card.title}</span>
                       <span className="tabular-nums">{twinRound + 1}/{card.rounds.length}</span>
                     </div>
@@ -615,7 +615,7 @@ export function ReelsFeedModal({
                 const q = bc.questions[blitzIdx] ?? bc.questions[0];
                 return (
                   <div className="space-y-3 rounded-2xl border p-5" style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--surface)' }}>
-                    <div className="flex items-center justify-between text-[10.5px] font-semibold" style={{ color: 'var(--warning)' }}>
+                    <div className="flex items-center justify-between text-[11px] font-semibold" style={{ color: 'var(--warning)' }}>
                       <span className="inline-flex items-center gap-1 uppercase tracking-wider">
                         <Zap className="h-3 w-3" aria-hidden="true" /> Blitz
                       </span>
@@ -954,7 +954,7 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
               <Headphones className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
               <div className="min-w-0">
                 <h2 className="truncate text-[14.5px] font-semibold">Commute Audio</h2>
-                <p className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+                <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
                   Prompt → 2s silent recall → Answer · {queue.length} notes
                 </p>
               </div>
@@ -981,7 +981,7 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
                   key={s.slug}
                   type="button"
                   onClick={() => setSubjectSlug(s.slug)}
-                  className="min-h-[28px] shrink-0 whitespace-nowrap rounded-full border px-2.5 text-[10.5px] font-semibold transition-colors"
+                  className="min-h-[28px] shrink-0 whitespace-nowrap rounded-full border px-2.5 text-[11px] font-semibold transition-colors"
                   style={{
                     borderColor: on ? 'var(--accent)' : 'var(--border)',
                     backgroundColor: on ? 'var(--accent-bg)' : 'transparent',

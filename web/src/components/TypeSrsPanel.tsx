@@ -240,7 +240,7 @@ export function TypeSrsPanel({ typeSrs, launching, onStartDue, onReviseType }: T
                       <div className="min-w-0 flex-1 space-y-0.5">
                         <div className="flex flex-wrap items-center gap-2">
                           <span
-                            className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums"
+                            className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums"
                             style={{ backgroundColor: bc.bg, color: bc.color }}
                           >
                             B{r.box}

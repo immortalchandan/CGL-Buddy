@@ -197,7 +197,7 @@ export function CommandPalette({
             className="w-full bg-transparent text-sm outline-none"
             style={{ color: 'var(--text)' }}
           />
-          <kbd className="rounded border px-1.5 py-0.5 text-[10px]" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}>
+          <kbd className="rounded border px-1.5 py-0.5 text-[11px]" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}>
             Esc
           </kbd>
         </div>
@@ -229,7 +229,7 @@ export function CommandPalette({
                 >
                   <div className="min-w-0">
                     <div className="truncate font-semibold">{it.label}</div>
-                    <div className={`text-[10.5px] ${it.group.includes('CGL PYQ') ? 'cgl-pyq' : ''}`} style={{ color: 'var(--text-muted)' }}>{it.group}</div>
+                    <div className={`text-[11px] ${it.group.includes('CGL PYQ') ? 'cgl-pyq' : ''}`} style={{ color: 'var(--text-muted)' }}>{it.group}</div>
                   </div>
                   {it.hint && (
                     <span className="tabular-nums shrink-0 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
@@ -242,7 +242,7 @@ export function CommandPalette({
           )}
         </div>
         <div
-          className="hidden items-center justify-between border-t px-3.5 py-2 text-[10.5px] sm:flex"
+          className="hidden items-center justify-between border-t px-3.5 py-2 text-[11px] sm:flex"
           style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
         >
           <span>↑↓ Navigate · ↵ Open</span>

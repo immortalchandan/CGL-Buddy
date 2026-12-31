@@ -694,7 +694,7 @@ export function MockQuestionReviewer({
                         Q{idx + 1} / {report.items.length}
                       </span>
                       <span
-                        className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
+                        className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                         style={{
                           backgroundColor: skipped
                             ? 'var(--surface-2)'
@@ -723,7 +723,7 @@ export function MockQuestionReviewer({
                             : 'Wrong'}
                       </span>
                       <span
-                        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums"
+                        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums"
                         style={{
                           backgroundColor: isSlow ? 'var(--warning-bg)' : 'var(--surface-2)',
                           color: isSlow ? 'var(--warning)' : 'var(--text-muted)',
@@ -734,7 +734,7 @@ export function MockQuestionReviewer({
                       </span>
                       {it.question.year && (
                         <span
-                          className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                          className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                           style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                         >
                           PYQ {it.question.year}
@@ -784,7 +784,7 @@ export function MockQuestionReviewer({
                     <div className="flex min-w-0 flex-1 items-start gap-2 text-xs">
                       <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.05em]" style={{ color: 'var(--text-muted)' }}>
+                        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.05em]" style={{ color: 'var(--text-muted)' }}>
                           <span>Book Chapter &amp; Type</span>
                           <span
                             className="inline-flex items-center gap-1 normal-case tracking-normal font-medium"
@@ -799,7 +799,7 @@ export function MockQuestionReviewer({
                           </span>
                           {srsEntry && (
                             <span
-                              className="rounded px-1.5 py-0.25 normal-case tracking-normal font-mono text-[9.5px] font-semibold"
+                              className="rounded px-1.5 py-0.25 normal-case tracking-normal font-mono text-[11px] font-semibold"
                               style={{
                                 backgroundColor:
                                   srsEntry.box >= 4 ? 'var(--success-bg)' : srsEntry.box === 1 ? 'var(--danger-bg)' : 'var(--warning-bg)',
@@ -833,7 +833,7 @@ export function MockQuestionReviewer({
                       className="rounded-xl border p-3.5 text-xs leading-relaxed"
                       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)', color: 'var(--text-secondary)' }}
                     >
-                      <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.05em]" style={{ color: 'var(--accent)' }}>
+                      <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.05em]" style={{ color: 'var(--accent)' }}>
                         Passage
                       </div>
                       {renderMathText(passageText)}
@@ -943,7 +943,7 @@ export function MockQuestionReviewer({
                                 color: on ? 'var(--accent)' : 'var(--text-secondary)',
                               }}
                             >
-                              <span className="font-mono text-[9.5px] opacity-65">{ti + 1}</span>
+                              <span className="font-mono text-[11px] opacity-65">{ti + 1}</span>
                               {tag}
                             </button>
                           );
@@ -974,12 +974,12 @@ export function MockQuestionReviewer({
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   Previous
                 </button>
-                <div className="hidden items-center gap-3 text-[10.5px] sm:flex" style={{ color: 'var(--text-muted)' }}>
-                  <span><kbd className="rounded border px-1 py-0.5 font-mono text-[10px]" style={{ borderColor: 'var(--border)' }}>←</kbd> Prev</span>
-                  <span><kbd className="rounded border px-1 py-0.5 font-mono text-[10px]" style={{ borderColor: 'var(--border)' }}>→</kbd> Next</span>
-                  <span><kbd className="rounded border px-1 py-0.5 font-mono text-[10px]" style={{ borderColor: 'var(--border)' }}>S</kbd> Star</span>
+                <div className="hidden items-center gap-3 text-[11px] sm:flex" style={{ color: 'var(--text-muted)' }}>
+                  <span><kbd className="rounded border px-1 py-0.5 font-mono text-[11px]" style={{ borderColor: 'var(--border)' }}>←</kbd> Prev</span>
+                  <span><kbd className="rounded border px-1 py-0.5 font-mono text-[11px]" style={{ borderColor: 'var(--border)' }}>→</kbd> Next</span>
+                  <span><kbd className="rounded border px-1 py-0.5 font-mono text-[11px]" style={{ borderColor: 'var(--border)' }}>S</kbd> Star</span>
                   {!ok && (
-                    <span><kbd className="rounded border px-1 py-0.5 font-mono text-[10px]" style={{ borderColor: 'var(--border)' }}>1–4</kbd> Tag cause</span>
+                    <span><kbd className="rounded border px-1 py-0.5 font-mono text-[11px]" style={{ borderColor: 'var(--border)' }}>1–4</kbd> Tag cause</span>
                   )}
                 </div>
                 <div className="flex items-center gap-2">
@@ -1016,17 +1016,17 @@ export function MockQuestionReviewer({
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="font-semibold">Q{idx + 1} · {pSubj} · {pTopic}</span>
                     {pat && (
-                      <span className="rounded-full px-2 py-0.5 text-[10px] font-medium" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
+                      <span className="rounded-full px-2 py-0.5 text-[11px] font-medium" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
                         {pat}
                       </span>
                     )}
                     {it.question.year && (
-                      <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}>
+                      <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}>
                         PYQ {it.question.year}
                       </span>
                     )}
                     <span
-                      className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums"
+                      className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums"
                       style={{
                         backgroundColor: isSlow ? 'var(--warning-bg)' : 'var(--surface-2)',
                         color: isSlow ? 'var(--warning)' : 'var(--text-muted)',
@@ -1035,7 +1035,7 @@ export function MockQuestionReviewer({
                       {it.timeSpent.toFixed(0)}s/{targetSec}s
                     </span>
                     <span
-                      className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
+                      className="rounded-full px-1.5 py-0.5 text-[11px] font-semibold"
                       style={{
                         backgroundColor: skipped
                           ? 'var(--surface-2)'
@@ -1060,7 +1060,7 @@ export function MockQuestionReviewer({
                     <button
                       type="button"
                       onClick={() => onPracticeSimilar(it.question)}
-                      className="btn-subtle inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-semibold"
+                      className="btn-subtle inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold"
                     >
                       <Sparkles className="h-3 w-3" aria-hidden="true" />
                       Similar
@@ -1080,7 +1080,7 @@ export function MockQuestionReviewer({
                           shortcut: it.question.shortcut,
                         })
                       }
-                      className="btn-subtle inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-semibold"
+                      className="btn-subtle inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold"
                       style={isStarred ? { color: 'var(--warning)', borderColor: 'var(--warning)' } : undefined}
                       aria-label={isStarred ? 'Unstar question' : 'Star question'}
                     >
@@ -1092,14 +1092,14 @@ export function MockQuestionReviewer({
                         setViewMode('focus');
                         setCursor(filtered.findIndex((f) => f.idx === idx));
                       }}
-                      className="btn-subtle rounded-md px-2 py-1 text-[10.5px] font-semibold"
+                      className="btn-subtle rounded-md px-2 py-1 text-[11px] font-semibold"
                     >
                       Focus
                     </button>
                     <button
                       type="button"
                       onClick={() => onReviseType(pSubj, pTopic, it.question.bookPattern)}
-                      className="btn-subtle rounded-md px-2 py-1 text-[10.5px] font-semibold"
+                      className="btn-subtle rounded-md px-2 py-1 text-[11px] font-semibold"
                       style={{ color: 'var(--accent)' }}
                     >
                       Revise →

@@ -111,7 +111,7 @@ export function ShortcutModal({ open, onClose }: { open: boolean; onClose: () =>
                   <div key={keys} className="flex items-center justify-between gap-2 text-xs">
                     <span style={{ color: 'var(--text-secondary)' }}>{desc}</span>
                     <kbd
-                      className="shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold"
+                      className="shrink-0 rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold"
                       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
                     >
                       {keys}

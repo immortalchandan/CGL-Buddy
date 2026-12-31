@@ -354,7 +354,7 @@ export function VaultPage() {
                   }}
                 >
                   <span className={`whitespace-nowrap ${src === 'aditya' ? 'cgl-pyq' : ''}`}>{lbl}</span>
-                  {cnt && <span className="text-[10px] opacity-80 sm:text-xs">{cnt}</span>}
+                  {cnt && <span className="text-[11px] opacity-80 sm:text-xs">{cnt}</span>}
                 </button>
               ))}
             </div>
@@ -469,7 +469,7 @@ export function VaultPage() {
                         </span>
                         {'pattern' in p && p.pattern && (
                           <span
-                            className="max-w-[230px] truncate rounded-full px-2 py-0.5 text-[10px] font-medium"
+                            className="max-w-[230px] truncate rounded-full px-2 py-0.5 text-[11px] font-medium"
                             style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
                             title={String(p.pattern)}
                           >
@@ -899,7 +899,7 @@ export function VaultPage() {
             </div>
             {!loadingNews && newsItems.length > 0 && !newsItems.some((it) => it.tag === 'Live Current Affairs') && (
               <span
-                className="rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold"
+                className="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"
                 style={{ borderColor: 'var(--warning-border)', backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
               >
                 Showing cached digest

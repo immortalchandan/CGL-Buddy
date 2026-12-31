@@ -310,7 +310,7 @@ export function AuthModal() {
                 Sign Out
               </button>
             </div>
-            <div className="text-center font-mono text-[10.5px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+            <div className="text-center font-mono text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
               {formatBuildLabel()}
             </div>
           </div>

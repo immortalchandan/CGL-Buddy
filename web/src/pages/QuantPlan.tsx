@@ -520,7 +520,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                     <span className="whitespace-nowrap">{label}</span>
                     {badge && (
                       <span
-                        className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums leading-none"
+                        className="rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums leading-none"
                         style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                       >
                         {badge}
@@ -711,7 +711,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                     <span className="text-[14px] font-semibold tracking-tight">{ch.topic}</span>
                                     {isCurrent && (
                                       <span
-                                        className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                                        className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                                         style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                                       >
                                         Active
@@ -719,7 +719,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                     )}
                                     {ret && ret.state === 'at_risk' && (
                                       <span
-                                        className="rounded-full px-2 py-0.5 text-[10px] font-semibold tabular-nums"
+                                        className="rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums"
                                         style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
                                       >
                                         {ret.retentionPct}% retain
@@ -953,7 +953,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                         {memoryLoop.interleaveChapters.map((topic) => (
                           <span
                             key={topic}
-                            className="rounded-md border px-2 py-0.5 text-[10.5px] font-medium"
+                            className="rounded-md border px-2 py-0.5 text-[11px] font-medium"
                             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
                           >
                             {topic}
