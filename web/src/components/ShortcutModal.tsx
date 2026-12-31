@@ -15,7 +15,7 @@ const GROUPS: ReadonlyArray<{ title: string; rows: ReadonlyArray<[string, string
     title: 'Topic Practice',
     rows: [
       ['A / B / C / D', 'Pick option (or 1–4)'],
-      ['H / S', 'Toggle hint / star Q'],
+      ['H / S / R', 'Hint / star Q / toggle Rough Sheet'],
       ['Right-click / Hold', 'Strike out option'],
       ['Enter / →', 'Next question'],
     ],
@@ -23,7 +23,7 @@ const GROUPS: ReadonlyArray<{ title: string; rows: ReadonlyArray<[string, string
   {
     title: 'Mock CBT Exam',
     rows: [
-      ['1–4 / A,B,D', 'Pick option'],
+      ['1–4 / A–D', 'Pick option'],
       ['C / M', 'Clear / Mark & Next'],
       ['← / → (P / N)', 'Prev / Save & Next'],
     ],
@@ -84,7 +84,7 @@ export function ShortcutModal({ open, onClose }: { open: boolean; onClose: () =>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Keyboard className="h-4 w-4" style={{ color: 'var(--accent)' }} aria-hidden="true" />
-            <h2 className="text-base font-bold tracking-tight">Keyboard shortcuts</h2>
+            <h2 className="text-base font-semibold tracking-tight">Keyboard shortcuts</h2>
           </div>
           <button
             type="button"

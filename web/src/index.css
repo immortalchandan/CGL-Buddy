@@ -360,6 +360,11 @@ html[data-theme="sepia"][data-accent="slate"] {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent) 28%, transparent);
+    color: var(--text);
+  }
 }
 
 .tabular-nums {
