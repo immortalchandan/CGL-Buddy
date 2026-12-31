@@ -1217,7 +1217,8 @@
 
       const examplesHtml = examples.map((ex, exIdx) => {
         const key = `${ch.id}-${subIdx}-${exIdx}`;
-        const isOpen = !!state.openSolutions[key];
+        // Default open so first-time learners immediately see worked steps alongside formulas
+        const isOpen = state.openSolutions[key] !== false;
         return `
           <div class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
             <div class="bg-slate-50 dark:bg-slate-800/60 px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700">
@@ -1235,7 +1236,7 @@
               </p>
               ${isOpen ? `
                 <ol class="space-y-2.5 prose-math pt-3 mt-3 reveal-pop" style="border-top:1px solid var(--border)">
-                  ${ex.steps.map((s, si) => `<li class="flex items-start gap-2.5"><span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums" style="background:var(--accent-bg);color:var(--accent)">${si + 1}</span><span>${renderRichText(s)}</span></li>`).join('')}
+                  ${ex.steps.map((s, si) => `<li class="flex items-start gap-2.5"><span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums" style="background:var(--accent-bg);color:var(--accent)">${si + 1}</span><span>${renderRichText(String(s).replace(/^Step\s*\d+\s*:\s*/i, ''))}</span></li>`).join('')}
                 </ol>
               ` : `<p class="text-xs" style="color:var(--text-muted)">Try solving mentally first, then reveal the step-by-step solution.</p>`}
             </div>
@@ -1245,7 +1246,7 @@
 
       document.getElementById('chapterDetail').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
-          <h2 class="text-xl sm:text-2xl font-extrabold text-navy-700 dark:text-blue-200 leading-tight">${escapeHtml(ch.title)}</h2>
+          <h2 class="text-xl sm:text-2xl font-semibold text-navy-700 dark:text-blue-200 leading-tight">${escapeHtml(ch.title)}</h2>
           <div class="flex items-center gap-2 shrink-0">
             <button id="toggleBookmarkBtn" type="button" class="px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition ${
               isBm ? 'bg-amber-50 border-amber-300 text-amber-800 dark:bg-amber-950/40 dark:border-amber-700 dark:text-amber-300'
@@ -1346,7 +1347,7 @@
       document.querySelectorAll('.toggle-sol-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const k = btn.dataset.solkey;
-          state.openSolutions[k] = !state.openSolutions[k];
+          state.openSolutions[k] = state.openSolutions[k] === false ? true : false;
           renderChapterDetail();
           refreshIcons();
         });
