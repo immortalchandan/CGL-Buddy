@@ -236,7 +236,7 @@ export function RoadmapRivalsCard({
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
-                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10.5px] font-extrabold tabular-nums" style={{ backgroundColor: 'var(--surface-2)', color: idx === 0 && comparableOthers.length > 0 ? 'var(--warning)' : 'var(--text-muted)' }}>
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[11px] font-medium tabular-nums" style={{ backgroundColor: 'var(--surface-2)', color: idx === 0 && comparableOthers.length > 0 ? 'var(--warning)' : 'var(--text-muted)' }}>
                       {idx === 0 && comparableOthers.length > 0 ? (
                         <>
                           <Crown className="h-3 w-3" aria-hidden="true" />

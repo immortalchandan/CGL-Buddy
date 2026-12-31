@@ -2259,7 +2259,7 @@ export function PracticePage() {
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold" style={{ color: activeSubj ? 'var(--text)' : 'var(--text-secondary)' }}>
                   <span
-                    className="h-2.5 w-2.5 rounded-full transition-transform group-hover:scale-110"
+                    className="h-2.5 w-2.5 rounded-full"
                     style={{ backgroundColor: s.color }}
                     aria-hidden="true"
                   />
@@ -2630,7 +2630,7 @@ export function PracticePage() {
                         startSession(ch.topic, ch.items, ch.topic, 'pinnacle');
                       }
                     }}
-                    className="group flex flex-col justify-between rounded-xl border p-3.5 text-left transition-all hover:-translate-y-[1px] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] disabled:opacity-60"
+                    className="detent-press group flex flex-col justify-between rounded-xl border p-3.5 text-left transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] disabled:opacity-60"
                     style={{
                       backgroundColor: busy
                         ? 'var(--accent-bg)'

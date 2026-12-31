@@ -761,10 +761,7 @@ export function GsRoadmapPanel() {
             setStealthSubject('all');
             setStealthMode('reels');
           }}
-          className="studio-card group flex min-w-0 items-center justify-between gap-2.5 px-3.5 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] lg:px-4"
-          style={{
-            background: 'radial-gradient(220px circle at 0% 50%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 72%), var(--surface)',
-          }}
+          className="studio-card studio-card-interactive group flex min-w-0 items-center justify-between gap-2.5 px-4 py-3 text-left lg:px-4"
         >
           <div className="flex min-w-0 items-center gap-3">
             <span
@@ -797,10 +794,7 @@ export function GsRoadmapPanel() {
             setStealthSubject('all');
             setStealthMode('twins');
           }}
-          className="studio-card group flex min-w-0 items-center justify-between gap-2.5 px-3.5 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] lg:px-4"
-          style={{
-            background: 'radial-gradient(220px circle at 0% 50%, color-mix(in srgb, var(--danger) 11%, transparent), transparent 72%), var(--surface)',
-          }}
+          className="studio-card studio-card-interactive group flex min-w-0 items-center justify-between gap-2.5 px-4 py-3 text-left lg:px-4"
         >
           <div className="flex min-w-0 items-center gap-3">
             <span
@@ -830,10 +824,7 @@ export function GsRoadmapPanel() {
         <button
           type="button"
           onClick={() => setCommuteOpen(true)}
-          className="studio-card group flex min-w-0 items-center justify-between gap-2.5 px-3.5 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] lg:px-4"
-          style={{
-            background: 'radial-gradient(220px circle at 0% 50%, color-mix(in srgb, var(--success) 11%, transparent), transparent 72%), var(--surface)',
-          }}
+          className="studio-card studio-card-interactive group flex min-w-0 items-center justify-between gap-2.5 px-4 py-3 text-left lg:px-4"
         >
           <div className="flex min-w-0 items-center gap-3">
             <span

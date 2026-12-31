@@ -80,7 +80,7 @@ export function SegmentedTabs<T extends string>({
             transform: `translate3d(${indicator.x}px, 0, 0)`,
             width: `${indicator.w}px`,
             transition: indicator.ready
-              ? 'transform 300ms var(--ease-spring-bouncy, cubic-bezier(0.34, 1.45, 0.64, 1)), width 280ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1))'
+              ? 'transform 220ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)), width 220ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1))'
               : 'none',
           }}
         />

@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Play, RefreshCw, Zap } from 'lucide-react';
 import { forceRefreshApp, hapticTap } from '@/lib/appRefresh';
 import { runViewTransition } from '@/lib/viewTransition';
-import { useVelocityTilt } from '@/hooks/useVelocityTilt';
 import { loadPyq202526Bank, prefetchQuantChapter } from '@/lib/banks';
 import { loadGsV2Index, type GsV2Index } from '@/lib/gsV2Data';
 import { GS_DAILY_MICRO_GOAL } from '@/lib/gsStealthSrs';
@@ -20,22 +19,18 @@ import { CountUp } from '@/components/CountUp';
 const RoadmapRivalsCard = lazy(() => import('@/components/RoadmapRivalsCard').then((m) => ({ default: m.RoadmapRivalsCard })));
 import { emitToast } from '@/components/ToastHost';
 
-function greetingForNow(): string {
-  const h = new Date().getHours();
-  if (h < 12) return 'Good morning';
-  if (h < 17) return 'Good afternoon';
-  return 'Good evening';
+function headingDateLabel(): string {
+  const d = new Date(Date.now() + 5.5 * 3600_000);
+  return `Today · ${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`;
 }
 
 export function Dashboard() {
   const navigate = useNavigate();
-  const heroTiltRef = useVelocityTilt<HTMLElement>({ maxDeg: 2.2 });
   const go = (to: string) => {
     hapticTap(6);
     runViewTransition(() => navigate(to));
   };
   const {
-    hunterName,
     streak,
     streakFreezeCount = 0,
     tierMode,
@@ -66,7 +61,7 @@ export function Dashboard() {
     balancedPlan = false,
     setBalancedPlan,
   } = useAppStore(
-    useShallow((s) => ({ hunterName: s.hunterName, streak: s.streak, streakFreezeCount: s.streakFreezeCount, tierMode: s.tierMode, targetExamDate: s.targetExamDate, setTargetExamDate: s.setTargetExamDate, targetTier2Cutoff: s.targetTier2Cutoff, setTargetTier2Cutoff: s.setTargetTier2Cutoff, totalSolved: s.totalSolved, totalCorrect: s.totalCorrect, totalTimeSec: s.totalTimeSec, todaySolvedDate: s.todaySolvedDate, todaySolvedCount: s.todaySolvedCount, projectedTier2: s.projectedTier2, mockHistory: s.mockHistory, patternStats: s.patternStats, shadows: s.shadows, owsProgress: s.owsProgress, solvedById: s.solvedById, dailyActivity: s.dailyActivity, focusedMinutesByDate: s.focusedMinutesByDate, chapterResume: s.chapterResume, quantPlan: s.quantPlan, gsPlan: s.gsPlan, gsV2: s.gsV2, typeSrs: s.typeSrs, tipDismissed: s.tipDismissed, dismissTip: s.dismissTip, balancedPlan: s.balancedPlan, setBalancedPlan: s.setBalancedPlan })),
+    useShallow((s) => ({ streak: s.streak, streakFreezeCount: s.streakFreezeCount, tierMode: s.tierMode, targetExamDate: s.targetExamDate, setTargetExamDate: s.setTargetExamDate, targetTier2Cutoff: s.targetTier2Cutoff, setTargetTier2Cutoff: s.setTargetTier2Cutoff, totalSolved: s.totalSolved, totalCorrect: s.totalCorrect, totalTimeSec: s.totalTimeSec, todaySolvedDate: s.todaySolvedDate, todaySolvedCount: s.todaySolvedCount, projectedTier2: s.projectedTier2, mockHistory: s.mockHistory, patternStats: s.patternStats, shadows: s.shadows, owsProgress: s.owsProgress, solvedById: s.solvedById, dailyActivity: s.dailyActivity, focusedMinutesByDate: s.focusedMinutesByDate, chapterResume: s.chapterResume, quantPlan: s.quantPlan, gsPlan: s.gsPlan, gsV2: s.gsV2, typeSrs: s.typeSrs, tipDismissed: s.tipDismissed, dismissTip: s.dismissTip, balancedPlan: s.balancedPlan, setBalancedPlan: s.setBalancedPlan })),
   );
 
   const [editingGoal, setEditingGoal] = useState(false);
@@ -347,8 +342,8 @@ export function Dashboard() {
     ...(srsDueCount >= 3
       ? [
           {
-            title: `Type Memory SRS (${srsDueCount} due)`,
-            meta: 'Timed recall of studied Quant patterns to lock 36s speed',
+      title: `Type Memory SRS (${srsDueCount} due)`,
+      meta: 'Timed Quant pattern recall',
             done: false,
             cta: 'Drill',
             to: '/mocks?tab=chapter&focus=srs',
@@ -423,8 +418,8 @@ export function Dashboard() {
       {/* Calm Editorial Greeting Header (single readiness line, zero pill clutter) */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">
-            {greetingForNow()}, {hunterName}
+          <h1 className="text-[24px] font-medium tracking-tight sm:text-[28px]">
+            {headingDateLabel()}
           </h1>
           <p className="tabular-nums mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
             <span>
@@ -589,10 +584,9 @@ export function Dashboard() {
 
           {/* Recommended Next Step / Continue Focus Card */}
           <section
-            ref={heroTiltRef}
             data-spotlight
             aria-label="Recommended next study step"
-            className="studio-card hero-surface studio-spotlight velocity-tilt relative overflow-hidden p-4 pl-5 sm:p-6 sm:pl-7"
+            className="studio-card hero-surface relative overflow-hidden p-5 pl-6 sm:p-6 sm:pl-7"
           >
             <span
               className="pointer-events-none absolute bottom-5 left-0 top-5 w-[3px] rounded-r-full"
@@ -1087,7 +1081,7 @@ export function Dashboard() {
                       onFocus={() => setHoverHeatDay(d)}
                       onBlur={() => setHoverHeatDay(null)}
                       onClick={() => setSelectedHeatDate((prev) => (prev === d.date ? null : d.date))}
-                      className="h-9 rounded-[5px] transition-transform hover:scale-110 sm:h-6 lg:h-4"
+                      className="h-9 rounded-[5px] transition-opacity hover:opacity-100 sm:h-6 lg:h-4"
                       style={{
                         backgroundColor: d.count === 0 ? 'var(--surface-2)' : 'var(--accent)',
                         opacity: d.count === 0 ? 1 : ratio,

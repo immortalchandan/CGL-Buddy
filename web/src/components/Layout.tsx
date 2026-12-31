@@ -91,12 +91,12 @@ function prefetchRoute(to: string) {
 function BrandLogo() {
   return (
     <span
-      className="brand-logo inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] text-white shadow-sm"
+      className="brand-logo inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px]"
       aria-hidden="true"
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M16.5 7.5A6.5 6.5 0 1 0 16.5 16.5" />
-        <circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none" />
+        <circle cx="15" cy="12" r="2" fill="currentColor" stroke="none" />
       </svg>
     </span>
   );
@@ -253,9 +253,9 @@ export function Layout() {
       {/* Desktop & Landscape Tablet Left Sidebar (collapsible icon rail for OnePlus Pad focus mode!) */}
       <aside
         className={`fixed inset-y-0 left-0 z-30 hidden flex-col border-r p-3 transition-[width] duration-200 lg:flex ${
-          collapsed ? 'w-[68px]' : 'w-[216px] xl:w-[236px]'
+          collapsed ? 'w-[68px]' : 'w-[232px] xl:w-[244px]'
         }`}
-        style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+        style={{ backgroundColor: 'var(--sidebar-bg, var(--surface))', borderColor: 'var(--border)' }}
         aria-label="Sidebar Navigation"
       >
         <div className={`mb-5 flex items-center pt-1 ${collapsed ? 'justify-center' : 'justify-between gap-2 px-2'}`}>
@@ -458,7 +458,7 @@ export function Layout() {
       </aside>
 
       {/* Main Content Area (no padding transition so fixed sidebar never overlaps on breakpoint switch) */}
-      <div data-app-stack className={collapsed ? 'lg:pl-[68px]' : 'lg:pl-[216px] xl:pl-[236px]'}>
+      <div data-app-stack className={collapsed ? 'lg:pl-[68px]' : 'lg:pl-[232px] xl:pl-[244px]'}>
         {/* Frosted Sticky Topbar (safe-area aware for iPhone Dynamic Island & landscape) */}
         <header
           className="topbar-glass sticky top-0 z-20 flex min-h-[calc(3.5rem+env(safe-area-inset-top))] items-center justify-between gap-2 pb-1.5 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.375rem,env(safe-area-inset-top))] transition-[border-color,box-shadow] duration-150 sm:px-6"
@@ -533,7 +533,7 @@ export function Layout() {
             >
               <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}>
                 <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span className="hidden md:inline">Search…</span>
+                <span className="hidden md:inline">Search</span>
               </span>
               <kbd
                 className="hidden rounded border px-1.5 py-0.5 font-sans text-[10px] font-medium md:inline"

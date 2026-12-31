@@ -20,7 +20,7 @@ export function ScrollTopButton() {
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Scroll back to top"
       title="Back to top"
-      className="no-print reveal-pop topbar-glass fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-30 inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold shadow-lg transition-transform hover:-translate-y-0.5 lg:bottom-5 lg:right-5"
+      className="no-print reveal-pop topbar-glass fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-30 inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors hover:bg-[var(--surface-hover)] lg:bottom-5 lg:right-5"
       style={{
         borderColor: 'var(--border-strong)',
         color: 'var(--text)',

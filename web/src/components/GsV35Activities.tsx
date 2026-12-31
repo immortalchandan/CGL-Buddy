@@ -495,7 +495,7 @@ export function BucketSortCardView({
                     : 'var(--surface-2)',
               }}
             >
-              <div className="mb-2 text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--accent)' }}>
+              <div className="mb-2 text-xs font-medium" style={{ color: 'var(--accent)' }}>
                 {bName}
               </div>
               <div className="flex flex-wrap gap-1.5">
