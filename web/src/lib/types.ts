@@ -210,6 +210,14 @@ export interface ArchivedMockReport {
   }>;
 }
 
+export interface ConceptsProgressState {
+  revisedSubKeys: string[];
+  bookmarkedIds: number[];
+  masteredFcIds: string[];
+  lastChapterId?: number;
+  updatedAt: number;
+}
+
 export interface LegacyCompatibleState {
   theme: ThemeMode;
   accent?: AccentMode;
@@ -234,6 +242,7 @@ export interface LegacyCompatibleState {
   gsV2?: GsV2State;
   gsResetEpoch?: string;
   chapterResume?: ChapterResumeState | null;
+  conceptsProgress?: ConceptsProgressState | null;
   dailyActivity?: Record<string, number>;
   focusedMinutesByDate?: Record<string, number>;
   questionNotes?: Record<string, string>;

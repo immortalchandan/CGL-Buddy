@@ -72,8 +72,8 @@ html[data-theme="dark"] {
   --liquid-sheen: linear-gradient(148deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 34%, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, 0.05) 100%);
   --hero-glow: var(--liquid-sheen);
   --text: #ededed;
-  --text-secondary: #a1a1a6;
-  --text-muted: #8a8a91;
+  --text-secondary: #a8a8af;
+  --text-muted: #96969e;
   --accent: #6ea8fe;
   --accent-ink: #0a1019;
   --accent-bg: rgba(110, 168, 254, 0.12);
@@ -151,8 +151,8 @@ html[data-theme="light"] {
   --liquid-sheen: linear-gradient(148deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.24) 36%, rgba(255, 255, 255, 0.06) 66%, rgba(255, 255, 255, 0.42) 100%);
   --hero-glow: var(--liquid-sheen);
   --text: #171717;
-  --text-secondary: #525252;
-  --text-muted: #6e6e77;
+  --text-secondary: #4a4d55;
+  --text-muted: #5f636b;
   --accent: #1d4ed8;
   --accent-ink: #ffffff;
   --accent-bg: rgba(29, 78, 216, 0.08);
@@ -285,6 +285,7 @@ html[data-theme="sepia"][data-accent="slate"] {
     -moz-osx-font-smoothing: grayscale;
     min-height: 100dvh;
     overflow-x: clip;
+    scroll-padding-top: 76px;
   }
 
   @media (pointer: coarse) {

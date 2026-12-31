@@ -1794,6 +1794,16 @@
         if (e.origin !== window.location.origin && e.origin !== 'null') return;
         const d = e.data;
         if (!d || typeof d !== 'object') return;
+        if (d.type === 'cgl:hydrate-progress') {
+          if (Array.isArray(d.revisedSubKeys)) state.revisedSubKeys = Array.from(new Set([...state.revisedSubKeys, ...d.revisedSubKeys]));
+          if (Array.isArray(d.bookmarkedIds)) state.bookmarkedIds = Array.from(new Set([...state.bookmarkedIds, ...d.bookmarkedIds]));
+          if (Array.isArray(d.masteredFcIds)) state.masteredFcIds = Array.from(new Set([...state.masteredFcIds, ...d.masteredFcIds]));
+          saveState();
+          renderStudyGuide();
+          renderFlashcards();
+          refreshIcons();
+          return;
+        }
         if (d.type === 'cgl:sync') {
           if (d.theme === 'dark' || d.theme === 'light' || d.theme === 'sepia') {
             document.documentElement.setAttribute('data-cgl-theme', d.theme);

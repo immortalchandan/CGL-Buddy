@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { pushCloudProgress } from '@/lib/cloudSync';
 import { useAppStore } from '@/store/useAppStore';
 
 /** Maps Quant topic names in CGL-Buddy to chapter IDs (1–16) inside `complete-maths-revision.html`. */
@@ -57,6 +58,8 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
   const [searchParams] = useSearchParams();
   const theme = useAppStore((s) => s.theme);
   const accent = useAppStore((s) => s.accent ?? 'indigo');
+  const conceptsProgress = useAppStore((s) => s.conceptsProgress);
+  const setConceptsProgress = useAppStore((s) => s.setConceptsProgress);
   const iframeTheme = theme === 'sepia' ? 'sepia' : theme === 'light' ? 'light' : 'dark';
 
   const initialChId = useMemo(() => {
@@ -64,6 +67,8 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
     if (Number.isInteger(rawCh) && rawCh >= 1 && rawCh <= 16) return rawCh;
     const topicParam = searchParams.get('topic');
     if (topicParam && MATHS_GUIDE_CHAPTER_MAP[topicParam]) return MATHS_GUIDE_CHAPTER_MAP[topicParam];
+    const cloudLast = conceptsProgress?.lastChapterId;
+    if (cloudLast && Number.isInteger(cloudLast) && cloudLast >= 1 && cloudLast <= 16) return cloudLast;
     try {
       const saved = Number(localStorage.getItem('cgl_concepts_last_ch') || 0);
       if (Number.isInteger(saved) && saved >= 1 && saved <= 16) return saved;
@@ -71,7 +76,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
       // ignore storage errors
     }
     return 1;
-  }, [searchParams, defaultCh]);
+  }, [searchParams, defaultCh, conceptsProgress?.lastChapterId]);
 
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const roRef = useRef<ResizeObserver | null>(null);
@@ -127,6 +132,34 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
         setActiveChId(data.chId);
         try { localStorage.setItem('cgl_concepts_last_ch', String(data.chId)); } catch { /* ignore */ }
       }
+      // Mirror local Concepts progress + last chapter to cloud store for cross-device sync
+      try {
+        const raw = localStorage.getItem('cgl_buddy_complete_maths_v3');
+        const parsed = raw ? (JSON.parse(raw) as { revisedSubKeys?: string[]; bookmarkedIds?: number[]; masteredFcIds?: string[] }) : {};
+        const nextRev = Array.isArray(parsed.revisedSubKeys) ? parsed.revisedSubKeys : [];
+        const nextBm = Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [];
+        const nextFc = Array.isArray(parsed.masteredFcIds) ? parsed.masteredFcIds : [];
+        const nextCh = typeof data.chId === 'number' && data.chId >= 1 && data.chId <= 16 ? data.chId : activeChId;
+        const cur = useAppStore.getState().conceptsProgress;
+        const changed =
+          !cur ||
+          cur.lastChapterId !== nextCh ||
+          cur.revisedSubKeys.length !== nextRev.length ||
+          cur.bookmarkedIds.length !== nextBm.length ||
+          cur.masteredFcIds.length !== nextFc.length;
+        if (changed) {
+          setConceptsProgress({
+            revisedSubKeys: nextRev,
+            bookmarkedIds: nextBm,
+            masteredFcIds: nextFc,
+            lastChapterId: nextCh,
+            updatedAt: Date.now(),
+          });
+          void pushCloudProgress(false);
+        }
+      } catch {
+        // ignore storage errors
+      }
       if (typeof data.revised === 'number' && typeof data.total === 'number') {
         setProgress({ revised: data.revised, total: data.total });
       }
@@ -140,6 +173,21 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
   }, []);
+
+  // Hydrate cloud-synced Concepts progress into the iframe whenever cloud pull updates it
+  useEffect(() => {
+    const win = iframeRef.current?.contentWindow;
+    if (!loaded || !win || !conceptsProgress) return;
+    win.postMessage(
+      {
+        type: 'cgl:hydrate-progress',
+        revisedSubKeys: conceptsProgress.revisedSubKeys,
+        bookmarkedIds: conceptsProgress.bookmarkedIds,
+        masteredFcIds: conceptsProgress.masteredFcIds,
+      },
+      window.location.origin
+    );
+  }, [loaded, conceptsProgress?.updatedAt]);
 
   // Sync when outer route query param changes (e.g. jumping from Roadmap)
   useEffect(() => {

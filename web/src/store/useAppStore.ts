@@ -3,6 +3,7 @@ import {
   type AccentMode,
   type ArchivedMockReport,
   type ChapterResumeState,
+  type ConceptsProgressState,
   type CustomRotationState,
   type DailyHours,
   type FavoriteFriend,
@@ -338,6 +339,7 @@ const DEFAULT_STATE: LegacyCompatibleState = {
   targetTier2Cutoff: 325,
   quantBook: 'pyq2526',
   chapterResume: null,
+  conceptsProgress: null,
   dailyActivity: {},
   focusedMinutesByDate: {},
   questionNotes: {},
@@ -451,6 +453,10 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
     chapterResume:
       parsed.chapterResume && typeof parsed.chapterResume === 'object' && parsed.chapterResume.topic
         ? parsed.chapterResume
+        : null,
+    conceptsProgress:
+      parsed.conceptsProgress && typeof parsed.conceptsProgress === 'object'
+        ? parsed.conceptsProgress
         : null,
     dailyActivity:
       parsed.dailyActivity && typeof parsed.dailyActivity === 'object' ? parsed.dailyActivity : {},
@@ -748,6 +754,22 @@ export function mergeStates(
       ? rem.chapterResume ?? local.chapterResume ?? null
       : local.chapterResume ?? rem.chapterResume ?? null;
 
+  const lc = local.conceptsProgress;
+  const rc = rem.conceptsProgress;
+  const conceptsProgress: ConceptsProgressState | null =
+    lc || rc
+      ? {
+          revisedSubKeys: Array.from(new Set([...(lc?.revisedSubKeys ?? []), ...(rc?.revisedSubKeys ?? [])])),
+          bookmarkedIds: Array.from(new Set([...(lc?.bookmarkedIds ?? []), ...(rc?.bookmarkedIds ?? [])])),
+          masteredFcIds: Array.from(new Set([...(lc?.masteredFcIds ?? []), ...(rc?.masteredFcIds ?? [])])),
+          lastChapterId:
+            (rc?.updatedAt ?? 0) >= (lc?.updatedAt ?? 0)
+              ? rc?.lastChapterId ?? lc?.lastChapterId
+              : lc?.lastChapterId ?? rc?.lastChapterId,
+          updatedAt: Math.max(lc?.updatedAt ?? 0, rc?.updatedAt ?? 0),
+        }
+      : null;
+
   const totalSolved = Math.max(
     local.totalSolved,
     rem.totalSolved,
@@ -837,6 +859,7 @@ export function mergeStates(
     removedFriends,
     mockHistory,
     chapterResume,
+    conceptsProgress,
     quantPlan: newer.quantPlan ?? local.quantPlan ?? rem.quantPlan,
     gsPlan:
       rawRemEpoch === GS_RESET_EPOCH
@@ -885,6 +908,7 @@ interface AppStore extends LegacyCompatibleState {
   setSpeedModeBest: (mode: string, score: number) => void;
   setQuantBook: (book: 'aditya' | 'pinnacle' | 'pyq2526') => void;
   setChapterResume: (resume: ChapterResumeState | null) => void;
+  setConceptsProgress: (progress: ConceptsProgressState | null) => void;
   setUsername: (name: string) => void;
   dismissTip: () => void;
   setAuthOpen: (open: boolean) => void;
@@ -1098,6 +1122,11 @@ export const useAppStore = create<AppStore>((set, get) => ({
     set({ chapterResume });
   },
 
+  setConceptsProgress: (conceptsProgress) => {
+    writeLegacyPatch({ conceptsProgress }, true);
+    set({ conceptsProgress });
+  },
+
   setUsername: (raw) => {
     const clean = raw.trim().slice(0, 24);
     if (clean.length < 2) return;
@@ -1162,6 +1191,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       gsV2: st.gsV2,
       gsResetEpoch: st.gsResetEpoch ?? GS_RESET_EPOCH,
       chapterResume: st.chapterResume,
+      conceptsProgress: st.conceptsProgress,
       dailyActivity: st.dailyActivity,
       focusedMinutesByDate: st.focusedMinutesByDate,
       questionNotes: st.questionNotes,
