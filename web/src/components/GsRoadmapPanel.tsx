@@ -176,7 +176,7 @@ export function GsRoadmapPanel() {
   const markBiteRead = (ch: GsChapterDef) => {
     const already = Boolean(plan.config.chapters[ch.id]?.done);
     toggleGsChapterDone(ch.id);
-    if (!already) emitToast(`Marked "${ch.title}" read · Box 1 recall tomorrow!`, 'success');
+    if (!already) emitToast(`Marked "${ch.title}" read · Box 1 recall tomorrow`, 'success');
   };
 
   const openEpisode = (planCh: GsChapterDef, v2Ch: GsV2Chapter, epIndex = 0, openSheet = false) => {
@@ -432,7 +432,7 @@ export function GsRoadmapPanel() {
                 type="button"
                 onClick={() => {
                   reviewGsChapter(ch.id, true);
-                  emitToast(`Promoted "${ch.title}" to next recall box!`, 'success');
+                  emitToast(`Promoted "${ch.title}" to next recall box`, 'success');
                 }}
                 className="btn-subtle h-8 rounded-lg px-2.5 text-[11px] font-semibold"
                 style={{ color: 'var(--success)' }}
@@ -1444,7 +1444,7 @@ export function GsRoadmapPanel() {
                     const topBook = plan.dueReviews[0];
                     if (topBook) {
                       reviewGsChapter(topBook.chapter.id, true);
-                      emitToast(`Promoted "${topBook.chapter.title}" to next recall box!`, 'success');
+                      emitToast(`Promoted "${topBook.chapter.title}" to next recall box`, 'success');
                       return;
                     }
                     if (nextHeroChapter && nextHeroV2) {
@@ -1621,7 +1621,7 @@ export function GsRoadmapPanel() {
                             type="button"
                             onClick={() => {
                               reviewGsChapter(r.chapter.id, true);
-                              emitToast(`Reviewed "${r.chapter.title}" · pushed to next recall box!`, 'success');
+                              emitToast(`Reviewed "${r.chapter.title}" · pushed to next recall box`, 'success');
                             }}
                             className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center rounded-lg px-3 text-xs font-semibold"
                             style={{ color: 'var(--success)' }}

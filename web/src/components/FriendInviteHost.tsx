@@ -241,7 +241,7 @@ export function FriendInviteHost() {
         if (payload.status === 'accepted') {
           useAppStore.getState().addFavoriteFriend({ userId: fromId, name: who });
           void pushCloudProgress(true);
-          emitToast(`${who} accepted your friend request! You can now invite them.`, 'success');
+          emitToast(`${who} accepted your friend request · ready to invite`, 'success');
         } else if (payload.status === 'declined') {
           emitToast(`${who} declined your friend request.`, 'info');
         }
@@ -249,7 +249,7 @@ export function FriendInviteHost() {
       .on('broadcast', { event: 'wb_reply' }, ({ payload }) => {
         if (!payload?.fromName) return;
         if (payload.status === 'accepted') {
-          emitToast(`${String(payload.fromName)} joined your whiteboard!`, 'success');
+          emitToast(`${String(payload.fromName)} joined your whiteboard`, 'success');
         } else if (payload.status === 'declined') {
           emitToast(`${String(payload.fromName)} declined the whiteboard invite.`, 'info');
         }
@@ -262,7 +262,7 @@ export function FriendInviteHost() {
         if (!friends.some((f) => f.userId === fromId)) return;
         const who = String(payload.fromName).slice(0, 24);
         const ch = payload.chapter ? ` on ${String(payload.chapter).slice(0, 32)}` : '';
-        emitToast(`${who} nudged you${ch}: keep the streak rolling!`, 'info');
+        emitToast(`${who} nudged you${ch} · keep the streak going`, 'info');
       });
     inbox.subscribe();
 
@@ -328,7 +328,7 @@ export function FriendInviteHost() {
       fromName: myDisplayName,
       status: 'accepted',
     });
-    emitToast(`${friendReq.fromName} added as friend!`, 'success');
+    emitToast(`${friendReq.fromName} added as friend`, 'success');
     setFriendReqs((prev) => prev.filter((x) => x.fromUserId !== friendReq.fromUserId));
   };
 

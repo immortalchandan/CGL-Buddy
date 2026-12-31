@@ -481,7 +481,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-bold text-navy-700 dark:text-blue-200 truncate">Complete Maths Revision</h1>
+            <h1 class="text-base sm:text-lg font-semibold text-navy-700 dark:text-blue-200 truncate">Complete Maths Revision</h1>
             <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">106 Sub-Topics</span>
           </div>
           <p class="text-xs text-slate-500 dark:text-slate-400 truncate">All 16 Chapters · Type-Wise Sub-Topics · Gagan Pratap Sir</p>
@@ -556,7 +556,7 @@
             <span id="progressPercentText" class="font-semibold tabular-nums shrink-0 ml-2" style="color:var(--accent)">0%</span>
           </div>
           <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--surface-2)">
-            <div id="progressBarFill" class="h-full rounded-full transition-all duration-300" style="width:0%;background:var(--accent)"></div>
+            <div id="progressBarFill" class="h-full rounded-full transition-[width,color,background-color,border-color,opacity,transform] duration-300" style="width:0%;background:var(--accent)"></div>
           </div>
         </div>
       </div>
@@ -599,8 +599,8 @@
       <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Interactive Exam Tools</span>
-            <h2 class="text-lg font-bold text-navy-700 dark:text-blue-200">Quick Formula Calculators</h2>
+            <span class="text-[11px] font-semibold tracking-normal text-amber-700 dark:text-amber-400">Interactive Exam Tools</span>
+            <h2 class="text-lg font-semibold text-navy-700 dark:text-blue-200">Quick Formula Calculators</h2>
           </div>
           <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden text-xs font-semibold">
             <button id="toolRecipBtn" type="button" class="px-3 py-1.5 transition">Algebra Reciprocals</button>
@@ -617,7 +617,7 @@
             </div>
             <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
               k =
-              <input id="calcKInput" type="number" step="0.5" value="5" min="0" max="100" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-center focus:outline-none focus:ring-2 focus:ring-navy-600" />
+              <input id="calcKInput" type="number" step="0.5" value="5" min="0" max="100" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-semibold text-center focus:outline-none focus:ring-2 focus:ring-navy-600" />
             </label>
           </div>
           <div id="calcOutputGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
@@ -626,8 +626,8 @@
         <!-- Calculator 2: Successive % & Discount -->
         <div id="calcSuccPanel" class="hidden">
           <div class="flex items-center gap-3 flex-wrap mb-4 text-xs font-semibold">
-            <label class="flex items-center gap-1.5">x (%) = <input id="succXInput" type="number" value="20" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-center" /></label>
-            <label class="flex items-center gap-1.5">y (%) = <input id="succYInput" type="number" value="10" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-center" /></label>
+            <label class="flex items-center gap-1.5">x (%) = <input id="succXInput" type="number" value="20" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-semibold text-center" /></label>
+            <label class="flex items-center gap-1.5">y (%) = <input id="succYInput" type="number" value="10" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-semibold text-center" /></label>
           </div>
           <div id="succOutputGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
         </div>
@@ -636,7 +636,7 @@
       <!-- Subject + Chapter Filter for Cheat Sheet -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 flex-wrap">
-          <h2 class="text-base font-bold text-navy-700 dark:text-blue-200">Sub-Topic Formula Scan</h2>
+          <h2 class="text-base font-semibold text-navy-700 dark:text-blue-200">Sub-Topic Formula Scan</h2>
           <span id="csCardCount" class="text-xs text-slate-500 dark:text-slate-400"></span>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -689,11 +689,11 @@
       <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">SSC CGL Rapid Practice</span>
-            <h2 class="text-lg font-bold text-navy-700 dark:text-blue-200">27-Question All-Chapters Drill</h2>
+            <span class="text-[11px] font-semibold tracking-normal text-amber-700 dark:text-amber-400">SSC CGL Rapid Practice</span>
+            <h2 class="text-lg font-semibold text-navy-700 dark:text-blue-200">27-Question All-Chapters Drill</h2>
           </div>
           <div class="flex items-center gap-2">
-            <span id="drillScoreBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Score: 0 / 27</span>
+            <span id="drillScoreBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Score: 0 / 27</span>
             <button id="drillRestartBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">Restart</button>
           </div>
         </div>
@@ -712,7 +712,7 @@
   <!-- In-Page Reset Modal -->
   <div id="resetModal" role="dialog" aria-modal="true" aria-label="Reset revision progress" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 max-w-sm w-full p-5 shadow-xl">
-      <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Reset All Revision Progress?</h3>
+      <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-1">Reset All Revision Progress?</h3>
       <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">This clears your revised sub-topics, bookmarks, and mastered flashcards saved in this browser.</p>
       <div class="flex justify-end gap-2">
         <button id="cancelResetBtn" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
@@ -1098,7 +1098,7 @@
                 ? 'bg-navy-50 dark:bg-blue-950/50 border-navy-600 dark:border-blue-500 text-navy-800 dark:text-blue-100'
                 : 'border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-300'
             }">
-              <span class="text-xs font-bold px-1.5 py-0.5 rounded shrink-0 ${
+              <span class="text-xs font-semibold px-1.5 py-0.5 rounded shrink-0 ${
                 isRev ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
               }">${ch.num}</span>
               <span class="flex-1 min-w-0">
@@ -1128,15 +1128,15 @@
       if (!tbl) return '';
       return `
         <div class="mb-5 overflow-x-auto">
-          <h3 class="text-sm font-bold text-navy-700 dark:text-blue-200 mb-2">${escapeHtml(tbl.title)}</h3>
+          <h3 class="text-sm font-semibold text-navy-700 dark:text-blue-200 mb-2">${escapeHtml(tbl.title)}</h3>
           <table class="w-full text-xs text-center border-collapse border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
             <thead>
-              <tr class="bg-slate-100 dark:bg-slate-800 text-navy-700 dark:text-blue-200 font-bold">
+              <tr class="bg-slate-100 dark:bg-slate-800 text-navy-700 dark:text-blue-200 font-semibold">
                 ${tbl.headers.map(h => `<th class="py-2 px-2 border-b border-slate-200 dark:border-slate-700">${renderRichText(h)}</th>`).join('')}
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-              ${tbl.rows.map(r => `<tr>${r.map((c, idx) => `<td class="py-1.5 px-2 ${idx === 0 ? 'font-bold text-navy-700 dark:text-blue-300 bg-slate-50/70 dark:bg-slate-900/60' : 'text-slate-600 dark:text-slate-300'}">${renderRichText(c)}</td>`).join('')}</tr>`).join('')}
+              ${tbl.rows.map(r => `<tr>${r.map((c, idx) => `<td class="py-1.5 px-2 ${idx === 0 ? 'font-semibold text-navy-700 dark:text-blue-300 bg-slate-50/70 dark:bg-slate-900/60' : 'text-slate-600 dark:text-slate-300'}">${renderRichText(c)}</td>`).join('')}</tr>`).join('')}
             </tbody>
           </table>
         </div>
@@ -1199,7 +1199,7 @@
           `}
           <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3" style="border-top:1px solid var(--border)">
             <div class="min-w-0">
-              <h3 class="text-base sm:text-lg font-bold leading-snug" style="color:var(--text)">
+              <h3 class="text-base sm:text-lg font-semibold leading-snug" style="color:var(--text)">
                 ${escapeHtml(activeSub.title)}
               </h3>
               ${activeSub.timestamp ? `<span class="text-xs tabular-nums" style="color:var(--text-muted)">${escapeHtml(activeSub.timestamp)}</span>` : ''}
@@ -1222,8 +1222,8 @@
           <div class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
             <div class="bg-slate-50 dark:bg-slate-800/60 px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700">
               <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Worked Example</div>
-                <div class="text-sm font-bold text-navy-700 dark:text-blue-200">${escapeHtml(ex.label)}</div>
+                <div class="text-[11px] font-semibold tracking-normal text-slate-500 dark:text-slate-400">Worked Example</div>
+                <div class="text-sm font-semibold text-navy-700 dark:text-blue-200">${escapeHtml(ex.label)}</div>
               </div>
               <button data-solkey="${key}" type="button" class="toggle-sol-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                 ${isOpen ? 'Hide Solution' : 'Show Step-by-Step Solution'}
@@ -1231,11 +1231,11 @@
             </div>
             <div class="p-4">
               <p class="text-sm font-medium text-slate-800 dark:text-slate-100 mb-3">
-                <span class="font-bold text-navy-700 dark:text-blue-300">Q: </span>${renderRichText(ex.question)}
+                <span class="font-semibold text-navy-700 dark:text-blue-300">Q: </span>${renderRichText(ex.question)}
               </p>
               ${isOpen ? `
                 <ol class="space-y-2.5 prose-math pt-3 mt-3 reveal-pop" style="border-top:1px solid var(--border)">
-                  ${ex.steps.map((s, si) => `<li class="flex items-start gap-2.5"><span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold tabular-nums" style="background:var(--accent-bg);color:var(--accent)">${si + 1}</span><span>${renderRichText(s)}</span></li>`).join('')}
+                  ${ex.steps.map((s, si) => `<li class="flex items-start gap-2.5"><span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums" style="background:var(--accent-bg);color:var(--accent)">${si + 1}</span><span>${renderRichText(s)}</span></li>`).join('')}
                 </ol>
               ` : `<p class="text-xs" style="color:var(--text-muted)">Try solving mentally first, then reveal the step-by-step solution.</p>`}
             </div>
@@ -1271,7 +1271,7 @@
 
         <div class="mb-6">
           <div class="flex items-center justify-between mb-2.5">
-            <h3 class="text-sm font-bold" style="color:var(--text)">Core Formulas &amp; Theorems</h3>
+            <h3 class="text-sm font-semibold" style="color:var(--text)">Core Formulas &amp; Theorems</h3>
             <span class="text-xs tabular-nums" style="color:var(--text-muted)">${activeSub.formulas.length}</span>
           </div>
           <div class="cgl-surface-2 overflow-hidden">
@@ -1287,7 +1287,7 @@
         ${renderLookupTable(activeSub.table)}
 
         <div class="mb-6">
-          <h3 class="text-sm font-bold mb-2.5" style="color:var(--text)">SSC CGL Question Types &amp; Shortcuts</h3>
+          <h3 class="text-sm font-semibold mb-2.5" style="color:var(--text)">SSC CGL Question Types &amp; Shortcuts</h3>
           <ul class="space-y-2 prose-math">
             ${activeSub.types.map(t => `<li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 rounded-full shrink-0" style="background:var(--accent)" aria-hidden="true"></span><span>${renderRichText(t)}</span></li>`).join('')}
           </ul>
@@ -1510,8 +1510,8 @@
         <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col">
           <div class="flex items-start justify-between gap-2 pb-2 mb-2.5 border-b border-navy-100 dark:border-slate-800">
             <div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${escapeHtml(card.chTitle)}</div>
-              <h3 class="text-sm font-bold text-navy-700 dark:text-blue-200">${escapeHtml(card.heading)}</h3>
+              <div class="text-[10px] font-semibold tracking-normal text-slate-400">${escapeHtml(card.chTitle)}</div>
+              <h3 class="text-sm font-semibold text-navy-700 dark:text-blue-200">${escapeHtml(card.heading)}</h3>
             </div>
             <button data-goto-ch="${card.chId}" data-goto-sub="${card.subIdx}" type="button" class="cs-goto-btn text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline shrink-0">Study →</button>
           </div>
@@ -1552,7 +1552,7 @@
         document.getElementById('fcIndexLabel').textContent = '0 / 0';
         container.innerHTML = `
           <div class="rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-800 p-8 text-center">
-            <p class="text-base font-bold text-emerald-700 dark:text-emerald-300 mb-1">All Flashcards Mastered!</p>
+            <p class="text-base font-semibold text-emerald-700 dark:text-emerald-300 mb-1">All Flashcards Mastered!</p>
             <button id="fcBackToAllBtn" type="button" class="mt-2 px-4 py-2 rounded-lg bg-navy-700 text-white text-xs font-semibold">Show All Cards</button>
           </div>`;
         document.getElementById('fcBackToAllBtn').addEventListener('click', () => { state.fcFilter = 'all'; state.fcPos = 0; state.fcFlipped = false; renderFlashcards(); });
@@ -1567,7 +1567,7 @@
       const fcPct = Math.round(((state.fcPos + 1) / deck.length) * 100);
       container.innerHTML = `
         <div class="w-full h-1 rounded-full overflow-hidden mb-3" style="background:var(--surface-2)">
-          <div class="h-full rounded-full transition-all duration-300" style="width:${fcPct}%;background:var(--accent)"></div>
+          <div class="h-full rounded-full transition-[width,color,background-color,border-color,opacity,transform] duration-300" style="width:${fcPct}%;background:var(--accent)"></div>
         </div>
         <button id="fcCardBox" type="button" class="card-flip-in w-full text-left cursor-pointer rounded-xl border p-5 sm:p-6 min-h-[230px] flex flex-col justify-between transition" style="border-color:${
           state.fcFlipped ? 'var(--border-strong)' : 'var(--border)'
@@ -1578,7 +1578,7 @@
           </div>
           <div class="my-5 text-center w-full">
             ${!state.fcFlipped ? `<p class="text-base sm:text-lg font-semibold leading-relaxed" style="color:var(--text)">${renderRichText(card.front)}</p>`
-              : `<div class="math-scroll text-base sm:text-lg font-bold mb-3" style="color:var(--text)">${renderRichText(card.back)}</div>
+              : `<div class="math-scroll text-base sm:text-lg font-semibold mb-3" style="color:var(--text)">${renderRichText(card.back)}</div>
                  <p class="text-xs rounded-lg px-3 py-2 inline-block" style="background:var(--warning-bg);color:var(--warning);border:1px solid var(--warning-border)">${renderRichText(card.hint)}</p>`}
           </div>
           <div class="text-center w-full"><span class="text-xs font-semibold" style="color:var(--accent)">${state.fcFlipped ? 'Show Question Again' : 'Reveal Formula (Space)'}</span></div>
@@ -1629,7 +1629,7 @@
 
       container.innerHTML = `
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
-          <span class="font-bold text-navy-700 dark:text-blue-300">Question ${state.drillIdx + 1} of ${activeList.length}</span>
+          <span class="font-semibold text-navy-700 dark:text-blue-300">Question ${state.drillIdx + 1} of ${activeList.length}</span>
           <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold">${escapeHtml(item.ch)}</span>
         </div>
         <p class="text-base font-semibold text-slate-900 dark:text-slate-100 mb-4 leading-relaxed">${renderRichText(item.q)}</p>
@@ -1643,14 +1643,14 @@
             }
             return `
               <button data-opt="${idx}" type="button" ${answered ? 'disabled' : ''} class="drill-opt-btn text-left px-4 py-3 rounded-xl border-2 text-sm font-medium transition flex items-center gap-2.5 ${cls}">
-                <span class="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                <span class="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs font-semibold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
                 <span>${renderRichText(opt)}</span>
               </button>`;
           }).join('')}
         </div>
         ${answered ? `
           <div class="rounded-xl p-3.5 mb-4 text-sm ${chosen === item.ans ? 'bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'}">
-            <div class="font-bold mb-1">${chosen === item.ans ? 'Correct!' : 'Review the shortcut:'}</div>
+            <div class="font-semibold mb-1">${chosen === item.ans ? 'Correct!' : 'Review the shortcut:'}</div>
             <div class="leading-relaxed">${renderRichText(item.exp)}</div>
           </div>` : ''}
         <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">

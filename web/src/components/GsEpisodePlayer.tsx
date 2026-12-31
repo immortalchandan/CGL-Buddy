@@ -1099,7 +1099,7 @@ export function GsEpisodePlayer({
       });
       if (res.trapTriggered) {
         setTrapFlashId(cardId);
-        emitToast('Personal Trap tagged — will resurface in 2-Min Rescue!', 'info');
+        emitToast('Personal Trap tagged · will resurface in 2-Min Rescue', 'info');
       }
     }
     if (revengeMode && curItem) {
@@ -1581,7 +1581,7 @@ export function GsEpisodePlayer({
                         onReport({ episodeId: curItem.episodeId, cardId: curCard.id, reason: reportReason, notes: reportNote.trim() || undefined });
                         setReportOpen(false);
                         setReportNote('');
-                        emitToast('Issue report saved. Thanks!', 'success');
+                        emitToast('Issue report saved', 'success');
                       }}
                       className="btn-cta rounded-md px-2.5 py-1 text-[11px] font-semibold"
                     >

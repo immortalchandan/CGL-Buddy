@@ -339,7 +339,7 @@ export function RoadmapRivalsCard({
                             chapter: r.activeChapter,
                           });
                           window.setTimeout(() => setNudgedId(null), 4000);
-                          emitToast(ok ? `Nudged ${r.name}!` : `Could not reach ${r.name}.`, ok ? 'success' : 'warning');
+                          emitToast(ok ? `Nudged ${r.name}` : `Could not reach ${r.name}`, ok ? 'success' : 'warning');
                         }}
                         title="Send a friendly keep-going nudge"
                         className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold disabled:opacity-50"
@@ -394,7 +394,7 @@ export function RoadmapRivalsCard({
                             roomId: room,
                             topic: active?.topic,
                           });
-                          emitToast(`Invited ${r.name} to live board!`, 'success');
+                          emitToast(`Invited ${r.name} to live board`, 'success');
                           navigate(`/board?room=${room}`);
                         }}
                         title="Invite friend to live whiteboard"
@@ -424,7 +424,7 @@ export function RoadmapRivalsCard({
                           });
                           emitToast(`Could not reach ${r.name}.`, 'warning');
                         } else {
-                          emitToast(`Friend request sent to ${r.name}!`, 'success');
+                          emitToast(`Friend request sent to ${r.name}`, 'success');
                           // Clear pending state after 30s if no reply arrives so user can retry.
                           window.setTimeout(() => {
                             setPendingFriendIds((prev) => {
