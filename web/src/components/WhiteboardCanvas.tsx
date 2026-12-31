@@ -1804,7 +1804,7 @@ export function WhiteboardCanvas({
                   setTextEditor((cur) => (cur ? { ...cur, text: cur.text + sym } : cur));
                   textInputRef.current?.focus();
                 }}
-                className="inline-flex h-6 min-w-[24px] items-center justify-center rounded border px-1 text-xs font-bold hover:opacity-80"
+                className="inline-flex h-6 min-w-[24px] items-center justify-center rounded border px-1 text-xs font-semibold hover:opacity-80"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
               >
                 {sym}
@@ -1844,7 +1844,7 @@ export function WhiteboardCanvas({
               <button
                 type="button"
                 onClick={commitTextEditor}
-                className="inline-flex h-7 items-center gap-1 rounded-md px-2.5 text-[11px] font-bold text-white"
+                className="inline-flex h-7 items-center gap-1 rounded-md px-2.5 text-[11px] font-semibold text-white"
                 style={{ backgroundColor: '#2563eb' }}
               >
                 <Check className="h-3.5 w-3.5" aria-hidden="true" />

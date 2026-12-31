@@ -231,7 +231,7 @@ function LearnCardView({
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-[16px] font-bold leading-snug tracking-tight sm:text-[18px]">
+          <h3 className="text-[16px] font-semibold leading-snug tracking-tight sm:text-[18px]">
             {lang === 'hi' ? card.headline_hi : card.headline_en}
           </h3>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
@@ -367,8 +367,8 @@ function TwinCardView({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-[16px] font-bold tracking-tight">{card.title}</h3>
-        <span className="tabular-nums rounded-full px-2 py-0.5 text-[10.5px] font-bold" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
+        <h3 className="text-[16px] font-semibold tracking-tight">{card.title}</h3>
+        <span className="tabular-nums rounded-full px-2 py-0.5 text-[10.5px] font-semibold" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
           Round {roundIdx + 1} / {card.rounds.length}
         </span>
       </div>
@@ -392,7 +392,7 @@ function TwinCardView({
                 type="button"
                 disabled={curPick !== undefined}
                 onClick={() => choose(side)}
-                className="flex min-h-[54px] items-center justify-center gap-2 rounded-xl border px-3 py-3 text-center text-[13.5px] font-bold transition-colors disabled:cursor-default"
+                className="flex min-h-[54px] items-center justify-center gap-2 rounded-xl border px-3 py-3 text-center text-[13.5px] font-semibold transition-colors disabled:cursor-default"
                 style={{ borderColor: border, backgroundColor: bg, color: fg }}
               >
                 {label}
@@ -476,7 +476,7 @@ function OrderCardView({
     <div className="space-y-3">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="text-[15.5px] font-bold tracking-tight">
+          <h3 className="text-[15.5px] font-semibold tracking-tight">
           {lang === 'hi' && card.prompt_hi ? card.prompt_hi : card.prompt_en ?? card.prompt}
         </h3>
           <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
@@ -511,7 +511,7 @@ function OrderCardView({
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <span
-                  className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold tabular-nums"
+                  className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums"
                   style={{
                     backgroundColor: isPlaced ? 'var(--success)' : 'var(--surface-2)',
                     color: isPlaced ? '#fff' : 'var(--text-muted)',
@@ -534,7 +534,7 @@ function OrderCardView({
                 </div>
               </div>
               {isWrong && (
-                <span className="shrink-0 text-[10.5px] font-bold" style={{ color: 'var(--danger)' }}>
+                <span className="shrink-0 text-[10.5px] font-semibold" style={{ color: 'var(--danger)' }}>
                   Try earlier
                 </span>
               )}
@@ -614,7 +614,7 @@ function SwipeCardView({
           transform: dragX ? `translateX(${dragX}px) rotate(${dragX * 0.04}deg)` : undefined,
         }}
       >
-        <div className="mb-2 text-[10.5px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+        <div className="mb-2 text-[10.5px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
           Swipe left = Myth · Swipe right = Fact
         </div>
         <p className="text-[15.5px] font-semibold leading-relaxed sm:text-[17px]">
@@ -627,7 +627,7 @@ function SwipeCardView({
           type="button"
           disabled={picked !== null}
           onClick={() => decide(false)}
-          className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border text-sm font-bold disabled:opacity-70"
+          className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border text-sm font-semibold disabled:opacity-70"
           style={{
             borderColor: picked === false ? (card.answer === false ? 'var(--success)' : 'var(--danger)') : 'var(--danger-border)',
             backgroundColor: picked === false ? (card.answer === false ? 'var(--success-bg)' : 'var(--danger-bg)') : 'color-mix(in srgb, var(--danger-bg) 70%, transparent)',
@@ -641,7 +641,7 @@ function SwipeCardView({
           type="button"
           disabled={picked !== null}
           onClick={() => decide(true)}
-          className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border text-sm font-bold disabled:opacity-70"
+          className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border text-sm font-semibold disabled:opacity-70"
           style={{
             borderColor: picked === true ? (card.answer === true ? 'var(--success)' : 'var(--danger)') : 'var(--success-border)',
             backgroundColor: picked === true ? (card.answer === true ? 'var(--success-bg)' : 'var(--danger-bg)') : 'color-mix(in srgb, var(--success-bg) 70%, transparent)',
@@ -716,7 +716,7 @@ function MatchCardView({
   return (
     <div className="space-y-3">
       <div>
-        <h3 className="text-[15.5px] font-bold tracking-tight">
+        <h3 className="text-[15.5px] font-semibold tracking-tight">
           {lang === 'hi' && card.prompt_hi ? card.prompt_hi : card.prompt_en ?? card.prompt}
         </h3>
         <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
@@ -734,7 +734,7 @@ function MatchCardView({
                 type="button"
                 disabled={isDone}
                 onClick={() => setSelLeft(i)}
-                className="flex min-h-[48px] w-full items-center justify-center rounded-xl border px-2.5 py-2 text-center text-[12.5px] font-bold transition-colors disabled:opacity-65"
+                className="flex min-h-[48px] w-full items-center justify-center rounded-xl border px-2.5 py-2 text-center text-[12.5px] font-semibold transition-colors disabled:opacity-65"
                 style={{
                   borderColor: isDone ? 'var(--success)' : active ? 'var(--accent)' : 'var(--border)',
                   backgroundColor: isDone ? 'var(--success-bg)' : active ? 'var(--accent-bg)' : 'var(--surface)',
@@ -827,7 +827,7 @@ function ClozeCardView({
               key={i}
               type="button"
               onClick={() => clearSlot(seg.blank)}
-              className="mx-1 inline-flex min-w-[74px] items-center justify-center rounded-md border px-2 py-0.5 text-[13px] font-bold transition-colors"
+              className="mx-1 inline-flex min-w-[74px] items-center justify-center rounded-md border px-2 py-0.5 text-[13px] font-semibold transition-colors"
               style={{
                 borderColor: ok ? 'var(--success)' : bad ? 'var(--danger)' : val ? 'var(--accent)' : 'var(--border-strong)',
                 backgroundColor: ok ? 'var(--success-bg)' : bad ? 'var(--danger-bg)' : val ? 'var(--accent-bg)' : 'var(--surface-2)',
@@ -850,7 +850,7 @@ function ClozeCardView({
               type="button"
               disabled={used || checked}
               onClick={() => pickChip(w)}
-              className="rounded-lg border px-3 py-1.5 text-[12.5px] font-bold transition-colors disabled:opacity-30"
+              className="rounded-lg border px-3 py-1.5 text-[12.5px] font-semibold transition-colors disabled:opacity-30"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
             >
               {w}
@@ -864,7 +864,7 @@ function ClozeCardView({
           type="button"
           disabled={!allFilled}
           onClick={checkAnswers}
-          className="btn-cta rounded-xl px-4 py-2 text-xs font-bold disabled:opacity-40"
+          className="btn-cta rounded-xl px-4 py-2 text-xs font-semibold disabled:opacity-40"
         >
           Check Answers
         </button>
@@ -876,7 +876,7 @@ function ClozeCardView({
             backgroundColor: allRight ? 'var(--success-bg)' : 'var(--danger-bg)',
           }}
         >
-          <div className="font-bold" style={{ color: allRight ? 'var(--success)' : 'var(--danger)' }}>
+          <div className="font-semibold" style={{ color: allRight ? 'var(--success)' : 'var(--danger)' }}>
             {allRight ? 'All blanks locked!' : `Exact answers: ${card.answers.join(' · ')}`}
           </div>
           {!allRight && (
@@ -958,7 +958,7 @@ function BlitzCardView({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold" style={{ color: timeLeft <= 5 ? 'var(--danger)' : 'var(--warning)' }}>
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: timeLeft <= 5 ? 'var(--danger)' : 'var(--warning)' }}>
           <Timer className="h-4 w-4" aria-hidden="true" />
           <span className="tabular-nums">{timeLeft}s left</span>
         </span>
@@ -975,7 +975,7 @@ function BlitzCardView({
 
       {!finished ? (
         <div className="rounded-xl border p-4" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
-          <p className="text-[15px] font-bold leading-snug">{curQ.q}</p>
+          <p className="text-[15px] font-semibold leading-snug">{curQ.q}</p>
           <div className="mt-3.5 grid gap-2">
             {curQ.opts.map((opt, oi) => (
               <button
@@ -985,7 +985,7 @@ function BlitzCardView({
                 className="flex w-full items-center gap-2 rounded-xl border px-3.5 py-2.5 text-left text-[13.5px] font-semibold transition-colors hover:border-[var(--accent)]"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
               >
-                <span className="font-bold opacity-60">{String.fromCharCode(65 + oi)}.</span>
+                <span className="font-semibold opacity-60">{String.fromCharCode(65 + oi)}.</span>
                 {opt}
               </button>
             ))}
@@ -993,7 +993,7 @@ function BlitzCardView({
         </div>
       ) : (
         <div className="space-y-2.5 rounded-xl border p-4" style={{ borderColor: correctCount === card.questions.length ? 'var(--success-border)' : 'var(--warning)', backgroundColor: correctCount === card.questions.length ? 'var(--success-bg)' : 'var(--warning-bg)' }}>
-          <div className="flex items-center gap-2 text-sm font-bold">
+          <div className="flex items-center gap-2 text-sm font-semibold">
             <Zap className="h-4 w-4" aria-hidden="true" />
             Blitz Score: {correctCount} / {card.questions.length} ({timeLeft}s spare)
           </div>
@@ -1185,7 +1185,7 @@ export function GsEpisodePlayer({
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <span
-                className="hidden shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold sm:inline-flex"
+                className="hidden shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold sm:inline-flex"
                 style={{
                   backgroundColor: revengeMode ? 'var(--danger)' : subjectAccent,
                   color: revengeMode ? 'var(--bg)' : '#ffffff',
@@ -1193,14 +1193,14 @@ export function GsEpisodePlayer({
               >
                 {revengeMode ? revengeMode.modeLabel || 'Revenge' : subjectName}
               </span>
-              <span className="truncate text-[12.5px] font-bold sm:text-xs">
+              <span className="truncate text-[12.5px] font-semibold sm:text-xs">
                 {revengeMode ? revengeMode.modeHeader || `${deck.length} Shaky Cards` : curItem?.label || episode.short_title}
               </span>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
               {/* Live EN / Hinglish toggle */}
               <div
-                className="inline-flex rounded-lg border p-0.5 text-[10px] font-bold"
+                className="inline-flex rounded-lg border p-0.5 text-[10px] font-semibold"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
                 title="Switch English / Hinglish explanations"
               >
@@ -1264,7 +1264,7 @@ export function GsEpisodePlayer({
                     }}
                   />
                 </div>
-                <span className="tabular-nums text-[10.5px] font-bold" style={{ color: 'var(--text-muted)' }}>
+                <span className="tabular-nums text-[10.5px] font-semibold" style={{ color: 'var(--text-muted)' }}>
                   {idx + 1}/{deck.length}
                 </span>
               </div>
@@ -1280,7 +1280,7 @@ export function GsEpisodePlayer({
                         ref={(el) => { stepRailRefs.current[i] = el; }}
                         type="button"
                         onClick={() => { setIdx(i); setReportOpen(false); }}
-                        className="inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-full border px-2.5 text-[10.5px] font-semibold whitespace-nowrap transition-all"
+                        className="inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-full border px-2.5 text-[10.5px] font-semibold whitespace-nowrap transition-[color,background-color,border-color,opacity,transform]"
                         style={{
                           borderColor: active
                             ? subjectAccent
@@ -1328,7 +1328,7 @@ export function GsEpisodePlayer({
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-[15px] font-bold">{chapter.title} · Cheat Sheet</h3>
+                  <h3 className="text-[15px] font-semibold">{chapter.title} · Cheat Sheet</h3>
                   <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
                     {chapter.pages} · {chapter.cheat_sheet.length} high-yield facts (100% syllabus coverage)
                   </p>
@@ -1409,7 +1409,7 @@ export function GsEpisodePlayer({
                 <button
                   type="button"
                   onClick={() => setSheetOpen(false)}
-                  className="btn-cta inline-flex w-full items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold"
+                  className="btn-cta inline-flex w-full items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold"
                 >
                   Start {episode.short_title} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -1424,7 +1424,7 @@ export function GsEpisodePlayer({
                 <Trophy className="h-7 w-7" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-xl font-bold tracking-tight">
+                <h3 className="text-xl font-semibold tracking-tight">
                   {revengeMode ? revengeMode.completeTitle || 'Revenge Drill Complete!' : `${episode.short_title} Locked!`}
                 </h3>
                 <p className="mt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -1435,15 +1435,15 @@ export function GsEpisodePlayer({
               </div>
               <div className="grid grid-cols-3 gap-2 rounded-xl border p-3.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
                 <div>
-                  <div className="tabular-nums text-lg font-bold" style={{ color: 'var(--success)' }}>+{xpDisplay}</div>
+                  <div className="tabular-nums text-lg font-semibold" style={{ color: 'var(--success)' }}>+{xpDisplay}</div>
                   <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>XP Earned</div>
                 </div>
                 <div className="border-x" style={{ borderColor: 'var(--border)' }}>
-                  <div className="tabular-nums text-lg font-bold">{passedTotal}/{deck.length}</div>
+                  <div className="tabular-nums text-lg font-semibold">{passedTotal}/{deck.length}</div>
                   <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>Clean First Try</div>
                 </div>
                 <div>
-                  <div className="tabular-nums text-lg font-bold" style={{ color: missedTotal > 0 ? 'var(--warning)' : 'var(--success)' }}>{missedTotal}</div>
+                  <div className="tabular-nums text-lg font-semibold" style={{ color: missedTotal > 0 ? 'var(--warning)' : 'var(--success)' }}>{missedTotal}</div>
                   <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>To Revenge</div>
                 </div>
               </div>
@@ -1458,7 +1458,7 @@ export function GsEpisodePlayer({
                   <button
                     type="button"
                     onClick={onStartNextEpisode}
-                    className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold"
+                    className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold"
                   >
                     Next: {nextEpisode.short_title} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -1478,14 +1478,14 @@ export function GsEpisodePlayer({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span
-                    className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider"
+                    className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                     style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                   >
                     {curCard.badge}
                   </span>
                   {curCard.pyq && (
                     <span
-                      className="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                      className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
                       style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
                     >
                       {curCard.pyq}
@@ -1512,7 +1512,7 @@ export function GsEpisodePlayer({
                   )}
                   {trapFlashId === curCard.id && (
                     <span
-                      className="rounded-md px-1.5 py-0.5 text-[10px] font-bold"
+                      className="rounded-md px-1.5 py-0.5 text-[10px] font-semibold"
                       style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
                     >
                       Trap tagged
@@ -1548,7 +1548,7 @@ export function GsEpisodePlayer({
 
               {reportOpen && (
                 <div className="space-y-2 rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
-                  <div className="text-[11px] font-bold">Report Card Issue</div>
+                  <div className="text-[11px] font-semibold">Report Card Issue</div>
                   <div className="flex flex-wrap gap-1.5">
                     {['Wrong Fact', 'Typo', 'Unclear Option', 'Missing Fact'].map((r) => (
                       <button
@@ -1601,7 +1601,7 @@ export function GsEpisodePlayer({
                     color: 'var(--text)',
                   }}
                 >
-                  <span className="font-bold" style={{ color: 'var(--warning)' }}>Memory Peg · </span>
+                  <span className="font-semibold" style={{ color: 'var(--warning)' }}>Memory Peg · </span>
                   {chapter.mnemonic}
                 </div>
               )}
@@ -1645,7 +1645,7 @@ export function GsEpisodePlayer({
                     color: 'var(--text)',
                   }}
                 >
-                  <span className="font-bold" style={{ color: 'var(--warning)' }}>Memory Peg · </span>
+                  <span className="font-semibold" style={{ color: 'var(--warning)' }}>Memory Peg · </span>
                   {chapter.mnemonic}
                 </div>
               )}
@@ -1674,7 +1674,7 @@ export function GsEpisodePlayer({
                 // Skipping never marks the card as cleanly passed or awards XP
                 handleNext();
               }}
-              className={canAdvance ? 'btn-cta inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-bold' : 'btn-subtle inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-semibold'}
+              className={canAdvance ? 'btn-cta inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-semibold' : 'btn-subtle inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-semibold'}
             >
               {idx + 1 >= deck.length ? (
                 <>

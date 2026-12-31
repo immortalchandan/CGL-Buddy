@@ -125,14 +125,14 @@ export function CumulativeArenaCard({
             </span>
             {myRow && (
               <span
-                className="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
                 style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
               >
                 Rank #{myRank} today
               </span>
             )}
           </div>
-          <h2 className="mt-1 text-lg font-bold tracking-tight">
+          <h2 className="mt-1 text-lg font-semibold tracking-tight">
             {canon.length}-Chapter Mix · {cohortLabel}
           </h2>
           <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -182,7 +182,7 @@ export function CumulativeArenaCard({
             <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
               {k.label}
             </div>
-            <div className="font-display tabular-nums mt-0.5 text-sm font-bold">{k.val}</div>
+            <div className="font-display tabular-nums mt-0.5 text-sm font-semibold">{k.val}</div>
           </div>
         ))}
       </div>
@@ -238,7 +238,7 @@ export function CumulativeArenaCard({
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span
-                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold tabular-nums"
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-semibold tabular-nums"
                       style={{ backgroundColor: rankBadgeBg(rank), color: rankBadgeFg(rank) }}
                     >
                       #{rank}
@@ -246,7 +246,7 @@ export function CumulativeArenaCard({
                     <span className="truncate font-semibold">
                       {r.display_name || 'Aspirant'}
                       {isMe && (
-                        <span className="ml-1.5 text-[10px] font-bold" style={{ color: 'var(--accent)' }}>
+                        <span className="ml-1.5 text-[10px] font-semibold" style={{ color: 'var(--accent)' }}>
                           (You)
                         </span>
                       )}
@@ -271,7 +271,7 @@ export function CumulativeArenaCard({
                 style={{ backgroundColor: 'var(--accent-bg)' }}
               >
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold tabular-nums" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--accent)' }}>
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-semibold tabular-nums" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--accent)' }}>
                     #{rank}
                   </span>
                   <span className="truncate font-semibold">{r.display_name || 'Aspirant'} (You)</span>

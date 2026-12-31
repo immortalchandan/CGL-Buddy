@@ -204,7 +204,7 @@ export function FocusTimer() {
                 className="transition-[stroke-dashoffset] duration-700 ease-linear motion-reduce:transition-none"
               />
             </svg>
-            <div role="timer" aria-live="off" className="font-display tabular-nums text-[22px] font-bold tracking-tight">
+            <div role="timer" aria-live="off" className="font-display tabular-nums text-[22px] font-semibold tracking-tight">
               {mm}:{ss}
             </div>
           </div>

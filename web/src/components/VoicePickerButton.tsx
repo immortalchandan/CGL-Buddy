@@ -72,7 +72,7 @@ export function VoicePickerButton({ lang = 'en', compact = false }: VoicePickerB
           }}
         >
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-[11.5px] font-bold">Narration Voice</span>
+            <span className="text-[11.5px] font-semibold">Narration Voice</span>
             <button
               type="button"
               onClick={() => {

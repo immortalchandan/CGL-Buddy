@@ -369,25 +369,25 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-1.5 text-[11px] text-slate-700">
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-green-700 text-[10px] font-bold text-white">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-green-700 text-[10px] font-semibold text-white">
             {secCounts.answered}
           </span>
           Answered
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-red-600 text-[10px] font-bold text-white">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-red-600 text-[10px] font-semibold text-white">
             {secCounts.not_answered}
           </span>
           Not Answered
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-purple-700 text-[10px] font-bold text-white">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-purple-700 text-[10px] font-semibold text-white">
             {secCounts.marked}
           </span>
           Marked
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded border border-slate-300 bg-slate-100 text-[10px] font-bold text-slate-900">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded border border-slate-300 bg-slate-100 text-[10px] font-semibold text-slate-900">
             {secCounts.not_visited}
           </span>
           Not Visited
@@ -395,7 +395,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
       </div>
 
       <div>
-        <div className="mb-2 text-xs font-bold text-slate-800">Question Palette</div>
+        <div className="mb-2 text-xs font-semibold text-slate-800">Question Palette</div>
         <div className="grid grid-cols-5 gap-1.5">
           {curSec?.questions.map((_, qi) => {
             const st = getPalState(secIdx, qi);
@@ -406,7 +406,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                 type="button"
                 data-cbt-pal-active={active ? 'true' : undefined}
                 onClick={() => goToQuestion(qi)}
-                className="flex h-9 w-full items-center justify-center rounded border text-xs font-bold tabular-nums"
+                className="flex h-9 w-full items-center justify-center rounded border text-xs font-semibold tabular-nums"
                 style={{
                   ...palStyle(st),
                   boxShadow: active ? '0 0 0 2px #0f172a' : 'none',
@@ -422,7 +422,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
       <button
         type="button"
         onClick={() => setConfirmOpen(true)}
-        className="w-full rounded bg-green-700 py-2.5 text-xs font-bold text-white hover:bg-green-800"
+        className="w-full rounded bg-green-700 py-2.5 text-xs font-semibold text-white hover:bg-green-800"
       >
         {isLastSec ? 'Submit Test' : 'Submit Section & Next'}
       </button>
@@ -446,7 +446,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
         }}
       >
         <div className="min-w-0">
-          <div className="truncate text-xs font-bold sm:text-sm">
+          <div className="truncate text-xs font-semibold sm:text-sm">
             {isTcs ? 'TCS iON CBT · SSC CGL Tier-2' : 'Eduquity CBT · SSC CGL Tier-1'}
           </div>
           <div className="truncate text-[11px] opacity-90">{paper.title}</div>
@@ -458,7 +458,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                 key={k}
                 type="button"
                 onClick={() => setFontScale(k)}
-                className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded px-1.5 py-0.5 text-[10.5px] font-bold sm:min-h-0 sm:min-w-0"
+                className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded px-1.5 py-0.5 text-[10.5px] font-semibold sm:min-h-0 sm:min-w-0"
                 style={{
                   backgroundColor: fontScale === k ? 'rgba(255,255,255,0.22)' : 'transparent',
                   color: '#fff',
@@ -503,7 +503,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
       {/* Section & Timer Strip */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 bg-white px-4 py-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-bold text-slate-900">
+          <span className="text-sm font-semibold text-slate-900">
             Section {secIdx + 1}/{paper.sections.length}: {curSec?.name}
           </span>
           <span className="rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-900">
@@ -543,7 +543,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                   {secDone}/{secTotal}
                 </span>
                 <span
-                  className="relative rounded border px-3 py-1 font-mono text-sm font-bold tabular-nums transition-colors"
+                  className="relative rounded border px-3 py-1 font-mono text-sm font-semibold tabular-nums transition-colors"
                   style={
                     isLow
                       ? { backgroundColor: '#fef2f2', color: '#b91c1c', borderColor: '#f87171' }
@@ -570,14 +570,14 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           <button
             type="button"
             onClick={() => setConfirmOpen(true)}
-            className="inline-flex min-h-[36px] items-center rounded border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-800 md:hidden"
+            className="inline-flex min-h-[36px] items-center rounded border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-800 md:hidden"
           >
             Submit
           </button>
           <button
             type="button"
             onClick={() => setMobPaletteOpen(true)}
-            className="inline-flex min-h-[36px] items-center gap-1 rounded border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-900 md:hidden"
+            className="inline-flex min-h-[36px] items-center gap-1 rounded border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-900 md:hidden"
           >
             <Grid3X3 className="h-3.5 w-3.5" aria-hidden="true" />
             Palette
@@ -589,7 +589,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-hidden p-3 md:grid-cols-[minmax(0,1fr)_236px] lg:grid-cols-[minmax(0,1fr)_284px]">
         {/* Question Pane */}
         <div className="flex min-h-0 flex-col rounded border border-slate-300 bg-white">
-          <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-700">
+          <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-700">
             <span>Question No. {qIdx + 1}</span>
             <span>Marks: +{paper.pos}, −{paper.neg}</span>
           </div>
@@ -597,7 +597,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           <div ref={questionScrollRef} className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
             {curQ?.passage && (
               <div className="mb-4 max-h-56 overflow-y-auto rounded-lg border border-blue-200 bg-slate-50 p-3.5 text-slate-800 sm:max-h-64 sm:p-4">
-                <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[10.5px] font-bold uppercase tracking-wider text-blue-900">
+                <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[10.5px] font-semibold uppercase tracking-wider text-blue-900">
                   <span>{curQ.passage.type === 'CLOZE_TEST' ? 'Cloze Test Passage' : 'Reading Comprehension'}</span>
                   {curQ.passage.theme && (
                     <span className="font-medium normal-case tracking-normal text-slate-600">
@@ -673,7 +673,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                       }
                     }}
                     title={isElim ? 'Right-click / long-press to restore' : 'Right-click / long-press to strike out'}
-                    className={`flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border px-3.5 py-2.5 transition-all ${
+                    className={`flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border px-3.5 py-2.5 transition-[color,background-color,border-color,opacity,transform] ${
                       fontScale === 'sm' ? 'text-[12.5px]' : fontScale === 'lg' ? 'text-[16px]' : 'text-sm'
                     }`}
                     style={{
@@ -708,7 +708,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
               <button
                 type="button"
                 onClick={markAndNext}
-                className="rounded border border-purple-300 bg-purple-50 px-3 py-1.5 text-xs font-bold text-purple-900 hover:bg-purple-100"
+                className="rounded border border-purple-300 bg-purple-50 px-3 py-1.5 text-xs font-semibold text-purple-900 hover:bg-purple-100"
               >
                 Mark for Review &amp; Next
               </button>
@@ -716,7 +716,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                 type="button"
                 onClick={clearResponse}
                 title="Clear Response (X or Backspace)"
-                className="rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-100"
+                className="rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100"
               >
                 Clear Response
               </button>
@@ -726,14 +726,14 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                 type="button"
                 disabled={qIdx === 0}
                 onClick={() => goToQuestion(qIdx - 1)}
-                className="rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 disabled:opacity-40"
+                className="rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 disabled:opacity-40"
               >
                 Previous
               </button>
               <button
                 type="button"
                 onClick={saveAndNext}
-                className="rounded bg-blue-700 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-800"
+                className="rounded bg-blue-700 px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-800"
               >
                 {qIdx + 1 >= (curSec?.questions.length ?? 0) ? 'Save' : 'Save & Next'}
               </button>
@@ -761,7 +761,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-sm font-bold text-slate-900">Section Palette</span>
+              <span className="text-sm font-semibold text-slate-900">Section Palette</span>
               <button type="button" onClick={() => setMobPaletteOpen(false)} aria-label="Close palette">
                 <X className="h-5 w-5 text-slate-700" />
               </button>
@@ -784,7 +784,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
             className="w-full max-w-sm space-y-4 rounded-lg border border-slate-300 bg-white p-5"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-semibold text-slate-900">
               {isLastSec ? 'Submit Test?' : 'Submit Section & Move Next?'}
             </h2>
             <p className="text-xs text-slate-600">
@@ -794,15 +794,15 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
             </p>
             <div className="grid grid-cols-3 gap-2 text-center text-xs">
               <div className="rounded border border-slate-200 bg-slate-50 p-2">
-                <div className="font-bold text-green-700">{secCounts.answered + secCounts.answered_marked}</div>
+                <div className="font-semibold text-green-700">{secCounts.answered + secCounts.answered_marked}</div>
                 <div className="text-slate-600">Answered</div>
               </div>
               <div className="rounded border border-slate-200 bg-slate-50 p-2">
-                <div className="font-bold text-red-600">{secCounts.not_answered + secCounts.not_visited}</div>
+                <div className="font-semibold text-red-600">{secCounts.not_answered + secCounts.not_visited}</div>
                 <div className="text-slate-600">Unanswered</div>
               </div>
               <div className="rounded border border-slate-200 bg-slate-50 p-2">
-                <div className="font-bold text-purple-700">{secCounts.marked}</div>
+                <div className="font-semibold text-purple-700">{secCounts.marked}</div>
                 <div className="text-slate-600">Marked</div>
               </div>
             </div>
@@ -810,14 +810,14 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
               <button
                 type="button"
                 onClick={() => setConfirmOpen(false)}
-                className="rounded border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-800"
+                className="rounded border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-800"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={advanceSectionOrSubmit}
-                className="rounded bg-green-700 px-4 py-1.5 text-xs font-bold text-white hover:bg-green-800"
+                className="rounded bg-green-700 px-4 py-1.5 text-xs font-semibold text-white hover:bg-green-800"
               >
                 Confirm
               </button>

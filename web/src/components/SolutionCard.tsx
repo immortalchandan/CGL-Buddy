@@ -123,7 +123,7 @@ export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: strin
             return (
               <div key={i} className="flex items-start gap-2.5 whitespace-pre-line py-0.5">
                 <span
-                  className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold tabular-nums"
+                  className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-semibold tabular-nums"
                   style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                 >
                   {blk.stepNum}

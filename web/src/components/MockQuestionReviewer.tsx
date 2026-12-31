@@ -336,7 +336,7 @@ export function MockQuestionReviewer({
       <div className="space-y-3 border-b border-[var(--border)] px-5 py-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-bold">
+            <h2 className="text-sm font-semibold">
               Detailed Analysis ({filtered.length} of {report.items.length} Qs)
             </h2>
             <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
@@ -447,7 +447,7 @@ export function MockQuestionReviewer({
                       backgroundColor: 'var(--danger-bg)',
                     }}
                   >
-                    <span className="inline-flex items-center gap-1 font-bold" style={{ color: 'var(--danger)' }}>
+                    <span className="inline-flex items-center gap-1 font-semibold" style={{ color: 'var(--danger)' }}>
                       <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                       Time bleed:
                     </span>
@@ -476,7 +476,7 @@ export function MockQuestionReviewer({
                     className="flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-[11px]"
                     style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
                   >
-                    <span className="font-bold" style={{ color: 'var(--text-secondary)' }}>
+                    <span className="font-semibold" style={{ color: 'var(--text-secondary)' }}>
                       Weakest types:
                     </span>
                     {weakestTypes.map((wt) => (
@@ -512,7 +512,7 @@ export function MockQuestionReviewer({
                       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
                     >
                       <div className="flex items-center gap-2">
-                        <div className="flex shrink-0 flex-col justify-between gap-2 text-[11px] font-bold leading-none sm:hidden" aria-hidden="true">
+                        <div className="flex shrink-0 flex-col justify-between gap-2 text-[11px] font-semibold leading-none sm:hidden" aria-hidden="true">
                           <span style={{ color: 'var(--success)' }}>✓</span>
                           <span style={{ color: 'var(--danger)' }}>✕</span>
                           <span style={{ color: 'var(--text-muted)' }}>–</span>
@@ -559,7 +559,7 @@ export function MockQuestionReviewer({
                                 stroke={isActive ? 'var(--text)' : 'var(--surface)'}
                                 strokeWidth={isActive ? 2 : 1.1}
                                 opacity={isActive ? 1 : 0.85}
-                                className="cursor-pointer transition-all hover:opacity-100"
+                                className="cursor-pointer transition-[color,background-color,border-color,opacity,transform] hover:opacity-100"
                                 onClick={() => jumpToGlobalIdx(idx)}
                               >
                                 <title>{`Q${idx + 1}: ${it.timeSpent.toFixed(1)}s · ${skipped ? 'Skipped' : ok ? 'Right' : 'Wrong'}`}</title>
@@ -646,7 +646,7 @@ export function MockQuestionReviewer({
                   data-rev-pal-active={active ? 'true' : undefined}
                   onClick={() => setCursor(fi)}
                   title={`Q${idx + 1} · ${skipped ? 'Skipped' : ok ? 'Right' : 'Wrong'}${isSlow ? ' · Slow' : ''}`}
-                  className="inline-flex h-8 min-w-[32px] shrink-0 items-center justify-center rounded-md border px-1.5 font-mono text-[11px] font-bold tabular-nums transition-transform hover:scale-105 md:h-7 md:min-w-[28px]"
+                  className="inline-flex h-8 min-w-[32px] shrink-0 items-center justify-center rounded-md border px-1.5 font-mono text-[11px] font-semibold tabular-nums transition-transform hover:scale-105 md:h-7 md:min-w-[28px]"
                   style={{
                     backgroundColor: bg,
                     color: fg,
@@ -690,11 +690,11 @@ export function MockQuestionReviewer({
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="font-mono text-xs font-bold tabular-nums">
+                      <span className="font-mono text-xs font-semibold tabular-nums">
                         Q{idx + 1} / {report.items.length}
                       </span>
                       <span
-                        className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"
+                        className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
                         style={{
                           backgroundColor: skipped
                             ? 'var(--surface-2)'
@@ -799,7 +799,7 @@ export function MockQuestionReviewer({
                           </span>
                           {srsEntry && (
                             <span
-                              className="rounded px-1.5 py-0.25 normal-case tracking-normal font-mono text-[9.5px] font-bold"
+                              className="rounded px-1.5 py-0.25 normal-case tracking-normal font-mono text-[9.5px] font-semibold"
                               style={{
                                 backgroundColor:
                                   srsEntry.box >= 4 ? 'var(--success-bg)' : srsEntry.box === 1 ? 'var(--danger-bg)' : 'var(--warning-bg)',
@@ -833,7 +833,7 @@ export function MockQuestionReviewer({
                       className="rounded-xl border p-3.5 text-xs leading-relaxed"
                       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)', color: 'var(--text-secondary)' }}
                     >
-                      <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.05em]" style={{ color: 'var(--accent)' }}>
+                      <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.05em]" style={{ color: 'var(--accent)' }}>
                         Passage
                       </div>
                       {renderMathText(passageText)}
@@ -867,7 +867,7 @@ export function MockQuestionReviewer({
                           style={{ borderColor: border, backgroundColor: bg }}
                         >
                           <span
-                            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] font-bold"
+                            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] font-semibold"
                             style={{
                               borderColor: isRight ? 'var(--success)' : isUserPick ? 'var(--danger)' : 'var(--border)',
                               color: isRight ? 'var(--success)' : isUserPick ? 'var(--danger)' : 'var(--text-secondary)',
@@ -1014,7 +1014,7 @@ export function MockQuestionReviewer({
               <div key={`${it.question.id}-${idx}`} className="space-y-2 px-5 py-4 text-xs sm:px-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-bold">Q{idx + 1} · {pSubj} · {pTopic}</span>
+                    <span className="font-semibold">Q{idx + 1} · {pSubj} · {pTopic}</span>
                     {pat && (
                       <span className="rounded-full px-2 py-0.5 text-[10px] font-medium" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
                         {pat}
@@ -1035,7 +1035,7 @@ export function MockQuestionReviewer({
                       {it.timeSpent.toFixed(0)}s/{targetSec}s
                     </span>
                     <span
-                      className="rounded-full px-1.5 py-0.5 text-[10px] font-bold"
+                      className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
                       style={{
                         backgroundColor: skipped
                           ? 'var(--surface-2)'

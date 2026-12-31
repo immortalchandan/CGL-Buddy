@@ -194,7 +194,7 @@ export function AuthModal() {
                 <circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none" />
               </svg>
             </span>
-            <h2 className="text-base font-bold tracking-tight">
+            <h2 className="text-base font-semibold tracking-tight">
               {usernamePromptOpen && !authOpen
                 ? 'Set Your Name'
                 : session

@@ -263,7 +263,7 @@ export function Layout() {
             <BrandLogo />
             {!collapsed && (
               <div className="min-w-0">
-                <div className="truncate text-sm font-bold tracking-tight">CGL-Buddy</div>
+                <div className="truncate text-sm font-semibold tracking-tight">CGL-Buddy</div>
                 <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
                   SSC CGL Prep
                 </div>
@@ -354,7 +354,7 @@ export function Layout() {
                 {!collapsed && <span className="min-w-0 flex-1 truncate">{item.label}</span>}
                 {count > 0 && !collapsed && (
                   <span
-                    className="tabular-nums rounded-full px-1.5 py-0.5 text-[10px] font-bold"
+                    className="tabular-nums rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
                     style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                     title={item.to === '/mistakes' ? `${count} due · ${shadows.length} total saved` : `${count} due today`}
                   >
@@ -616,7 +616,7 @@ export function Layout() {
                   <item.icon className="h-4 w-4 shrink-0 md:h-[18px] md:w-[18px]" aria-hidden="true" />
                   {count > 0 && (
                     <span
-                      className="tabular-nums absolute right-1.5 top-0.5 h-3.5 min-w-[14px] rounded-full px-1 text-center text-[9px] font-bold leading-[14px]"
+                      className="tabular-nums absolute right-1.5 top-0.5 h-3.5 min-w-[14px] rounded-full px-1 text-center text-[9px] font-semibold leading-[14px]"
                       style={{ backgroundColor: 'var(--accent)', color: 'var(--cta-ink)' }}
                     >
                       {count > 9 ? '9+' : count}

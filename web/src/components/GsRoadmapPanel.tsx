@@ -615,7 +615,7 @@ export function GsRoadmapPanel() {
                 style={{ color: 'var(--text-muted)' }}
                 title="Active-recall engine: read hook → myth/fact swipe → lookalike twins → rapid quiz"
               >
-                <span className="rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}>
+                <span className="rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}>
                   v3.5
                 </span>
                 {v2Index ? `${v2Index.liveSummary} · 14-step active recall` : 'Interactive GS · active recall'}
@@ -633,7 +633,7 @@ export function GsRoadmapPanel() {
               </span>
             </div>
 
-            <h2 className="mt-2.5 text-2xl font-bold tracking-tight sm:text-[27px]">
+            <h2 className="mt-2.5 text-2xl font-semibold tracking-tight sm:text-[27px]">
               {nextHeroChapter ? nextHeroChapter.title : 'GS Multi-Episode Roadmap'}
             </h2>
 
@@ -695,7 +695,7 @@ export function GsRoadmapPanel() {
             <div className="lg:flex lg:items-baseline lg:justify-between lg:pb-3">
               <div className="text-[11px] font-medium lg:text-xs" style={{ color: 'var(--text-muted)' }}>Est. GS Recall</div>
               <div className="mt-0.5 tabular-nums lg:mt-0 lg:text-right">
-                <span className="text-[15px] font-bold sm:text-base">{stealth.estimatedScoreOutOf50}/50</span>
+                <span className="text-[15px] font-semibold sm:text-base">{stealth.estimatedScoreOutOf50}/50</span>
                 <span className="ml-1.5 hidden text-[11px] sm:inline" style={{ color: 'var(--text-muted)' }}>
                   {completedEpCount}/{epTotal} ep
                 </span>
@@ -705,7 +705,7 @@ export function GsRoadmapPanel() {
               <div className="text-[11px] font-medium lg:text-xs" style={{ color: 'var(--text-muted)' }}>Daily Goal</div>
               <div className="mt-0.5 tabular-nums lg:mt-0 lg:text-right">
                 <span
-                  className="text-[15px] font-bold sm:text-base"
+                  className="text-[15px] font-semibold sm:text-base"
                   style={{ color: stealth.goalMet ? 'var(--success)' : 'var(--accent)' }}
                 >
                   {stealth.dailyCards}/{GS_DAILY_MICRO_GOAL}
@@ -719,7 +719,7 @@ export function GsRoadmapPanel() {
               <div className="text-[11px] font-medium lg:text-xs" style={{ color: 'var(--text-muted)' }}>Traps Cleared</div>
               <div className="mt-0.5 tabular-nums lg:mt-0 lg:text-right">
                 <span
-                  className="text-[15px] font-bold sm:text-base"
+                  className="text-[15px] font-semibold sm:text-base"
                   style={{ color: stealth.personalTrapCount > 0 ? 'var(--danger)' : 'var(--success)' }}
                 >
                   {stealth.trapsClearedToday}
@@ -771,7 +771,7 @@ export function GsRoadmapPanel() {
               <Layers className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <div className="truncate text-[13px] font-bold">Reels Feed</div>
+              <div className="truncate text-[13px] font-semibold">Reels Feed</div>
               <div
                 className="text-[11px] leading-snug tabular-nums"
                 style={{ color: 'var(--text-muted)' }}
@@ -804,7 +804,7 @@ export function GsRoadmapPanel() {
               <Swords className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <div className="truncate text-[13px] font-bold">Confusion Pairs</div>
+              <div className="truncate text-[13px] font-semibold">Confusion Pairs</div>
               <div
                 className="text-[11px] leading-snug tabular-nums"
                 style={{ color: 'var(--text-muted)' }}
@@ -834,7 +834,7 @@ export function GsRoadmapPanel() {
               <Headphones className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <div className="truncate text-[13px] font-bold">Commute Audio</div>
+              <div className="truncate text-[13px] font-semibold">Commute Audio</div>
               <div className="text-[11px] leading-snug" style={{ color: 'var(--text-muted)' }}>
                 320 notes · 2s pause recall
               </div>
@@ -908,7 +908,7 @@ export function GsRoadmapPanel() {
             style={{ borderColor: 'var(--border)' }}
           >
             <div>
-              <h3 className="text-[15px] font-bold tracking-tight">Today&apos;s Reading Queue</h3>
+              <h3 className="text-[15px] font-semibold tracking-tight">Today&apos;s Reading Queue</h3>
               <p className="text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
                 {plan.todayTotalPages} pages · {plan.spec.estMins}
               </p>
@@ -947,7 +947,7 @@ export function GsRoadmapPanel() {
                           pp. {ch.pageStart === ch.pageEnd ? ch.pageStart : `${ch.pageStart}–${ch.pageEnd}`} ({ch.pages}p)
                         </span>
                       </div>
-                      <h4 className="mt-1 text-[15px] font-bold tracking-tight">{ch.title}</h4>
+                      <h4 className="mt-1 text-[15px] font-semibold tracking-tight">{ch.title}</h4>
                       {v2Ch && renderEpisodePills(ch, v2Ch)}
                     </div>
 
@@ -995,7 +995,7 @@ export function GsRoadmapPanel() {
                         {s.totalParts > 1 ? ` · Part ${s.partNo}/${s.totalParts}` : ''}
                       </span>
                     </div>
-                    <h4 className="mt-1 text-[15px] font-bold tracking-tight">{s.chapter.title}</h4>
+                    <h4 className="mt-1 text-[15px] font-semibold tracking-tight">{s.chapter.title}</h4>
                   </div>
 
                   <div className="flex shrink-0 items-center gap-1.5">
@@ -1090,7 +1090,7 @@ export function GsRoadmapPanel() {
                       pp. {subj.pageStart}–{subj.pageEnd}
                     </span>
                   </div>
-                  <h3 className="text-[15.5px] font-bold tracking-tight">{subj.name}</h3>
+                  <h3 className="text-[15.5px] font-semibold tracking-tight">{subj.name}</h3>
                   <p className="text-xs tabular-nums" style={{ color: 'var(--text-secondary)' }}>
                     {chs.length} chapters · {totalEps} episodes · {totalCards} cards
                   </p>
@@ -1187,7 +1187,7 @@ export function GsRoadmapPanel() {
             return (
               <section key={tier} className="space-y-2">
                 <div className="flex items-baseline justify-between gap-2 px-0.5">
-                  <h3 className="text-[14px] font-bold tracking-tight">{meta.title}</h3>
+                  <h3 className="text-[14px] font-semibold tracking-tight">{meta.title}</h3>
                   <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{meta.badge}</span>
                 </div>
 
@@ -1215,7 +1215,7 @@ export function GsRoadmapPanel() {
                         >
                           <div className="flex min-w-0 items-center gap-3">
                             <span
-                              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-[10px] font-bold tabular-nums"
+                              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-[10px] font-semibold tabular-nums"
                               style={{
                                 borderColor: `color-mix(in srgb, ${subj.accent} 40%, transparent)`,
                                 backgroundColor: `color-mix(in srgb, ${subj.accent} 14%, transparent)`,
@@ -1226,7 +1226,7 @@ export function GsRoadmapPanel() {
                             </span>
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-[14px] font-bold tracking-tight">{subj.name}</span>
+                                <span className="text-[14px] font-semibold tracking-tight">{subj.name}</span>
                                 <span className="text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
                                   {allSubjChs.length} ch · pp. {subj.pageStart}–{subj.pageEnd}
                                 </span>
@@ -1297,7 +1297,7 @@ export function GsRoadmapPanel() {
           <section className="studio-card overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
               <div>
-                <h3 className="text-[14.5px] font-bold tracking-tight">121-Chapter Decay Heatmap</h3>
+                <h3 className="text-[14.5px] font-semibold tracking-tight">121-Chapter Decay Heatmap</h3>
                 <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
                   <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-xs" style={{ backgroundColor: 'var(--success)' }} /> {stealth.freshCount} fresh</span>
                   <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-xs" style={{ backgroundColor: 'var(--warning)' }} /> {stealth.fadingCount} fading</span>
@@ -1363,7 +1363,7 @@ export function GsRoadmapPanel() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
               <div className="flex items-center gap-2">
                 <Brain className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
-                <h3 className="text-[14.5px] font-bold">Memory Retention</h3>
+                <h3 className="text-[14.5px] font-semibold">Memory Retention</h3>
                 {memoryLoop.avgRetentionPct !== null && (
                   <span className="tabular-nums text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
                     · {memoryLoop.avgRetentionPct}% avg
@@ -1513,7 +1513,7 @@ export function GsRoadmapPanel() {
           <section className="studio-card overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
               <div>
-                <h3 className="text-[14.5px] font-bold tracking-tight">Chapter Memory Map</h3>
+                <h3 className="text-[14.5px] font-semibold tracking-tight">Chapter Memory Map</h3>
                 <p className="text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
                   {memoryLoop.studiedCount} studied · weakest memory shown first
                 </p>
@@ -1581,7 +1581,7 @@ export function GsRoadmapPanel() {
                             <span className="text-[11px]" style={{ color: r.dueEpisodes > 0 || r.bookDue ? 'var(--warning)' : 'var(--text-muted)' }}>
                               {recallLabel}
                             </span>
-                            <span className="font-mono font-bold" style={{ color: tone.fg }}>
+                            <span className="font-mono font-semibold" style={{ color: tone.fg }}>
                               {r.retentionPct}%
                             </span>
                           </div>

@@ -826,7 +826,7 @@ export function RoughSheet({
         style={{ borderColor: borderCol }}
       >
         <div className="flex shrink-0 items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 text-[11.5px] font-bold sm:text-xs">
+          <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold sm:text-xs">
             <PenTool className="h-3.5 w-3.5" style={{ color: activeBg }} aria-hidden="true" />
             <span className="hidden xs:inline sm:inline">Rough</span>
             <span className="hidden sm:inline"> Sheet</span>
@@ -955,7 +955,7 @@ export function RoughSheet({
                         setLocalTool(t.id);
                         setDrawMoreOpen(false);
                       }}
-                      className="relative inline-flex h-10 min-w-[58px] max-w-[92px] flex-1 items-center justify-center gap-1 rounded-xl border px-1.5 text-[11px] font-bold leading-none transition-all active:scale-95"
+                      className="relative inline-flex h-10 min-w-[58px] max-w-[92px] flex-1 items-center justify-center gap-1 rounded-xl border px-1.5 text-[11px] font-semibold leading-none transition-[color,background-color,border-color,opacity,transform] active:scale-95"
                       style={{
                         borderColor: on ? t.accent : borderCol,
                         backgroundColor: on ? t.accent : surfaceBg,
@@ -1049,7 +1049,7 @@ export function RoughSheet({
                     aria-pressed={on}
                     title={t.label}
                     onClick={() => setLocalTool(t.id)}
-                    className={`inline-flex h-6 shrink-0 items-center justify-center gap-1 rounded-md border text-[10.5px] font-bold ${t.id === 'pen' ? 'px-2' : 'w-6'}`}
+                    className={`inline-flex h-6 shrink-0 items-center justify-center gap-1 rounded-md border text-[10.5px] font-semibold ${t.id === 'pen' ? 'px-2' : 'w-6'}`}
                     style={{
                       borderColor: on ? t.accent : borderCol,
                       backgroundColor: on ? t.accent : 'transparent',
@@ -1111,7 +1111,7 @@ export function RoughSheet({
                 type="button"
                 onClick={() => setLocalFitSignal((n) => n + 1)}
                 title="Fit all strokes into view"
-                className="rounded-md border px-2 py-0.5 text-[10px] font-bold"
+                className="rounded-md border px-2 py-0.5 text-[10px] font-semibold"
                 style={{ borderColor: borderCol, color: textCol }}
               >
                 Fit
@@ -1189,7 +1189,7 @@ export function RoughSheet({
                         setLiveTool(t.id);
                         setDrawMoreOpen(false);
                       }}
-                      className="relative inline-flex h-10 min-w-[58px] max-w-[92px] flex-1 items-center justify-center gap-1 rounded-xl border px-1.5 text-[11px] font-bold leading-none transition-all active:scale-95"
+                      className="relative inline-flex h-10 min-w-[58px] max-w-[92px] flex-1 items-center justify-center gap-1 rounded-xl border px-1.5 text-[11px] font-semibold leading-none transition-[color,background-color,border-color,opacity,transform] active:scale-95"
                       style={{
                         borderColor: on ? t.accent : borderCol,
                         backgroundColor: on ? t.accent : surfaceBg,
@@ -1279,7 +1279,7 @@ export function RoughSheet({
             <div className="flex items-center justify-between gap-1.5">
               <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto no-scrollbar">
                 <span
-                  className="inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-bold"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold"
                   style={{ borderColor: borderCol, color: textCol }}
                 >
                   <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: liveDotColor }} aria-hidden="true" />
@@ -1298,7 +1298,7 @@ export function RoughSheet({
                       return (
                         <span
                           key={pa.peerId}
-                          className="inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-bold"
+                          className="inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-semibold"
                           style={{
                             borderColor: ok ? 'var(--success)' : bad ? 'var(--danger)' : pa.color,
                             backgroundColor: ok ? 'var(--success-bg)' : bad ? 'var(--danger-bg)' : chipBg,
@@ -1319,7 +1319,7 @@ export function RoughSheet({
                     setInviteOpen((v) => !v);
                   }}
                   aria-pressed={inviteOpen}
-                  className="inline-flex h-6 items-center gap-1 rounded-md border px-2 text-[10.5px] font-bold"
+                  className="inline-flex h-6 items-center gap-1 rounded-md border px-2 text-[10.5px] font-semibold"
                   style={{
                     borderColor: inviteOpen ? activeBg : borderCol,
                     backgroundColor: inviteOpen ? activeBg : 'transparent',
@@ -1430,7 +1430,7 @@ export function RoughSheet({
                   type="button"
                   onClick={() => setLiveFitSignal((n) => n + 1)}
                   title="Fit phone strokes into view"
-                  className="h-7 rounded-md border px-1.5 text-[10px] font-bold sm:h-auto sm:py-0.5"
+                  className="h-7 rounded-md border px-1.5 text-[10px] font-semibold sm:h-auto sm:py-0.5"
                   style={{ borderColor: borderCol, color: textCol }}
                 >
                   Fit
@@ -1467,7 +1467,7 @@ export function RoughSheet({
             <button
               type="button"
               onClick={handleClear}
-              className="ml-2 inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-transform active:scale-95"
+              className="ml-2 inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-transform active:scale-95"
               style={{
                 borderColor: forceLight ? '#fca5a5' : 'var(--danger-border, var(--danger))',
                 backgroundColor: forceLight ? '#fef2f2' : 'var(--danger-bg)',
@@ -1500,7 +1500,7 @@ export function RoughSheet({
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-1.5">
                   <span
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-bold"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold"
                     style={{ borderColor: borderCol, color: textCol }}
                   >
                     <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: liveDotColor }} aria-hidden="true" />
@@ -1519,7 +1519,7 @@ export function RoughSheet({
                       setQrOpen(false);
                       setInviteOpen((v) => !v);
                     }}
-                    className="inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-bold"
+                    className="inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-semibold"
                     style={{
                       borderColor: inviteOpen ? activeBg : borderCol,
                       backgroundColor: inviteOpen ? activeBg : chipBg,
@@ -1557,7 +1557,7 @@ export function RoughSheet({
                         return (
                           <span
                             key={pa.peerId}
-                            className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-bold"
+                            className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold"
                             style={{
                               borderColor: ok ? 'var(--success)' : bad ? 'var(--danger)' : pa.color,
                               backgroundColor: ok ? 'var(--success-bg)' : bad ? 'var(--danger-bg)' : chipBg,
@@ -1581,7 +1581,7 @@ export function RoughSheet({
                       setDrawMoreOpen(false);
                     }}
                     aria-pressed={liveTool === 'pan'}
-                    className="inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-bold"
+                    className="inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-semibold"
                     style={{
                       borderColor: liveTool === 'pan' ? activeBg : borderCol,
                       backgroundColor: liveTool === 'pan' ? activeBg : chipBg,
@@ -1597,7 +1597,7 @@ export function RoughSheet({
                       setLiveFitSignal((n) => n + 1);
                       setDrawMoreOpen(false);
                     }}
-                    className="inline-flex h-8 items-center rounded-lg border px-2.5 text-[11px] font-bold"
+                    className="inline-flex h-8 items-center rounded-lg border px-2.5 text-[11px] font-semibold"
                     style={{ borderColor: borderCol, backgroundColor: chipBg, color: textCol }}
                   >
                     Fit
@@ -1652,7 +1652,7 @@ export function RoughSheet({
                       setDrawMoreOpen(false);
                     }}
                     aria-pressed={localTool === 'pan'}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-bold"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-semibold"
                     style={{
                       borderColor: localTool === 'pan' ? activeBg : borderCol,
                       backgroundColor: localTool === 'pan' ? activeBg : chipBg,
@@ -1670,7 +1670,7 @@ export function RoughSheet({
                       setLocalFitSignal((n) => n + 1);
                       setDrawMoreOpen(false);
                     }}
-                    className="rounded-lg border px-2.5 py-1 text-[10.5px] font-bold"
+                    className="rounded-lg border px-2.5 py-1 text-[10.5px] font-semibold"
                     style={{ borderColor: borderCol, backgroundColor: chipBg, color: textCol }}
                   >
                     Fit
@@ -1863,7 +1863,7 @@ export function RoughSheet({
                   {session && invitableFriends.length > 0 ? (
                     <>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold">Invite a friend</span>
+                        <span className="text-xs font-semibold">Invite a friend</span>
                         <button
                           type="button"
                           onClick={() => setInviteOpen(false)}
@@ -1905,7 +1905,7 @@ export function RoughSheet({
                               />
                               <span className="truncate">{f.name}</span>
                             </span>
-                            <span className="shrink-0 text-[10.5px] font-bold" style={{ color: activeBg }}>
+                            <span className="shrink-0 text-[10.5px] font-semibold" style={{ color: activeBg }}>
                               Invite
                             </span>
                           </button>
@@ -1938,7 +1938,7 @@ export function RoughSheet({
                     <>
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="text-xs font-bold">
+                          <div className="text-xs font-semibold">
                             {session ? 'No friends added yet' : 'Invite to live board'}
                           </div>
                           <p className="mt-0.5 text-[11px]" style={{ color: mutedCol }}>
@@ -1969,7 +1969,7 @@ export function RoughSheet({
                               setAuthOpen(true);
                             }
                           }}
-                          className="btn-cta inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold"
+                          className="btn-cta inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold"
                         >
                           <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                           {session ? 'Add Friends' : 'Sign in to Add Friends'}
@@ -2009,7 +2009,7 @@ export function RoughSheet({
                     <button
                       type="button"
                       onClick={() => void copyLiveLink()}
-                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-blue-700"
+                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-blue-700"
                     >
                       {copiedLink ? <Check className="h-3 w-3" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
                       {copiedLink ? 'Copied!' : 'Copy Link'}

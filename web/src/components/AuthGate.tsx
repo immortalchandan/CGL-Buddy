@@ -312,7 +312,7 @@ export function AuthGate({ children }: AuthGateProps) {
           <div className="flex items-center gap-3">
             <BrandMark />
             <div>
-              <h1 className="text-lg font-bold tracking-tight leading-tight">CGL-Buddy</h1>
+              <h1 className="text-lg font-semibold tracking-tight leading-tight">CGL-Buddy</h1>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                 SSC CGL Prep Workspace
               </p>
@@ -323,7 +323,7 @@ export function AuthGate({ children }: AuthGateProps) {
 
         {/* Copy */}
         <div>
-          <h2 className="text-base font-bold tracking-tight">
+          <h2 className="text-base font-semibold tracking-tight">
             {mode === 'signin' ? 'Sign in to continue' : mode === 'reset' ? 'Reset your password' : 'Create your aspirant account'}
           </h2>
           <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>

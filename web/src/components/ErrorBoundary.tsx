@@ -35,7 +35,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
         style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}
       >
         <div className="studio-card hero-surface w-full max-w-md space-y-4 p-6 text-center">
-          <h1 className="text-lg font-bold tracking-tight">
+          <h1 className="text-lg font-semibold tracking-tight">
             {this.state.isStaleChunk ? 'Updating to latest version…' : 'Something interrupted this view'}
           </h1>
           <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>

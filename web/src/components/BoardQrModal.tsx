@@ -147,7 +147,7 @@ export function BoardShareModal({
       >
         <div className="flex items-start justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold tracking-tight">Share &amp; Connect Phone</h2>
+            <h2 className="text-base font-semibold tracking-tight">Share &amp; Connect Phone</h2>
             <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
               Scan QR on phone for stylus writing, or send link to a friend — opens straight after sign-in.
             </p>
@@ -375,7 +375,7 @@ export function BoardShareModal({
                               ok ? 'success' : 'warning'
                             );
                           }}
-                          className="btn-cta inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[10.5px] font-bold disabled:opacity-50"
+                          className="btn-cta inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[10.5px] font-semibold disabled:opacity-50"
                         >
                           <Send className="h-3 w-3" aria-hidden="true" />
                           {busy ? 'Sending…' : 'Invite'}

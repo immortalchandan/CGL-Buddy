@@ -145,7 +145,7 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
           style={{ borderColor: 'var(--border)' }}
         >
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-sm font-bold">
+            <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
               <Layers className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
               <span>Practice Similar</span>
               <span
@@ -195,7 +195,7 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
             </div>
           ) : isDone ? (
             <div className="space-y-4 py-6 text-center">
-              <div className="font-display text-3xl font-bold tabular-nums" style={{ color: 'var(--text)' }}>
+              <div className="font-display text-3xl font-semibold tabular-nums" style={{ color: 'var(--text)' }}>
                 {accuracyPct}%
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold tabular-nums">
@@ -301,7 +301,7 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
                     >
                       <span className="flex items-center gap-3">
                         <span
-                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] border font-mono text-[11.5px] font-bold"
+                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] border font-mono text-[11.5px] font-semibold"
                           style={{
                             borderColor: reveal && isAns ? 'var(--success)' : reveal && isPicked && !isAns ? 'var(--danger)' : 'var(--border)',
                             backgroundColor: 'var(--surface)',

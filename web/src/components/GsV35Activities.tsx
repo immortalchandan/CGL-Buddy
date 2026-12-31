@@ -181,7 +181,7 @@ export function SwipeStackCardView({
           {stack.map((_, i) => (
             <span
               key={i}
-              className="h-2 rounded-full transition-all"
+              className="h-2 rounded-full transition-[color,background-color,border-color,opacity,transform]"
               style={{
                 width: i === idx ? 18 : 8,
                 backgroundColor:
@@ -215,7 +215,7 @@ export function SwipeStackCardView({
                 : 'var(--danger-bg)',
         }}
       >
-        <p className="mx-auto max-w-xl text-[16px] font-bold leading-relaxed sm:text-[18px]">
+        <p className="mx-auto max-w-xl text-[16px] font-semibold leading-relaxed sm:text-[18px]">
           &ldquo;{statement}&rdquo;
         </p>
 
@@ -248,7 +248,7 @@ export function SwipeStackCardView({
                 type="button"
                 disabled={picked !== null}
                 onClick={() => choose(val)}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border text-sm font-bold transition-transform active:scale-[0.98]"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border text-sm font-semibold transition-transform active:scale-[0.98]"
                 style={{ borderColor: border, backgroundColor: bg, color }}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
@@ -276,7 +276,7 @@ export function SwipeStackCardView({
                   setIdx((i) => i + 1);
                   setPicked(null);
                 }}
-                className="btn-cta w-full rounded-xl py-2.5 text-xs font-bold"
+                className="btn-cta w-full rounded-xl py-2.5 text-xs font-semibold"
               >
                 Next Swipe Card ({idx + 2}/{stack.length}) →
               </button>
@@ -325,7 +325,7 @@ export function SpotLieCardView({
 
   return (
     <div className="space-y-3.5">
-      <p className="text-[14.5px] font-bold leading-snug">
+      <p className="text-[14.5px] font-semibold leading-snug">
         {lang === 'hi' ? card.prompt_hi : card.prompt_en}
       </p>
       <div className="space-y-2.5">
@@ -352,11 +352,11 @@ export function SpotLieCardView({
               type="button"
               disabled={picked !== null}
               onClick={() => pick(origIdx)}
-              className="flex w-full items-start gap-3 rounded-xl border p-3.5 text-left text-[13.5px] leading-relaxed transition-all hover:border-[var(--border-strong)]"
+              className="flex w-full items-start gap-3 rounded-xl border p-3.5 text-left text-[13.5px] leading-relaxed transition-[color,background-color,border-color,opacity,transform] hover:border-[var(--border-strong)]"
               style={{ borderColor: border, backgroundColor: bg }}
             >
               <span
-                className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-bold"
+                className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-semibold"
                 style={{ backgroundColor: 'var(--surface)', color: 'var(--text-secondary)' }}
               >
                 {visualIdx + 1}
@@ -364,7 +364,7 @@ export function SpotLieCardView({
               <span className="min-w-0 flex-1 font-medium">{lang === 'hi' ? st.hi : st.en}</span>
               {picked !== null && (
                 <span
-                  className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase"
                   style={{
                     backgroundColor: isLie ? 'var(--danger-bg)' : 'var(--success-bg)',
                     color: isLie ? 'var(--danger)' : 'var(--success)',
@@ -443,7 +443,7 @@ export function BucketSortCardView({
 
   return (
     <div className="space-y-4">
-      <p className="text-[14px] font-bold">{lang === 'hi' ? card.prompt_hi : card.prompt_en}</p>
+      <p className="text-[14px] font-semibold">{lang === 'hi' ? card.prompt_hi : card.prompt_en}</p>
 
       {!done && cur ? (
         <div
@@ -462,7 +462,7 @@ export function BucketSortCardView({
         </div>
       ) : (
         <div
-          className="rounded-xl border px-4 py-3 text-center text-xs font-bold"
+          className="rounded-xl border px-4 py-3 text-center text-xs font-semibold"
           style={{
             borderColor: sorted.every((x) => x.ok) ? 'var(--success-border)' : 'var(--warning-border)',
             backgroundColor: sorted.every((x) => x.ok) ? 'var(--success-bg)' : 'var(--warning-bg)',
@@ -484,7 +484,7 @@ export function BucketSortCardView({
               type="button"
               disabled={done}
               onClick={() => choose(bIdx)}
-              className="flex min-h-[120px] flex-col rounded-xl border p-3 text-left transition-all active:scale-[0.98]"
+              className="flex min-h-[120px] flex-col rounded-xl border p-3 text-left transition-[color,background-color,border-color,opacity,transform] active:scale-[0.98]"
               style={{
                 borderColor: flashOk ? 'var(--success)' : flashMiss ? 'var(--danger)' : 'var(--border)',
                 backgroundColor: flashOk
@@ -573,11 +573,11 @@ export function ClozeMcqCardView({
     <div className="space-y-4">
       <div className="flex items-center justify-between text-xs" style={{ color: 'var(--text-secondary)' }}>
         <span className="font-semibold">Recall {idx + 1} of {items.length}</span>
-        <span className="font-mono font-bold tabular-nums" style={{ color: 'var(--success)' }}>
+        <span className="font-mono font-semibold tabular-nums" style={{ color: 'var(--success)' }}>
           {okCount}/{items.length} locked
         </span>
       </div>
-      <p className="text-[15.5px] font-bold leading-relaxed">
+      <p className="text-[15.5px] font-semibold leading-relaxed">
         {lang === 'hi' ? cur.prompt_hi : cur.prompt_en}
       </p>
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -596,7 +596,7 @@ export function ClozeMcqCardView({
               type="button"
               disabled={picked !== null}
               onClick={() => pick(origIdx)}
-              className="flex items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-left text-[13px] font-semibold transition-all hover:border-[var(--border-strong)]"
+              className="flex items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-left text-[13px] font-semibold transition-[color,background-color,border-color,opacity,transform] hover:border-[var(--border-strong)]"
               style={{ borderColor: border, backgroundColor: bg }}
             >
               <span>{txt}</span>
@@ -610,7 +610,7 @@ export function ClozeMcqCardView({
         <button
           type="button"
           onClick={() => { setIdx((i) => i + 1); setPicked(null); }}
-          className="btn-cta w-full rounded-xl py-2.5 text-xs font-bold"
+          className="btn-cta w-full rounded-xl py-2.5 text-xs font-semibold"
         >
           Next Recall Prompt →
         </button>
@@ -650,7 +650,7 @@ export function OddOneCardView({
 
   return (
     <div className="space-y-4">
-      <p className="text-[14.5px] font-bold leading-snug">
+      <p className="text-[14.5px] font-semibold leading-snug">
         {lang === 'hi' ? card.prompt_hi : card.prompt_en}
       </p>
       <div className="grid grid-cols-2 gap-2.5">
@@ -670,12 +670,12 @@ export function OddOneCardView({
               type="button"
               disabled={picked !== null}
               onClick={() => pick(origIdx)}
-              className="flex min-h-[72px] flex-col items-center justify-center rounded-xl border p-3.5 text-center text-[13.5px] font-bold transition-all hover:border-[var(--border-strong)]"
+              className="flex min-h-[72px] flex-col items-center justify-center rounded-xl border p-3.5 text-center text-[13.5px] font-semibold transition-[color,background-color,border-color,opacity,transform] hover:border-[var(--border-strong)]"
               style={{ borderColor: border, backgroundColor: bg }}
             >
               <span>{lang === 'hi' ? it.hi : it.en}</span>
               {picked !== null && (
-                <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold uppercase" style={{ color: isOdd ? 'var(--danger)' : 'var(--success)' }}>
+                <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold uppercase" style={{ color: isOdd ? 'var(--danger)' : 'var(--success)' }}>
                   {isOdd ? <XCircle className="h-3 w-3" aria-hidden="true" /> : <CheckCircle2 className="h-3 w-3" aria-hidden="true" />}
                   {isOdd ? 'Odd One' : 'Group'}
                 </span>
@@ -789,7 +789,7 @@ export function FlashPeekCardView({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[13.5px] font-bold">
+        <p className="text-[13.5px] font-semibold">
           {phase === 'peek'
             ? (lang === 'hi' ? card.prompt_hi : card.prompt_en)
             : phase === 'done'
@@ -798,7 +798,7 @@ export function FlashPeekCardView({
         </p>
         {phase === 'peek' ? (
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold tabular-nums" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
+            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
               <Eye className="h-3 w-3" aria-hidden="true" />
               {(leftMs / 1000).toFixed(1)}s
             </span>
@@ -843,7 +843,7 @@ export function FlashPeekCardView({
           return (
             <div
               key={g.label}
-              className="rounded-xl border p-3 transition-all"
+              className="rounded-xl border p-3 transition-[color,background-color,border-color,opacity,transform]"
               style={{
                 borderColor: solved[i] ? 'var(--success)' : isTarget ? 'var(--accent)' : 'var(--border)',
                 backgroundColor: solved[i]
@@ -874,7 +874,7 @@ export function FlashPeekCardView({
       {/* 6 Shuffled Choices (4 Real + 2 Extra Traps) */}
       {phase === 'quiz' && (
         <div className="space-y-2">
-          <div className="text-[10.5px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+          <div className="text-[10.5px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
             6 Choices (includes 2 extra traps)
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -883,7 +883,7 @@ export function FlashPeekCardView({
                 key={c.key}
                 type="button"
                 onClick={() => chooseClue(c)}
-                className="rounded-xl border px-3 py-2.5 text-left text-[12px] font-semibold transition-all hover:border-[var(--border-strong)] active:scale-[0.98]"
+                className="rounded-xl border px-3 py-2.5 text-left text-[12px] font-semibold transition-[color,background-color,border-color,opacity,transform] hover:border-[var(--border-strong)] active:scale-[0.98]"
                 style={{
                   borderColor: flashWrong === c.key ? 'var(--danger)' : 'var(--border)',
                   backgroundColor: flashWrong === c.key ? 'var(--danger-bg)' : 'var(--surface)',
@@ -970,7 +970,7 @@ export function RecallPingCardView({
         <span className="font-mono tabular-nums">{idx + 1}/{card.prompts.length}</span>
       </div>
 
-      <p className="mx-auto mt-4 max-w-md text-[16px] font-bold leading-relaxed sm:text-[18px]">
+      <p className="mx-auto mt-4 max-w-md text-[16px] font-semibold leading-relaxed sm:text-[18px]">
         {lang === 'hi' ? cur.q_hi : cur.q_en}
       </p>
 
@@ -986,7 +986,7 @@ export function RecallPingCardView({
                 transform="rotate(-90 32 32)"
               />
             </svg>
-            <span className="absolute font-mono text-sm font-bold tabular-nums" style={{ color: 'var(--accent)' }}>
+            <span className="absolute font-mono text-sm font-semibold tabular-nums" style={{ color: 'var(--accent)' }}>
               {(leftMs / 1000).toFixed(1)}
             </span>
           </div>
@@ -1008,7 +1008,7 @@ export function RecallPingCardView({
         <button
           type="button"
           onClick={() => setPhase('revealed')}
-          className="btn-cta mt-5 inline-flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-xs font-bold"
+          className="btn-cta mt-5 inline-flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-xs font-semibold"
         >
           <Eye className="h-3.5 w-3.5" aria-hidden="true" />
           Reveal Answer
@@ -1027,7 +1027,7 @@ export function RecallPingCardView({
             <button
               type="button"
               onClick={() => grade(false)}
-              className="btn-subtle inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border text-xs font-bold"
+              className="btn-subtle inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border text-xs font-semibold"
               style={{ borderColor: 'var(--danger-border)', color: 'var(--danger)' }}
             >
               <XCircle className="h-4 w-4" aria-hidden="true" />
@@ -1036,7 +1036,7 @@ export function RecallPingCardView({
             <button
               type="button"
               onClick={() => grade(true)}
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl text-xs font-bold"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl text-xs font-semibold"
               style={{ backgroundColor: 'var(--success)', color: 'var(--bg)' }}
             >
               <Check className="h-4 w-4" aria-hidden="true" />
@@ -1157,15 +1157,15 @@ export function RevengeRoundCardView({
         className="flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs"
         style={{ borderColor: 'var(--danger-border)', backgroundColor: 'var(--danger-bg)' }}
       >
-        <span className="inline-flex items-center gap-1.5 font-bold" style={{ color: 'var(--danger)' }}>
+        <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: 'var(--danger)' }}>
           <Flame className="h-3.5 w-3.5" aria-hidden="true" />
           Personal Revenge · {idx + 1}/{drills.length}
         </span>
-        <span className="font-mono font-bold tabular-nums" style={{ color: 'var(--success)' }}>
+        <span className="font-mono font-semibold tabular-nums" style={{ color: 'var(--success)' }}>
           {fixed} neutralized
         </span>
       </div>
-      <p className="text-[15px] font-bold leading-snug">{cur.q}</p>
+      <p className="text-[15px] font-semibold leading-snug">{cur.q}</p>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {opts.map((opt) => {
           const isAns = opt === cur.a;
@@ -1182,7 +1182,7 @@ export function RevengeRoundCardView({
               type="button"
               disabled={picked !== null}
               onClick={() => choose(opt)}
-              className="flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-[13px] font-semibold transition-all hover:border-[var(--border-strong)]"
+              className="flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-[13px] font-semibold transition-[color,background-color,border-color,opacity,transform] hover:border-[var(--border-strong)]"
               style={{ borderColor: border, backgroundColor: bg }}
             >
               <span>{opt}</span>
@@ -1205,7 +1205,7 @@ export function RevengeRoundCardView({
         <button
           type="button"
           onClick={() => { setIdx((i) => i + 1); setPicked(null); }}
-          className="btn-cta w-full rounded-xl py-2.5 text-xs font-bold"
+          className="btn-cta w-full rounded-xl py-2.5 text-xs font-semibold"
         >
           Next Trap →
         </button>

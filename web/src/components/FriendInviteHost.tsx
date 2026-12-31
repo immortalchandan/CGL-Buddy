@@ -398,7 +398,7 @@ export function FriendInviteHost() {
               <PenTool className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="truncate text-xs font-bold">
+              <div className="truncate text-xs font-semibold">
                 {invite.fromName} invited you to Whiteboard
               </div>
               <div className="mt-0.5 truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
@@ -410,7 +410,7 @@ export function FriendInviteHost() {
                 <button
                   type="button"
                   onClick={handleJoin}
-                  className="btn-cta flex-1 rounded-lg px-3 py-1.5 text-xs font-bold"
+                  className="btn-cta flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold"
                 >
                   Join Board
                 </button>
@@ -456,7 +456,7 @@ export function FriendInviteHost() {
               <UserPlus className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="truncate text-xs font-bold">
+              <div className="truncate text-xs font-semibold">
                 {friendReq.fromName} sent a friend request
                 {friendReqs.length > 1 ? ` (1/${friendReqs.length})` : ''}
               </div>
@@ -467,7 +467,7 @@ export function FriendInviteHost() {
                 <button
                   type="button"
                   onClick={handleAcceptFriend}
-                  className="btn-cta flex-1 rounded-lg px-3 py-1.5 text-xs font-bold"
+                  className="btn-cta flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold"
                 >
                   Accept
                 </button>

@@ -64,7 +64,7 @@ export function TypeSrsPanel({ typeSrs, launching, onStartDue, onReviseType }: T
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <Brain className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
-              <h2 className="text-[15px] font-bold tracking-tight">Type Memory SRS</h2>
+              <h2 className="text-[15px] font-semibold tracking-tight">Type Memory SRS</h2>
               <span
                 className="rounded-full px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums"
                 style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
@@ -113,7 +113,7 @@ export function TypeSrsPanel({ typeSrs, launching, onStartDue, onReviseType }: T
             <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
               Due today
             </div>
-            <div className="mt-1 font-mono text-xl font-bold tabular-nums" style={{ color: summary.due.length > 0 ? 'var(--accent)' : 'var(--success)' }}>
+            <div className="mt-1 font-mono text-xl font-semibold tabular-nums" style={{ color: summary.due.length > 0 ? 'var(--accent)' : 'var(--success)' }}>
               {summary.due.length}
             </div>
           </button>
@@ -129,7 +129,7 @@ export function TypeSrsPanel({ typeSrs, launching, onStartDue, onReviseType }: T
             <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
               Slow (&gt;{SLOW_GATE_SEC}s)
             </div>
-            <div className="mt-1 font-mono text-xl font-bold tabular-nums" style={{ color: summary.slow.length > 0 ? 'var(--warning)' : 'var(--text)' }}>
+            <div className="mt-1 font-mono text-xl font-semibold tabular-nums" style={{ color: summary.slow.length > 0 ? 'var(--warning)' : 'var(--text)' }}>
               {summary.slow.length}
             </div>
           </button>
@@ -145,7 +145,7 @@ export function TypeSrsPanel({ typeSrs, launching, onStartDue, onReviseType }: T
             <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
               Mastered (Box 4–5)
             </div>
-            <div className="mt-1 font-mono text-xl font-bold tabular-nums" style={{ color: 'var(--success)' }}>
+            <div className="mt-1 font-mono text-xl font-semibold tabular-nums" style={{ color: 'var(--success)' }}>
               {summary.mastered.length}
             </div>
           </button>
@@ -161,7 +161,7 @@ export function TypeSrsPanel({ typeSrs, launching, onStartDue, onReviseType }: T
             <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
               Tracked types
             </div>
-            <div className="mt-1 font-mono text-xl font-bold tabular-nums">{summary.total}</div>
+            <div className="mt-1 font-mono text-xl font-semibold tabular-nums">{summary.total}</div>
           </button>
         </div>
 
@@ -240,7 +240,7 @@ export function TypeSrsPanel({ typeSrs, launching, onStartDue, onReviseType }: T
                       <div className="min-w-0 flex-1 space-y-0.5">
                         <div className="flex flex-wrap items-center gap-2">
                           <span
-                            className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10.5px] font-bold tabular-nums"
+                            className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums"
                             style={{ backgroundColor: bc.bg, color: bc.color }}
                           >
                             B{r.box}

@@ -296,9 +296,9 @@ export function ReelsFeedModal({
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="truncate text-[14.5px] font-bold tracking-tight">{title}</h2>
+                <h2 className="truncate text-[14.5px] font-semibold tracking-tight">{title}</h2>
                 <span
-                  className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-bold tabular-nums"
+                  className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums"
                   style={{
                     backgroundColor: goalMet ? 'var(--success-bg)' : 'var(--accent-bg)',
                     color: goalMet ? 'var(--success)' : 'var(--accent)',
@@ -315,7 +315,7 @@ export function ReelsFeedModal({
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
               <div
-                className="inline-flex rounded-lg border p-0.5 text-[10px] font-bold"
+                className="inline-flex rounded-lg border p-0.5 text-[10px] font-semibold"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
               >
                 <button
@@ -403,7 +403,7 @@ export function ReelsFeedModal({
                 <Trophy className="h-7 w-7" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-xl font-bold tracking-tight">Session Complete!</h3>
+                <h3 className="text-xl font-semibold tracking-tight">Session Complete!</h3>
                 <p className="mt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>
                   Silent spaced repetition updated every card by your speed &amp; confidence.
                 </p>
@@ -413,26 +413,26 @@ export function ReelsFeedModal({
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
               >
                 <div>
-                  <div className="text-lg font-bold tabular-nums" style={{ color: 'var(--success)' }}>
+                  <div className="text-lg font-semibold tabular-nums" style={{ color: 'var(--success)' }}>
                     {sessionRight}/{sessionSeen}
                   </div>
                   <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Clean</div>
                 </div>
                 <div className="border-x" style={{ borderColor: 'var(--border)' }}>
-                  <div className="text-lg font-bold tabular-nums" style={{ color: sessionTraps > 0 ? 'var(--warning)' : 'var(--accent)' }}>
+                  <div className="text-lg font-semibold tabular-nums" style={{ color: sessionTraps > 0 ? 'var(--warning)' : 'var(--accent)' }}>
                     {sessionTraps}
                   </div>
                   <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>New Traps</div>
                 </div>
                 <div>
-                  <div className="text-lg font-bold tabular-nums">{reangledCount}</div>
+                  <div className="text-lg font-semibold tabular-nums">{reangledCount}</div>
                   <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Re-angled</div>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="btn-cta w-full rounded-xl py-2.5 text-xs font-bold"
+                className="btn-cta w-full rounded-xl py-2.5 text-xs font-semibold"
               >
                 Done
               </button>
@@ -443,14 +443,14 @@ export function ReelsFeedModal({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex min-w-0 flex-wrap items-center gap-1.5">
                   <span
-                    className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
+                    className="rounded-full px-2 py-0.5 text-[10px] font-semibold text-white"
                     style={{ backgroundColor: subjMeta?.accent ?? 'var(--accent)' }}
                   >
                     {subjMeta?.name ?? item.subjectSlug}
                   </span>
                   {item.isReangle && (
                     <span
-                      className="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                      className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
                       style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                     >
                       Re-angled
@@ -458,7 +458,7 @@ export function ReelsFeedModal({
                   )}
                   {item.isTrap && (
                     <span
-                      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
+                      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
                       style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
                     >
                       <Flame className="h-2.5 w-2.5" aria-hidden="true" /> Trap
@@ -506,10 +506,10 @@ export function ReelsFeedModal({
                     transform: dragX ? `translateX(${dragX}px) rotate(${dragX * 0.04}deg)` : undefined,
                   }}
                 >
-                  <div className="text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
+                  <div className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
                     {answered ? (answered.correct ? 'CORRECT' : 'MYTH BUSTED') : 'SWIPE ← MYTH · FACT →'}
                   </div>
-                  <p className="mx-auto max-w-[34ch] text-[18px] font-bold leading-snug tracking-tight sm:text-[20px]">
+                  <p className="mx-auto max-w-[34ch] text-[18px] font-semibold leading-snug tracking-tight sm:text-[20px]">
                     {lang === 'hi' ? card.statement_hi : card.statement_en}
                   </p>
                   <div className="grid grid-cols-2 gap-2.5 pt-1">
@@ -517,7 +517,7 @@ export function ReelsFeedModal({
                       type="button"
                       disabled={Boolean(answered)}
                       onClick={() => commitAnswer(card.answer === false, lang === 'hi' ? card.punch_hi : card.punch_en)}
-                      className="flex h-12 items-center justify-center gap-1.5 rounded-xl border text-[13px] font-bold transition-colors disabled:opacity-65"
+                      className="flex h-12 items-center justify-center gap-1.5 rounded-xl border text-[13px] font-semibold transition-colors disabled:opacity-65"
                       style={{
                         borderColor: answered && card.answer === false ? 'var(--success)' : 'var(--danger-border)',
                         backgroundColor: answered && card.answer === false ? 'var(--success-bg)' : 'var(--danger-bg)',
@@ -531,7 +531,7 @@ export function ReelsFeedModal({
                       type="button"
                       disabled={Boolean(answered)}
                       onClick={() => commitAnswer(card.answer === true, lang === 'hi' ? card.punch_hi : card.punch_en)}
-                      className="flex h-12 items-center justify-center gap-1.5 rounded-xl border text-[13px] font-bold transition-colors disabled:opacity-65"
+                      className="flex h-12 items-center justify-center gap-1.5 rounded-xl border text-[13px] font-semibold transition-colors disabled:opacity-65"
                       style={{
                         borderColor: answered && card.answer === true ? 'var(--success)' : 'var(--success-border)',
                         backgroundColor: answered && card.answer === true ? 'var(--success-bg)' : 'var(--success-bg)',
@@ -564,7 +564,7 @@ export function ReelsFeedModal({
                       <span className="uppercase tracking-wider">{card.title}</span>
                       <span className="tabular-nums">{twinRound + 1}/{card.rounds.length}</span>
                     </div>
-                    <p className="text-[17px] font-bold leading-snug tracking-tight">{r.q}</p>
+                    <p className="text-[17px] font-semibold leading-snug tracking-tight">{r.q}</p>
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                       {([0, 1] as const).map((side) => {
                         const lbl = side === 0 ? r.left : r.right;
@@ -575,7 +575,7 @@ export function ReelsFeedModal({
                             type="button"
                             disabled={Boolean(answered)}
                             onClick={() => commitAnswer(side === r.ans, r.why, lbl, r.ans === 0 ? r.left : r.right)}
-                            className="flex min-h-[54px] items-center justify-center rounded-xl border px-3 py-3 text-center text-[13.5px] font-bold transition-colors hover:border-[var(--accent)] disabled:cursor-default"
+                            className="flex min-h-[54px] items-center justify-center rounded-xl border px-3 py-3 text-center text-[13.5px] font-semibold transition-colors hover:border-[var(--accent)] disabled:cursor-default"
                             style={{
                               borderColor: answered
                                 ? isRightOpt
@@ -615,13 +615,13 @@ export function ReelsFeedModal({
                 const q = bc.questions[blitzIdx] ?? bc.questions[0];
                 return (
                   <div className="space-y-3 rounded-2xl border p-5" style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--surface)' }}>
-                    <div className="flex items-center justify-between text-[10.5px] font-bold" style={{ color: 'var(--warning)' }}>
+                    <div className="flex items-center justify-between text-[10.5px] font-semibold" style={{ color: 'var(--warning)' }}>
                       <span className="inline-flex items-center gap-1 uppercase tracking-wider">
                         <Zap className="h-3 w-3" aria-hidden="true" /> Blitz
                       </span>
                       <span className="tabular-nums">{blitzIdx + 1}/{bc.questions.length}</span>
                     </div>
-                    <p className="text-[16px] font-bold leading-snug">{q.q}</p>
+                    <p className="text-[16px] font-semibold leading-snug">{q.q}</p>
                     <div className="space-y-2">
                       {q.opts.map((opt, oi) => {
                         const isRightOpt = oi === q.ans;
@@ -677,7 +677,7 @@ export function ReelsFeedModal({
                         : 'var(--danger-bg)',
                   }}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
                     <span style={{ color: answered.trapTriggered ? 'var(--warning)' : answered.correct ? 'var(--success)' : 'var(--danger)' }}>
                       {answered.trapTriggered
                         ? '⚡ Hypercorrection: Personal Trap tagged!'
@@ -695,7 +695,7 @@ export function ReelsFeedModal({
                       className="mt-2 border-t pt-2 text-[11.5px] leading-relaxed"
                       style={{ borderColor: 'var(--warning-border)', color: 'var(--text)' }}
                     >
-                      <span className="font-bold" style={{ color: 'var(--warning)' }}>Memory Peg · </span>
+                      <span className="font-semibold" style={{ color: 'var(--warning)' }}>Memory Peg · </span>
                       {item.mnemonic}
                     </div>
                   )}
@@ -732,7 +732,7 @@ export function ReelsFeedModal({
                       startedAtRef.current = performance.now();
                     }
               }
-              className={answered ? 'btn-cta inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-bold' : 'btn-subtle inline-flex h-9 items-center gap-1 rounded-xl px-3 text-xs font-semibold'}
+              className={answered ? 'btn-cta inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-semibold' : 'btn-subtle inline-flex h-9 items-center gap-1 rounded-xl px-3 text-xs font-semibold'}
             >
               {answered ? (
                 <>
@@ -953,7 +953,7 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
             <div className="flex min-w-0 items-center gap-2">
               <Headphones className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
               <div className="min-w-0">
-                <h2 className="truncate text-[14.5px] font-bold">Commute Audio</h2>
+                <h2 className="truncate text-[14.5px] font-semibold">Commute Audio</h2>
                 <p className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
                   Prompt → 2s silent recall → Answer · {queue.length} notes
                 </p>
@@ -1001,7 +1001,7 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
               <div className="text-[11px] font-medium" style={{ color: 'var(--accent)' }}>
                 {cue.chapterTitle} · {idx + 1}/{queue.length}
               </div>
-              <h3 className="max-w-[28ch] text-[20px] font-bold leading-snug tracking-tight sm:text-[22px]">
+              <h3 className="max-w-[28ch] text-[20px] font-semibold leading-snug tracking-tight sm:text-[22px]">
                 {cue.prompt}
               </h3>
 
