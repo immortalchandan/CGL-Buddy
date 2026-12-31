@@ -136,7 +136,7 @@ export function WhiteboardPage() {
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to app
           </button>
-          <span className="text-sm font-bold tracking-tight">Live Whiteboard</span>
+          <span className="text-sm font-semibold tracking-tight">Live Whiteboard</span>
           <span className="w-20" aria-hidden="true" />
         </header>
 
@@ -169,7 +169,7 @@ export function WhiteboardPage() {
                 <Plus className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <div className="text-base font-bold">Start New Board</div>
+                <div className="text-base font-semibold">Start New Board</div>
                 <div className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
                   Instant room code + QR for your phone &amp; friends. Synced to your account.
                 </div>
@@ -190,7 +190,7 @@ export function WhiteboardPage() {
                 >
                   <Users className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <div className="mt-2.5 text-base font-bold">Join Room Code</div>
+                <div className="mt-2.5 text-base font-semibold">Join Room Code</div>
                 <div className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
                   Paste a friend&apos;s code to see &amp; write on their board live.
                 </div>
@@ -210,7 +210,7 @@ export function WhiteboardPage() {
                   autoCorrect="off"
                   spellCheck={false}
                   enterKeyHint="go"
-                  className="input-studio min-w-0 flex-1 px-3 py-2 font-mono text-base font-bold tracking-widest uppercase sm:text-sm"
+                  className="input-studio min-w-0 flex-1 px-3 py-2 font-mono text-base font-semibold tracking-widest uppercase sm:text-sm"
                 />
                 <button type="submit" className="btn-cta shrink-0 px-4 py-2 text-xs font-semibold">
                   Join
@@ -246,7 +246,7 @@ export function WhiteboardPage() {
                     className="btn-subtle flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs"
                   >
                     <div className="min-w-0">
-                      <div className="font-mono font-bold tracking-wider">{r.roomId}</div>
+                      <div className="font-mono font-semibold tracking-wider">{r.roomId}</div>
                       <div className="truncate text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
                         {r.label}
                       </div>
@@ -1094,7 +1094,7 @@ function ActiveWhiteboardRoom({
           <button
             type="button"
             onClick={() => setShareOpen(true)}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 text-[10.5px] font-bold shadow-xs transition-transform active:scale-95 sm:gap-1.5 sm:px-2.5 sm:text-[11.5px]"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 text-[10.5px] font-semibold shadow-xs transition-transform active:scale-95 sm:gap-1.5 sm:px-2.5 sm:text-[11.5px]"
             style={{
               borderColor: board.theme === 'dark' ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.12)',
               backgroundColor: board.theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.04)',
@@ -1141,7 +1141,7 @@ function ActiveWhiteboardRoom({
           >
             <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
-          <span className="min-w-[28px] text-center text-[10.5px] font-bold tabular-nums sm:min-w-[38px] sm:text-[11px]">
+          <span className="min-w-[28px] text-center text-[10.5px] font-semibold tabular-nums sm:min-w-[38px] sm:text-[11px]">
             {board.activePage + 1}/{board.pages.length}
           </span>
           <button
@@ -1224,7 +1224,7 @@ function ActiveWhiteboardRoom({
                   {session && invitableFriends.length > 0 ? (
                     <>
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold">Invite a friend</span>
+                        <span className="text-[11px] font-semibold">Invite a friend</span>
                         <button
                           type="button"
                           onClick={() => setInviteMenuOpen(false)}
@@ -1268,7 +1268,7 @@ function ActiveWhiteboardRoom({
                               />
                               <span className="truncate">{f.name}</span>
                             </span>
-                            <span className="shrink-0 text-[10.5px] font-bold" style={{ color: 'var(--accent)' }}>
+                            <span className="shrink-0 text-[10.5px] font-semibold" style={{ color: 'var(--accent)' }}>
                               Invite
                             </span>
                           </button>
@@ -1290,7 +1290,7 @@ function ActiveWhiteboardRoom({
                   ) : (
                     <>
                       <div>
-                        <div className="text-xs font-bold">{session ? 'No friends yet' : 'Invite to live room'}</div>
+                        <div className="text-xs font-semibold">{session ? 'No friends yet' : 'Invite to live room'}</div>
                         <p className="mt-0.5 text-[11px] opacity-70">
                           {session
                             ? 'Add friends from Roadmap Rivals for 1-tap invites, or share QR.'
@@ -1305,7 +1305,7 @@ function ActiveWhiteboardRoom({
                             if (session) navigate('/quant-plan');
                             else setAuthOpen(true);
                           }}
-                          className="btn-cta inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold"
+                          className="btn-cta inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold"
                         >
                           <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                           {session ? 'Add Friends' : 'Sign in to Add Friends'}
@@ -1351,7 +1351,7 @@ function ActiveWhiteboardRoom({
         >
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-bold" style={{ color: 'var(--accent)' }}>
+              <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-semibold" style={{ color: 'var(--accent)' }}>
                 <span>
                   {[curPage.question.subject, curPage.question.topic, curPage.question.questionNo ? `Q${curPage.question.questionNo}` : '']
                     .filter(Boolean)
@@ -1367,7 +1367,7 @@ function ActiveWhiteboardRoom({
                 )}
                 {savedRecForQ && (
                   <span
-                    className="rounded-full px-1.5 py-0.5 text-[10px] font-bold"
+                    className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
                     style={{
                       backgroundColor: savedRecForQ.ok ? 'var(--success-bg)' : 'var(--danger-bg)',
                       color: savedRecForQ.ok ? 'var(--success)' : 'var(--danger)',
@@ -1381,7 +1381,7 @@ function ActiveWhiteboardRoom({
                   <button
                     type="button"
                     onClick={() => setAuthOpen(true)}
-                    className="rounded-full border px-2 py-0.5 text-[10px] font-bold hover:opacity-85"
+                    className="rounded-full border px-2 py-0.5 text-[10px] font-semibold hover:opacity-85"
                     style={{ borderColor: 'var(--warning)', backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
                     title="Sign in so your individual question progress saves across devices"
                   >
@@ -1415,7 +1415,7 @@ function ActiveWhiteboardRoom({
                   return (
                     <span
                       key={pa.peerId}
-                      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold"
+                      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold"
                       style={{
                         borderColor: isOk ? 'var(--success)' : isBad ? 'var(--danger)' : pa.color,
                         backgroundColor: isOk ? 'var(--success-bg)' : isBad ? 'var(--danger-bg)' : 'var(--surface-2)',
@@ -1497,7 +1497,7 @@ function ActiveWhiteboardRoom({
                             className="flex items-start gap-1.5 rounded-lg border px-2.5 py-1.5 text-left text-[11px] font-medium leading-tight transition-colors disabled:cursor-default"
                             style={{ backgroundColor: bg, borderColor: border, color: fg }}
                           >
-                            <span className="shrink-0 font-bold">({letter})</span>
+                            <span className="shrink-0 font-semibold">({letter})</span>
                             <span className="min-w-0 flex-1">{renderMathText(o)}</span>
                           </button>
                         );
@@ -1508,7 +1508,7 @@ function ActiveWhiteboardRoom({
                     <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
                       {typeof curPage.question.ans === 'number' && (
                         <span
-                          className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"
+                          className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
                           style={{
                             backgroundColor: myChoice === curPage.question.ans ? 'var(--success-bg)' : 'var(--danger-bg)',
                             color: myChoice === curPage.question.ans ? 'var(--success)' : 'var(--danger)',
@@ -1564,7 +1564,7 @@ function ActiveWhiteboardRoom({
                       curPage.question.navIdx + 1 >= curPage.question.navTotal
                     }
                     onClick={() => handleRoomQuestionNav(1)}
-                    className="btn-cta inline-flex h-7 items-center gap-0.5 rounded-md px-2 text-[10.5px] font-bold disabled:opacity-35"
+                    className="btn-cta inline-flex h-7 items-center gap-0.5 rounded-md px-2 text-[10.5px] font-semibold disabled:opacity-35"
                     title="Move everyone to next question"
                     aria-label="Next question"
                   >
@@ -1651,7 +1651,7 @@ function ActiveWhiteboardRoom({
           onClick={() => setFitContentSignal((n) => n + 1)}
           title="Fit all strokes into view (F)"
           aria-label="Fit canvas"
-          className={`absolute bottom-[calc(max(0.65rem,env(safe-area-inset-bottom))+4.35rem)] left-[max(0.625rem,env(safe-area-inset-left))] z-10 touch-manipulation items-center rounded-full border px-3 py-1.5 text-[11px] font-bold backdrop-blur-xl transition-transform active:scale-95 xl:bottom-[max(1rem,env(safe-area-inset-bottom))] ${
+          className={`absolute bottom-[calc(max(0.65rem,env(safe-area-inset-bottom))+4.35rem)] left-[max(0.625rem,env(safe-area-inset-left))] z-10 touch-manipulation items-center rounded-full border px-3 py-1.5 text-[11px] font-semibold backdrop-blur-xl transition-transform active:scale-95 xl:bottom-[max(1rem,env(safe-area-inset-bottom))] ${
             mobileMoreOpen ? 'hidden sm:inline-flex' : 'inline-flex'
           }`}
           style={{
@@ -1685,7 +1685,7 @@ function ActiveWhiteboardRoom({
             style={{ backgroundColor: 'var(--surface)', borderColor: 'rgba(255,59,48,0.45)' }}
           >
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: '#ff3b30', boxShadow: '0 0 8px #ff3b30' }} aria-hidden="true" />
-            <span className="mr-0.5 text-[10.5px] font-bold" style={{ color: 'var(--danger)' }}>
+            <span className="mr-0.5 text-[10.5px] font-semibold" style={{ color: 'var(--danger)' }}>
               <span className="sm:hidden">Fade:</span>
               <span className="hidden sm:inline">Laser fades:</span>
             </span>
@@ -1696,7 +1696,7 @@ function ActiveWhiteboardRoom({
                   key={ms}
                   type="button"
                   onClick={() => setVanishTtlMs(ms)}
-                  className="rounded-full px-2 py-0.5 text-[10.5px] font-bold tabular-nums transition-colors"
+                  className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold tabular-nums transition-colors"
                   style={{
                     backgroundColor: on ? '#ff3b30' : 'var(--surface-2)',
                     color: on ? '#ffffff' : 'var(--text-secondary)',
@@ -1923,7 +1923,7 @@ function ActiveWhiteboardRoom({
                       setShapesOpen(false);
                       setMobileMoreOpen(false);
                     }}
-                    className="relative inline-flex h-11 min-w-[60px] flex-col items-center justify-center gap-0.5 rounded-[14px] border px-2 text-[9.5px] font-bold leading-none transition-all duration-150 active:scale-95"
+                    className="relative inline-flex h-11 min-w-[60px] flex-col items-center justify-center gap-0.5 rounded-[14px] border px-2 text-[9.5px] font-semibold leading-none transition-[color,background-color,border-color,opacity,transform] duration-150 active:scale-95"
                     style={{
                       backgroundColor: active
                         ? t.accent
@@ -2040,7 +2040,7 @@ function ActiveWhiteboardRoom({
                         setTool(t.id);
                         setShapesOpen(false);
                       }}
-                      className="inline-flex h-10 min-w-[40px] items-center justify-center gap-1.5 rounded-xl border px-2.5 text-[11.5px] font-bold transition-transform active:scale-95"
+                      className="inline-flex h-10 min-w-[40px] items-center justify-center gap-1.5 rounded-xl border px-2.5 text-[11.5px] font-semibold transition-transform active:scale-95"
                       style={{
                         backgroundColor: active ? t.accent : 'var(--surface-2)',
                         borderColor: active ? t.accent : 'transparent',

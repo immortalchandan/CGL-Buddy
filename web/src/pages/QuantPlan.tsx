@@ -293,7 +293,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
 
                 {plan.activeChapter ? (
                   <>
-                    <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-[28px]">
+                    <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-[28px]">
                       {plan.activeChapter.topic}
                     </h2>
                     <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
@@ -313,7 +313,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                     </p>
                   </>
                 ) : (
-                  <h2 className="mt-2 text-2xl font-bold tracking-tight">Syllabus Complete</h2>
+                  <h2 className="mt-2 text-2xl font-semibold tracking-tight">Syllabus Complete</h2>
                 )}
               </div>
 
@@ -421,7 +421,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                 <div className="lg:flex lg:items-baseline lg:justify-between lg:pb-3">
                   <div className="text-[11px] font-medium lg:text-xs" style={{ color: 'var(--text-muted)' }}>Projected finish</div>
                   <div className="mt-0.5 tabular-nums lg:mt-0 lg:text-right">
-                    <span className="text-[15px] font-bold sm:text-base">{formatShortDate(plan.projectedFinishDate)}</span>
+                    <span className="text-[15px] font-semibold sm:text-base">{formatShortDate(plan.projectedFinishDate)}</span>
                     <span className="ml-1.5 hidden text-[11px] sm:inline" style={{ color: 'var(--text-muted)' }}>
                       {plan.totalDays}d
                     </span>
@@ -431,7 +431,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                   <div className="text-[11px] font-medium lg:text-xs" style={{ color: 'var(--text-muted)' }}>Mock buffer</div>
                   <div className="mt-0.5 tabular-nums lg:mt-0 lg:text-right">
                     <span
-                      className="text-[15px] font-bold sm:text-base"
+                      className="text-[15px] font-semibold sm:text-base"
                       style={{ color: plan.examMarginDays >= 60 ? 'var(--success)' : plan.examMarginDays >= 0 ? 'var(--warning)' : 'var(--danger)' }}
                     >
                       {plan.examMarginDays}d
@@ -444,7 +444,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                 <div className="lg:flex lg:items-baseline lg:justify-between lg:pt-3">
                   <div className="text-[11px] font-medium lg:text-xs" style={{ color: 'var(--text-muted)' }}>Mastered</div>
                   <div className="mt-0.5 tabular-nums lg:mt-0 lg:text-right">
-                    <span className="text-[15px] font-bold sm:text-base">{plan.masteredCount}/26</span>
+                    <span className="text-[15px] font-semibold sm:text-base">{plan.masteredCount}/26</span>
                     <span className="ml-1.5 hidden text-[11px] sm:inline" style={{ color: 'var(--text-muted)' }}>
                       {overallPct}%
                     </span>
@@ -520,7 +520,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                     <span className="whitespace-nowrap">{label}</span>
                     {badge && (
                       <span
-                        className="rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums leading-none"
+                        className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums leading-none"
                         style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                       >
                         {badge}
@@ -631,7 +631,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                         )}
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="text-[15px] font-bold tracking-tight">{ph.title}</h3>
+                            <h3 className="text-[15px] font-semibold tracking-tight">{ph.title}</h3>
                             <span
                               className="text-xs font-semibold tabular-nums"
                               style={{ color: phDone ? 'var(--success)' : 'var(--text-muted)' }}
@@ -844,7 +844,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
             <section className="studio-card overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-4 sm:px-6">
                 <div>
-                  <h2 className="text-[15px] font-bold">Weekly Checkpoint Schedule</h2>
+                  <h2 className="text-[15px] font-semibold">Weekly Checkpoint Schedule</h2>
                   <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                     25 Qs · 15m · unlocks strictly on each scheduled date.
                   </p>
@@ -868,7 +868,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-bold">Week {w.week}</span>
+                        <span className="text-sm font-semibold">Week {w.week}</span>
                         <span
                           className="tabular-nums text-[11px] font-semibold"
                           style={{
@@ -927,7 +927,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
                   <div className="flex items-center gap-2">
                     <Brain className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
-                    <h2 className="text-[14.5px] font-bold">Memory Retention</h2>
+                    <h2 className="text-[14.5px] font-semibold">Memory Retention</h2>
                     {memoryLoop.avgRetentionPct !== null && (
                       <span className="tabular-nums text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
                         · {memoryLoop.avgRetentionPct}% avg

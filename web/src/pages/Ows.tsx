@@ -240,7 +240,7 @@ export function OwsPage() {
             <h1 className="text-[24px] font-medium tracking-tight sm:text-[26px]">Blackbook OWS</h1>
             {!isOnline && (
               <span
-                className="rounded-full border px-2 py-0.5 text-[10px] font-bold"
+                className="rounded-full border px-2 py-0.5 text-[10px] font-semibold"
                 style={{
                   borderColor: 'var(--warning-border)',
                   backgroundColor: 'var(--warning-bg)',
@@ -347,7 +347,7 @@ export function OwsPage() {
           {quizActive && quizDeck.length > 0 ? (
             qIdx >= quizDeck.length ? (
               <div className="space-y-3 py-4">
-                <div className="text-2xl font-bold tabular-nums">
+                <div className="text-2xl font-semibold tabular-nums">
                   {qScore} / {quizDeck.length}
                 </div>
                 <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
@@ -417,7 +417,7 @@ export function OwsPage() {
             )
           ) : deckDone ? (
             <div className="space-y-3 py-6">
-              <div className="text-xl font-bold">Deck Complete!</div>
+              <div className="text-xl font-semibold">Deck complete</div>
               <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
                 Reviewed all {activeDeck.length} words in this session.
               </p>
@@ -498,7 +498,7 @@ export function OwsPage() {
                     style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--accent-bg)' }}
                   >
                     <div className="flex items-center gap-2">
-                      <span className="text-2xl font-bold tracking-tight">{currentCard[1]}</span>
+                      <span className="text-2xl font-semibold tracking-tight">{currentCard[1]}</span>
                       <button
                         type="button"
                         onClick={() => speakWord(currentCard[1], speechRate)}
@@ -526,7 +526,7 @@ export function OwsPage() {
                     <button
                       type="button"
                       onClick={() => rateCard('forgot')}
-                      className="btn-subtle rounded-xl py-2.5 text-xs font-bold"
+                      className="btn-subtle rounded-xl py-2.5 text-xs font-semibold"
                       style={{ color: 'var(--danger)' }}
                     >
                       Forgot
@@ -534,7 +534,7 @@ export function OwsPage() {
                     <button
                       type="button"
                       onClick={() => rateCard('hard')}
-                      className="btn-subtle rounded-xl py-2.5 text-xs font-bold"
+                      className="btn-subtle rounded-xl py-2.5 text-xs font-semibold"
                       style={{ color: 'var(--warning)' }}
                     >
                       Hard
@@ -542,7 +542,7 @@ export function OwsPage() {
                     <button
                       type="button"
                       onClick={() => rateCard('good')}
-                      className="btn-cta rounded-xl py-2.5 text-xs font-bold"
+                      className="btn-cta rounded-xl py-2.5 text-xs font-semibold"
                     >
                       Knew It
                     </button>
@@ -602,7 +602,7 @@ export function OwsPage() {
                   </span>
                 </div>
                 <div className="mt-1 flex items-center gap-2">
-                  <h2 className="text-xl font-bold">{curVocab.word}</h2>
+                  <h2 className="text-xl font-semibold">{curVocab.word}</h2>
                   <button
                     type="button"
                     onClick={() => speakWord(curVocab.word)}
@@ -714,7 +714,7 @@ export function OwsPage() {
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[13.5px] font-bold">{w[1]}</span>
+                    <span className="text-[13.5px] font-semibold">{w[1]}</span>
                     <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{w[2]}</span>
                     <span
                       className="rounded px-1.5 py-0.5 text-[10.5px] font-semibold tabular-nums"

@@ -283,7 +283,7 @@ export function MistakesPage() {
             <h1 className="text-[24px] font-medium tracking-tight sm:text-[26px]">Mistake Vault</h1>
             {!isOnline && (
               <span
-                className="rounded-full border px-2 py-0.5 text-[10px] font-bold"
+                className="rounded-full border px-2 py-0.5 text-[10px] font-semibold"
                 style={{
                   borderColor: 'var(--warning-border)',
                   backgroundColor: 'var(--warning-bg)',
@@ -322,7 +322,7 @@ export function MistakesPage() {
               >
                 <Check className="icon-draw h-6 w-6" />
               </div>
-              <h2 className="text-base font-bold">Zero debt today</h2>
+              <h2 className="text-base font-semibold">Zero debt today</h2>
               <p className="mx-auto mt-1 max-w-sm text-sm" style={{ color: 'var(--text-secondary)' }}>
                 Wrong answers from Topic Practice and Mock Tests land here automatically for quick spaced revision.
               </p>
@@ -649,7 +649,7 @@ export function MistakesPage() {
                                     const res = reviewShadow(s.id, right, dt);
                                     const timeNote = dt ? ` (${dt.toFixed(1)}s)` : '';
                                     if (res.cleared) {
-                                      emitToast(`Mastered! 2× right${timeNote} — cleared from Vault`, 'success');
+                                      emitToast(`Mastered · 2× right${timeNote} — cleared from Vault`, 'success');
                                       setRetryingId(null);
                                     } else if (right) {
                                       emitToast(`1/2 right${timeNote} — solve once more tomorrow`, 'success');
@@ -707,7 +707,7 @@ export function MistakesPage() {
               >
                 <Star className="h-5 w-5" />
               </div>
-              <h2 className="text-base font-bold">No Starred PYQs Yet</h2>
+              <h2 className="text-base font-semibold">No Starred PYQs Yet</h2>
               <p className="mx-auto mt-1 max-w-sm text-sm" style={{ color: 'var(--text-secondary)' }}>
                 Tap the Star button on any tricky question during Practice to save it here.
               </p>
@@ -805,7 +805,7 @@ export function MistakesPage() {
             </button>
             {!zenSummary && (
               <div className="flex items-center gap-2">
-                <div className="font-mono text-xs font-bold tabular-nums">
+                <div className="font-mono text-xs font-semibold tabular-nums">
                   {zenIdx + 1} / {zenQueue.length} · <span style={{ color: 'var(--text-muted)' }}>{zenElapsed.toFixed(0)}s</span>
                 </div>
                 <button
@@ -829,7 +829,7 @@ export function MistakesPage() {
                 <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                   Mistake Vault Queue Complete
                 </div>
-                <h2 className="text-2xl font-bold tabular-nums">
+                <h2 className="text-2xl font-semibold tabular-nums">
                   {zenRight} / {Math.max(1, zenIdx + (zenPick !== null ? 1 : 0))} Right
                 </h2>
                 <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
@@ -897,7 +897,7 @@ export function MistakesPage() {
                             : 'var(--bg)',
                         }}
                       >
-                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] font-bold" style={{ borderColor: 'var(--border)' }}>
+                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] font-semibold" style={{ borderColor: 'var(--border)' }}>
                           {['A', 'B', 'C', 'D', 'E'][oi] ?? oi + 1}
                         </span>
                         <span className="min-w-0 flex-1 leading-snug">{renderMathText(opt)}</span>
@@ -912,7 +912,7 @@ export function MistakesPage() {
                   <div className="space-y-3 pt-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
-                        className="rounded-full px-3 py-1 text-xs font-bold"
+                        className="rounded-full px-3 py-1 text-xs font-semibold"
                         style={{
                           backgroundColor: zenPick === (zenCurrent.ans ?? 0) ? 'var(--success-bg)' : 'var(--danger-bg)',
                           color: zenPick === (zenCurrent.ans ?? 0) ? 'var(--success)' : 'var(--danger)',

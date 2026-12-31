@@ -546,7 +546,7 @@ export function Dashboard() {
                 <h2 className="text-xs font-semibold" style={{ color: 'var(--warning)' }}>
                   Unfinished Mock Saved
                 </h2>
-                <div className="mt-0.5 truncate text-[13px] font-bold leading-snug">
+                <div className="mt-0.5 truncate text-[13px] font-semibold leading-snug">
                   {savedMock.paper.title}
                 </div>
                 <div className="tabular-nums mt-0.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
@@ -896,7 +896,7 @@ export function Dashboard() {
                 <span className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>/ 390</span>
                 {mockTrendBadge && (
                   <span
-                    className="rounded-full px-1.5 py-0.5 font-sans text-[10.5px] font-bold tabular-nums"
+                    className="rounded-full px-1.5 py-0.5 font-sans text-[10.5px] font-semibold tabular-nums"
                     style={{
                       backgroundColor: mockTrendBadge.diff >= 0 ? 'var(--success-bg)' : 'var(--danger-bg)',
                       color: mockTrendBadge.diff >= 0 ? 'var(--success)' : 'var(--danger)',
@@ -967,11 +967,11 @@ export function Dashboard() {
                 <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
                   GS · Fatman 2026
                 </span>
-                <span className="tabular-nums text-[11px] font-bold" style={{ color: gsDailyCards >= GS_DAILY_MICRO_GOAL ? 'var(--success)' : 'var(--accent)' }}>
+                <span className="tabular-nums text-[11px] font-semibold" style={{ color: gsDailyCards >= GS_DAILY_MICRO_GOAL ? 'var(--success)' : 'var(--accent)' }}>
                   {gsDailyCards}/{GS_DAILY_MICRO_GOAL} {gsDailyCards >= GS_DAILY_MICRO_GOAL ? 'goal ✓' : 'today'} · ~{gsEstScore}/50
                 </span>
               </div>
-              <div className="truncate text-[13.5px] font-bold tracking-tight group-hover:text-[var(--accent)]">
+              <div className="truncate text-[13.5px] font-semibold tracking-tight group-hover:text-[var(--accent)]">
                 {gsSummary.todayCoreBites[0]
                   ? `${GS_SUBJECT_BY_ID[gsSummary.todayCoreBites[0].subjectId].name}: ${gsSummary.todayCoreBites[0].title}`
                   : gsSummary.todayStaticBite
@@ -1023,7 +1023,7 @@ export function Dashboard() {
                   <span>Today&apos;s target</span>
                   {targetPct >= 100 && (
                     <span
-                      className="rounded-full px-1.5 py-0.5 text-[11px] font-bold"
+                      className="rounded-full px-1.5 py-0.5 text-[11px] font-semibold"
                       style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
                     >
                       Goal complete

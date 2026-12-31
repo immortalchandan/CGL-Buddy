@@ -1061,7 +1061,7 @@ export function Mocks() {
                       />
                     </svg>
                     <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                      <span className="tabular-nums text-[15px] font-bold leading-none"><CountUp value={pct} suffix="%" /></span>
+                      <span className="tabular-nums text-[15px] font-semibold leading-none"><CountUp value={pct} suffix="%" /></span>
                       <span className="mt-0.5 text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
                         score
                       </span>
@@ -1111,7 +1111,7 @@ export function Mocks() {
                   <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
                     Est. normalized score
                   </div>
-                  <div className="tabular-nums mt-0.5 text-lg font-bold">
+                  <div className="tabular-nums mt-0.5 text-lg font-semibold">
                     <CountUp value={norm.normalized} decimals={2} />{' '}
                     <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {report.maxScore}</span>
                   </div>
@@ -1226,7 +1226,7 @@ export function Mocks() {
                       />
                     </svg>
                     <div className="min-w-0 flex-1">
-                      <div className="tabular-nums text-sm font-bold">
+                      <div className="tabular-nums text-sm font-semibold">
                         {sMarks} <span className="text-xs font-normal" style={{ color: 'var(--text-muted)' }}>/ {sMax}</span>
                       </div>
                       <div className="tabular-nums mt-0.5 flex flex-wrap items-center justify-between gap-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>
@@ -1307,7 +1307,7 @@ export function Mocks() {
                           <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: col }} />
                           <span className="truncate">{label}</span>
                         </span>
-                        <span className="tabular-nums font-bold">{val}</span>
+                        <span className="tabular-nums font-semibold">{val}</span>
                       </div>
                     ))}
                   </div>
@@ -1413,7 +1413,7 @@ export function Mocks() {
           <section className="studio-card space-y-4 p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-bold">Saved Attempt Summary</h2>
+                <h2 className="text-sm font-semibold">Saved Attempt Summary</h2>
                 <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                   {legacyAttemptMeta.date ? `Attempted on ${legacyAttemptMeta.date} · ` : ''}
                   Full question-by-question review is saved automatically for attempts completed after this update.
@@ -1441,7 +1441,7 @@ export function Mocks() {
                         </div>
                       </div>
                       <div className="flex shrink-0 items-center gap-2.5">
-                        <span className="font-bold tabular-nums" style={{ color: col }}>
+                        <span className="font-semibold tabular-nums" style={{ color: col }}>
                           {att > 0 ? `${tAcc}%` : '—'}
                         </span>
                         <button
@@ -1650,7 +1650,7 @@ export function Mocks() {
               <div className="rounded-xl border p-3.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
                 <div className="mb-2.5 flex items-center justify-between gap-2">
                   <div>
-                    <span className="font-bold">Pinned Daily Schedule</span>
+                    <span className="font-semibold">Pinned Daily Schedule</span>
                     <span className="ml-2 text-[11px]" style={{ color: 'var(--text-muted)' }}>
                       Fixed per IST date · spoiler-free
                     </span>
@@ -1682,7 +1682,7 @@ export function Mocks() {
                             {formatDisplayDate(d)}
                           </span>
                           {isToday && (
-                            <span className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold" style={{ backgroundColor: 'var(--surface)', color: 'var(--accent)' }}>
+                            <span className="rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold" style={{ backgroundColor: 'var(--surface)', color: 'var(--accent)' }}>
                               Today
                             </span>
                           )}
@@ -1762,25 +1762,25 @@ export function Mocks() {
           <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] sm:grid-cols-4">
             <div className="border-b border-r border-[var(--border)] p-3.5 sm:border-b-0">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Your rank</div>
-              <div className="font-display tabular-nums mt-0.5 text-sm font-bold">
+              <div className="font-display tabular-nums mt-0.5 text-sm font-semibold">
                 {myRow ? `#${rows.indexOf(myRow) + 1}` : 'Not attempted'}
               </div>
             </div>
             <div className="border-b border-[var(--border)] p-3.5 sm:border-b-0 sm:border-r">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Your score</div>
-              <div className="font-display tabular-nums mt-0.5 text-sm font-bold">
+              <div className="font-display tabular-nums mt-0.5 text-sm font-semibold">
                 {myRow ? `${Number(myRow.score).toFixed(2)} / ${spec.maxScore}` : `— / ${spec.maxScore}`}
               </div>
             </div>
             <div className="border-r border-[var(--border)] p-3.5">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Top score</div>
-              <div className="font-display tabular-nums mt-0.5 text-sm font-bold">
+              <div className="font-display tabular-nums mt-0.5 text-sm font-semibold">
                 {rows[0] ? `${Number(rows[0].score).toFixed(2)} / ${spec.maxScore}` : `— / ${spec.maxScore}`}
               </div>
             </div>
             <div className="p-3.5">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Ranked takers</div>
-              <div className="font-display tabular-nums mt-0.5 text-sm font-bold">{rows.length}</div>
+              <div className="font-display tabular-nums mt-0.5 text-sm font-semibold">{rows.length}</div>
             </div>
           </div>
 
@@ -1842,7 +1842,7 @@ export function Mocks() {
                         >
                           <td className="py-2 pr-3 font-semibold">
                             {medalStyle ? (
-                              <span className="inline-flex h-5 min-w-[26px] items-center justify-center rounded-full px-1.5 text-[10.5px] font-bold" style={medalStyle}>
+                              <span className="inline-flex h-5 min-w-[26px] items-center justify-center rounded-full px-1.5 text-[10.5px] font-semibold" style={medalStyle}>
                                 #{i + 1}
                               </span>
                             ) : (
@@ -1853,7 +1853,7 @@ export function Mocks() {
                             <span className={isMe ? 'font-semibold' : undefined}>{r.display_name || 'Aspirant'}</span>
                             {isMe && (
                               <span
-                                className="ml-1.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                                className="ml-1.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold"
                                 style={{ backgroundColor: 'var(--surface)', color: 'var(--accent)' }}
                               >
                                 You
@@ -1898,7 +1898,7 @@ export function Mocks() {
         <section className="tab-panel-enter studio-card overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] p-5 sm:px-6">
             <div>
-              <h2 className="text-base font-bold">Full &amp; Sectional Paper Library</h2>
+              <h2 className="text-base font-semibold">Full &amp; Sectional Paper Library</h2>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                 {loadingIndex
                   ? 'Loading paper library…'
@@ -2151,7 +2151,7 @@ export function Mocks() {
                             </span>
                             {best && (
                               <span
-                                className="inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-bold tabular-nums"
+                                className="inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-semibold tabular-nums"
                                 style={{
                                   backgroundColor: best.accuracy >= 70 ? 'var(--success-bg)' : 'var(--accent-bg)',
                                   borderColor: best.accuracy >= 70 ? 'var(--success-border)' : 'var(--border-strong)',
@@ -2353,7 +2353,7 @@ export function Mocks() {
             <div className="space-y-3 border-b border-[var(--border)] p-5 sm:px-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-base font-bold">Chapterwise Retention Tests</h2>
+                  <h2 className="text-base font-semibold">Chapterwise Retention Tests</h2>
                   <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                     {subjSummary.allMastered
                       ? `All ${subjSummary.totalChapters} ${chSubj} chapters mastered — switch to full mocks.`
@@ -2468,7 +2468,7 @@ export function Mocks() {
                             <span className="text-[13px] font-semibold leading-snug">{ch.topic}</span>
                             {isMastered && (
                               <span
-                                className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                                className="rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold"
                                 style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
                               >
                                 {isDueNext ? 'Due test' : 'Mastered'}
@@ -2556,7 +2556,7 @@ export function Mocks() {
       {tab === 'custom' && (
         <section className="tab-panel-enter studio-card space-y-4 p-5 sm:p-6">
           <div>
-            <h2 className="text-base font-bold">Custom PYQ Mock Builder</h2>
+            <h2 className="text-base font-semibold">Custom PYQ Mock Builder</h2>
             <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
               Uses 2026/27 exam chapter weightage with strictly authentic PYQ book questions for Quant (excludes 2027 Predicted/Auto/Batch &amp; mock packs).
             </p>
@@ -2965,7 +2965,7 @@ export function Mocks() {
 
       {tab === 'history' && (
         <section className="tab-panel-enter studio-card space-y-4 p-5 sm:p-6">
-          <h2 className="text-base font-bold">Attempt History &amp; Trends</h2>
+          <h2 className="text-base font-semibold">Attempt History &amp; Trends</h2>
           {mockHistory.length === 0 ? (
             <p className="py-6 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
               No completed mocks yet. Launch a Daily Paper or Custom Mock to record your first benchmark.
@@ -3000,15 +3000,15 @@ export function Mocks() {
                 <div className="grid grid-cols-3 divide-x divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)]">
                   <div className="p-3.5" title="Highest raw score as % of total paper marks (partial tests count skipped Qs as 0)">
                     <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Best raw score %</div>
-                    <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{bestPct}%</div>
+                    <div className="font-display tabular-nums mt-0.5 text-lg font-semibold">{bestPct}%</div>
                   </div>
                   <div className="p-3.5" title="Accuracy across attempted questions only">
                     <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg accuracy</div>
-                    <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{avgAcc}%</div>
+                    <div className="font-display tabular-nums mt-0.5 text-lg font-semibold">{avgAcc}%</div>
                   </div>
                   <div className="p-3.5">
                     <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg pace</div>
-                    <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{avgSec}s/Q</div>
+                    <div className="font-display tabular-nums mt-0.5 text-lg font-semibold">{avgSec}s/Q</div>
                   </div>
                 </div>
 
@@ -3225,7 +3225,7 @@ export function Mocks() {
                                 <div className="hidden h-1.5 w-16 overflow-hidden rounded-full sm:block" style={{ backgroundColor: 'var(--surface-2)' }}>
                                   <div className="h-full rounded-full" style={{ width: `${r.acc}%`, backgroundColor: col }} />
                                 </div>
-                                <span className="w-9 text-right font-bold tabular-nums" style={{ color: col }}>
+                                <span className="w-9 text-right font-semibold tabular-nums" style={{ color: col }}>
                                   {r.acc}%
                                 </span>
                                 <button
@@ -3325,7 +3325,7 @@ export function Mocks() {
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="text-[13.5px] font-semibold">{h.title || 'Mock Test'}</span>
                               <span
-                                className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                                className="rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold"
                                 style={{
                                   backgroundColor: hasFull ? 'var(--accent-bg)' : 'var(--surface-2)',
                                   color: hasFull ? 'var(--accent)' : 'var(--text-muted)',
@@ -3339,11 +3339,11 @@ export function Mocks() {
                             </div>
                           </div>
                           <div className="flex shrink-0 items-center gap-3">
-                            <div className="tabular-nums text-sm font-bold">
+                            <div className="tabular-nums text-sm font-semibold">
                               {Number(h.rawScore ?? 0).toFixed(2)} / {h.maxScore ?? 200}
                             </div>
                             <span
-                              className="text-[11px] font-semibold opacity-70 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                              className="text-[11px] font-semibold opacity-70 transition-[color,background-color,border-color,opacity,transform] group-hover:translate-x-0.5 group-hover:opacity-100"
                               style={{ color: 'var(--accent)' }}
                             >
                               Analysis →

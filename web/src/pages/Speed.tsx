@@ -431,7 +431,7 @@ export function SpeedPage() {
             <div className="grid grid-cols-3 py-2.5 text-center">
               <div className="border-r" style={{ borderColor: 'var(--border)' }}>
                 <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>Time left</div>
-                <div className="font-display tabular-nums mt-0.5 inline-flex items-center justify-center gap-1.5 text-lg font-bold" style={{ color: running && timeLeft <= 10 ? 'var(--danger)' : 'var(--text)' }}>
+                <div className="font-display tabular-nums mt-0.5 inline-flex items-center justify-center gap-1.5 text-lg font-semibold" style={{ color: running && timeLeft <= 10 ? 'var(--danger)' : 'var(--text)' }}>
                   <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" className="shrink-0">
                     <circle cx="10" cy="10" r="8" fill="none" stroke="var(--surface-2)" strokeWidth="2.4" />
                     <circle
@@ -452,11 +452,11 @@ export function SpeedPage() {
               </div>
               <div className="border-r" style={{ borderColor: 'var(--border)' }}>
                 <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>Score</div>
-                <div className="font-display tabular-nums text-lg font-bold">{score}</div>
+                <div className="font-display tabular-nums text-lg font-semibold">{score}</div>
               </div>
               <div>
                 <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>Mode / Best</div>
-                <div className="font-display tabular-nums text-lg font-bold">
+                <div className="font-display tabular-nums text-lg font-semibold">
                   <span>{modeBests[drillMode] ?? 0}</span>
                   <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>{' / '}{gymBestQpm}</span>
                 </div>
@@ -498,7 +498,7 @@ export function SpeedPage() {
           {running ? (
             curQ.opts ? (
               <div className="space-y-4">
-                <div className="tabular-nums text-2xl font-bold tracking-tight sm:text-3xl">
+                <div className="tabular-nums text-2xl font-semibold tracking-tight sm:text-3xl">
                   {renderMathText(curQ.prompt)}
                 </div>
                 <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
@@ -507,7 +507,7 @@ export function SpeedPage() {
                       key={oi}
                       type="button"
                       onClick={() => pickMcq(oi)}
-                      className="btn-subtle rounded-xl border px-3 py-3 text-sm font-bold tabular-nums transition-colors"
+                      className="btn-subtle rounded-xl border px-3 py-3 text-sm font-semibold tabular-nums transition-colors"
                     >
                       {renderMathText(opt)}
                     </button>
@@ -520,7 +520,7 @@ export function SpeedPage() {
               </div>
             ) : (
               <form onSubmit={submitCalc} className="space-y-4">
-                <div className="tabular-nums text-3xl font-bold tracking-tight sm:text-4xl">
+                <div className="tabular-nums text-3xl font-semibold tracking-tight sm:text-4xl">
                   {renderMathText(curQ.prompt)}
                 </div>
                 {curQ.hint && (
@@ -537,12 +537,12 @@ export function SpeedPage() {
                     value={inp}
                     onChange={(e) => setInp(e.target.value)}
                     placeholder="Type answer…"
-                    className="input-studio no-spinner min-w-0 flex-1 py-3 text-center text-lg font-bold tabular-nums"
+                    className="input-studio no-spinner min-w-0 flex-1 py-3 text-center text-lg font-semibold tabular-nums"
                   />
                   <button
                     type="submit"
                     aria-label="Submit answer"
-                    className="btn-cta inline-flex shrink-0 items-center justify-center rounded-xl px-5 text-sm font-bold transition-transform active:scale-95"
+                    className="btn-cta inline-flex shrink-0 items-center justify-center rounded-xl px-5 text-sm font-semibold transition-transform active:scale-95"
                   >
                     Enter ↵
                   </button>
@@ -568,7 +568,7 @@ export function SpeedPage() {
                 const beat = diff >= 0;
                 return (
                   <div
-                    className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold tabular-nums"
+                    className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold tabular-nums"
                     style={{
                       borderColor: beat ? 'var(--success-border)' : 'var(--border)',
                       backgroundColor: beat ? 'var(--success-bg)' : 'var(--surface-2)',
@@ -626,12 +626,12 @@ export function SpeedPage() {
           <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] sm:grid-cols-4">
             <div className="border-b border-r border-[var(--border)] p-3.5 sm:border-b-0">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Speed</div>
-              <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{wpm} WPM</div>
+              <div className="font-display tabular-nums mt-0.5 text-lg font-semibold">{wpm} WPM</div>
             </div>
             <div className="border-b border-[var(--border)] p-3.5 sm:border-b-0 sm:border-r">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Error %</div>
               <div
-                className="font-display tabular-nums mt-0.5 text-lg font-bold"
+                className="font-display tabular-nums mt-0.5 text-lg font-semibold"
                 style={{
                   color: !hasTyped
                     ? 'var(--text-muted)'
@@ -647,7 +647,7 @@ export function SpeedPage() {
             </div>
             <div className="border-r border-[var(--border)] p-3.5">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Key Depressions</div>
-              <div className="font-display tabular-nums mt-0.5 text-lg font-bold">
+              <div className="font-display tabular-nums mt-0.5 text-lg font-semibold">
                 {typed.length} / {examMode ? '2000' : passage.text.length}
               </div>
             </div>
@@ -655,7 +655,7 @@ export function SpeedPage() {
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
                 {examMode ? 'Time Left' : 'Accuracy'}
               </div>
-              <div className="font-display tabular-nums mt-0.5 text-lg font-bold">
+              <div className="font-display tabular-nums mt-0.5 text-lg font-semibold">
                 {examMode ? `${mm}:${ss}` : accuracyPct}
               </div>
             </div>
@@ -674,7 +674,7 @@ export function SpeedPage() {
                 Verdict: {errNum <= 5 ? 'QUALIFIED (UR ≤ 5% error threshold)' : errNum <= 7 ? 'QUALIFIED (OBC/EWS ≤ 7% error threshold)' : 'Retry needed (> 7% errors)'} · {wpm} WPM · {accuracyPct} accuracy
               </span>
               <span
-                className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"
+                className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
                 style={{
                   backgroundColor: 'var(--surface)',
                   color: wpm >= 35 ? 'var(--success)' : wpm >= 27 ? 'var(--warning)' : 'var(--text-muted)',

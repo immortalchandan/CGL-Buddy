@@ -816,7 +816,7 @@ export function PracticePage() {
               }}
             >
               <div>
-                <div className="font-bold">{chTopic} auto-mastered! ({Math.round((chSolvedAll / chTotalAll) * 100)}%)</div>
+                <div className="font-semibold">{chTopic} auto-mastered! ({Math.round((chSolvedAll / chTotalAll) * 100)}%)</div>
                 <div className="opacity-85">Roadmap updated automatically from solved questions.</div>
               </div>
               {nextRoadmapChapter && (
@@ -827,7 +827,7 @@ export function PracticePage() {
                     setSummaryOpen(false);
                     launchQuantBookChapter(nextRoadmapChapter, 'pyq2526', '', true, false);
                   }}
-                  className="btn-cta shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-bold"
+                  className="btn-cta shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-semibold"
                 >
                   Start {nextRoadmapChapter} →
                 </button>
@@ -872,19 +872,19 @@ export function PracticePage() {
           <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] sm:grid-cols-4">
             <div className="border-b border-r border-[var(--border)] p-3.5 sm:border-b-0">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Score</div>
-              <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{score}</div>
+              <div className="font-display tabular-nums mt-0.5 text-lg font-semibold">{score}</div>
             </div>
             <div className="border-b border-[var(--border)] p-3.5 sm:border-b-0 sm:border-r">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg pace</div>
-              <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{avgSec}s</div>
+              <div className="font-display tabular-nums mt-0.5 text-lg font-semibold">{avgSec}s</div>
             </div>
             <div className="border-r border-[var(--border)] p-3.5">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Fastest</div>
-              <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{fastest}s</div>
+              <div className="font-display tabular-nums mt-0.5 text-lg font-semibold">{fastest}s</div>
             </div>
             <div className="p-3.5">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Best streak</div>
-              <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{bestStreak}</div>
+              <div className="font-display tabular-nums mt-0.5 text-lg font-semibold">{bestStreak}</div>
             </div>
           </div>
 
@@ -928,7 +928,7 @@ export function PracticePage() {
                       <span className="min-w-0 truncate font-medium">{tb.pattern}</span>
                       <div className="flex shrink-0 items-center gap-2">
                         <span
-                          className="tabular-nums font-bold"
+                          className="tabular-nums font-semibold"
                           style={{ color: tAcc >= 80 ? 'var(--success)' : tAcc >= 50 ? 'var(--warning)' : 'var(--danger)' }}
                         >
                           {tb.right}/{tb.total} ({tAcc}%)
@@ -1118,7 +1118,7 @@ export function PracticePage() {
               <>
                 <span className="opacity-35" aria-hidden="true">·</span>
                 <span
-                  className="inline-flex items-center gap-0.5 font-bold"
+                  className="inline-flex items-center gap-0.5 font-semibold"
                   style={{ color: 'var(--warning)' }}
                 >
                   <Flame className="h-3 w-3" aria-hidden="true" />
@@ -1130,7 +1130,7 @@ export function PracticePage() {
 
           <div className="flex items-center gap-1.5">
             <span
-              className="rounded-xl border px-2.5 py-1 font-mono text-[11.5px] font-bold tabular-nums transition-colors duration-300"
+              className="rounded-xl border px-2.5 py-1 font-mono text-[11.5px] font-semibold tabular-nums transition-colors duration-300"
               style={{
                 borderColor: paceBorder,
                 backgroundColor: paceBg,
@@ -1291,12 +1291,12 @@ export function PracticePage() {
             <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0 flex-1 space-y-0.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[13px] font-bold tracking-tight" style={{ color: 'var(--accent)' }}>
+                  <span className="text-[13px] font-semibold tracking-tight" style={{ color: 'var(--accent)' }}>
                     {currentQ.topic}
                   </span>
                   {currentQ.qNum && (
                     <span
-                      className="shrink-0 whitespace-nowrap rounded-md border px-1.5 py-0.5 font-mono text-[10.5px] font-bold tabular-nums"
+                      className="shrink-0 whitespace-nowrap rounded-md border px-1.5 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums"
                       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
                       title="Question number in chapter book order"
                     >
@@ -1337,7 +1337,7 @@ export function PracticePage() {
                 )}
                 {results.length > 0 && (
                   <span
-                    className="rounded-full px-2 py-0.5 font-bold"
+                    className="rounded-full px-2 py-0.5 font-semibold"
                     style={{
                       backgroundColor: sessionScore >= 0 ? 'var(--success-bg)' : 'var(--danger-bg)',
                       color: sessionScore >= 0 ? 'var(--success)' : 'var(--danger)',
@@ -1460,7 +1460,7 @@ export function PracticePage() {
                     title={picked === null ? (isElim ? 'Right-click / long-press to restore' : 'Right-click / long-press to strike out') : undefined}
                   >
                     <span
-                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-[11.5px] font-bold transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]"
+                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-[11.5px] font-semibold transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]"
                       style={{
                         borderColor:
                           picked !== null && isRight
@@ -1502,7 +1502,7 @@ export function PracticePage() {
             {picked !== null && (
               <div className="reveal-pop mt-5 space-y-3 border-t pt-4" style={{ borderColor: 'var(--border)' }}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
                     <span
                       className="inline-flex items-center gap-1 rounded-full px-3 py-1"
                       style={{
@@ -1887,7 +1887,7 @@ export function PracticePage() {
         <section className="studio-card overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
             <div>
-              <h2 className="text-[14.5px] font-bold">Or pick a specific type</h2>
+              <h2 className="text-[14.5px] font-semibold">Or pick a specific type</h2>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                 Practice stays distraction-free inside Zen mode — stop anytime for summary.
               </p>
@@ -1948,7 +1948,7 @@ export function PracticePage() {
                       <span className="text-[13.5px] font-semibold leading-snug">{t.pattern}</span>
                       {tDone && (
                         <span
-                          className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                          className="rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold"
                           style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
                         >
                           Done ✓
@@ -1973,7 +1973,7 @@ export function PracticePage() {
                       </span>
                       {t.wrong > 0 && (
                         <span
-                          className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold tabular-nums"
+                          className="rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold tabular-nums"
                           style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
                         >
                           {t.wrong} wrong
@@ -2108,7 +2108,7 @@ export function PracticePage() {
             <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
               Continue where you left off
             </div>
-            <div className="mt-0.5 truncate text-[15px] font-bold tracking-tight">
+            <div className="mt-0.5 truncate text-[15px] font-semibold tracking-tight">
               {chapterResume.subject === 'Quant' ? (
                 chapterResume.quantBook === 'pinnacle' ? (
                   `Pinnacle · ${chapterResume.topic}`
@@ -2249,7 +2249,7 @@ export function PracticePage() {
                 setMasteryFilter('all');
                 setShowAllChapters(false);
               }}
-              className="group relative min-w-[126px] shrink-0 rounded-2xl border px-3 py-2.5 text-left transition-all hover:border-[var(--border-strong)] sm:min-w-0 sm:p-3.5"
+              className="group relative min-w-[126px] shrink-0 rounded-2xl border px-3 py-2.5 text-left transition-[color,background-color,border-color,opacity,transform] hover:border-[var(--border-strong)] sm:min-w-0 sm:p-3.5"
               style={{
                 backgroundColor: activeSubj ? 'var(--surface)' : 'var(--bg)',
                 borderColor: activeSubj ? s.color : 'var(--border)',
@@ -2257,7 +2257,7 @@ export function PracticePage() {
               }}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold" style={{ color: activeSubj ? 'var(--text)' : 'var(--text-secondary)' }}>
+                <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold" style={{ color: activeSubj ? 'var(--text)' : 'var(--text-secondary)' }}>
                   <span
                     className="h-2.5 w-2.5 rounded-full"
                     style={{ backgroundColor: s.color }}
@@ -2265,7 +2265,7 @@ export function PracticePage() {
                   />
                   {s.id}
                 </span>
-                <span className="tabular-nums font-mono text-[10.5px] font-bold" style={{ color: activeSubj ? s.color : 'var(--text-muted)' }}>
+                <span className="tabular-nums font-mono text-[10.5px] font-semibold" style={{ color: activeSubj ? s.color : 'var(--text-muted)' }}>
                   {totalRaw > 0 ? `${pct}%` : solved}
                 </span>
               </div>
@@ -2653,7 +2653,7 @@ export function PracticePage() {
                         </span>
                         {isDone ? (
                           <span
-                            className="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold"
+                            className="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
                             style={{ color: 'var(--success)' }}
                           >
                             <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
@@ -2667,7 +2667,7 @@ export function PracticePage() {
                             {busy ? 'Loading…' : `${ch.total} Qs`}
                             {!busy && (
                               <span
-                                className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                                className="opacity-0 transition-[color,background-color,border-color,opacity,transform] group-hover:translate-x-0.5 group-hover:opacity-100"
                                 aria-hidden="true"
                               >
                                 →

@@ -199,7 +199,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 pb-2.5 sm:px-0 sm:pb-0">
         <div className="flex min-w-0 items-center gap-2 text-xs">
           <span
-            className="truncate font-display text-[13.5px] font-bold tracking-tight sm:text-sm"
+            className="truncate font-display text-[13.5px] font-semibold tracking-tight sm:text-sm"
             style={{ color: 'var(--text)' }}
           >
             Ch {String(activeChId).padStart(2, '0')} · {practiceTopic}

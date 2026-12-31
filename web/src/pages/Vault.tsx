@@ -584,7 +584,7 @@ export function VaultPage() {
             style={{ backgroundColor: 'var(--accent-bg)' }}
           >
             <div className="min-w-0">
-              <div className="text-xs font-bold" style={{ color: 'var(--text)' }}>
+              <div className="text-xs font-semibold" style={{ color: 'var(--text)' }}>
                 Complete Maths Revision Guide (16 Chapters · 106 Sub-Topics)
               </div>
               <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
@@ -681,7 +681,7 @@ export function VaultPage() {
                 <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                   Formula recall complete
                 </div>
-                <div className="tabular-nums text-2xl font-bold">
+                <div className="tabular-nums text-2xl font-semibold">
                   {quizGot} Got It · {quizMiss} Retry
                 </div>
                 <div className="flex flex-wrap justify-center gap-2">
@@ -721,12 +721,12 @@ export function VaultPage() {
                     </div>
                     <div className="text-center">
                       <span
-                        className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                        className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
                         style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                       >
                         {card.topic}
                       </span>
-                      <h3 className="mt-2.5 text-lg font-bold tracking-tight">{card.typeName}</h3>
+                      <h3 className="mt-2.5 text-lg font-semibold tracking-tight">{card.typeName}</h3>
                       <p className="mt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>
                         Recall the exact formula &amp; shortcut before revealing.
                       </p>
@@ -752,7 +752,7 @@ export function VaultPage() {
                               if (!canRequeue && quizIdx + 1 >= quizDeck.length) setQuizDone(true);
                               else setQuizIdx((i) => i + 1);
                             }}
-                            className="btn-subtle rounded-xl border py-2.5 text-xs font-bold"
+                            className="btn-subtle rounded-xl border py-2.5 text-xs font-semibold"
                             style={{ color: 'var(--danger)' }}
                           >
                             Retry Later (1)
@@ -765,7 +765,7 @@ export function VaultPage() {
                               if (quizIdx + 1 >= quizDeck.length) setQuizDone(true);
                               else setQuizIdx((i) => i + 1);
                             }}
-                            className="btn-cta rounded-xl py-2.5 text-xs font-bold"
+                            className="btn-cta rounded-xl py-2.5 text-xs font-semibold"
                           >
                             Got It! (2)
                           </button>
@@ -827,7 +827,7 @@ export function VaultPage() {
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold" style={{ color: 'var(--accent)' }}>{f.topic}</span>
+                      <span className="font-semibold" style={{ color: 'var(--accent)' }}>{f.topic}</span>
                       <span className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>{f.typeName}</span>
                     </div>
                     <div className="math-formula rounded-lg border px-3 py-2 text-[13.5px] font-medium" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
@@ -892,7 +892,7 @@ export function VaultPage() {
         <section className="tab-panel-enter studio-card overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] p-4 sm:p-5">
             <div>
-              <h2 className="text-sm font-bold">Curated GS &amp; Current Affairs Digest</h2>
+              <h2 className="text-sm font-semibold">Curated GS &amp; Current Affairs Digest</h2>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                 High-yield static + current affairs briefs aligned for SSC CGL.
               </p>
@@ -946,7 +946,7 @@ export function VaultPage() {
                       </a>
                     )}
                   </div>
-                  <h3 className="text-[14px] font-bold">{it.title}</h3>
+                  <h3 className="text-[14px] font-semibold">{it.title}</h3>
                   <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{it.summary}</p>
                 </article>
               ))}
