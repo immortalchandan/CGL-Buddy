@@ -52,7 +52,10 @@ html[data-theme="dark"] {
   --seg-active-bg: rgba(255, 255, 255, 0.18);
   --seg-active-ink: #f8fafc;
   --seg-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 3px 12px rgba(0, 0, 0, 0.32);
-  --specular-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.36), inset 1px 0 0 rgba(255, 255, 255, 0.12), inset -1px 0 0 rgba(255, 255, 255, 0.05), inset 0 -1px 0.5px rgba(0, 0, 0, 0.32);
+  --ao-contact: 0 1px 2px rgba(0, 0, 0, 0.50);
+  --ao-diffuse: 0 14px 36px -14px rgba(0, 0, 0, 0.62), 0 28px 60px -28px rgba(0, 0, 0, 0.48);
+  --ao-inner: inset 0 -10px 22px -18px rgba(0, 0, 0, 0.55);
+      --specular-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.36), inset 1px 0 0 rgba(255, 255, 255, 0.12), inset -1px 0 0 rgba(255, 255, 255, 0.05), inset 0 -1px 0.5px rgba(0, 0, 0, 0.36);
   --hairline-top: inset 0 1px 0 rgba(255, 255, 255, 0.24);
   --border: rgba(255, 255, 255, 0.16);
   --border-strong: rgba(255, 255, 255, 0.30);
@@ -128,7 +131,10 @@ html[data-theme="light"] {
   --seg-active-bg: rgba(255, 255, 255, 0.90);
   --seg-active-ink: #111827;
   --seg-active-shadow: inset 0 1px 0 #ffffff, 0 2px 10px rgba(15, 23, 42, 0.10);
-  --specular-rim: inset 0 1px 0.5px #ffffff, inset 1px 0 0 rgba(255, 255, 255, 0.70), inset -1px 0 0 rgba(15, 23, 42, 0.04), inset 0 -1px 0.5px rgba(15, 23, 42, 0.08);
+  --ao-contact: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --ao-diffuse: 0 14px 34px -14px rgba(15, 23, 42, 0.18), 0 26px 56px -26px rgba(30, 58, 138, 0.12);
+  --ao-inner: inset 0 -10px 22px -18px rgba(15, 23, 42, 0.09);
+  --specular-rim: inset 0 1px 0.5px #ffffff, inset 1px 0 0 rgba(255, 255, 255, 0.72), inset -1px 0 0 rgba(15, 23, 42, 0.04), inset 0 -1px 0.5px rgba(15, 23, 42, 0.09);
   --hairline-top: inset 0 1px 0 #ffffff;
   --border: rgba(255, 255, 255, 0.78);
   --border-strong: rgba(15, 23, 42, 0.16);
@@ -184,6 +190,9 @@ html[data-theme="sepia"] {
   --sidebar-bg: rgba(240, 234, 222, 0.74);
   --surface: rgba(253, 251, 247, 0.74);
   --surface-solid: #fdfbf7;
+  --ao-contact: 0 1px 2px rgba(68, 52, 32, 0.10);
+  --ao-diffuse: 0 14px 34px -14px rgba(68, 52, 32, 0.20), 0 26px 56px -26px rgba(120, 90, 50, 0.12);
+  --ao-inner: inset 0 -10px 22px -18px rgba(68, 52, 32, 0.10);
   --surface-2: rgba(236, 229, 216, 0.74);
   --surface-hover: rgba(228, 220, 206, 0.84);
   --surface-hero: rgba(253, 251, 247, 0.80);
@@ -399,11 +408,11 @@ html[data-theme="sepia"][data-accent="slate"] {
   -webkit-backdrop-filter: blur(24px) saturate(195%) brightness(1.04);
   border: 1px solid var(--border);
   border-radius: 18px;
-  box-shadow: var(--specular-rim), 0 12px 34px -14px rgba(0, 0, 0, 0.36);
+  box-shadow: var(--specular-rim), var(--ao-inner), var(--ao-contact), var(--ao-diffuse);
 }
 html[data-theme="light"] .studio-card,
 html[data-theme="sepia"] .studio-card {
-  box-shadow: var(--specular-rim), 0 8px 28px -14px rgba(15, 23, 42, 0.14);
+  box-shadow: var(--specular-rim), var(--ao-inner), var(--ao-contact), var(--ao-diffuse);
 }
 .modal-panel.studio-card {
   background-color: var(--overlay-glass, var(--surface));
@@ -412,7 +421,7 @@ html[data-theme="sepia"] .studio-card {
   -webkit-backdrop-filter: blur(34px) saturate(210%);
   border: 1px solid var(--border-strong);
   border-radius: 24px;
-  box-shadow: var(--specular-rim), 0 28px 68px -18px rgba(0, 0, 0, 0.56);
+  box-shadow: var(--specular-rim), var(--ao-inner), 0 32px 76px -18px rgba(0, 0, 0, 0.58), 0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
 .hero-surface {

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 
 /** Maps Quant topic names in CGL-Buddy to chapter IDs (1–16) inside `complete-maths-revision.html`. */
@@ -153,7 +153,6 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
   useEffect(() => () => { roRef.current?.disconnect(); }, []);
 
   const practiceTopic = CHAPTER_TO_PRACTICE_TOPIC[activeChId] ?? 'Algebra';
-  const standaloneHref = `./complete-maths-revision.html#theme=${iframeTheme}&accent=${accent}&ch=${activeChId}`;
 
   const handleLoad = (e: React.SyntheticEvent<HTMLIFrameElement>) => {
     const frame = e.currentTarget;
@@ -230,16 +229,6 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
             <span>Practice {practiceTopic}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
-          <a
-            href={standaloneHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open Concepts in new tab"
-            title="Open standalone tab"
-            className="btn-subtle inline-flex h-9 w-9 items-center justify-center rounded-lg xl:h-8 xl:w-8"
-          >
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
         </div>
       </div>
 
@@ -276,7 +265,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
               Couldn&apos;t load the Concepts guide.
             </p>
             <p className="max-w-xs text-xs" style={{ color: 'var(--text-muted)' }}>
-              Check your connection and retry, or open the standalone guide directly.
+              Check your connection and retry.
             </p>
             <div className="flex items-center gap-2">
               <button
@@ -289,14 +278,6 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
               >
                 Retry
               </button>
-              <a
-                href={standaloneHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-subtle inline-flex min-h-[36px] items-center rounded-lg px-3.5 text-xs font-semibold"
-              >
-                Open standalone
-              </a>
             </div>
           </div>
         )}
