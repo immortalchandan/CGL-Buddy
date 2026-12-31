@@ -475,12 +475,12 @@ export function Layout() {
             key={pathname}
             aria-hidden="true"
             className="route-progress pointer-events-none absolute inset-x-0 top-0 h-[2px]"
-            style={{ background: 'linear-gradient(90deg, var(--accent), var(--success))' }}
+            style={{ backgroundColor: 'var(--accent)' }}
           />
           <div className="flex min-w-0 items-center gap-2">
             <div className="flex items-center gap-2 lg:hidden">
               <BrandLogo />
-              <span className="hidden whitespace-nowrap text-sm font-bold tracking-tight sm:inline">CGL-Buddy</span>
+              <span className="hidden whitespace-nowrap text-sm font-medium tracking-tight sm:inline">CGL-Buddy</span>
             </div>
             <span className="hidden text-[12.5px] font-medium tracking-tight lg:inline" style={{ color: 'var(--text-secondary)' }}>{pageTitle}</span>
           </div>

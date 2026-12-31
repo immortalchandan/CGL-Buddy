@@ -598,11 +598,7 @@ export function GsRoadmapPanel() {
       {/* Unified Executive Summary Card (Single Calm Focal Point — Zero KPI Box Soup) */}
       <section
         data-spotlight
-        className="studio-card hero-surface hero-sheen relative grid overflow-hidden lg:grid-cols-[minmax(0,1.52fr)_minmax(290px,1fr)]"
-        style={{
-          background:
-            'radial-gradient(540px circle at 8% -15%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 58%), radial-gradient(460px circle at 95% 110%, rgba(16,185,129,0.10), transparent 55%), var(--surface)',
-        }}
+        className="studio-card hero-surface relative grid overflow-hidden lg:grid-cols-[minmax(0,1.52fr)_minmax(290px,1fr)]"
       >
         <span
           className="pointer-events-none absolute bottom-5 left-0 top-5 w-[3px] rounded-r-full"
@@ -654,7 +650,7 @@ export function GsRoadmapPanel() {
                 className="h-full rounded-full transition-[width] duration-500"
                 style={{
                   width: `${epPct}%`,
-                  background: 'linear-gradient(90deg, var(--accent), var(--success))',
+                  backgroundColor: 'var(--accent)',
                 }}
               />
             </div>

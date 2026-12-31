@@ -1075,7 +1075,7 @@ export function PracticePage() {
             className="h-full transition-[width] duration-300"
             style={{
               width: `${progressPct}%`,
-              background: 'linear-gradient(90deg, var(--accent), var(--success))',
+              backgroundColor: 'var(--accent)',
             }}
           />
         </div>
@@ -1877,7 +1877,7 @@ export function PracticePage() {
               className="h-full rounded-full transition-[width] duration-300"
               style={{
                 width: `${chPct}%`,
-                background: 'linear-gradient(90deg, var(--accent), var(--success))',
+                backgroundColor: 'var(--accent)',
               }}
             />
           </div>

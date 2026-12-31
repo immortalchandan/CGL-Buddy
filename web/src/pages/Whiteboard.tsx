@@ -143,12 +143,12 @@ export function WhiteboardPage() {
         <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-6 px-4 py-8 sm:px-6">
           <div className="space-y-2 text-center">
             <div
-              className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-md"
-              style={{ background: 'linear-gradient(135deg, #2563eb, #7c3aed)' }}
+              className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl border"
+              style={{ backgroundColor: 'var(--surface-2)', borderColor: 'var(--border-strong)', color: 'var(--text)' }}
             >
-              <PenTool className="h-6 w-6" aria-hidden="true" />
+              <PenTool className="h-5 w-5" aria-hidden="true" />
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h1 className="text-2xl font-medium tracking-tight sm:text-3xl">
               Stylus Whiteboard &amp; Live Collab
             </h1>
             <p className="mx-auto max-w-md text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
@@ -160,7 +160,7 @@ export function WhiteboardPage() {
             <button
               type="button"
               onClick={startNewBoard}
-              className="studio-card group flex flex-col items-start gap-2.5 p-5 text-left transition-transform hover:-translate-y-0.5"
+              className="studio-card studio-card-interactive group flex flex-col items-start gap-2.5 p-5 text-left"
             >
               <span
                 className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-white"
@@ -222,8 +222,8 @@ export function WhiteboardPage() {
           {recentRooms.length > 0 && (
             <section className="studio-card space-y-2.5 p-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-                  Recent Boards
+                <h2 className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                  Recent boards
                 </h2>
                 <button
                   type="button"

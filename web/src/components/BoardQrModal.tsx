@@ -168,7 +168,7 @@ export function BoardShareModal({
             <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
               Room code
             </div>
-            <div className="tabular-nums mt-0.5 font-mono text-2xl font-extrabold tracking-[0.18em]">
+            <div className="tabular-nums mt-0.5 font-mono text-2xl font-semibold tracking-[0.14em]">
               {roomId}
             </div>
           </div>

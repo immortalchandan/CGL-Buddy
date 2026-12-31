@@ -1350,10 +1350,10 @@ export function Mocks() {
                   <div className="relative pb-2 pt-2">
                     <div className="relative h-2 w-full rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
                       <div
-                        className="bar-grow-x h-full rounded-full transition-all"
+                        className="bar-grow-x h-full rounded-full transition-[width] duration-300"
                         style={{
                           width: `${userPinPct}%`,
-                          background: 'linear-gradient(90deg, var(--accent), var(--success))',
+                          backgroundColor: 'var(--accent)',
                         }}
                       />
                       {cutoffs.map(([cat, req]) => {

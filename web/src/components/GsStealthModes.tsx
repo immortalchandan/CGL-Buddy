@@ -998,7 +998,7 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
         <div className="flex flex-1 flex-col items-center justify-center gap-5 px-5 py-8 text-center">
           {cue ? (
             <>
-              <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+              <div className="text-[11px] font-medium" style={{ color: 'var(--accent)' }}>
                 {cue.chapterTitle} · {idx + 1}/{queue.length}
               </div>
               <h3 className="max-w-[28ch] text-[20px] font-bold leading-snug tracking-tight sm:text-[22px]">

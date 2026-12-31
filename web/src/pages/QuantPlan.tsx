@@ -332,7 +332,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                       className="h-full rounded-full transition-[width] duration-500"
                       style={{
                         width: `${plan.activeChapter.pct}%`,
-                        background: 'linear-gradient(90deg, var(--accent), var(--success))',
+                        backgroundColor: 'var(--accent)',
                       }}
                     />
                   </div>

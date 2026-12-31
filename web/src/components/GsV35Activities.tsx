@@ -60,18 +60,17 @@ export function MnemonicCardView({
     <div
       className="relative overflow-hidden rounded-2xl border p-5 sm:p-7"
       style={{
-        borderColor: 'rgba(245, 158, 11, 0.35)',
-        background:
-          'radial-gradient(480px circle at 10% 0%, rgba(245,158,11,0.14), transparent 62%), var(--surface-2)',
+        borderColor: 'var(--warning-border)',
+        backgroundColor: 'var(--surface-2)',
       }}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span
-          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider"
-          style={{ backgroundColor: 'rgba(245,158,11,0.16)', color: 'var(--warning)' }}
+          className="inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-medium"
+          style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
         >
           <Sparkles className="h-3 w-3" aria-hidden="true" />
-          Permanent Memory Anchor
+          Permanent memory anchor
         </span>
         <button
           type="button"
@@ -89,9 +88,9 @@ export function MnemonicCardView({
 
       <div className="mt-5 text-center">
         <div
-          className="mx-auto inline-flex items-center justify-center rounded-2xl border px-5 py-2.5 font-mono text-2xl font-black tracking-[0.14em] shadow-sm sm:text-3xl"
+          className="mx-auto inline-flex items-center justify-center rounded-xl border px-5 py-2.5 font-mono text-2xl font-semibold tracking-[0.12em] sm:text-3xl"
           style={{
-            borderColor: 'rgba(245,158,11,0.45)',
+            borderColor: 'var(--warning-border)',
             backgroundColor: 'var(--surface)',
             color: 'var(--warning)',
           }}
@@ -451,13 +450,13 @@ export function BucketSortCardView({
           className="rounded-2xl border p-5 text-center"
           style={{
             borderColor: 'var(--border-strong)',
-            background: 'radial-gradient(360px circle at 50% 0%, var(--accent-bg), transparent 70%), var(--surface-2)',
+            backgroundColor: 'var(--surface-2)',
           }}
         >
-          <div className="text-[10.5px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+          <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
             Item {idx + 1} of {items.length} · Tap right bucket
           </div>
-          <div className="mt-2 text-lg font-extrabold tracking-tight">
+          <div className="mt-2 text-lg font-medium tracking-tight">
             {lang === 'hi' ? cur.it.hi : cur.it.en}
           </div>
         </div>
@@ -963,11 +962,11 @@ export function RecallPingCardView({
       className="rounded-2xl border p-5 text-center sm:p-7"
       style={{
         borderColor: 'var(--border-strong)',
-        background: 'radial-gradient(420px circle at 50% 0%, var(--accent-bg), transparent 65%), var(--surface-2)',
+        backgroundColor: 'var(--surface-2)',
       }}
     >
       <div className="flex items-center justify-between text-[11px]" style={{ color: 'var(--text-muted)' }}>
-        <span className="font-bold uppercase tracking-wider">Silent Recall Pulse</span>
+        <span className="font-medium">Silent recall pulse</span>
         <span className="font-mono tabular-nums">{idx + 1}/{card.prompts.length}</span>
       </div>
 
@@ -1122,18 +1121,18 @@ export function RevengeRoundCardView({
         className="rounded-2xl border p-6 text-center sm:p-8"
         style={{
           borderColor: 'var(--success-border)',
-          background: 'radial-gradient(400px circle at 50% 0%, color-mix(in srgb, var(--success) 16%, transparent), transparent 65%), var(--surface-2)',
+          backgroundColor: 'var(--surface-2)',
         }}
       >
         <div
-          className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl"
+          className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl"
           style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
         >
-          <Trophy className="h-6 w-6" aria-hidden="true" />
+          <Trophy className="h-5 w-5" aria-hidden="true" />
         </div>
-        <h3 className="mt-3 text-lg font-extrabold tracking-tight">Flawless Episode Clear!</h3>
+        <h3 className="mt-3 text-lg font-medium tracking-tight">Flawless episode clear</h3>
         <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          Zero personal traps triggered in this episode — every fact passed cleanly. Hit Complete to lock your XP!
+          Zero personal traps triggered in this episode. Select Complete to record your XP.
         </p>
       </div>
     );

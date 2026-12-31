@@ -206,7 +206,7 @@ export function TypeSrsPanel({ typeSrs, launching, onStartDue, onReviseType }: T
                   role="tab"
                   aria-selected={on}
                   onClick={() => setFilterPersisted(k)}
-                  className="min-h-[36px] whitespace-nowrap rounded-[7px] px-3 py-1.5 text-xs font-semibold transition-all"
+                  className="min-h-[36px] whitespace-nowrap rounded-[7px] px-3 py-1.5 text-xs font-medium transition-colors"
                   style={{
                     backgroundColor: on ? 'var(--seg-active-bg)' : 'transparent',
                     color: on ? 'var(--seg-active-ink)' : 'var(--text-secondary)',

@@ -976,7 +976,7 @@ export function Dashboard() {
                   ? `${GS_SUBJECT_BY_ID[gsSummary.todayCoreBites[0].subjectId].name}: ${gsSummary.todayCoreBites[0].title}`
                   : gsSummary.todayStaticBite
                     ? `Static GK: ${gsSummary.todayStaticBite.chapter.title}`
-                    : 'All 509 pages completed!'}
+                    : 'All 509 pages complete'}
               </div>
             </button>
             <div
@@ -1035,7 +1035,7 @@ export function Dashboard() {
                 </div>
                 <div className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
                   {targetPct >= 100
-                    ? '25-26 PYQ goal hit!'
+                    ? 'Daily 25-26 PYQ goal reached'
                     : `${qTarget - roadmapToday} left (25-26 PYQ)${solvedToday > roadmapToday ? ` · +${solvedToday - roadmapToday} other` : ''}`}
                 </div>
               </div>
