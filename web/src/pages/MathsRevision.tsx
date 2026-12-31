@@ -64,6 +64,12 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
     if (Number.isInteger(rawCh) && rawCh >= 1 && rawCh <= 16) return rawCh;
     const topicParam = searchParams.get('topic');
     if (topicParam && MATHS_GUIDE_CHAPTER_MAP[topicParam]) return MATHS_GUIDE_CHAPTER_MAP[topicParam];
+    try {
+      const saved = Number(localStorage.getItem('cgl_concepts_last_ch') || 0);
+      if (Number.isInteger(saved) && saved >= 1 && saved <= 16) return saved;
+    } catch {
+      // ignore storage errors
+    }
     return 1;
   }, [searchParams, defaultCh]);
 
@@ -119,6 +125,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
       if (data.type !== 'cgl:concepts-state') return;
       if (typeof data.chId === 'number' && data.chId >= 1 && data.chId <= 16) {
         setActiveChId(data.chId);
+        try { localStorage.setItem('cgl_concepts_last_ch', String(data.chId)); } catch { /* ignore */ }
       }
       if (typeof data.revised === 'number' && typeof data.total === 'number') {
         setProgress({ revised: data.revised, total: data.total });

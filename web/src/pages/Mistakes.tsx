@@ -165,14 +165,20 @@ export function MistakesPage() {
   };
 
   useEffect(() => {
-    if (!zenActive || !zenCurrent || roughOpen) return;
+    if (!zenActive || !zenCurrent) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const el = e.target as HTMLElement | null;
       const tag = el?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || el?.isContentEditable) return;
-      if (el?.closest?.('[role="dialog"]')) return;
       const k = e.key.toLowerCase();
+      if (k === 'r' && !el?.closest?.('[role="dialog"]:not([data-no-stack-recede])')) {
+        e.preventDefault();
+        setRoughOpen((v) => !v);
+        return;
+      }
+      if (roughOpen) return;
+      if (el?.closest?.('[role="dialog"]')) return;
       if (zenPick === null) {
         const map: Record<string, number> = { '1': 0, a: 0, '2': 1, b: 1, '3': 2, c: 2, '4': 3, d: 3 };
         if (k in map && map[k] < (zenCurrent.opts?.length ?? 0)) {

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Play, RefreshCw, Zap } from 'lucide-react';
 import { forceRefreshApp, hapticTap } from '@/lib/appRefresh';
 import { runViewTransition } from '@/lib/viewTransition';
-import { loadPyq202526Bank, prefetchQuantChapter } from '@/lib/banks';
+import { loadPinnacleBank, loadPyq202526Bank, prefetchQuantChapter } from '@/lib/banks';
 import { loadGsV2Index, type GsV2Index } from '@/lib/gsV2Data';
 import { GS_DAILY_MICRO_GOAL } from '@/lib/gsStealthSrs';
 import { computeTrueTodaySolved, useAppStore } from '@/store/useAppStore';
@@ -26,6 +26,20 @@ function headingDateLabel(): string {
 
 export function Dashboard() {
   const navigate = useNavigate();
+  // Silently warm offline question banks during idle time so Practice & Vault open instantly.
+  useEffect(() => {
+    const warm = () => {
+      void loadPyq202526Bank().catch(() => undefined);
+      void loadPinnacleBank().catch(() => undefined);
+    };
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    if (typeof w.requestIdleCallback === 'function') {
+      const id = w.requestIdleCallback(warm, { timeout: 2500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const tid = window.setTimeout(warm, 1500);
+    return () => window.clearTimeout(tid);
+  }, []);
   const go = (to: string) => {
     hapticTap(6);
     runViewTransition(() => navigate(to));

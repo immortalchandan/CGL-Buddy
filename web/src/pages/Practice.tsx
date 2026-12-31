@@ -202,14 +202,20 @@ export function PracticePage() {
 
   // Keyboard shortcuts: 1-4 / A-D select, Enter/N next, H hint, S star (disabled while Rough Sheet is open)
   useEffect(() => {
-    if (!active || summaryOpen || !currentQ || roughOpen) return;
+    if (!active || summaryOpen || !currentQ) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const el = e.target as HTMLElement | null;
       const tag = el?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || el?.isContentEditable) return;
-      if (el?.closest?.('[role="dialog"]')) return;
       const k = e.key.toLowerCase();
+      if (k === 'r' && !el?.closest?.('[role="dialog"]:not([data-no-stack-recede])')) {
+        e.preventDefault();
+        setRoughOpen((v) => !v);
+        return;
+      }
+      if (roughOpen) return;
+      if (el?.closest?.('[role="dialog"]')) return;
       if (picked === null) {
         const map: Record<string, number> = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
         if (k in map && map[k] < currentQ.opts.length) {
