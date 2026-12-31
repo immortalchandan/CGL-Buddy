@@ -438,10 +438,8 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
       (parsed.quantPlan.pace === 'sprint' || parsed.quantPlan.pace === 'standard' || parsed.quantPlan.pace === 'steady')
         ? {
             startDate:
-              parsed.quantPlan.startDate === '2026-12-26' ||
-              parsed.quantPlan.startDate === '2026-12-27' ||
-              parsed.quantPlan.startDate === '2026-12-28'
-                ? '2026-12-30'
+              parsed.quantPlan.startDate < '2027-01-01'
+                ? '2027-01-01'
                 : parsed.quantPlan.startDate,
             pace: parsed.quantPlan.pace,
             chapterDays:
@@ -860,11 +858,20 @@ export function mergeStates(
     mockHistory,
     chapterResume,
     conceptsProgress,
-    quantPlan: newer.quantPlan ?? local.quantPlan ?? rem.quantPlan,
+    quantPlan: (() => {
+      const qp = newer.quantPlan ?? local.quantPlan ?? rem.quantPlan;
+      if (!qp) return qp;
+      return qp.startDate < '2027-01-01' ? { ...qp, startDate: '2027-01-01' } : qp;
+    })(),
     gsPlan:
       rawRemEpoch === GS_RESET_EPOCH
-        ? mergeGsPlans(local.gsPlan, rem.gsPlan, (rem._updatedAt ?? 0) > (local._updatedAt ?? 0))
-        : local.gsPlan,
+        ? (() => {
+            const gp = mergeGsPlans(local.gsPlan, rem.gsPlan, (rem._updatedAt ?? 0) > (local._updatedAt ?? 0));
+            return gp && gp.startDate < '2027-01-01' ? { ...gp, startDate: '2027-01-01' } : gp;
+          })()
+        : local.gsPlan && local.gsPlan.startDate < '2027-01-01'
+          ? { ...local.gsPlan, startDate: '2027-01-01' }
+          : local.gsPlan,
     gsV2:
       rawRemEpoch === GS_RESET_EPOCH
         ? mergeGsV2(local.gsV2, rem.gsV2, (rem._updatedAt ?? 0) > (local._updatedAt ?? 0))

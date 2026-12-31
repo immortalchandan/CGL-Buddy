@@ -61,7 +61,7 @@ export interface PhaseBlueprint {
 }
 
 /** User's 3-Tier priority order covering all 26 SSC CGL 2025-26 PYQ chapters (2,554 Qs; Tier 1 starts with Algebra). */
-export const DEFAULT_PLAN_START_DATE = '2026-12-30';
+export const DEFAULT_PLAN_START_DATE = '2027-01-01';
 
 export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
   {

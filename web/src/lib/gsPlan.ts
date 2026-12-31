@@ -305,9 +305,11 @@ export function formatGsShortDate(dateStr: string, includeYear = false): string 
   return `${String(d).padStart(2, '0')} ${mo}${includeYear || y > 2027 ? ` ${y}` : ''}`;
 }
 
+export const DEFAULT_GS_START_DATE = '2027-01-01';
+
 export function defaultGsPlanConfig(): GsPlanConfig {
   return {
-    startDate: getIstDateStr(),
+    startDate: DEFAULT_GS_START_DATE,
     pace: 'balanced',
     chapters: {},
   };
