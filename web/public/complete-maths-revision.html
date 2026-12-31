@@ -561,9 +561,13 @@
         </div>
       </div>
 
-      <div class="lg:hidden mb-4 flex items-center gap-2">
+      <div class="mb-4 flex items-center gap-2">
         <label for="mobileChapterSelect" class="sr-only">Jump to chapter</label>
         <select id="mobileChapterSelect" class="cgl-input flex-1 min-w-0 min-h-[42px] px-3 py-2 text-sm font-semibold focus:outline-none"></select>
+        <button id="toggleChapterListBtn" type="button" aria-expanded="false" aria-controls="chapterSidebar" class="cgl-btn-subtle inline-flex h-[42px] shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold">
+          <i data-lucide="list" class="w-4 h-4"></i>
+          <span>Chapters</span>
+        </button>
         <button id="mobPrevChBtn" type="button" aria-label="Previous chapter" class="cgl-btn-subtle inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-lg disabled:opacity-35">
           <i data-lucide="chevron-left" class="w-4 h-4"></i>
         </button>
@@ -571,16 +575,21 @@
           <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </button>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start">
-        <aside id="chapterSidebar" class="hidden lg:block lg:col-span-4 xl:col-span-3 cgl-surface p-3">
-          <div class="flex items-center justify-between px-2 pb-2 mb-2" style="border-bottom:1px solid var(--border)">
-            <span class="text-xs font-semibold" style="color:var(--text-secondary)">Chapters</span>
-            <span id="chapterCountLabel" class="text-[11px] tabular-nums" style="color:var(--text-muted)">16 shown</span>
+      <div class="space-y-4">
+        <aside id="chapterSidebar" class="hidden cgl-surface p-3 sm:p-4">
+          <div class="flex items-center justify-between px-1 pb-2 mb-3" style="border-bottom:1px solid var(--border)">
+            <span class="text-xs font-semibold" style="color:var(--text-secondary)">All Chapters</span>
+            <div class="flex items-center gap-2">
+              <span id="chapterCountLabel" class="text-[11px] tabular-nums" style="color:var(--text-muted)">16 shown</span>
+              <button id="closeChapterListBtn" type="button" aria-label="Hide chapter list" class="cgl-btn-subtle inline-flex h-7 w-7 items-center justify-center rounded-md">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
           </div>
-          <div id="chapterList" class="space-y-0.5"></div>
+          <div id="chapterList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2"></div>
         </aside>
 
-        <article id="chapterDetail" class="lg:col-span-8 xl:col-span-9 cgl-surface p-4 sm:p-6"></article>
+        <article id="chapterDetail" class="w-full cgl-surface p-4 sm:p-6"></article>
       </div>
     </section>
 
@@ -1645,10 +1654,40 @@
         if (state.tab === 'drill') renderDrill();
         refreshIcons();
       });
-      document.getElementById('chapterSearch').addEventListener('input', e => { state.searchQuery = e.target.value; renderStudyGuide(); });
-      document.getElementById('groupFilters').addEventListener('click', e => { const b = e.target.closest('.group-pill'); if (b) { state.groupFilter = b.dataset.group; renderStudyGuide(); } });
-      document.getElementById('chapterFilters').addEventListener('click', e => { const b = e.target.closest('.filter-pill'); if (b) { state.chapterFilter = b.dataset.filter; renderStudyGuide(); } });
-      document.getElementById('chapterList').addEventListener('click', e => { const b = e.target.closest('.ch-select-btn'); if (b) { state.selectedChapterId = Number(b.dataset.chid); renderStudyGuide(); } });
+      const setChapterListOpen = (isOpen) => {
+        const sb = document.getElementById('chapterSidebar');
+        const tb = document.getElementById('toggleChapterListBtn');
+        if (sb) sb.classList.toggle('hidden', !isOpen);
+        if (tb) tb.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      };
+      const toggleBtn = document.getElementById('toggleChapterListBtn');
+      if (toggleBtn) toggleBtn.addEventListener('click', () => {
+        const sb = document.getElementById('chapterSidebar');
+        setChapterListOpen(sb ? sb.classList.contains('hidden') : false);
+      });
+      const closeListBtn = document.getElementById('closeChapterListBtn');
+      if (closeListBtn) closeListBtn.addEventListener('click', () => setChapterListOpen(false));
+      document.getElementById('chapterSearch').addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        setChapterListOpen(true);
+        renderStudyGuide();
+      });
+      document.getElementById('groupFilters').addEventListener('click', e => {
+        const b = e.target.closest('.group-pill');
+        if (b) { state.groupFilter = b.dataset.group; setChapterListOpen(true); renderStudyGuide(); }
+      });
+      document.getElementById('chapterFilters').addEventListener('click', e => {
+        const b = e.target.closest('.filter-pill');
+        if (b) { state.chapterFilter = b.dataset.filter; setChapterListOpen(true); renderStudyGuide(); }
+      });
+      document.getElementById('chapterList').addEventListener('click', e => {
+        const b = e.target.closest('.ch-select-btn');
+        if (b) {
+          state.selectedChapterId = Number(b.dataset.chid);
+          setChapterListOpen(false);
+          renderStudyGuide();
+        }
+      });
       document.getElementById('csGroupFilters').addEventListener('click', e => {
         const b = e.target.closest('.cs-group-pill');
         if (b) { state.csGroupFilter = b.dataset.csgroup; state.csChapterFilter = 'all'; document.getElementById('csChapterSelect').value = 'all'; renderCheatSheetGrid(); }
