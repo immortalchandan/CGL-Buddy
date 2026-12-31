@@ -321,8 +321,8 @@ export function RoadmapRivalsCard({
                 </div>
               </div>
 
-              {/* Mutual-friend gated actions: Add Friend first, then only friends can nudge or invite! */}
-              {!isMe && session && (
+              {/* Mutual-friend gated actions: hidden on Dashboard (compact) for a clutter-free leaderboard */}
+              {!compact && !isMe && session && (
                 <div className="flex shrink-0 items-center gap-1.5">
                   {isFav ? (
                     <>
