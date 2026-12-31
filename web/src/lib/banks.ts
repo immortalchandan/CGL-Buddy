@@ -78,34 +78,26 @@ export const ADITYA_CHAPTERS: ReadonlyArray<ChapterMeta> = [
   { ch: 26, topic: 'Mensuration 2D & 3D', count: 662 },
 ];
 
-/** Exact 26 Quant chapters in SSC CGL 2025-26 Tier-1 pack (`./data/pyq_2025_26.json`, total = 2,554 Qs: 1,229 from 2025 + 1,325 from 2026 — 53/53 shifts complete, enriched with method guides & shortcuts). */
+/** Exact 18 Quant chapters in SSC CGL 2025-26 Tier-1 pack (`./data/pyq_2025_26.json`, total = 2,422 Qs: 1,097 from 2025 across 44 shifts + 1,325 from 2026 across 53 shifts = 97 shifts, 100% solutions & shortcuts). */
 export const PYQ_2025_26_CHAPTERS: ReadonlyArray<ChapterMeta> = [
-  { ch: 1, topic: 'Percentage', count: 79 },
-  { ch: 2, topic: 'Profit & Loss', count: 74 },
-  { ch: 3, topic: 'Discount', count: 90 },
-  { ch: 4, topic: 'Simple Interest', count: 54 },
-  { ch: 5, topic: 'Compound Interest', count: 58 },
-  { ch: 6, topic: 'Ratio', count: 76 },
-  { ch: 7, topic: 'Proportion', count: 5 },
-  { ch: 8, topic: 'Age', count: 2 },
-  { ch: 9, topic: 'Partnership', count: 101 },
-  { ch: 10, topic: 'Mixture & Alligation', count: 76 },
-  { ch: 11, topic: 'Average', count: 85 },
-  { ch: 12, topic: 'Time & Work', count: 84 },
-  { ch: 13, topic: 'Pipe & Cistern', count: 20 },
-  { ch: 14, topic: 'Time & Distance', count: 64 },
-  { ch: 15, topic: 'Race & Circular Motion', count: 2 },
-  { ch: 16, topic: 'Train', count: 13 },
-  { ch: 18, topic: 'Number System', count: 93 },
-  { ch: 19, topic: 'LCM & HCF', count: 5 },
-  { ch: 20, topic: 'Simplification', count: 216 },
-  { ch: 21, topic: 'Algebra', count: 136 },
-  { ch: 22, topic: 'Trigonometry', count: 227 },
-  { ch: 23, topic: 'Height & Distance', count: 63 },
-  { ch: 24, topic: 'Geometry', count: 343 },
-  { ch: 25, topic: 'Co-ordinate Geometry', count: 44 },
-  { ch: 26, topic: 'Mensuration 2D & 3D', count: 416 },
-  { ch: 27, topic: 'Data Interpretation', count: 128 },
+  { ch: 1, topic: 'Percentage', count: 47 },
+  { ch: 2, topic: 'Profit, Loss & Discount', count: 132 },
+  { ch: 3, topic: 'Simple & Compound Interest', count: 123 },
+  { ch: 4, topic: 'Ratio, Proportion & Partnership', count: 157 },
+  { ch: 5, topic: 'Mixture & Alligation', count: 65 },
+  { ch: 6, topic: 'Average', count: 66 },
+  { ch: 7, topic: 'Time & Work / Pipes & Cisterns', count: 83 },
+  { ch: 8, topic: 'Time, Speed & Distance', count: 71 },
+  { ch: 9, topic: 'Number System', count: 66 },
+  { ch: 10, topic: 'LCM & HCF', count: 1 },
+  { ch: 11, topic: 'Simplification, Surds & Indices', count: 309 },
+  { ch: 12, topic: 'Algebra', count: 179 },
+  { ch: 13, topic: 'Trigonometry & Heights and Distances', count: 327 },
+  { ch: 14, topic: 'Geometry', count: 315 },
+  { ch: 15, topic: 'Coordinate Geometry', count: 37 },
+  { ch: 16, topic: 'Mensuration (2D & 3D)', count: 331 },
+  { ch: 17, topic: 'Data Interpretation', count: 107 },
+  { ch: 18, topic: 'Statistics & Probability', count: 6 },
 ];
 
 export const PYQ_2025_26_TOTAL = PYQ_2025_26_CHAPTERS.reduce((s, c) => s + c.count, 0);
@@ -186,7 +178,7 @@ export async function loadPyq202526Bank(): Promise<Pyq202526Bank> {
   const res = await fetch('./data/pyq_2025_26.json');
   if (!res.ok) throw new Error(`Failed to load 25-26 PYQ bank (${res.status})`);
   const rows = (await res.json()) as Pyq202526Row[];
-  const chOrder = new Map<string, number>(ADITYA_CHAPTERS.map((c, idx) => [c.topic, c.ch ?? idx + 1]));
+  const chOrder = new Map<string, number>(PYQ_2025_26_CHAPTERS.map((c, idx) => [c.topic, c.ch ?? idx + 1]));
   const grouped = new Map<string, Pyq202526Bank['questions']>();
   for (const r of Array.isArray(rows) ? rows : []) {
     if (!r?.topic || !r.q || !Array.isArray(r.opts) || r.opts.length < 2) continue;

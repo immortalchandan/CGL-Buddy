@@ -60,7 +60,7 @@ export interface PhaseBlueprint {
   chapters: string[];
 }
 
-/** User's 3-Tier priority order covering all 26 SSC CGL 2025-26 PYQ chapters (2,554 Qs; Tier 1 starts with Algebra). */
+/** User's 3-Tier priority order covering all 18 SSC CGL 2025-26 PYQ chapters (2,422 Qs; Tier 1 starts with Algebra). */
 export const DEFAULT_PLAN_START_DATE = '2026-12-30';
 
 export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
@@ -70,13 +70,12 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     shortTitle: 'Tier 1',
     badgeName: 'Core Advance Unlocked',
     rationale:
-      'Highest 2025-26 CGL weightage: Algebra, Trigonometry, Height & Distance, Plane Geometry, and Mensuration 2D & 3D (1,185 Qs).',
+      'Highest 2025-26 CGL weightage: Algebra, Trigonometry & Heights and Distances, Plane Geometry, and Mensuration (2D & 3D) (1,152 Qs).',
     chapters: [
       'Algebra',
-      'Trigonometry',
-      'Height & Distance',
+      'Trigonometry & Heights and Distances',
       'Geometry',
-      'Mensuration 2D & 3D',
+      'Mensuration (2D & 3D)',
     ],
   },
   {
@@ -85,18 +84,15 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     shortTitle: 'Tier 2',
     badgeName: 'Arithmetic Ace',
     rationale:
-      'Core scoring arithmetic & numbers from 2025-26 Tier-1 shifts: Simplification, Number System, Profit/Loss/Discount, Time & Work, Ratio & Proportion, Mixture & Alligation, and CI/SI (826 Qs).',
+      'Core scoring arithmetic & numbers from 2025-26 Tier-1 shifts: Simplification, Surds & Indices, Number System, Profit, Loss & Discount, Time & Work / Pipes & Cisterns, Ratio, Proportion & Partnership, Mixture & Alligation, and Simple & Compound Interest (935 Qs).',
     chapters: [
-      'Simplification',
+      'Simplification, Surds & Indices',
       'Number System',
-      'Profit & Loss',
-      'Discount',
-      'Time & Work',
-      'Ratio',
-      'Proportion',
+      'Profit, Loss & Discount',
+      'Time & Work / Pipes & Cisterns',
+      'Ratio, Proportion & Partnership',
       'Mixture & Alligation',
-      'Compound Interest',
-      'Simple Interest',
+      'Simple & Compound Interest',
     ],
   },
   {
@@ -105,28 +101,24 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     shortTitle: 'Tier 3',
     badgeName: 'Quant Finisher',
     rationale:
-      'Fast scoring finishers & charts from 2025-26 Tier-1: Partnership, Average, Percentage, Data Interpretation, TSD, Coordinate Geometry, Pipe & Cistern, LCM/HCF, Trains, Race, and Age (543 Qs).',
+      'Fast scoring finishers & charts from 2025-26 Tier-1: Average, Percentage, Data Interpretation, Time, Speed & Distance, Coordinate Geometry, Statistics & Probability, and LCM & HCF (335 Qs).',
     chapters: [
-      'Partnership',
       'Average',
       'Percentage',
       'Data Interpretation',
-      'Time & Distance',
-      'Co-ordinate Geometry',
-      'Pipe & Cistern',
+      'Time, Speed & Distance',
+      'Coordinate Geometry',
+      'Statistics & Probability',
       'LCM & HCF',
-      'Train',
-      'Race & Circular Motion',
-      'Age',
     ],
   },
 ];
 
 const CHAPTER_SUB_SPRINTS: Record<string, string[]> = {
   'Number System': ['Divisibility & Remainders', 'Unit Digit, Factors & Surds', 'AP / GP / HP & Special Series'],
-  Trigonometry: ['Identities & Max/Min', 'Value Putting & Quadrants', 'Inverse & Angle Formulas'],
+  'Trigonometry & Heights and Distances': ['Identities & Max/Min', 'Value Putting & Quadrants', 'Heights & Distances'],
   Geometry: ['Lines, Triangles & Centers', 'Circles, Chords & Tangents', 'Quadrilaterals & Polygons'],
-  'Mensuration 2D & 3D': ['3D: Prism, Pyramid & Cylinders', '3D: Cones, Spheres & Frustum', '2D: Areas & Perimeters'],
+  'Mensuration (2D & 3D)': ['3D: Prism, Pyramid & Cylinders', '3D: Cones, Spheres & Frustum', '2D: Areas & Perimeters'],
 };
 
 const CHAPTER_COUNT_MAP = new Map<string, number>(PYQ_2025_26_COUNT_MAP);
@@ -334,7 +326,7 @@ export function computeQuantPlan(opts: {
   };
   const spec = PACE_SPECS[config.pace];
 
-  // Active roadmap tracks standalone 25-26 PYQ pack (2,554 Qs across 26 chapters).
+  // Active roadmap tracks standalone 25-26 PYQ pack (2,422 Qs across 18 chapters).
   // Also track CGL PYQ book (6,680 Qs) separately per chapter as a secondary chip.
   const solvedMap = new Map<string, number>();
   const cglPyqSolvedMap = new Map<string, number>();
