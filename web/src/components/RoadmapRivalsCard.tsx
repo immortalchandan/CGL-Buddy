@@ -473,7 +473,7 @@ export function RoadmapRivalsCard({
         <button
           type="button"
           onClick={() => navigate('/quant-plan?focus=rivals')}
-          className="flex min-h-[40px] w-full items-center justify-between gap-2 border-t border-[var(--border)] px-4 py-2 text-left text-[11.5px] font-semibold transition-colors hover:bg-[var(--surface-hover)]"
+          className="flex min-h-[40px] w-full items-center justify-start gap-1.5 border-t border-[var(--border)] px-4 py-2 text-left text-[11.5px] font-semibold transition-colors hover:bg-[var(--surface-hover)]"
           style={{ color: 'var(--accent)' }}
         >
           <span className="tabular-nums">

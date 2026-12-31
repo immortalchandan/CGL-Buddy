@@ -844,7 +844,7 @@ export function Dashboard() {
               </div>
             </div>
             <div className="border-r p-3.5 sm:p-4" style={{ borderColor: 'var(--border)' }}>
-              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+              <div className="flex h-[18px] items-center justify-between gap-x-2">
                 <div className="whitespace-nowrap text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
                   Tier-2 est.
                 </div>
@@ -898,7 +898,7 @@ export function Dashboard() {
                       setGoalDraft(String(targetTier2Cutoff));
                       setEditingGoal(true);
                     }}
-                    className="inline-flex min-h-[40px] items-center whitespace-nowrap text-[11px] font-semibold hover:underline lg:min-h-[28px]"
+                    className="-my-1.5 inline-flex min-h-[40px] items-center whitespace-nowrap py-1 text-[11px] font-semibold leading-none hover:underline lg:min-h-[28px]"
                     style={{ color: 'var(--accent)' }}
                   >
                     Goal {targetTier2Cutoff}
@@ -1098,7 +1098,8 @@ export function Dashboard() {
                       className="h-9 rounded-[5px] transition-opacity hover:opacity-100 sm:h-6 lg:h-4"
                       style={{
                         backgroundColor: d.count === 0 ? 'var(--surface-2)' : 'var(--accent)',
-                        opacity: d.count === 0 ? 1 : ratio,
+                        border: d.count === 0 ? '1px solid var(--border-strong)' : 'none',
+                        opacity: d.count === 0 ? 0.55 : ratio,
                         boxShadow: selected ? '0 0 0 1px var(--surface), 0 0 0 2.5px var(--accent)' : 'none',
                       }}
                     />

@@ -305,10 +305,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
               <div className="skeleton hidden h-9 w-28 rounded-lg sm:block" />
             </div>
             <div className="skeleton h-12 w-full rounded-xl" />
-            <div className="grid flex-1 gap-5 lg:grid-cols-12">
-              <div className="skeleton hidden rounded-xl lg:col-span-4 lg:block" />
-              <div className="skeleton rounded-xl lg:col-span-8" />
-            </div>
+            <div className="skeleton flex-1 rounded-xl" />
           </div>
         )}
         {loadFailed && !loaded && (
