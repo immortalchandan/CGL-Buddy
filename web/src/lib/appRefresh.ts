@@ -42,7 +42,7 @@ export function shouldAutoUpdateOnFreshOpen(remoteSha: string): boolean {
   if (remoteSha === APP_BUILD_SHA) return false;
   if (!navigator.onLine) return false;
   if (window.location.hash.includes('/board')) return false;
-  if (document.querySelector('[data-cbt-active]')) return false;
+  if (document.querySelector('[data-cbt-active], .zen-backdrop')) return false;
   try {
     if (sessionStorage.getItem(AUTO_UPDATE_SHA_KEY) === remoteSha) return false;
     sessionStorage.setItem(AUTO_UPDATE_SHA_KEY, remoteSha);

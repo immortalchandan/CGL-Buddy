@@ -52,21 +52,21 @@ html[data-theme="dark"] {
   --seg-active-bg: rgba(255, 255, 255, 0.18);
   --seg-active-ink: #f8fafc;
   --seg-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 3px 12px rgba(0, 0, 0, 0.32);
-  --specular-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.28), inset 1px 0 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.07);
-  --hairline-top: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  --border: rgba(255, 255, 255, 0.14);
-  --border-strong: rgba(255, 255, 255, 0.28);
-  --glass-bg: rgba(18, 20, 28, 0.48);
-  --card-glass: rgba(26, 28, 36, 0.44);
-  --overlay-glass: rgba(20, 22, 30, 0.68);
-  --dock-bg: rgba(20, 22, 30, 0.72);
-  --dock-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --specular-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.36), inset 1px 0 0 rgba(255, 255, 255, 0.12), inset -1px 0 0 rgba(255, 255, 255, 0.05), inset 0 -1px 0.5px rgba(0, 0, 0, 0.32);
+  --hairline-top: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --border: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.30);
+  --glass-bg: rgba(18, 22, 32, 0.52);
+  --card-glass: rgba(24, 28, 40, 0.48);
+  --overlay-glass: rgba(18, 22, 32, 0.72);
+  --dock-bg: rgba(20, 24, 34, 0.74);
+  --dock-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.68), 0 2px 10px rgba(0, 0, 0, 0.40);
   --liquid-backdrop:
-    radial-gradient(58% 48% at 14% 6%, rgba(140, 175, 235, 0.22), transparent 66%),
-    radial-gradient(46% 42% at 88% 12%, rgba(100, 145, 220, 0.16), transparent 64%),
-    radial-gradient(54% 44% at 48% 98%, rgba(120, 150, 205, 0.15), transparent 68%),
-    radial-gradient(36% 32% at 72% 58%, rgba(160, 178, 215, 0.09), transparent 72%);
-  --liquid-sheen: linear-gradient(150deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 32%, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, 0.04) 100%);
+    radial-gradient(62% 52% at 12% 4%, rgba(96, 152, 248, 0.30), transparent 64%),
+    radial-gradient(50% 46% at 88% 10%, rgba(126, 108, 245, 0.22), transparent 62%),
+    radial-gradient(56% 48% at 48% 98%, rgba(56, 189, 248, 0.20), transparent 66%),
+    radial-gradient(40% 34% at 74% 58%, rgba(160, 188, 232, 0.13), transparent 70%);
+  --liquid-sheen: linear-gradient(148deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 34%, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, 0.05) 100%);
   --hero-glow: var(--liquid-sheen);
   --text: #ededed;
   --text-secondary: #a1a1a6;
@@ -128,20 +128,21 @@ html[data-theme="light"] {
   --seg-active-bg: rgba(255, 255, 255, 0.90);
   --seg-active-ink: #111827;
   --seg-active-shadow: inset 0 1px 0 #ffffff, 0 2px 10px rgba(15, 23, 42, 0.10);
-  --specular-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.96), inset 1px 0 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(15, 23, 42, 0.06);
-  --hairline-top: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --border: rgba(255, 255, 255, 0.72);
+  --specular-rim: inset 0 1px 0.5px #ffffff, inset 1px 0 0 rgba(255, 255, 255, 0.70), inset -1px 0 0 rgba(15, 23, 42, 0.04), inset 0 -1px 0.5px rgba(15, 23, 42, 0.08);
+  --hairline-top: inset 0 1px 0 #ffffff;
+  --border: rgba(255, 255, 255, 0.78);
   --border-strong: rgba(15, 23, 42, 0.16);
-  --glass-bg: rgba(255, 255, 255, 0.54);
-  --card-glass: rgba(255, 255, 255, 0.54);
-  --overlay-glass: rgba(255, 255, 255, 0.76);
-  --dock-bg: rgba(255, 255, 255, 0.78);
-  --dock-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.56);
+  --card-glass: rgba(255, 255, 255, 0.58);
+  --overlay-glass: rgba(255, 255, 255, 0.78);
+  --dock-bg: rgba(255, 255, 255, 0.80);
+  --dock-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.20), 0 2px 8px rgba(15, 23, 42, 0.08);
   --liquid-backdrop:
-    radial-gradient(58% 48% at 14% 6%, rgba(147, 197, 253, 0.36), transparent 66%),
-    radial-gradient(46% 42% at 88% 12%, rgba(196, 210, 235, 0.38), transparent 64%),
-    radial-gradient(54% 44% at 48% 98%, rgba(165, 195, 235, 0.32), transparent 68%);
-  --liquid-sheen: linear-gradient(150deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.18) 38%, rgba(255, 255, 255, 0.05) 68%, rgba(255, 255, 255, 0.35) 100%);
+    radial-gradient(62% 52% at 12% 4%, rgba(96, 165, 250, 0.44), transparent 64%),
+    radial-gradient(50% 46% at 88% 10%, rgba(167, 139, 250, 0.30), transparent 62%),
+    radial-gradient(56% 48% at 48% 98%, rgba(125, 211, 252, 0.36), transparent 66%),
+    radial-gradient(40% 34% at 72% 56%, rgba(203, 213, 225, 0.34), transparent 70%);
+  --liquid-sheen: linear-gradient(148deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.24) 36%, rgba(255, 255, 255, 0.06) 66%, rgba(255, 255, 255, 0.42) 100%);
   --hero-glow: var(--liquid-sheen);
   --text: #171717;
   --text-secondary: #525252;
@@ -394,11 +395,11 @@ html[data-theme="sepia"][data-accent="slate"] {
 .studio-card {
   background-color: var(--card-glass, var(--surface));
   background-image: var(--liquid-sheen);
-  backdrop-filter: blur(20px) saturate(185%);
-  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  backdrop-filter: blur(24px) saturate(195%) brightness(1.04);
+  -webkit-backdrop-filter: blur(24px) saturate(195%) brightness(1.04);
   border: 1px solid var(--border);
   border-radius: 18px;
-  box-shadow: var(--specular-rim), 0 8px 28px -12px rgba(0, 0, 0, 0.28);
+  box-shadow: var(--specular-rim), 0 12px 34px -14px rgba(0, 0, 0, 0.36);
 }
 html[data-theme="light"] .studio-card,
 html[data-theme="sepia"] .studio-card {

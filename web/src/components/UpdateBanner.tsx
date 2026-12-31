@@ -34,14 +34,16 @@ export function UpdateBanner() {
     }
 
     let alive = true;
-    const checkUpdate = (isColdStart = false) => {
+    const checkUpdate = () => {
       if (!navigator.onLine) return;
       void regRef.current?.update().catch(() => undefined);
       void fetchLatestVersion().then((remote) => {
         if (!alive || !remote || !APP_BUILD_SHA || APP_BUILD_SHA === 'dev') return;
         if (remote.sha === APP_BUILD_SHA) return;
 
-        if (isColdStart && shouldAutoUpdateOnFreshOpen(remote.sha)) {
+        // Auto hard-refresh immediately whenever a new build is fetched
+        // (loop-guarded by sessionStorage; deferred only inside active Practice/CBT/Board).
+        if (shouldAutoUpdateOnFreshOpen(remote.sha)) {
           setUpdating(true);
           setServerUpdate(true);
           void forceRefreshApp();
@@ -53,13 +55,13 @@ export function UpdateBanner() {
 
     if (!coldCheckDoneRef.current) {
       coldCheckDoneRef.current = true;
-      checkUpdate(true);
+      checkUpdate();
     }
 
     const onVis = () => {
-      if (document.visibilityState === 'visible') checkUpdate(false);
+      if (document.visibilityState === 'visible') checkUpdate();
     };
-    const onResume = () => checkUpdate(false);
+    const onResume = () => checkUpdate();
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('focus', onResume);
     window.addEventListener('online', onResume);
@@ -72,6 +74,23 @@ export function UpdateBanner() {
       window.clearInterval(id);
     };
   }, []);
+
+  // Also auto hard-refresh when Workbox detects a waiting SW update (outside active tests/boards).
+  useEffect(() => {
+    if (!needRefresh || updating) return;
+    if (window.location.hash.includes('/board')) return;
+    if (document.querySelector('[data-cbt-active], .zen-backdrop')) return;
+    try {
+      const k = 'cgl_sw_auto_reload_at';
+      const last = Number(sessionStorage.getItem(k) || 0);
+      if (Date.now() - last < 30_000) return;
+      sessionStorage.setItem(k, String(Date.now()));
+    } catch {
+      return;
+    }
+    setUpdating(true);
+    void forceRefreshApp();
+  }, [needRefresh, updating]);
 
   if (!needRefresh && !serverUpdate) return null;
 
