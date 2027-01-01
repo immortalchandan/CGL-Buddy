@@ -22,11 +22,15 @@ interface ReportQuestionButtonProps {
   iconClassName?: string;
   ariaLabel?: string;
   title?: string;
+  /** Optional callback to skip to the next question without answering after reporting. */
+  onSkipNext?: () => void;
+  /** Optional custom label for the skip action (defaults to "Next Q"). */
+  skipLabel?: string;
 }
 
 /**
- * Clutter-free Flag button + Liquid Glass report modal for any Quant question.
- * Saves locally + syncs to cloud (`hunter_saves`) and best-effort posts to Supabase `question_reports`.
+ * Clutter-free Flag button + Liquid Glass report modal for any question.
+ * Saves locally + syncs to cloud (`hunter_saves`) and calls central Supabase RPC `submit_question_report`.
  */
 export function ReportQuestionButton({
   question,
@@ -35,6 +39,8 @@ export function ReportQuestionButton({
   iconClassName = 'h-3.5 w-3.5',
   ariaLabel,
   title,
+  onSkipNext,
+  skipLabel = 'Next Q',
 }: ReportQuestionButtonProps) {
   const existing = useAppStore((s) =>
     (s.quantReports ?? []).some((r) => r.questionId === question.id && r.status === 'open')
@@ -59,19 +65,32 @@ export function ReportQuestionButton({
     return () => window.removeEventListener('keydown', onKey, true);
   }, [open]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const submitReport = async (andSkip: boolean) => {
     if (submitting) return;
     setSubmitting(true);
     try {
       await submitQuantReportWithSync(question, reason, note);
       hapticTap(12);
-      emitToast(existing ? 'Report updated — saved for fix' : 'Question reported — saved for fix', 'success');
       setNote('');
       setOpen(false);
+      if (andSkip && onSkipNext) {
+        emitToast(existing ? 'Report updated · skipped to next' : 'Question reported · skipped to next', 'success');
+        onSkipNext();
+      } else {
+        emitToast(
+          existing ? 'Report updated — saved for fix' : 'Question reported — saved for fix',
+          'success',
+          onSkipNext ? { action: { label: `${skipLabel} →`, onClick: onSkipNext }, durationMs: 4800 } : undefined
+        );
+      }
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitReport(false);
   };
 
   const bookLabel = (() => {
@@ -211,7 +230,7 @@ export function ReportQuestionButton({
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-1">
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -222,10 +241,20 @@ export function ReportQuestionButton({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-cta min-h-[38px] rounded-xl px-4 text-xs font-semibold disabled:opacity-60"
+                  className={`${onSkipNext ? 'btn-subtle' : 'btn-cta'} min-h-[38px] rounded-xl px-3.5 text-xs font-semibold disabled:opacity-60`}
                 >
                   {submitting ? 'Saving…' : existing ? 'Update Report' : 'Submit Report'}
                 </button>
+                {onSkipNext && (
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => void submitReport(true)}
+                    className="btn-cta min-h-[38px] rounded-xl px-4 text-xs font-semibold disabled:opacity-60"
+                  >
+                    {submitting ? 'Saving…' : `Report & ${skipLabel} →`}
+                  </button>
+                )}
               </div>
             </form>
           </div>,

@@ -872,6 +872,7 @@ export function MistakesPage() {
                     }}
                     className="btn-subtle h-7 w-7 rounded-lg border"
                     iconClassName="h-3.5 w-3.5"
+                    onSkipNext={handleZenNext}
                   />
                 )}
               </div>

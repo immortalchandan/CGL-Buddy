@@ -490,6 +490,12 @@ export function OwsPage() {
                     }}
                     className="btn-subtle h-7 w-7 rounded-lg border"
                     iconClassName="h-3.5 w-3.5"
+                    skipLabel="Next Card"
+                    onSkipNext={() => {
+                      setRevealed(false);
+                      if (cardIdx + 1 >= activeDeck.length) setDeckDone(true);
+                      else setCardIdx((i) => i + 1);
+                    }}
                   />
                 </div>
               </div>
@@ -631,6 +637,11 @@ export function OwsPage() {
                       }}
                       className="btn-subtle h-7 w-7 rounded-lg border"
                       iconClassName="h-3.5 w-3.5"
+                      skipLabel="Next Word"
+                      onSkipNext={() => {
+                        setVPicked(null);
+                        setVIdx((i) => i + 1);
+                      }}
                     />
                     <ReportedQuestionsPill />
                   </div>

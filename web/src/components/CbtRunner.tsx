@@ -616,6 +616,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                   className="h-7 w-7 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100"
                   iconClassName="h-3.5 w-3.5"
                   title="Report issue with this question"
+                  onSkipNext={curSec && qIdx + 1 < curSec.questions.length ? () => goToQuestion(qIdx + 1) : undefined}
                 />
               )}
               <span>Marks: +{paper.pos}, −{paper.neg}</span>

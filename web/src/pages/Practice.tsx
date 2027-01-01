@@ -1277,6 +1277,7 @@ export function PracticePage() {
                 sol: currentQ.sol,
               }}
               className="btn-ghost h-10 w-10 rounded-xl border sm:h-9 sm:w-9"
+              onSkipNext={handleNext}
             />
           </div>
         </header>

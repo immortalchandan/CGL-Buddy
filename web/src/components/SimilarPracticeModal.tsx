@@ -176,6 +176,10 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
                   sol: cur.sol,
                 }}
                 className="btn-ghost inline-flex h-10 w-10 items-center justify-center rounded-[10px]"
+                onSkipNext={() => {
+                  setPicked(null);
+                  setIdx((i) => i + 1);
+                }}
               />
             )}
             <button
