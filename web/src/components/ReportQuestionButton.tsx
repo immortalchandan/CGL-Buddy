@@ -1,18 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Check, Copy, Download, Flag, Trash2, X } from 'lucide-react';
+import { Check, Copy, Download, Flag, RefreshCw, X } from 'lucide-react';
 import { copyTextSafe, hapticTap } from '@/lib/appRefresh';
 import { renderMathText } from '@/lib/mathFormat';
 import {
   QUANT_REPORT_REASONS,
-  buildQuantReportsExportJson,
+  buildGlobalReportsExportJson,
+  fetchGlobalOpenReports,
+  getGlobalReportById,
+  getGlobalReportsSnapshot,
   inferQuantBook,
   submitQuantReportWithSync,
+  subscribeGlobalReports,
+  type GlobalQuestionReport,
   type ReportableQuantQuestion,
 } from '@/lib/questionReports';
 import { getIstDateStr, type QuantReportReason } from '@/lib/types';
 import { emitToast } from '@/components/ToastHost';
-import { useAppStore } from '@/store/useAppStore';
 
 interface ReportQuestionButtonProps {
   question: ReportableQuantQuestion;
@@ -28,9 +32,20 @@ interface ReportQuestionButtonProps {
   skipLabel?: string;
 }
 
+function useGlobalReports(): GlobalQuestionReport[] {
+  const [rows, setRows] = useState<GlobalQuestionReport[]>(() => getGlobalReportsSnapshot());
+  useEffect(() => {
+    const unsub = subscribeGlobalReports(() => setRows([...getGlobalReportsSnapshot()]));
+    void fetchGlobalOpenReports();
+    return unsub;
+  }, []);
+  return rows;
+}
+
 /**
  * Clutter-free Flag button + Liquid Glass report modal for any question.
- * Saves locally + syncs to cloud (`hunter_saves`) and calls central Supabase RPC `submit_question_report`.
+ * Writes directly to the single common global `public.question_reports` table
+ * (1 shared row per `question_id` across ALL users; repeat flags increment `report_count`).
  */
 export function ReportQuestionButton({
   question,
@@ -42,14 +57,22 @@ export function ReportQuestionButton({
   onSkipNext,
   skipLabel = 'Next Q',
 }: ReportQuestionButtonProps) {
-  const existing = useAppStore((s) =>
-    (s.quantReports ?? []).some((r) => r.questionId === question.id && r.status === 'open')
+  const [existing, setExisting] = useState<GlobalQuestionReport | undefined>(() =>
+    getGlobalReportById(question.id)
   );
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<QuantReportReason>('Visual / math glitch');
   const [note, setNote] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const closeRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const sync = () => setExisting(getGlobalReportById(question.id));
+    sync();
+    const unsub = subscribeGlobalReports(sync);
+    void fetchGlobalOpenReports();
+    return unsub;
+  }, [question.id]);
 
   useEffect(() => {
     if (!open) return;
@@ -74,11 +97,11 @@ export function ReportQuestionButton({
       setNote('');
       setOpen(false);
       if (andSkip && onSkipNext) {
-        emitToast(existing ? 'Report updated · skipped to next' : 'Question reported · skipped to next', 'success');
+        emitToast(existing ? 'Report added · skipped to next' : 'Question reported · skipped to next', 'success');
         onSkipNext();
       } else {
         emitToast(
-          existing ? 'Report updated — saved for fix' : 'Question reported — saved for fix',
+          existing ? 'Report added to shared queue' : 'Question reported to shared queue',
           'success',
           onSkipNext ? { action: { label: `${skipLabel} →`, onClick: onSkipNext }, durationMs: 4800 } : undefined
         );
@@ -111,9 +134,19 @@ export function ReportQuestionButton({
           hapticTap(8);
           setOpen(true);
         }}
-        aria-label={ariaLabel ?? (existing ? 'Reported — update report' : 'Report improper question')}
-        title={title ?? (existing ? 'Reported — tap to update' : 'Report issue')}
-        className={`inline-flex items-center justify-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${className}`}
+        aria-label={
+          ariaLabel ??
+          (existing
+            ? `Flagged by ${existing.report_count} — tap to report too`
+            : 'Report improper question')
+        }
+        title={
+          title ??
+          (existing
+            ? `Flagged (${existing.report_count}) · ${existing.top_reason}`
+            : 'Report issue')
+        }
+        className={`relative inline-flex items-center justify-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${className}`}
         style={
           existing
             ? {
@@ -125,7 +158,10 @@ export function ReportQuestionButton({
         }
       >
         <Flag className={iconClassName} fill={existing ? 'currentColor' : 'none'} aria-hidden="true" />
-        {label && <span>{existing ? 'Reported' : label}</span>}
+        {existing && existing.report_count > 1 && (
+          <span className="tabular-nums text-[10px] font-semibold leading-none">{existing.report_count}</span>
+        )}
+        {label && <span>{existing ? `Flagged (${existing.report_count})` : label}</span>}
       </button>
 
       {open &&
@@ -156,6 +192,14 @@ export function ReportQuestionButton({
                   <div className="flex items-center gap-2 text-sm font-semibold">
                     <Flag className="h-4 w-4 shrink-0" style={{ color: 'var(--warning)' }} aria-hidden="true" />
                     <span>Report Question</span>
+                    {existing && (
+                      <span
+                        className="rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums"
+                        style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
+                      >
+                        {existing.report_count} {existing.report_count === 1 ? 'flag' : 'flags'}
+                      </span>
+                    )}
                   </div>
                   <p className="mt-0.5 truncate font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
                     {bookLabel} · {question.topic}
@@ -243,7 +287,7 @@ export function ReportQuestionButton({
                   disabled={submitting}
                   className={`${onSkipNext ? 'btn-subtle' : 'btn-cta'} min-h-[38px] rounded-xl px-3.5 text-xs font-semibold disabled:opacity-60`}
                 >
-                  {submitting ? 'Saving…' : existing ? 'Update Report' : 'Submit Report'}
+                  {submitting ? 'Saving…' : existing ? 'Flag Too' : 'Submit Report'}
                 </button>
                 {onSkipNext && (
                   <button
@@ -265,15 +309,14 @@ export function ReportQuestionButton({
 }
 
 /**
- * Compact pill showing the user's reported Quant questions (hidden when count === 0).
- * Opens a viewer with one-click Copy JSON / Download JSON so reports can be handed off for fixing.
+ * Compact pill showing the COMMON GLOBAL open reported questions across all users
+ * (hidden when count === 0). Opens a viewer with Copy JSON / Download JSON / Refresh.
  */
 export function ReportedQuestionsPill({ className = '' }: { className?: string }) {
-  const reports = useAppStore((s) => s.quantReports ?? []);
-  const removeQuantReport = useAppStore((s) => s.removeQuantReport);
-  const clearQuantReports = useAppStore((s) => s.clearQuantReports);
+  const reports = useGlobalReports();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -289,43 +332,53 @@ export function ReportedQuestionsPill({ className = '' }: { className?: string }
 
   if (reports.length === 0) return null;
 
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    try {
+      await fetchGlobalOpenReports(true);
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
   const handleCopyJson = async () => {
-    const ok = await copyTextSafe(buildQuantReportsExportJson(reports));
+    const ok = await copyTextSafe(buildGlobalReportsExportJson(reports));
     if (ok) {
       setCopied(true);
-      emitToast(`Copied ${reports.length} report${reports.length === 1 ? '' : 's'} as JSON`, 'success');
+      emitToast(`Copied ${reports.length} reported question${reports.length === 1 ? '' : 's'} as JSON`, 'success');
       window.setTimeout(() => setCopied(false), 1800);
     }
   };
 
   const handleDownloadJson = () => {
-    const blob = new Blob([buildQuantReportsExportJson(reports)], { type: 'application/json' });
+    const blob = new Blob([buildGlobalReportsExportJson(reports)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = `cgl-buddy-reports-${getIstDateStr()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    emitToast('Downloaded reports JSON', 'success');
+    emitToast('Downloaded global reports JSON', 'success');
   };
 
   return (
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setOpen(true);
+          void fetchGlobalOpenReports(true);
+        }}
         className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-3 py-1 text-[11.5px] font-semibold tabular-nums transition-colors ${className}`}
         style={{
           borderColor: 'var(--warning-border, var(--warning))',
           backgroundColor: 'var(--warning-bg)',
           color: 'var(--warning)',
         }}
-        title="View or export reported questions"
+        title="View shared global reported questions"
       >
         <Flag className="h-3 w-3" fill="currentColor" aria-hidden="true" />
-        <span>
-          {reports.length} reported
-        </span>
+        <span>{reports.length} reported</span>
       </button>
 
       {open &&
@@ -334,7 +387,7 @@ export function ReportedQuestionsPill({ className = '' }: { className?: string }
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Reported questions"
+            aria-label="Global reported questions"
             className="modal-backdrop fixed inset-0 z-[120] flex items-end justify-center bg-black/50 p-0 backdrop-blur-[6px] sm:items-center sm:p-4"
             onClick={() => setOpen(false)}
           >
@@ -353,9 +406,19 @@ export function ReportedQuestionsPill({ className = '' }: { className?: string }
               >
                 <div className="flex items-center gap-2 text-sm font-semibold">
                   <Flag className="h-4 w-4" style={{ color: 'var(--warning)' }} aria-hidden="true" />
-                  <span>Reported Questions ({reports.length})</span>
+                  <span>Global Reported Questions ({reports.length})</span>
                 </div>
                 <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => void handleRefresh()}
+                    disabled={refreshing}
+                    aria-label="Refresh global reports"
+                    title="Refresh"
+                    className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg"
+                  >
+                    <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
+                  </button>
                   <button
                     type="button"
                     onClick={() => void handleCopyJson()}
@@ -386,36 +449,38 @@ export function ReportedQuestionsPill({ className = '' }: { className?: string }
 
               <div className="flex-1 divide-y divide-[var(--border)] overflow-y-auto">
                 {reports.map((r) => (
-                  <div key={r.id} className="space-y-1.5 px-5 py-3.5 text-xs">
+                  <div key={r.question_id} className="space-y-1.5 px-5 py-3.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
                           className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                           style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
                         >
-                          {r.reason}
+                          {r.top_reason}
+                        </span>
+                        <span
+                          className="rounded-full border px-2 py-0.5 text-[11px] font-semibold tabular-nums"
+                          style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+                        >
+                          {r.report_count} {r.report_count === 1 ? 'flag' : 'flags'}
                         </span>
                         <span className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                          {r.questionId} · {r.topic}
+                          {r.question_id} · {r.topic}
                           {r.year ? ` · ${r.year}` : ''}
                         </span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => removeQuantReport(r.id)}
-                        className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-lg"
-                        aria-label={`Remove report for ${r.questionId}`}
-                        title="Remove report"
+                    </div>
+                    {r.snapshot?.q && (
+                      <div className="line-clamp-2 text-[12.5px] leading-relaxed" style={{ color: 'var(--text)' }}>
+                        {renderMathText(r.snapshot.q)}
+                      </div>
+                    )}
+                    {r.notes_list && r.notes_list.length > 0 && (
+                      <div
+                        className="rounded-lg px-2.5 py-1.5 text-[11.5px]"
+                        style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
                       >
-                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      </button>
-                    </div>
-                    <div className="line-clamp-2 text-[12.5px] leading-relaxed" style={{ color: 'var(--text)' }}>
-                      {renderMathText(r.q)}
-                    </div>
-                    {r.notes && (
-                      <div className="rounded-lg px-2.5 py-1.5 text-[11.5px]" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
-                        Note: {r.notes}
+                        Note: {r.notes_list[r.notes_list.length - 1]?.note}
                       </div>
                     )}
                   </div>
@@ -426,18 +491,7 @@ export function ReportedQuestionsPill({ className = '' }: { className?: string }
                 className="flex flex-wrap items-center justify-between gap-2 border-t px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[11.5px] sm:pb-3"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-muted)' }}
               >
-                <span>Copy JSON and share it to fix all reported questions at once.</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    clearQuantReports();
-                    setOpen(false);
-                    emitToast('Cleared reported list', 'info');
-                  }}
-                  className="btn-subtle rounded-lg px-2.5 py-1 text-[11px] font-semibold"
-                >
-                  Clear all
-                </button>
+                <span>Shared queue across all users — fixed questions clear automatically once resolved.</span>
               </div>
             </div>
           </div>,
