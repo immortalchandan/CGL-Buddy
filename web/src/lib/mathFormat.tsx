@@ -121,8 +121,10 @@ function normalizeLatexSymbols(raw: string, inLatex = false): string {
     .replace(/\\subseteq\b/g, '⊆')
     .replace(/\\subset\b/g, '⊂')
     .replace(/\\exists\b/g, '∃')
-    .replace(/\\sum\b/g, 'Σ')
-    .replace(/\\infty\b/g, '∞')
+    .replace(/\\sum(?![A-Za-z])/g, 'Σ')
+    .replace(/ℵ_\{?0\}?/g, 'ℵ₀')
+    .replace(/ℵ_\{?1\}?/g, 'ℵ₁')
+    .replace(/\\infty(?![A-Za-z])/g, '∞')
     .replace(/\\\$/g, '$')
     .replace(/([0-9a-zA-Z])\\(sin|cos|tan|cot|sec|csc)\b/g, '$1 \\$2')
     .replace(/\\sin\b/g, 'sin')
@@ -137,7 +139,8 @@ function normalizeLatexSymbols(raw: string, inLatex = false): string {
     .replace(/\\,|\\;|\\!/g, ' ')
     .replace(/\\quad\b/g, '  ')
     .replace(/\\\{/g, '{')
-    .replace(/\\\}/g, '}');
+    .replace(/\\\}/g, '}')
+    .replace(/\{:\}/g, ':');
   if (!inLatex) return out;
   // Preserve minus as true Unicode minus ONLY inside $...$ LaTeX expressions (keeps English hyphens intact!)
   return out
@@ -648,10 +651,7 @@ function renderInlineNodes(text: string, depth = 0): ReactNode {
         );
       } else if (ltx.kind === 'overline') {
         nodes.push(
-          <span
-            key={`lo-${keyCounter++}`}
-            style={{ textDecoration: 'overline', textDecorationThickness: '1.2px' }}
-          >
+          <span key={`lo-${keyCounter++}`} className="math-overline">
             {renderInlineNodes(ltx.inner, depth + 1)}
           </span>
         );
@@ -743,10 +743,13 @@ function splitDollarMath(input: string): Array<{ isMath: boolean; text: string }
       }
       if (close > i + 1) {
         const candidate = input.slice(i + 1, close);
-        // Never treat currency pairs like "$5000 each... selling price is $18" as LaTeX math
+        // Never treat currency pairs like "$5000 each... selling price is $18" or "$84 in $4.2$" as LaTeX math.
+        // Only treat as currency prose when there are NO LaTeX commands, exponents, or math operators inside.
+        const hasRealMath = /[\\^_=+×÷→⇒≤≥<>]/.test(candidate);
         const looksLikeCurrencyProse =
+          !hasRealMath &&
           /^\d/.test(candidate) &&
-          /\b(?:each|the|and|for|sold|sells|price|prices|article|articles|profit|loss|was|were|is|are|between|cost|what|had|increased|by|discount|face|value)\b/i.test(
+          /\b(?:each|the|and|for|sold|sells|price|prices|article|articles|profit|loss|was|were|is|are|between|cost|what|had|increased|by|discount|face|value|in|at|of|on|from|to|after|before|more|less|gives|give|earn|earns|earned|paid|spent|saved|invested|borrowed|hours?|days?|years?|months?|minutes?|rupees?|dollars?|per|corresponds|so|then|than|if|total|income|salary)\b/i.test(
             candidate
           );
         if (!looksLikeCurrencyProse) {
