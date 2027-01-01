@@ -1,50 +1,13 @@
 -- ============================================================================
--- CGL-Buddy: Central Question-Wise Issue Reports (`public.question_reports`)
--- Keeps EXACTLY ONE row per `question_id` so multiple users reporting the same
--- question increment `report_count`, aggregate `reason_counts`, and append
--- short notes atomically without duplicate rows.
+-- CGL-Buddy: Global Common Question Reports (`public.question_reports`)
+-- Single shared row per `question_id` across ALL users (no per-user rows).
+-- Multiple users flagging the same question increment `report_count`, merge
+-- `reason_counts`, and append anonymized notes inside one central row.
 --
--- How to install:
---   1. Open Supabase Dashboard -> SQL Editor -> New Query
---   2. Paste this entire file and click Run
+-- Privacy: `reporter_ids` stays strictly private inside `public.question_reports`
+-- (used only to dedupe repeat flags from the same user). The public read view
+-- `public.open_question_reports` exposes ONLY non-PII columns.
 -- ============================================================================
-
--- Safe upgrade from older per-row `question_reports` schema (no `report_count`).
--- Renames old table to `question_reports_legacy` (kept private via RLS) and
--- migrates existing rows into the new central table at the bottom of this file.
-do $$
-declare
-  v_has_table boolean;
-  v_has_col   boolean;
-  v_legacy    text;
-begin
-  select exists (
-    select 1 from information_schema.tables
-    where table_schema = 'public' and table_name = 'question_reports'
-  ) into v_has_table;
-
-  select exists (
-    select 1 from information_schema.columns
-    where table_schema = 'public'
-      and table_name = 'question_reports'
-      and column_name = 'report_count'
-  ) into v_has_col;
-
-  if v_has_table and not v_has_col then
-    v_legacy := case
-      when exists (
-        select 1 from information_schema.tables
-        where table_schema = 'public' and table_name = 'question_reports_legacy'
-      ) then 'question_reports_legacy_' || to_char(now(), 'YYYYMMDDHH24MISS')
-      else 'question_reports_legacy'
-    end;
-
-    execute format('alter table public.question_reports rename to %I', v_legacy);
-    execute format('alter table public.%I enable row level security', v_legacy);
-    raise notice 'Renamed legacy public.question_reports to public.%', v_legacy;
-  end if;
-end;
-$$;
 
 create table if not exists public.question_reports (
   question_id       text primary key,
@@ -57,7 +20,7 @@ create table if not exists public.question_reports (
   report_count      integer not null default 1 check (report_count >= 1),
   top_reason        text not null,
   reason_counts     jsonb not null default '{}'::jsonb,        -- { "Wrong answer": 3, "Visual / math glitch": 5 }
-  reporter_ids      text[] not null default '{}'::text[],      -- dedupes repeat reports from same user
+  reporter_ids      text[] not null default '{}'::text[],      -- private dedupe list (never returned publicly)
   notes_list        jsonb not null default '[]'::jsonb,        -- last 15 notes: [{ by, reason, note, at }]
   status            text not null default 'open' check (status in ('open', 'fixed', 'dismissed')),
   first_reported_at timestamptz not null default now(),
@@ -69,19 +32,17 @@ create index if not exists idx_question_reports_queue
 create index if not exists idx_question_reports_subject
   on public.question_reports(subject, topic);
 
--- RLS: direct table writes are blocked for clients; all inserts/updates go through
--- the atomic SECURITY DEFINER RPC `submit_question_report` below.
+-- RLS: block all direct table reads/writes from clients.
+-- Writes go through `submit_question_report(...)`; public non-PII reads go
+-- through `get_global_open_reports()` / `open_question_reports`.
 alter table public.question_reports enable row level security;
 
 drop policy if exists "Anyone can submit question reports" on public.question_reports;
 drop policy if exists "Users read own question reports" on public.question_reports;
 drop policy if exists "Users read reported questions they flagged" on public.question_reports;
-create policy "Users read reported questions they flagged"
-  on public.question_reports for select
-  using (auth.uid() is not null and (auth.uid()::text = any(reporter_ids)));
 
--- Atomic upsert RPC: 1 central row per `question_id`.
--- Repeat reports from the SAME signed-in user do NOT inflate `report_count`.
+-- Atomic upsert RPC: 1 central shared row per `question_id`.
+-- Repeat flags from the SAME user/device do NOT inflate `report_count`.
 create or replace function public.submit_question_report(
   p_question_id  text,
   p_book         text default null,
@@ -123,7 +84,7 @@ begin
 
   if v_note is not null then
     v_note_entry := jsonb_build_object(
-      'by', case when auth.uid() is not null then left(v_reporter, 8) else 'guest' end,
+      'by', case when auth.uid() is not null then 'user' else 'guest' end,
       'reason', v_reason,
       'note', v_note,
       'at', v_now
@@ -175,13 +136,11 @@ begin
       v_reporters := coalesce(v_row.reporter_ids, '{}'::text[]);
     end if;
 
-    -- Recompute top_reason cleanly by highest count
     select kv.key into v_top
     from jsonb_each_text(v_counts) as kv(key, value)
     order by kv.value::int desc, kv.key asc
     limit 1;
 
-    -- Append note and cap to last 15 entries so row stays compact
     v_notes := coalesce(v_row.notes_list, '[]'::jsonb);
     if v_note_entry is not null then
       v_notes := v_notes || jsonb_build_array(v_note_entry);
@@ -225,124 +184,129 @@ $$;
 revoke all on function public.submit_question_report(text, text, text, text, text, text, text, text, jsonb, text) from public;
 grant execute on function public.submit_question_report(text, text, text, text, text, text, text, text, jsonb, text) to anon, authenticated;
 
--- Quick triage view for maintainers (most-reported open questions first)
-create or replace view public.open_question_reports
-with (security_invoker = true) as
-select
-  question_id,
-  report_count,
-  top_reason,
-  reason_counts,
-  subject,
-  topic,
-  book,
-  year,
-  shift,
-  notes_list,
-  snapshot,
-  first_reported_at,
-  last_reported_at
-from public.question_reports
-where status = 'open'
-order by report_count desc, last_reported_at desc;
+-- Global public read function (exposes ONLY non-PII columns; hides `reporter_ids`)
+create or replace function public.get_global_open_reports()
+returns table (
+  question_id       text,
+  report_count      integer,
+  top_reason        text,
+  reason_counts     jsonb,
+  subject           text,
+  topic             text,
+  book              text,
+  year              text,
+  shift             text,
+  notes_list        jsonb,
+  snapshot          jsonb,
+  first_reported_at timestamptz,
+  last_reported_at  timestamptz
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select
+    q.question_id,
+    q.report_count,
+    q.top_reason,
+    q.reason_counts,
+    q.subject,
+    q.topic,
+    q.book,
+    q.year,
+    q.shift,
+    coalesce(
+      (
+        select jsonb_agg(
+          jsonb_build_object(
+            'by', case when (elem->>'by') = 'guest' then 'guest' else 'user' end,
+            'reason', elem->>'reason',
+            'note', elem->>'note',
+            'at', elem->>'at'
+          )
+        )
+        from jsonb_array_elements(coalesce(q.notes_list, '[]'::jsonb)) as elem
+      ),
+      '[]'::jsonb
+    ) as notes_list,
+    q.snapshot,
+    q.first_reported_at,
+    q.last_reported_at
+  from public.question_reports q
+  where q.status = 'open'
+  order by q.report_count desc, q.last_reported_at desc;
+$$;
 
--- Backfill rows once if an older `question_reports` table was renamed above.
+revoke all on function public.get_global_open_reports() from public;
+grant execute on function public.get_global_open_reports() to anon, authenticated;
+
+-- Drop old security_invoker view and expose common non-PII global view
+drop view if exists public.open_question_reports;
+create view public.open_question_reports as
+  select * from public.get_global_open_reports();
+
+grant select on public.open_question_reports to anon, authenticated;
+
+-- Migrate all existing per-user `quantReports` from `public.hunter_saves`
+-- into the single global `public.question_reports` table, then remove the
+-- per-user `quantReports` copies from `hunter_saves.state`.
 do $$
 declare
-  v_legacy   text;
-  v_rec      record;
-  v_j        jsonb;
+  v_user_row record;
+  v_rep      jsonb;
   v_qid      text;
-  v_ts       timestamptz;
-  v_reporter text;
+  v_opts     jsonb;
   v_migrated integer := 0;
 begin
-  -- Find the most recent legacy backup table if present.
-  select table_name into v_legacy
-  from information_schema.tables
-  where table_schema = 'public'
-    and (table_name = 'question_reports_legacy' or table_name like 'question_reports_legacy_%')
-  order by table_name desc
-  limit 1;
-
-  if v_legacy is null then
-    return;
-  end if;
-
-  -- Only backfill into a fresh empty central table so re-runs never double-count.
-  if exists (select 1 from public.question_reports limit 1) then
-    return;
-  end if;
-
   if not exists (
-    select 1 from information_schema.columns
-    where table_schema = 'public'
-      and table_name = v_legacy
-      and column_name = 'question_id'
+    select 1 from information_schema.tables
+    where table_schema = 'public' and table_name = 'hunter_saves'
   ) then
     return;
   end if;
 
-  for v_rec in execute format(
-    'select to_jsonb(t) as j from public.%I t order by (to_jsonb(t)->>''created_at'') asc nulls last',
-    v_legacy
-  ) loop
-    v_j := v_rec.j;
-    v_qid := nullif(trim(coalesce(v_j->>'question_id', '')), '');
-    if v_qid is null then
-      continue;
-    end if;
+  for v_user_row in
+    select user_id, state
+    from public.hunter_saves
+    where jsonb_typeof(state->'quantReports') = 'array'
+      and jsonb_array_length(state->'quantReports') > 0
+  loop
+    for v_rep in
+      select elem from jsonb_array_elements(v_user_row.state->'quantReports') as elem
+    loop
+      v_qid := nullif(trim(coalesce(v_rep->>'questionId', '')), '');
+      if v_qid is null then
+        continue;
+      end if;
+      v_opts := case when jsonb_typeof(v_rep->'opts') = 'array' then v_rep->'opts' else '[]'::jsonb end;
 
-    v_reporter := coalesce(
-      nullif(trim(coalesce(v_j->>'user_id', '')), ''),
-      nullif(trim(coalesce(v_j->>'reporter_email', '')), ''),
-      case when nullif(v_j->>'id', '') is not null then 'legacy_' || (v_j->>'id') else null end,
-      'legacy_' || v_migrated::text
-    );
-
-    perform public.submit_question_report(
-      p_question_id  => v_qid,
-      p_book         => nullif(v_j->>'book', ''),
-      p_subject      => coalesce(nullif(v_j->>'subject', ''), 'Quant'),
-      p_topic        => coalesce(nullif(v_j->>'topic', ''), 'General'),
-      p_year         => nullif(v_j->>'year', ''),
-      p_shift        => nullif(v_j->>'shift', ''),
-      p_reason       => coalesce(nullif(v_j->>'reason', ''), 'Visual / math glitch'),
-      p_notes        => nullif(v_j->>'notes', ''),
-      p_snapshot     => coalesce(v_j->'snapshot', '{}'::jsonb),
-      p_reporter_key => v_reporter
-    );
-
-    v_ts := nullif(v_j->>'created_at', '')::timestamptz;
-    if v_ts is not null then
-      update public.question_reports
-      set first_reported_at = least(first_reported_at, v_ts)
-      where question_id = v_qid;
-    end if;
-
-    v_migrated := v_migrated + 1;
+      perform public.submit_question_report(
+        p_question_id  => v_qid,
+        p_book         => nullif(v_rep->>'book', ''),
+        p_subject      => coalesce(nullif(v_rep->>'subject', ''), 'Quant'),
+        p_topic        => coalesce(nullif(v_rep->>'topic', ''), 'General'),
+        p_year         => nullif(v_rep->>'year', ''),
+        p_shift        => nullif(v_rep->>'shift', ''),
+        p_reason       => coalesce(nullif(v_rep->>'reason', ''), 'Visual / math glitch'),
+        p_notes        => nullif(v_rep->>'notes', ''),
+        p_snapshot     => jsonb_build_object(
+          'q',   coalesce(v_rep->>'q', ''),
+          'img', v_rep->'img',
+          'opts', v_opts,
+          'ans', coalesce((v_rep->>'ans')::int, 0),
+          'sol', coalesce(v_rep->>'sol', '')
+        ),
+        p_reporter_key => coalesce(v_user_row.user_id::text, 'migrated')
+      );
+      v_migrated := v_migrated + 1;
+    end loop;
   end loop;
 
-  -- Restore exact historical `last_reported_at` if legacy table stored `created_at`.
-  if exists (
-    select 1 from information_schema.columns
-    where table_schema = 'public'
-      and table_name = v_legacy
-      and column_name = 'created_at'
-  ) then
-    execute format($q$
-      update public.question_reports q
-      set last_reported_at = s.max_ts
-      from (
-        select trim(question_id) as qid, max(created_at) as max_ts
-        from public.%I
-        where question_id is not null and created_at is not null
-        group by trim(question_id)
-      ) s
-      where q.question_id = s.qid
-    $q$, v_legacy);
-  end if;
+  update public.hunter_saves
+  set state = state - 'quantReports'
+  where state ? 'quantReports';
 
-  raise notice 'Migrated % row(s) from public.% into public.question_reports', v_migrated, v_legacy;
+  raise notice 'Consolidated % per-user report(s) from hunter_saves into global public.question_reports', v_migrated;
 end;
 $$;
