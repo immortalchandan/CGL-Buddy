@@ -9,6 +9,43 @@
 --   2. Paste this entire file and click Run
 -- ============================================================================
 
+-- Safe upgrade from older per-row `question_reports` schema (no `report_count`).
+-- Renames old table to `question_reports_legacy` (kept private via RLS) and
+-- migrates existing rows into the new central table at the bottom of this file.
+do $$
+declare
+  v_has_table boolean;
+  v_has_col   boolean;
+  v_legacy    text;
+begin
+  select exists (
+    select 1 from information_schema.tables
+    where table_schema = 'public' and table_name = 'question_reports'
+  ) into v_has_table;
+
+  select exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'question_reports'
+      and column_name = 'report_count'
+  ) into v_has_col;
+
+  if v_has_table and not v_has_col then
+    v_legacy := case
+      when exists (
+        select 1 from information_schema.tables
+        where table_schema = 'public' and table_name = 'question_reports_legacy'
+      ) then 'question_reports_legacy_' || to_char(now(), 'YYYYMMDDHH24MISS')
+      else 'question_reports_legacy'
+    end;
+
+    execute format('alter table public.question_reports rename to %I', v_legacy);
+    execute format('alter table public.%I enable row level security', v_legacy);
+    raise notice 'Renamed legacy public.question_reports to public.%', v_legacy;
+  end if;
+end;
+$$;
+
 create table if not exists public.question_reports (
   question_id       text primary key,
   book              text,                                      -- 'pyq2526' | 'pinnacle' | 'aditya' | 'mock'
@@ -208,3 +245,104 @@ select
 from public.question_reports
 where status = 'open'
 order by report_count desc, last_reported_at desc;
+
+-- Backfill rows once if an older `question_reports` table was renamed above.
+do $$
+declare
+  v_legacy   text;
+  v_rec      record;
+  v_j        jsonb;
+  v_qid      text;
+  v_ts       timestamptz;
+  v_reporter text;
+  v_migrated integer := 0;
+begin
+  -- Find the most recent legacy backup table if present.
+  select table_name into v_legacy
+  from information_schema.tables
+  where table_schema = 'public'
+    and (table_name = 'question_reports_legacy' or table_name like 'question_reports_legacy_%')
+  order by table_name desc
+  limit 1;
+
+  if v_legacy is null then
+    return;
+  end if;
+
+  -- Only backfill into a fresh empty central table so re-runs never double-count.
+  if exists (select 1 from public.question_reports limit 1) then
+    return;
+  end if;
+
+  if not exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public'
+      and table_name = v_legacy
+      and column_name = 'question_id'
+  ) then
+    return;
+  end if;
+
+  for v_rec in execute format(
+    'select to_jsonb(t) as j from public.%I t order by (to_jsonb(t)->>''created_at'') asc nulls last',
+    v_legacy
+  ) loop
+    v_j := v_rec.j;
+    v_qid := nullif(trim(coalesce(v_j->>'question_id', '')), '');
+    if v_qid is null then
+      continue;
+    end if;
+
+    v_reporter := coalesce(
+      nullif(trim(coalesce(v_j->>'user_id', '')), ''),
+      nullif(trim(coalesce(v_j->>'reporter_email', '')), ''),
+      case when nullif(v_j->>'id', '') is not null then 'legacy_' || (v_j->>'id') else null end,
+      'legacy_' || v_migrated::text
+    );
+
+    perform public.submit_question_report(
+      p_question_id  => v_qid,
+      p_book         => nullif(v_j->>'book', ''),
+      p_subject      => coalesce(nullif(v_j->>'subject', ''), 'Quant'),
+      p_topic        => coalesce(nullif(v_j->>'topic', ''), 'General'),
+      p_year         => nullif(v_j->>'year', ''),
+      p_shift        => nullif(v_j->>'shift', ''),
+      p_reason       => coalesce(nullif(v_j->>'reason', ''), 'Visual / math glitch'),
+      p_notes        => nullif(v_j->>'notes', ''),
+      p_snapshot     => coalesce(v_j->'snapshot', '{}'::jsonb),
+      p_reporter_key => v_reporter
+    );
+
+    v_ts := nullif(v_j->>'created_at', '')::timestamptz;
+    if v_ts is not null then
+      update public.question_reports
+      set first_reported_at = least(first_reported_at, v_ts)
+      where question_id = v_qid;
+    end if;
+
+    v_migrated := v_migrated + 1;
+  end loop;
+
+  -- Restore exact historical `last_reported_at` if legacy table stored `created_at`.
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public'
+      and table_name = v_legacy
+      and column_name = 'created_at'
+  ) then
+    execute format($q$
+      update public.question_reports q
+      set last_reported_at = s.max_ts
+      from (
+        select trim(question_id) as qid, max(created_at) as max_ts
+        from public.%I
+        where question_id is not null and created_at is not null
+        group by trim(question_id)
+      ) s
+      where q.question_id = s.qid
+    $q$, v_legacy);
+  end if;
+
+  raise notice 'Migrated % row(s) from public.% into public.question_reports', v_migrated, v_legacy;
+end;
+$$;
