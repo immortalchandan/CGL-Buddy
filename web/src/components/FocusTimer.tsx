@@ -150,7 +150,7 @@ export function FocusTimer() {
       {open && (
         <div
           id="focus-timer-popover"
-          className="reveal-pop topbar-glass absolute right-0 top-full mt-2 z-40 w-56 space-y-3 rounded-[16px] border p-3.5 text-xs shadow-xl"
+          className="popover-enter origin-top-right topbar-glass absolute right-0 top-full mt-2 z-40 w-56 space-y-3 rounded-[16px] border p-3.5 text-xs shadow-xl"
           style={{ borderColor: 'var(--border-strong)', boxShadow: 'var(--shadow-hover)' }}
           role="dialog"
           aria-label="Focus timer controls"

@@ -373,14 +373,20 @@ html[data-theme="sepia"][data-accent="slate"] {
   box-shadow: var(--hairline-top);
   color: var(--text);
   font-weight: 500;
+  transition: transform 140ms var(--ease-spring), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 .nav-item-idle {
   border: 1px solid transparent;
   color: var(--text-secondary);
+  transition: transform 140ms var(--ease-spring), background-color 150ms ease, color 150ms ease;
 }
 .nav-item-idle:hover {
   background-color: var(--surface-2);
   color: var(--text);
+}
+.nav-item-active:active,
+.nav-item-idle:active {
+  transform: scale(0.98);
 }
 
 /* Floating Navigation Layer — iOS 26 .regular Liquid Glass (GPU-promoted for 120Hz iPhone scroll) */
@@ -516,12 +522,16 @@ html[data-theme="sepia"] .liquid-dock-pill {
 }
 
 .studio-card-interactive {
-  transition: border-color var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) var(--ease-spring);
+  transition: transform 180ms var(--ease-spring), border-color var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) var(--ease-spring), box-shadow 180ms var(--ease-spring);
+}
+.studio-card-interactive:active:not(:disabled) {
+  transform: scale(0.988);
 }
 @media (hover: hover) and (pointer: fine) {
   .studio-card-interactive:hover {
     border-color: var(--border-strong);
     background-color: var(--surface-hover);
+    transform: translate3d(0, -1px, 0);
   }
 }
 
@@ -718,6 +728,9 @@ html[data-modal-open="1"] [data-app-stack]:not(:has(.zen-backdrop)) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
   .skeleton {
     animation: shimmer 1.4s ease-in-out infinite;
   }
@@ -803,7 +816,10 @@ html[data-modal-open="1"] [data-app-stack]:not(:has(.zen-backdrop)) {
     contain-intrinsic-size: auto 120px;
   }
   .option-row:not(:disabled) {
-    transition: border-color var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) var(--ease-spring);
+    transition: transform 130ms var(--ease-spring), border-color var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) var(--ease-spring);
+  }
+  .option-row:not(:disabled):active {
+    transform: scale(0.99);
   }
   .option-row:not(:disabled):hover {
     border-color: var(--border-strong) !important;
@@ -824,13 +840,25 @@ html[data-modal-open="1"] [data-app-stack]:not(:has(.zen-backdrop)) {
     animation: modalPanelIn 220ms var(--ease-spring) both;
   }
   .sheet-panel {
-    animation: sheetSlideUp 280ms var(--ease-spring) both;
+    animation: sheetSlideUp 280ms var(--ease-spring) backwards;
     will-change: transform, opacity;
   }
   @media (min-width: 640px) {
     .sheet-panel {
-      animation: modalPanelIn 220ms var(--ease-spring) both;
+      animation: modalPanelIn 220ms var(--ease-spring) backwards;
     }
+  }
+  .drawer-right-enter {
+    animation: sheetSlideUp 280ms var(--ease-spring) backwards;
+    will-change: transform, opacity;
+  }
+  @media (min-width: 768px) {
+    .drawer-right-enter {
+      animation: drawerSlideInRight 260ms var(--ease-spring) backwards;
+    }
+  }
+  .popover-enter {
+    animation: popoverEnter 180ms var(--ease-spring-bouncy) backwards;
   }
   .badge-pop {
     animation: dotPop 280ms var(--ease-spring-bouncy) both;
@@ -1152,6 +1180,14 @@ html[data-theme="dark"] .q-scan-img {
 @keyframes sheetSlideUp {
   from { opacity: 0.72; transform: translate3d(0, 100%, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes drawerSlideInRight {
+  from { opacity: 0.78; transform: translate3d(100%, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes popoverEnter {
+  from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.95); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes dockPillIn {
   from { opacity: 0.65; transform: scale(0.9); }

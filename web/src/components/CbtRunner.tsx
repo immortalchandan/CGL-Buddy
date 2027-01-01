@@ -623,6 +623,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           </div>
 
           <div ref={questionScrollRef} className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
+            <div key={`${secIdx}-${qIdx}`} className="tab-panel-enter">
             {curQ?.passage && (
               <div className="mb-4 max-h-56 overflow-y-auto rounded-lg border border-blue-200 bg-slate-50 p-3.5 text-slate-800 sm:max-h-64 sm:p-4">
                 <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-blue-900">
@@ -727,6 +728,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                   </label>
                 );
               })}
+            </div>
             </div>
           </div>
 

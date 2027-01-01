@@ -799,7 +799,7 @@ export function RoughSheet({
       data-no-stack-recede="1"
       onKeyDown={(e) => e.stopPropagation()}
       onTransitionEnd={undefined}
-      className={`fixed z-[70] flex flex-col overflow-hidden overscroll-none border shadow-2xl transition-[width,height] duration-200 ${
+      className={`drawer-right-enter fixed z-[70] flex flex-col overflow-hidden overscroll-none border shadow-2xl transition-[width,height] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         expanded
           ? 'inset-3 rounded-2xl pt-[env(safe-area-inset-top)] sm:inset-6'
           : 'inset-x-0 bottom-0 h-[48dvh] rounded-t-2xl md:inset-y-0 md:left-auto md:right-0 md:h-[100dvh] md:w-[35vw] md:rounded-none md:border-y-0 md:border-r-0 md:border-l'

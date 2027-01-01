@@ -1190,7 +1190,7 @@ export function PracticePage() {
                       aria-hidden="true"
                     />
                     <div
-                      className="absolute right-0 top-10 z-40 min-w-[190px] rounded-xl border p-1.5 shadow-xl backdrop-blur-md"
+                      className="popover-enter origin-top-right absolute right-0 top-10 z-40 min-w-[190px] rounded-xl border p-1.5 shadow-xl backdrop-blur-md"
                       style={{ backgroundColor: 'color-mix(in srgb, var(--surface) 97%, transparent)', borderColor: 'var(--border-strong)' }}
                     >
                       <div className="px-2 py-1 text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
