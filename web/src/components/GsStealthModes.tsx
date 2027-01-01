@@ -280,7 +280,7 @@ export function ReelsFeedModal({
       onClick={onClose}
     >
       <div
-        className="flex h-[100dvh] w-full flex-col overflow-hidden sm:h-auto sm:min-h-[540px] sm:max-h-[82vh] sm:max-w-lg sm:rounded-2xl sm:border sm:shadow-2xl"
+        className="flex h-[100dvh] w-full flex-col overflow-hidden sm:h-auto sm:max-h-[82dvh] sm:max-w-lg sm:rounded-2xl sm:border sm:shadow-2xl lg:min-h-[540px]"
         style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)', color: 'var(--text)' }}
         onClick={(e) => e.stopPropagation()}
         onTouchStart={onTouchStart}
@@ -941,7 +941,7 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
       onClick={onClose}
     >
       <div
-        className="flex h-[100dvh] w-full flex-col overflow-hidden sm:h-auto sm:max-h-[86vh] sm:max-w-lg sm:rounded-2xl sm:border sm:shadow-2xl"
+        className="flex h-[100dvh] w-full flex-col overflow-hidden sm:h-auto sm:max-h-[86dvh] sm:max-w-lg sm:rounded-2xl sm:border sm:shadow-2xl"
         style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)', color: 'var(--text)' }}
         onClick={(e) => e.stopPropagation()}
       >

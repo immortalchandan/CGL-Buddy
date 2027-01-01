@@ -1173,7 +1173,7 @@ export function GsEpisodePlayer({
       onClick={onClose}
     >
       <div
-        className="flex h-[100dvh] w-full flex-col overflow-hidden sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-2xl sm:border sm:shadow-2xl"
+        className="flex h-[100dvh] w-full flex-col overflow-hidden sm:h-auto sm:max-h-[90dvh] sm:max-w-2xl sm:rounded-2xl sm:border sm:shadow-2xl"
         style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)', color: 'var(--text)' }}
         onClick={(e) => e.stopPropagation()}
       >

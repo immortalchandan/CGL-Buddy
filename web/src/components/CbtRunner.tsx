@@ -303,18 +303,25 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
     if (curSec && qIdx + 1 < curSec.questions.length) goToQuestion(qIdx + 1);
   }, [curSec, goToQuestion, qIdx, secIdx]);
 
-  // Authentic CBT Keyboard Shortcuts (paused while Rough Sheet is open so notes/keys never conflict)
+  // Clean up any pending long-press strike-out timer on unmount.
+  useEffect(() => {
+    return () => {
+      if (longPressTimerRef.current) {
+        window.clearTimeout(longPressTimerRef.current);
+        longPressTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  // Authentic CBT Keyboard Shortcuts (paused while Rough Sheet or any modal dialog is open)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (roughOpen) return;
+      if (roughOpen || confirmOpen || mobPaletteOpen) return;
+      if (document.querySelector('[role="dialog"]')) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const el = e.target as HTMLElement | null;
       const tag = el?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || el?.isContentEditable) return;
-      if (confirmOpen) {
-        if (e.key === 'Escape') setConfirmOpen(false);
-        return;
-      }
       const k = e.key.toLowerCase();
       if (k === '1' || k === 'a') selectOption(0);
       else if (k === '2' || k === 'b') selectOption(1);
@@ -330,7 +337,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [clearResponse, confirmOpen, goToQuestion, markAndNext, qIdx, roughOpen, saveAndNext, selectOption]);
+  }, [clearResponse, confirmOpen, goToQuestion, markAndNext, mobPaletteOpen, qIdx, roughOpen, saveAndNext, selectOption]);
 
   const getPalState = (si: number, qi: number): PalState => {
     const ans = answers[si]?.[qi] !== null && answers[si]?.[qi] !== undefined;
@@ -440,7 +447,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
     >
       {/* Authentic Vendor Header Bar (safe-area aware for iPhone PWA & landscape) */}
       <div
-        className="flex items-center justify-between gap-2 pb-2 pl-[max(0.875rem,env(safe-area-inset-left))] pr-[max(0.875rem,env(safe-area-inset-right))] pt-[max(0.625rem,env(safe-area-inset-top))] text-white sm:px-4 sm:py-2.5"
+        className="flex items-center justify-between gap-2 pb-2 pl-[max(0.875rem,env(safe-area-inset-left))] pr-[max(0.875rem,env(safe-area-inset-right))] pt-[max(0.625rem,env(safe-area-inset-top))] text-white sm:pb-2.5 sm:pl-[max(1rem,env(safe-area-inset-left))] sm:pr-[max(1rem,env(safe-area-inset-right))] sm:pt-[max(0.625rem,env(safe-area-inset-top))]"
         style={{
           background: isTcs ? 'linear-gradient(90deg,#2b579a,#1e4e8c)' : '#0f294a',
           borderBottom: isTcs ? '3px solid #153a6b' : '3px solid #1d4ed8',
@@ -724,12 +731,12 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           </div>
 
           {/* Standard Authentic Bottom Action Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] md:pb-2.5">
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={markAndNext}
-                className="rounded border border-purple-300 bg-purple-50 px-3 py-1.5 text-xs font-semibold text-purple-900 hover:bg-purple-100"
+                className="min-h-[38px] rounded border border-purple-300 bg-purple-50 px-3 py-1.5 text-xs font-semibold text-purple-900 hover:bg-purple-100 md:min-h-0"
               >
                 Mark for Review &amp; Next
               </button>
@@ -737,7 +744,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                 type="button"
                 onClick={clearResponse}
                 title="Clear Response (X or Backspace)"
-                className="rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100"
+                className="min-h-[38px] rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100 md:min-h-0"
               >
                 Clear Response
               </button>
@@ -747,14 +754,14 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                 type="button"
                 disabled={qIdx === 0}
                 onClick={() => goToQuestion(qIdx - 1)}
-                className="rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 disabled:opacity-40"
+                className="min-h-[38px] rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 disabled:opacity-40 md:min-h-0"
               >
                 Previous
               </button>
               <button
                 type="button"
                 onClick={saveAndNext}
-                className="rounded bg-blue-700 px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-800"
+                className="min-h-[38px] rounded bg-blue-700 px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-800 md:min-h-0"
               >
                 {qIdx + 1 >= (curSec?.questions.length ?? 0) ? 'Save' : 'Save & Next'}
               </button>
@@ -778,7 +785,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           onClick={() => setMobPaletteOpen(false)}
         >
           <div
-            className="max-h-[80vh] w-full overflow-y-auto rounded-t-xl bg-white p-4"
+            className="max-h-[80dvh] w-full overflow-y-auto overscroll-contain rounded-t-xl bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">

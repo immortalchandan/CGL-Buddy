@@ -461,7 +461,7 @@ export function Layout() {
       <div data-app-stack className={collapsed ? 'lg:pl-[68px]' : 'lg:pl-[232px] xl:pl-[244px]'}>
         {/* Frosted Sticky Topbar (safe-area aware for iPhone Dynamic Island & landscape) */}
         <header
-          className="topbar-glass sticky top-0 z-20 flex min-h-[calc(3.5rem+env(safe-area-inset-top))] items-center justify-between gap-2 pb-1.5 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.375rem,env(safe-area-inset-top))] transition-[border-color,box-shadow] duration-150 sm:px-6"
+          className="topbar-glass sticky top-0 z-20 flex min-h-[calc(3.5rem+env(safe-area-inset-top))] items-center justify-between gap-2 pb-1.5 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.375rem,env(safe-area-inset-top))] transition-[border-color,box-shadow] duration-150 sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]"
           style={
             scrolled
               ? {

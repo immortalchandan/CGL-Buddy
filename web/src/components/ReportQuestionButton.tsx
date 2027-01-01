@@ -10,7 +10,7 @@ import {
   submitQuantReportWithSync,
   type ReportableQuantQuestion,
 } from '@/lib/questionReports';
-import type { QuantReportReason } from '@/lib/types';
+import { getIstDateStr, type QuantReportReason } from '@/lib/types';
 import { emitToast } from '@/components/ToastHost';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -125,7 +125,7 @@ export function ReportQuestionButton({
             <form
               onSubmit={(e) => void handleSubmit(e)}
               onClick={(e) => e.stopPropagation()}
-              className="studio-card liquid-glass w-full max-w-md space-y-4 rounded-t-2xl border p-5 shadow-2xl sm:rounded-2xl"
+              className="studio-card liquid-glass max-h-[90dvh] w-full max-w-md space-y-4 overflow-y-auto overscroll-contain rounded-t-2xl border p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl sm:pb-5"
               style={{
                 backgroundColor: 'var(--surface)',
                 borderColor: 'var(--border-strong, var(--border))',
@@ -274,7 +274,7 @@ export function ReportedQuestionsPill({ className = '' }: { className?: string }
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `cgl-buddy-quant-reports-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `cgl-buddy-reports-${getIstDateStr()}.json`;
     a.click();
     URL.revokeObjectURL(url);
     emitToast('Downloaded reports JSON', 'success');
@@ -311,7 +311,7 @@ export function ReportedQuestionsPill({ className = '' }: { className?: string }
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="studio-card liquid-glass flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border shadow-2xl sm:rounded-2xl"
+              className="studio-card liquid-glass flex max-h-[82dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border shadow-2xl sm:rounded-2xl"
               style={{
                 backgroundColor: 'var(--surface)',
                 borderColor: 'var(--border-strong, var(--border))',
@@ -394,7 +394,7 @@ export function ReportedQuestionsPill({ className = '' }: { className?: string }
               </div>
 
               <div
-                className="flex flex-wrap items-center justify-between gap-2 border-t px-5 py-3 text-[11.5px]"
+                className="flex flex-wrap items-center justify-between gap-2 border-t px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[11.5px] sm:pb-3"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-muted)' }}
               >
                 <span>Copy JSON and share it to fix all reported questions at once.</span>

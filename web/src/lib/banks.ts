@@ -183,7 +183,7 @@ let cachedPyq202526Bank: Pyq202526Bank | null = null;
 /** Lazily loads the standalone offline-ready SSC CGL 2025-26 Tier-1 Quant PYQ bank. */
 export async function loadPyq202526Bank(): Promise<Pyq202526Bank> {
   if (cachedPyq202526Bank) return cachedPyq202526Bank;
-  const res = await fetch('./data/pyq_2025_26.json');
+  const res = await fetchWithTimeout('./data/pyq_2025_26.json', undefined, 25_000);
   if (!res.ok) throw new Error(`Failed to load 25-26 PYQ bank (${res.status})`);
   const rows = (await res.json()) as Pyq202526Row[];
   const chOrder = new Map<string, number>(ADITYA_CHAPTERS.map((c, idx) => [c.topic, c.ch ?? idx + 1]));
@@ -218,7 +218,7 @@ export async function loadPyq202526Bank(): Promise<Pyq202526Bank> {
 
 export async function loadPinnacleBank(): Promise<PinnacleBank> {
   if (cachedPinnacle) return cachedPinnacle;
-  const res = await fetch('./data/pinnacle.json');
+  const res = await fetchWithTimeout('./data/pinnacle.json', undefined, 25_000);
   if (!res.ok) throw new Error(`Failed to load Pinnacle bank (${res.status})`);
   cachedPinnacle = (await res.json()) as PinnacleBank;
   return cachedPinnacle;

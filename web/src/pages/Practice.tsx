@@ -1089,7 +1089,7 @@ export function PracticePage() {
 
         {/* Clean Minimal Studio Header (safe-area aware for iPhone Dynamic Island & 360px-440px fit) */}
         <header
-          className="sticky top-[3px] z-10 flex items-center justify-between gap-1.5 pb-2.5 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.625rem,env(safe-area-inset-top))] sm:gap-2 sm:px-6 sm:py-3"
+          className="sticky top-[3px] z-10 flex items-center justify-between gap-1.5 pb-2.5 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.625rem,env(safe-area-inset-top))] sm:gap-2 sm:pb-3 sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pt-[max(0.75rem,env(safe-area-inset-top))]"
           style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
         >
           <button

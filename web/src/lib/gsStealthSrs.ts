@@ -9,7 +9,7 @@ import {
   deterministicShuffle,
   getGsV2Chapter,
 } from '@/lib/gsV2Data';
-import type { GsV2CardSrs, GsV2State } from '@/lib/types';
+import { getIstDateStr, type GsV2CardSrs, type GsV2State } from '@/lib/types';
 
 // ============================================================================
 // Stealth Memory Mechanics (Speed-based SRS + Hypercorrection + Cross-Card)
@@ -255,7 +255,7 @@ export function buildReelsDeck(
     }
   }
 
-  const seed = opts.seed ?? new Date().toISOString().slice(0, 10);
+  const seed = opts.seed ?? getIstDateStr();
   const combined = [
     ...spreadByChapter(deterministicShuffle(traps, seed + ':t')),
     ...spreadByChapter(deterministicShuffle(due, seed + ':d')),
@@ -308,7 +308,7 @@ export function buildRescueDeck(
   }
   // 3) Pad with fast swipe/twin/blitz cards so Rescue is always instant & actionable
   if (out.length < maxCards) {
-    const extras = buildReelsDeck(v2Index, gsV2, { seed: `${new Date().toISOString().slice(0, 10)}:rescue` });
+    const extras = buildReelsDeck(v2Index, gsV2, { seed: `${getIstDateStr()}:rescue` });
     for (const ex of extras) {
       const k = cardSrsKey(ex.episodeId, ex.card.id);
       if (usedKeys.has(k)) continue;
@@ -345,7 +345,7 @@ export function buildRedChaptersDeck(
       }
     }
   }
-  return spreadByChapter(deterministicShuffle(out, new Date().toISOString().slice(0, 10) + ':red')).slice(0, maxCards);
+  return spreadByChapter(deterministicShuffle(out, getIstDateStr() + ':red')).slice(0, maxCards);
 }
 
 /**
@@ -469,7 +469,7 @@ export function computeStealthSummary(opts: {
 export function buildCommuteQueue(
   v2Index: GsV2Index | null,
   subjectSlug = 'all',
-  seed = new Date().toISOString().slice(0, 10)
+  seed = getIstDateStr()
 ): CommuteCue[] {
   if (!v2Index) return [];
   const cues: CommuteCue[] = [];

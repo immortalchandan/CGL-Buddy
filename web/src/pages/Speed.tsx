@@ -360,7 +360,7 @@ export function SpeedPage() {
   const calcAcc = attempted > 0 ? Math.round((score / attempted) * 100) : 0;
 
   return (
-    <div className="page-enter space-y-4 overflow-x-hidden">
+    <div className="page-enter space-y-4 overflow-x-clip">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-[24px] font-medium tracking-tight sm:text-[26px]">Speed &amp; Skills</h1>

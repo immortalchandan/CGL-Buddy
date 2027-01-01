@@ -194,14 +194,14 @@ export function CommandPalette({
               }
             }}
             placeholder="Jump to page or chapter… (e.g. Geometry, DEST, OWS)"
-            className="w-full bg-transparent text-sm outline-none"
+            className="w-full bg-transparent text-base outline-none sm:text-sm"
             style={{ color: 'var(--text)' }}
           />
           <kbd className="rounded border px-1.5 py-0.5 text-[11px]" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}>
             Esc
           </kbd>
         </div>
-        <div className="max-h-[55vh] overflow-y-auto p-1.5">
+        <div className="max-h-[55dvh] overflow-y-auto p-1.5">
           {items.length === 0 ? (
             <div className="py-6 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
               No matches found.
