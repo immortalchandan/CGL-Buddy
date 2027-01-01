@@ -25,6 +25,21 @@ export interface ReportableQuantQuestion {
   sol?: string;
 }
 
+const DEVICE_KEY_STORAGE = 'cgl_buddy_device_reporter_id_v1';
+
+/** Returns a stable anonymous device ID so guest reports also dedupe per question in DB. */
+function getReporterDeviceKey(): string {
+  try {
+    const existing = localStorage.getItem(DEVICE_KEY_STORAGE);
+    if (existing) return existing;
+    const generated = `dev_${Math.random().toString(36).slice(2, 12)}${Date.now().toString(36)}`;
+    localStorage.setItem(DEVICE_KEY_STORAGE, generated);
+    return generated;
+  } catch {
+    return 'anon';
+  }
+}
+
 /** Infers the source book from question ID prefix or subject when not explicitly passed. */
 export function inferQuantBook(
   questionId: string,
@@ -40,8 +55,9 @@ export function inferQuantBook(
 
 /**
  * Saves the report immediately into cloud-synced user state (`hunter_saves`) and
- * best-effort posts to central `public.question_reports` table in Supabase.
- * Never throws or blocks UX if offline or if the optional SQL table isn't deployed yet.
+ * calls the central atomic Postgres RPC `submit_question_report` which maintains
+ * EXACTLY ONE row per `question_id` across all users (incrementing `report_count`,
+ * aggregating `reason_counts`, and appending capped `notes_list`).
  */
 export async function submitQuantReportWithSync(
   question: ReportableQuantQuestion,
@@ -67,50 +83,46 @@ export async function submitQuantReportWithSync(
     status: 'open',
   });
 
-  // Best-effort insert to global cross-user `question_reports` table (silent if not provisioned yet).
+  // Best-effort atomic upsert into central `public.question_reports` (1 row per question_id).
   try {
     const { data } = await supabase.auth.getSession();
     const token = data.session?.access_token ?? SUPABASE_ANON_KEY;
-    const userId = data.session?.user?.id ?? null;
-    const email = data.session?.user?.email ?? null;
+    const reporterKey = data.session?.user?.id ?? getReporterDeviceKey();
     const ctrl = new AbortController();
     const timer = window.setTimeout(() => ctrl.abort(), 8000);
     try {
-      await fetch(`${SUPABASE_URL}/rest/v1/question_reports`, {
+      await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_question_report`, {
         method: 'POST',
         signal: ctrl.signal,
         headers: {
           apikey: SUPABASE_ANON_KEY,
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json',
-          Prefer: 'return=minimal',
         },
         body: JSON.stringify({
-          user_id: userId,
-          reporter_email: email,
-          question_id: saved.questionId,
-          book: saved.book ?? null,
-          subject: saved.subject,
-          topic: saved.topic,
-          year: saved.year !== undefined && saved.year !== '' ? String(saved.year) : null,
-          shift: saved.shift ?? null,
-          reason: saved.reason,
-          notes: saved.notes ?? null,
-          snapshot: {
+          p_question_id: saved.questionId,
+          p_book: saved.book ?? null,
+          p_subject: saved.subject,
+          p_topic: saved.topic,
+          p_year: saved.year !== undefined && saved.year !== '' ? String(saved.year) : null,
+          p_shift: saved.shift ?? null,
+          p_reason: saved.reason,
+          p_notes: saved.notes ?? null,
+          p_snapshot: {
             q: saved.q,
             img: saved.img ?? null,
             opts: saved.opts,
             ans: saved.ans,
             sol: saved.sol ?? '',
           },
-          status: 'open',
+          p_reporter_key: reporterKey,
         }),
       });
     } finally {
       window.clearTimeout(timer);
     }
   } catch {
-    // Offline or central table not yet provisioned — user report is still safely saved in hunter_saves.
+    // Offline or RPC not yet provisioned — user report is still safely saved in hunter_saves.
   }
 
   return saved;
