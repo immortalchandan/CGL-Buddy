@@ -76,6 +76,7 @@ export function ReportQuestionButton({
 
   const bookLabel = (() => {
     const b = inferQuantBook(question.id, question.book);
+    if (question.subject && question.subject !== 'Quant') return question.subject;
     if (b === 'pyq2526') return '25–26 PYQ';
     if (b === 'pinnacle') return 'Pinnacle';
     if (b === 'aditya') return 'CGL PYQ';
@@ -205,7 +206,7 @@ export function ReportQuestionButton({
                   maxLength={300}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder="e.g. Option B should be √3 : 1, or fraction looks broken…"
+                  placeholder="e.g. Option B looks wrong, missing diagram, or typo…"
                   className="input-studio w-full resize-none px-3 py-2 text-base sm:text-xs"
                 />
               </div>
@@ -290,7 +291,7 @@ export function ReportedQuestionsPill({ className = '' }: { className?: string }
           backgroundColor: 'var(--warning-bg)',
           color: 'var(--warning)',
         }}
-        title="View or export reported Quant questions"
+        title="View or export reported questions"
       >
         <Flag className="h-3 w-3" fill="currentColor" aria-hidden="true" />
         <span>
@@ -304,7 +305,7 @@ export function ReportedQuestionsPill({ className = '' }: { className?: string }
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Reported Quant questions"
+            aria-label="Reported questions"
             className="fixed inset-0 z-[120] flex items-end justify-center bg-black/50 p-0 backdrop-blur-[6px] sm:items-center sm:p-4"
             onClick={() => setOpen(false)}
           >

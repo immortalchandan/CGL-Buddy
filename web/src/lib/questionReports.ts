@@ -25,7 +25,7 @@ export interface ReportableQuantQuestion {
   sol?: string;
 }
 
-/** Infers the source book from question ID prefix when not explicitly passed. */
+/** Infers the source book from question ID prefix or subject when not explicitly passed. */
 export function inferQuantBook(
   questionId: string,
   explicit?: 'pyq2526' | 'pinnacle' | 'aditya' | 'mock'
@@ -33,6 +33,7 @@ export function inferQuantBook(
   if (explicit) return explicit;
   if (questionId.startsWith('PYQ2526-')) return 'pyq2526';
   if (questionId.startsWith('pin_')) return 'pinnacle';
+  if (questionId.startsWith('ows_')) return 'mock';
   if (/^\d+$/.test(questionId)) return 'aditya';
   return 'mock';
 }

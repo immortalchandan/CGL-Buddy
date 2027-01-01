@@ -532,25 +532,23 @@ export function VaultPage() {
                           <Copy className="h-3 w-3" aria-hidden="true" />
                           Copy
                         </button>
-                        {(pyqSource !== 'aditya' || pyqSubj === 'Quant') && (
-                          <ReportQuestionButton
-                            question={{
-                              id: p.id,
-                              book: pyqSource === 'pyq2526' ? 'pyq2526' : pyqSource === 'pinnacle' ? 'pinnacle' : 'aditya',
-                              subject: 'Quant',
-                              topic: p.topic,
-                              year: p.year,
-                              shift: 'shift' in p ? String(p.shift ?? '') : undefined,
-                              q: p.q,
-                              img: 'img' in p && p.img ? String(p.img) : undefined,
-                              opts: p.opts,
-                              ans: p.ans,
-                              sol: p.sol,
-                            }}
-                            iconClassName="h-3 w-3"
-                            className="btn-ghost min-h-[36px] lg:min-h-[30px] rounded-none border-r px-2.5 py-1 text-[11px] font-medium"
-                          />
-                        )}
+                        <ReportQuestionButton
+                          question={{
+                            id: p.id,
+                            book: pyqSource === 'pyq2526' ? 'pyq2526' : pyqSource === 'pinnacle' ? 'pinnacle' : 'aditya',
+                            subject: pyqSource === 'aditya' ? pyqSubj : 'Quant',
+                            topic: p.topic,
+                            year: p.year,
+                            shift: 'shift' in p ? String(p.shift ?? '') : undefined,
+                            q: p.q,
+                            img: 'img' in p && p.img ? String(p.img) : undefined,
+                            opts: p.opts,
+                            ans: p.ans,
+                            sol: p.sol,
+                          }}
+                          iconClassName="h-3 w-3"
+                          className="btn-ghost min-h-[36px] lg:min-h-[30px] rounded-none border-r px-2.5 py-1 text-[11px] font-medium"
+                        />
                         <button
                           type="button"
                           onClick={() => setOpenSol((prev) => ({ ...prev, [p.id]: !prev[p.id] }))}

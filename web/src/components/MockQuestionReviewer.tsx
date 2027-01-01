@@ -819,23 +819,21 @@ export function MockQuestionReviewer({
                       </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-1.5">
-                      {pSubj === 'Quant' && (
-                        <ReportQuestionButton
-                          question={{
-                            id: it.question.id,
-                            book: 'mock',
-                            subject: 'Quant',
-                            topic: pTopic,
-                            year: it.question.year,
-                            q: it.question.q,
-                            opts: it.question.opts,
-                            ans: it.question.ans,
-                            sol: it.question.sol,
-                          }}
-                          className="btn-subtle h-8 w-8 rounded-lg border"
-                          iconClassName="h-3.5 w-3.5"
-                        />
-                      )}
+                      <ReportQuestionButton
+                        question={{
+                          id: it.question.id,
+                          book: 'mock',
+                          subject: pSubj,
+                          topic: pTopic,
+                          year: it.question.year,
+                          q: it.question.q,
+                          opts: it.question.opts,
+                          ans: it.question.ans,
+                          sol: it.question.sol,
+                        }}
+                        className="btn-subtle h-8 w-8 rounded-lg border"
+                        iconClassName="h-3.5 w-3.5"
+                      />
                       <button
                         type="button"
                         onClick={() => onReviseType(pSubj, pTopic, it.question.bookPattern)}
@@ -1106,23 +1104,21 @@ export function MockQuestionReviewer({
                     >
                       <Star className="h-3 w-3" fill={isStarred ? 'currentColor' : 'none'} aria-hidden="true" />
                     </button>
-                    {pSubj === 'Quant' && (
-                      <ReportQuestionButton
-                        question={{
-                          id: it.question.id,
-                          book: 'mock',
-                          subject: 'Quant',
-                          topic: pTopic,
-                          year: it.question.year,
-                          q: it.question.q,
-                          opts: it.question.opts,
-                          ans: it.question.ans,
-                          sol: it.question.sol,
-                        }}
-                        className="btn-subtle inline-flex items-center justify-center rounded-md px-2 py-1 text-[11px] font-semibold"
-                        iconClassName="h-3 w-3"
-                      />
-                    )}
+                    <ReportQuestionButton
+                      question={{
+                        id: it.question.id,
+                        book: 'mock',
+                        subject: pSubj,
+                        topic: pTopic,
+                        year: it.question.year,
+                        q: it.question.q,
+                        opts: it.question.opts,
+                        ans: it.question.ans,
+                        sol: it.question.sol,
+                      }}
+                      className="btn-subtle inline-flex items-center justify-center rounded-md px-2 py-1 text-[11px] font-semibold"
+                      iconClassName="h-3 w-3"
+                    />
                     <button
                       type="button"
                       onClick={() => {

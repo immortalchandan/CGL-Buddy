@@ -11,7 +11,7 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase';
 import { renderMathText } from '@/lib/mathFormat';
 const SimilarPracticeModal = lazy(() => import('@/components/SimilarPracticeModal').then((m) => ({ default: m.SimilarPracticeModal })));
 import { SolutionCard } from '@/components/SolutionCard';
-import { ReportQuestionButton } from '@/components/ReportQuestionButton';
+import { ReportQuestionButton, ReportedQuestionsPill } from '@/components/ReportQuestionButton';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { useWakeLock } from '@/hooks/useWakeLock';
 import { type MistakeTag, type StarredSnapshot } from '@/lib/types';
@@ -383,6 +383,7 @@ export function MistakesPage() {
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
+                  <ReportedQuestionsPill />
                   <button
                     type="button"
                     onClick={startZenQueue}
@@ -582,6 +583,21 @@ export function MistakesPage() {
                           >
                             {open ? 'Hide' : 'Revise'}
                           </button>
+                          {s.q && (
+                            <ReportQuestionButton
+                              question={{
+                                id: s.id,
+                                subject: s.subject || 'Quant',
+                                topic: s.pattern || s.subTopic || s.subject || 'General',
+                                q: s.q,
+                                opts: Array.isArray(s.opts) ? s.opts : [],
+                                ans: s.ans ?? 0,
+                                sol: s.sol,
+                              }}
+                              className="btn-subtle inline-flex h-7 w-7 items-center justify-center rounded-lg border"
+                              iconClassName="h-3.5 w-3.5"
+                            />
+                          )}
                           <button
                             type="button"
                             onClick={() => removeShadow(s.id)}
@@ -739,23 +755,21 @@ export function MistakesPage() {
                       {q.year ? ` · ${q.year}` : ''}
                     </span>
                     <div className="flex items-center gap-1.5">
-                      {q.subject === 'Quant' && (
-                        <ReportQuestionButton
-                          question={{
-                            id: q.id,
-                            subject: q.subject,
-                            topic: q.topic,
-                            year: q.year,
-                            q: q.q,
-                            img: q.img,
-                            opts: q.opts,
-                            ans: q.ans,
-                            sol: q.sol,
-                          }}
-                          className="btn-subtle rounded-lg px-2 py-1 text-[11px]"
-                          iconClassName="h-3 w-3"
-                        />
-                      )}
+                      <ReportQuestionButton
+                        question={{
+                          id: q.id,
+                          subject: q.subject,
+                          topic: q.topic,
+                          year: q.year,
+                          q: q.q,
+                          img: q.img,
+                          opts: q.opts,
+                          ans: q.ans,
+                          sol: q.sol,
+                        }}
+                        className="btn-subtle rounded-lg px-2 py-1 text-[11px]"
+                        iconClassName="h-3 w-3"
+                      />
                       <button
                         type="button"
                         onClick={() => toggleStarId(q.id)}
@@ -845,12 +859,12 @@ export function MistakesPage() {
                   <PenTool className="h-3 w-3" aria-hidden="true" />
                   <span className="hidden sm:inline">Rough</span>
                 </button>
-                {zenCurrent && zenCurrent.subject === 'Quant' && zenCurrent.q && (
+                {zenCurrent && zenCurrent.q && (
                   <ReportQuestionButton
                     question={{
                       id: zenCurrent.id,
-                      subject: 'Quant',
-                      topic: zenCurrent.pattern || zenCurrent.subTopic || 'Quant',
+                      subject: zenCurrent.subject || 'Quant',
+                      topic: zenCurrent.pattern || zenCurrent.subTopic || zenCurrent.subject || 'General',
                       q: zenCurrent.q,
                       opts: zenCurrent.opts ?? [],
                       ans: zenCurrent.ans ?? 0,

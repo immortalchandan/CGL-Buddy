@@ -163,11 +163,11 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-1">
-            {cur && practiceSubj === 'Quant' && (
+            {cur && (
               <ReportQuestionButton
                 question={{
                   id: cur.id,
-                  subject: 'Quant',
+                  subject: practiceSubj,
                   topic: practiceChapter || cur.topic,
                   year: cur.year,
                   q: cur.q,

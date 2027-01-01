@@ -1,8 +1,8 @@
 -- ============================================================================
--- CGL-Buddy: Quant Question Issue Reports (`public.question_reports`)
--- Aggregates user-reported improper/glitched questions across all devices so
--- maintainers can query open reports, fix questions in pyq_2025_26 / Supabase,
--- and mark rows status = 'fixed'.
+-- CGL-Buddy: Question Issue Reports (`public.question_reports`)
+-- Aggregates user-reported improper/glitched questions across ALL subjects
+-- and devices so maintainers can query open reports, fix questions in
+-- pyq_2025_26 / Pinnacle / Supabase, and mark rows status = 'fixed'.
 -- ============================================================================
 
 create table if not exists public.question_reports (

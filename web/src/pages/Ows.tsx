@@ -5,6 +5,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
 import { getIstDateStr } from '@/lib/types';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
+import { ReportQuestionButton, ReportedQuestionsPill } from '@/components/ReportQuestionButton';
 import { ScrollTopButton } from '@/components/ScrollTopButton';
 import { CountUp } from '@/components/CountUp';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
@@ -466,14 +467,30 @@ export function OwsPage() {
                   {cardIdx + 1}/{activeDeck.length}
                   {dueCount > 0 ? ` (${dueCount} due)` : ' (new)'} · Repeated {currentCard[4]}× · {currentCard[2]}
                 </span>
-                <div className="flex items-center gap-1" aria-label={`Leitner Box ${currentBox} of 5`}>
-                  {[1, 2, 3, 4, 5].map((b) => (
-                    <span
-                      key={b}
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: b <= currentBox ? 'var(--accent)' : 'var(--surface-2)' }}
-                    />
-                  ))}
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1" aria-label={`Leitner Box ${currentBox} of 5`}>
+                    {[1, 2, 3, 4, 5].map((b) => (
+                      <span
+                        key={b}
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: b <= currentBox ? 'var(--accent)' : 'var(--surface-2)' }}
+                      />
+                    ))}
+                  </div>
+                  <ReportQuestionButton
+                    question={{
+                      id: `ows_${currentCard[0]}`,
+                      book: 'mock',
+                      subject: 'English',
+                      topic: 'Blackbook OWS',
+                      q: currentCard[3],
+                      opts: [currentCard[1]],
+                      ans: 0,
+                      sol: `${currentCard[1]} (${currentCard[2]})`,
+                    }}
+                    className="btn-subtle h-7 w-7 rounded-lg border"
+                    iconClassName="h-3.5 w-3.5"
+                  />
                 </div>
               </div>
 
@@ -597,9 +614,26 @@ export function OwsPage() {
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-semibold" style={{ color: 'var(--accent)' }}>{curVocab.cat}</span>
-                  <span className="tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                    {(vIdx % Math.max(1, filteredVocab.length)) + 1} / {filteredVocab.length}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                      {(vIdx % Math.max(1, filteredVocab.length)) + 1} / {filteredVocab.length}
+                    </span>
+                    <ReportQuestionButton
+                      question={{
+                        id: `vocab_${curVocab.cat}_${curVocab.word}`,
+                        book: 'mock',
+                        subject: 'English',
+                        topic: `Vocab · ${curVocab.cat}`,
+                        q: `${curVocab.word} — ${curVocab.meaning}`,
+                        opts: curVocab.opts,
+                        ans: 0,
+                        sol: curVocab.ex || curVocab.cue || curVocab.meaning,
+                      }}
+                      className="btn-subtle h-7 w-7 rounded-lg border"
+                      iconClassName="h-3.5 w-3.5"
+                    />
+                    <ReportedQuestionsPill />
+                  </div>
                 </div>
                 <div className="mt-1 flex items-center gap-2">
                   <h2 className="text-xl font-semibold">{curVocab.word}</h2>

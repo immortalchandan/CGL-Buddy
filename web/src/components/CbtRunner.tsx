@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Grid3X3, Maximize2, Minimize2, PenTool, X } from 'lucide-react';
 import { RoughSheet } from '@/components/RoughSheet';
+import { ReportQuestionButton } from '@/components/ReportQuestionButton';
 import { useWakeLock } from '@/hooks/useWakeLock';
 import { hapticTap } from '@/lib/appRefresh';
 import type { BuiltMockPaper } from '@/lib/mockBuilder';
@@ -591,7 +592,27 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
         <div className="flex min-h-0 flex-col rounded border border-slate-300 bg-white">
           <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-700">
             <span>Question No. {qIdx + 1}</span>
-            <span>Marks: +{paper.pos}, −{paper.neg}</span>
+            <div className="flex items-center gap-3">
+              {curQ && (
+                <ReportQuestionButton
+                  question={{
+                    id: curQ.id,
+                    book: 'mock',
+                    subject: curSec?.subject || 'General',
+                    topic: curQ.topic || curSec?.name || 'Mock',
+                    year: curQ.year,
+                    q: curQ.q,
+                    opts: curQ.opts,
+                    ans: curQ.ans,
+                    sol: curQ.sol,
+                  }}
+                  className="h-7 w-7 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100"
+                  iconClassName="h-3.5 w-3.5"
+                  title="Report issue with this question"
+                />
+              )}
+              <span>Marks: +{paper.pos}, −{paper.neg}</span>
+            </div>
           </div>
 
           <div ref={questionScrollRef} className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
