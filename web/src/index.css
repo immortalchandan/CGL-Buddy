@@ -31,10 +31,10 @@ html[data-theme="dark"] {
   --text-meta-lh: 1.35;
   --text-micro: 0.75rem;
 
-  /* Single disciplined easing curve */
+  /* Calibrated easing curves: calm settle + subtle tactile spring */
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring-bouncy: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-bouncy: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.9, 0.28, 1);
   --dur-fast: 140ms;
   --dur-med: 220ms;
   --dur-slow: 360ms;
@@ -285,7 +285,6 @@ html[data-theme="sepia"][data-accent="slate"] {
     -moz-osx-font-smoothing: grayscale;
     min-height: 100dvh;
     overflow-x: clip;
-    scroll-padding-top: 76px;
   }
 
   @media (pointer: coarse) {
@@ -327,7 +326,7 @@ html[data-theme="sepia"][data-accent="slate"] {
   }
 
   ::selection {
-    background-color: var(--accent-bg);
+    background-color: color-mix(in srgb, var(--accent) 28%, transparent);
     color: var(--text);
   }
 
@@ -361,11 +360,6 @@ html[data-theme="sepia"][data-accent="slate"] {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
-
-  ::selection {
-    background-color: color-mix(in srgb, var(--accent) 28%, transparent);
-    color: var(--text);
-  }
 }
 
 .tabular-nums {
@@ -389,23 +383,25 @@ html[data-theme="sepia"][data-accent="slate"] {
   color: var(--text);
 }
 
-/* Floating Navigation Layer — iOS 26 .regular Liquid Glass */
+/* Floating Navigation Layer — iOS 26 .regular Liquid Glass (GPU-promoted for 120Hz iPhone scroll) */
 .topbar-glass {
   background-color: var(--glass-bg);
   background-image: var(--liquid-sheen);
-  backdrop-filter: blur(32px) saturate(210%) brightness(1.04);
-  -webkit-backdrop-filter: blur(32px) saturate(210%) brightness(1.04);
+  backdrop-filter: blur(24px) saturate(190%) brightness(1.04);
+  -webkit-backdrop-filter: blur(24px) saturate(190%) brightness(1.04);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--specular-rim), var(--ao-contact);
+  transform: translateZ(0);
 }
 
 .bottom-dock-glass {
   background-color: var(--dock-bg);
   background-image: var(--liquid-sheen);
-  backdrop-filter: blur(32px) saturate(215%) brightness(1.06);
-  -webkit-backdrop-filter: blur(32px) saturate(215%) brightness(1.06);
+  backdrop-filter: blur(24px) saturate(195%) brightness(1.05);
+  -webkit-backdrop-filter: blur(24px) saturate(195%) brightness(1.05);
   border: 1px solid var(--border-strong);
   box-shadow: var(--specular-rim), var(--ao-inner), var(--dock-shadow);
+  transform: translateZ(0);
 }
 
 /* Interactive glass feedback (mirrors SwiftUI .regular.interactive()) */
@@ -461,6 +457,7 @@ aside[aria-label="Sidebar Navigation"] {
 .liquid-dock-pill {
   background: rgba(255, 255, 255, 0.16);
   box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 2px 10px rgba(0, 0, 0, 0.26);
+  animation: dockPillIn 240ms var(--ease-spring-bouncy) both;
 }
 html[data-theme="light"] .liquid-dock-pill,
 html[data-theme="sepia"] .liquid-dock-pill {
@@ -824,7 +821,19 @@ html[data-modal-open="1"] [data-app-stack]:not(:has(.zen-backdrop)) {
   }
   .modal-panel {
     background-color: var(--surface);
-    animation: modalPanelIn 0.2s var(--ease-spring);
+    animation: modalPanelIn 220ms var(--ease-spring) both;
+  }
+  .sheet-panel {
+    animation: sheetSlideUp 280ms var(--ease-spring) both;
+    will-change: transform, opacity;
+  }
+  @media (min-width: 640px) {
+    .sheet-panel {
+      animation: modalPanelIn 220ms var(--ease-spring) both;
+    }
+  }
+  .badge-pop {
+    animation: dotPop 280ms var(--ease-spring-bouncy) both;
   }
 }
 
@@ -1079,16 +1088,16 @@ html[data-theme="dark"] .q-scan-img {
   100% { background-position: -200% 0; }
 }
 @keyframes pageEnter {
-  from { opacity: 0.9; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0.9; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes tabPanelEnter {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes toastEnter {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes toastProgress {
   from { transform: scaleX(1); }
@@ -1114,29 +1123,39 @@ html[data-theme="dark"] .q-scan-img {
   to { opacity: 1; transform: scale(1); }
 }
 @keyframes revealPop {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes solutionReveal {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes answerPop {
-  0% { transform: scale(0.985); }
+  0% { transform: scale(0.975); }
+  55% { transform: scale(1.012); }
   100% { transform: scale(1); }
 }
 @keyframes answerShake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-3px); }
-  75% { transform: translateX(3px); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  22% { transform: translate3d(-4px, 0, 0); }
+  55% { transform: translate3d(4px, 0, 0); }
+  80% { transform: translate3d(-2px, 0, 0); }
 }
 @keyframes modalFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 @keyframes modalPanelIn {
-  from { opacity: 0.92; transform: translateY(8px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes sheetSlideUp {
+  from { opacity: 0.72; transform: translate3d(0, 100%, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes dockPillIn {
+  from { opacity: 0.65; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
 }
 @keyframes routeProgress {
   0% { transform: scaleX(0); opacity: 0.9; }

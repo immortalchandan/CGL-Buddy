@@ -145,9 +145,11 @@ export function ToastHost() {
             title="Click to dismiss"
             className="toast-enter pointer-events-auto relative flex cursor-pointer items-center gap-2 overflow-hidden rounded-xl border px-3.5 py-2.5 text-xs font-medium"
             style={{
-              backgroundColor: 'var(--surface)',
+              backgroundColor: 'var(--overlay-glass, var(--surface-solid))',
+              backdropFilter: 'blur(20px) saturate(180%)',
+              WebkitBackdropFilter: 'blur(20px) saturate(180%)',
               borderColor: borderTone,
-              boxShadow: `inset 3px 0 0 ${accent}, var(--shadow)`,
+              boxShadow: `inset 3px 0 0 ${accent}, var(--ao-contact), var(--ao-diffuse)`,
               color: 'var(--text)',
             }}
           >

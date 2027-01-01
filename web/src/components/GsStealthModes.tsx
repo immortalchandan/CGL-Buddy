@@ -273,14 +273,14 @@ export function ReelsFeedModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[96] flex items-end justify-center bg-black/80 backdrop-blur-sm sm:items-center sm:p-4"
+      className="modal-backdrop fixed inset-0 z-[96] flex items-end justify-center bg-black/80 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={title}
       onClick={onClose}
     >
       <div
-        className="flex h-[100dvh] w-full flex-col overflow-hidden sm:h-auto sm:max-h-[82dvh] sm:max-w-lg sm:rounded-2xl sm:border sm:shadow-2xl lg:min-h-[540px]"
+        className="sheet-panel flex h-[100dvh] w-full flex-col overflow-hidden sm:h-auto sm:max-h-[82dvh] sm:max-w-lg sm:rounded-2xl sm:border sm:shadow-2xl lg:min-h-[540px]"
         style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)', color: 'var(--text)' }}
         onClick={(e) => e.stopPropagation()}
         onTouchStart={onTouchStart}
@@ -934,14 +934,14 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[96] flex items-end justify-center bg-black/80 backdrop-blur-sm sm:items-center sm:p-4"
+      className="modal-backdrop fixed inset-0 z-[96] flex items-end justify-center bg-black/80 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Commute Audio Mode"
       onClick={onClose}
     >
       <div
-        className="flex h-[100dvh] w-full flex-col overflow-hidden sm:h-auto sm:max-h-[86dvh] sm:max-w-lg sm:rounded-2xl sm:border sm:shadow-2xl"
+        className="sheet-panel flex h-[100dvh] w-full flex-col overflow-hidden sm:h-auto sm:max-h-[86dvh] sm:max-w-lg sm:rounded-2xl sm:border sm:shadow-2xl"
         style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)', color: 'var(--text)' }}
         onClick={(e) => e.stopPropagation()}
       >

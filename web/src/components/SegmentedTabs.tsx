@@ -79,8 +79,9 @@ export function SegmentedTabs<T extends string>({
             boxShadow: 'var(--seg-active-shadow, var(--shadow-sm))',
             transform: `translate3d(${indicator.x}px, 0, 0)`,
             width: `${indicator.w}px`,
+            willChange: 'transform, width',
             transition: indicator.ready
-              ? 'transform 220ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)), width 220ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1))'
+              ? 'transform 280ms var(--ease-spring-bouncy, cubic-bezier(0.34, 1.32, 0.64, 1)), width 240ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1))'
               : 'none',
           }}
         />

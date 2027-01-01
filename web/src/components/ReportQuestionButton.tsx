@@ -116,7 +116,7 @@ export function ReportQuestionButton({
             role="dialog"
             aria-modal="true"
             aria-label="Report question issue"
-            className="fixed inset-0 z-[120] flex items-end justify-center bg-black/50 p-0 backdrop-blur-[6px] sm:items-center sm:p-4"
+            className="modal-backdrop fixed inset-0 z-[120] flex items-end justify-center bg-black/50 p-0 backdrop-blur-[6px] sm:items-center sm:p-4"
             onClick={(e) => {
               e.stopPropagation();
               setOpen(false);
@@ -125,7 +125,7 @@ export function ReportQuestionButton({
             <form
               onSubmit={(e) => void handleSubmit(e)}
               onClick={(e) => e.stopPropagation()}
-              className="studio-card liquid-glass max-h-[90dvh] w-full max-w-md space-y-4 overflow-y-auto overscroll-contain rounded-t-2xl border p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl sm:pb-5"
+              className="sheet-panel studio-card liquid-glass max-h-[90dvh] w-full max-w-md space-y-4 overflow-y-auto overscroll-contain rounded-t-2xl border p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl sm:pb-5"
               style={{
                 backgroundColor: 'var(--surface)',
                 borderColor: 'var(--border-strong, var(--border))',
@@ -306,12 +306,12 @@ export function ReportedQuestionsPill({ className = '' }: { className?: string }
             role="dialog"
             aria-modal="true"
             aria-label="Reported questions"
-            className="fixed inset-0 z-[120] flex items-end justify-center bg-black/50 p-0 backdrop-blur-[6px] sm:items-center sm:p-4"
+            className="modal-backdrop fixed inset-0 z-[120] flex items-end justify-center bg-black/50 p-0 backdrop-blur-[6px] sm:items-center sm:p-4"
             onClick={() => setOpen(false)}
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="studio-card liquid-glass flex max-h-[82dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border shadow-2xl sm:rounded-2xl"
+              className="sheet-panel studio-card liquid-glass flex max-h-[82dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border shadow-2xl sm:rounded-2xl"
               style={{
                 backgroundColor: 'var(--surface)',
                 borderColor: 'var(--border-strong, var(--border))',

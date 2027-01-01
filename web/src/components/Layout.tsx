@@ -616,7 +616,7 @@ export function Layout() {
                   <item.icon className="h-4 w-4 shrink-0 md:h-[18px] md:w-[18px]" aria-hidden="true" />
                   {count > 0 && (
                     <span
-                      className="tabular-nums absolute right-1.5 top-0.5 h-3.5 min-w-[14px] rounded-full px-1 text-center text-[11px] font-semibold leading-[14px]"
+                      className="badge-pop tabular-nums absolute right-1.5 top-0.5 h-3.5 min-w-[14px] rounded-full px-1 text-center text-[11px] font-semibold leading-[14px]"
                       style={{ backgroundColor: 'var(--accent)', color: 'var(--cta-ink)' }}
                     >
                       {count > 9 ? '9+' : count}

@@ -778,14 +778,14 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
       {/* Mobile Palette Drawer */}
       {mobPaletteOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end bg-black/50 md:hidden"
+          className="modal-backdrop fixed inset-0 z-50 flex items-end bg-black/50 md:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Section palette"
           onClick={() => setMobPaletteOpen(false)}
         >
           <div
-            className="max-h-[80dvh] w-full overflow-y-auto overscroll-contain rounded-t-xl bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+            className="sheet-panel max-h-[80dvh] w-full overflow-y-auto overscroll-contain rounded-t-xl bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
@@ -802,14 +802,14 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
       {/* Submit Confirmation Modal */}
       {confirmOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
           role="dialog"
           aria-modal="true"
           aria-label={isLastSec ? 'Submit Test' : 'Submit Section'}
           onClick={() => setConfirmOpen(false)}
         >
           <div
-            className="w-full max-w-sm space-y-4 rounded-lg border border-slate-300 bg-white p-5"
+            className="modal-panel w-full max-w-sm space-y-4 rounded-lg border border-slate-300 bg-white p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-base font-semibold text-slate-900">
