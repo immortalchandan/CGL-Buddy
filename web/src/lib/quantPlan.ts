@@ -60,7 +60,7 @@ export interface PhaseBlueprint {
   chapters: string[];
 }
 
-/** User's 3-Tier priority order covering all 26 SSC CGL 2025-26 PYQ chapters (2,519 unique Qs; Tier 1 starts with Algebra). */
+/** User's 3-Tier priority order covering all 26 SSC CGL 2025-26 PYQ chapters (2,479 unique Qs; Tier 1 starts with Algebra). */
 export const DEFAULT_PLAN_START_DATE = '2027-01-01';
 
 export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
@@ -70,7 +70,7 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     shortTitle: 'Tier 1',
     badgeName: 'Core Advance Unlocked',
     rationale:
-      'Highest 2025-26 CGL weightage: Algebra, Trigonometry, Height & Distance, Plane Geometry, and Mensuration 2D & 3D (1,228 Qs).',
+      'Highest 2025-26 CGL weightage: Algebra, Trigonometry, Height & Distance, Plane Geometry, and Mensuration 2D & 3D (1,211 Qs).',
     chapters: [
       'Algebra',
       'Trigonometry',
@@ -85,7 +85,7 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     shortTitle: 'Tier 2',
     badgeName: 'Arithmetic Ace',
     rationale:
-      'Core scoring arithmetic & numbers from 2025-26 Tier-1 shifts: Simplification, Number System, Profit/Loss/Discount, Time & Work, Ratio & Proportion, Mixture & Alligation, and CI/SI (783 Qs).',
+      'Core scoring arithmetic & numbers from 2025-26 shifts: Simplification, Number System, Profit/Loss/Discount, Time & Work, Ratio & Proportion, Mixture & Alligation, and CI/SI (772 Qs).',
     chapters: [
       'Simplification',
       'Number System',
@@ -105,7 +105,7 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     shortTitle: 'Tier 3',
     badgeName: 'Quant Finisher',
     rationale:
-      'Fast scoring finishers & charts from 2025-26 Tier-1: Partnership, Average, Percentage, Data Interpretation, TSD, Coordinate Geometry, Pipe & Cistern, LCM/HCF, Trains, Race, and Age (508 Qs).',
+      'Fast scoring finishers & charts from 2025-26 shifts: Partnership, Average, Percentage, Data Interpretation, TSD, Coordinate Geometry, Pipe & Cistern, LCM/HCF, Trains, Race, and Age (496 Qs).',
     chapters: [
       'Partnership',
       'Average',
@@ -334,7 +334,7 @@ export function computeQuantPlan(opts: {
   };
   const spec = PACE_SPECS[config.pace];
 
-  // Active roadmap tracks standalone 25-26 PYQ pack (2,554 Qs across 26 chapters).
+  // Active roadmap tracks standalone 25-26 PYQ pack (2,479 unique Qs across 26 chapters).
   // Also track CGL PYQ book (6,680 Qs) separately per chapter as a secondary chip.
   const solvedMap = new Map<string, number>();
   const cglPyqSolvedMap = new Map<string, number>();
