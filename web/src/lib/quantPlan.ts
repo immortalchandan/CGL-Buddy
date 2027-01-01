@@ -70,7 +70,7 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     shortTitle: 'Tier 1',
     badgeName: 'Core Advance Unlocked',
     rationale:
-      'Highest 2025-26 CGL weightage: Algebra, Trigonometry, Height & Distance, Plane Geometry, and Mensuration 2D & 3D (1,211 Qs).',
+      'Highest 2025-26 CGL weightage: Algebra, Trigonometry, Height & Distance, Plane Geometry, and Mensuration 2D & 3D (1,210 Qs).',
     chapters: [
       'Algebra',
       'Trigonometry',
@@ -105,7 +105,7 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     shortTitle: 'Tier 3',
     badgeName: 'Quant Finisher',
     rationale:
-      'Fast scoring finishers & charts from 2025-26 shifts: Partnership, Average, Percentage, Data Interpretation, TSD, Coordinate Geometry, Pipe & Cistern, LCM/HCF, Trains, Race, and Age (496 Qs).',
+      'Fast scoring finishers & charts from 2025-26 shifts: Partnership, Average, Percentage, Data Interpretation, TSD, Coordinate Geometry, Pipe & Cistern, LCM/HCF, Trains, Race, and Age (497 Qs).',
     chapters: [
       'Partnership',
       'Average',
