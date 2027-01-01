@@ -18,6 +18,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { LiquidHeart } from '@/components/LiquidHeart';
+import { ReportQuestionButton, ReportedQuestionsPill } from '@/components/ReportQuestionButton';
 import { ScrollTopButton } from '@/components/ScrollTopButton';
 
 type TricksMap = Record<string, Array<[string, string, string]>>;
@@ -418,8 +419,11 @@ export function VaultPage() {
             </select>
           </div>
 
-          <div className="tabular-nums text-xs" style={{ color: 'var(--text-muted)' }}>
-            Showing {Math.min(limit, filteredPyqs.length).toLocaleString('en-IN')} of {filteredPyqs.length.toLocaleString('en-IN')} {pyqSource === 'aditya' ? 'matching Supabase PYQs' : 'PYQs'}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="tabular-nums text-xs" style={{ color: 'var(--text-muted)' }}>
+              Showing {Math.min(limit, filteredPyqs.length).toLocaleString('en-IN')} of {filteredPyqs.length.toLocaleString('en-IN')} {pyqSource === 'aditya' ? 'matching Supabase PYQs' : 'PYQs'}
+            </span>
+            <ReportedQuestionsPill />
           </div>
           </div>
 
@@ -477,7 +481,7 @@ export function VaultPage() {
                           </span>
                         )}
                       </div>
-                      <div className="grid w-full grid-cols-2 overflow-hidden rounded-lg border sm:inline-flex sm:w-auto sm:shrink-0 sm:grid-cols-4 sm:items-center" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
+                      <div className="grid w-full grid-cols-2 overflow-hidden rounded-lg border sm:inline-flex sm:w-auto sm:shrink-0 sm:items-center" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
                         <button
                           type="button"
                           onClick={() => {
@@ -528,10 +532,30 @@ export function VaultPage() {
                           <Copy className="h-3 w-3" aria-hidden="true" />
                           Copy
                         </button>
+                        {(pyqSource !== 'aditya' || pyqSubj === 'Quant') && (
+                          <ReportQuestionButton
+                            question={{
+                              id: p.id,
+                              book: pyqSource === 'pyq2526' ? 'pyq2526' : pyqSource === 'pinnacle' ? 'pinnacle' : 'aditya',
+                              subject: 'Quant',
+                              topic: p.topic,
+                              year: p.year,
+                              shift: 'shift' in p ? String(p.shift ?? '') : undefined,
+                              q: p.q,
+                              img: 'img' in p && p.img ? String(p.img) : undefined,
+                              opts: p.opts,
+                              ans: p.ans,
+                              sol: p.sol,
+                            }}
+                            iconClassName="h-3 w-3"
+                            className="btn-ghost min-h-[36px] lg:min-h-[30px] rounded-none border-r px-2.5 py-1 text-[11px] font-medium"
+                          />
+                        )}
                         <button
                           type="button"
                           onClick={() => setOpenSol((prev) => ({ ...prev, [p.id]: !prev[p.id] }))}
-                          className="btn-ghost min-h-[36px] lg:min-h-[30px] rounded-none px-2.5 py-1 text-[11px] font-semibold"
+                          className="btn-ghost col-span-2 min-h-[36px] rounded-none border-t px-2.5 py-1 text-[11px] font-semibold sm:col-span-1 sm:min-h-[30px] sm:border-t-0"
+                          style={{ borderColor: 'var(--border)' }}
                         >
                           {isOpen ? 'Hide Answer' : 'Show Answer'}
                         </button>

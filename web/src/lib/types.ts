@@ -218,6 +218,33 @@ export interface ConceptsProgressState {
   updatedAt: number;
 }
 
+export type QuantReportReason =
+  | 'Wrong answer'
+  | 'Visual / math glitch'
+  | 'Missing data / figure'
+  | 'Wrong chapter'
+  | 'Duplicate'
+  | 'Typo / unclear';
+
+export interface QuantQuestionReport {
+  id: string;
+  questionId: string;
+  book?: 'pyq2526' | 'pinnacle' | 'aditya' | 'mock';
+  subject: string;
+  topic: string;
+  year?: number | string;
+  shift?: string;
+  q: string;
+  img?: string;
+  opts: string[];
+  ans: number;
+  sol?: string;
+  reason: QuantReportReason;
+  notes?: string;
+  createdAt: number;
+  status: 'open' | 'fixed';
+}
+
 export interface LegacyCompatibleState {
   theme: ThemeMode;
   accent?: AccentMode;
@@ -254,6 +281,7 @@ export interface LegacyCompatibleState {
   typeSrs?: Record<string, TypeSrsEntry>;
   favoriteFriends?: FavoriteFriend[];
   removedFriends?: Record<string, number>;
+  quantReports?: QuantQuestionReport[];
   _updatedAt?: number;
   shadows: ShadowEntry[];
   solvedById?: Record<string, SolvedRecord>;

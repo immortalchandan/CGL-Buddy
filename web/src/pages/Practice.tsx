@@ -34,6 +34,7 @@ import { renderMathText } from '@/lib/mathFormat';
 import { SolutionCard } from '@/components/SolutionCard';
 import { RoughSheet } from '@/components/RoughSheet';
 import { LiquidHeart } from '@/components/LiquidHeart';
+import { ReportQuestionButton, ReportedQuestionsPill } from '@/components/ReportQuestionButton';
 import { useOnlineFriendsStore } from '@/lib/friendInvites';
 import { QUANT_PHASES } from '@/lib/quantPlan';
 import { useWakeLock } from '@/hooks/useWakeLock';
@@ -1261,6 +1262,24 @@ export function PracticePage() {
               ariaLabel={isStarred ? 'Remove star' : 'Star question'}
               title={isStarred ? 'Starred (S)' : 'Star (S)'}
             />
+            {currentQ.subject === 'Quant' && (
+              <ReportQuestionButton
+                question={{
+                  id: currentQ.id,
+                  book: quantBook,
+                  subject: currentQ.subject,
+                  topic: currentQ.topic,
+                  year: currentQ.year,
+                  shift: currentQ.shift,
+                  q: currentQ.q,
+                  img: currentQ.img,
+                  opts: currentQ.opts,
+                  ans: currentQ.ans,
+                  sol: currentQ.sol,
+                }}
+                className="btn-ghost h-10 w-10 rounded-xl border sm:h-9 sm:w-9"
+              />
+            )}
           </div>
         </header>
 
@@ -2366,6 +2385,8 @@ export function PracticePage() {
                 {subject} · {chapters.length} chapters
               </div>
             )}
+
+            {subject === 'Quant' && <ReportedQuestionsPill />}
 
             <div
               className="inline-flex rounded-xl border p-0.5"

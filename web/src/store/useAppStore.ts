@@ -18,6 +18,7 @@ import {
   type LegacyCompatibleState,
   type MistakeTag,
   type QuantPlanConfig,
+  type QuantQuestionReport,
   type ShadowEntry,
   type StarredSnapshot,
   type ThemeMode,
@@ -397,6 +398,67 @@ export function computeTrueTodaySolved(
   return Math.max(fromField, fromActivity);
 }
 
+function sanitizeQuantReports(raw: unknown): QuantQuestionReport[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: QuantQuestionReport[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const r = item as Partial<QuantQuestionReport>;
+    if (!r.questionId || !r.topic || !r.q || !Array.isArray(r.opts)) continue;
+    const id = typeof r.id === 'string' && r.id ? r.id : `qrpt_${r.questionId}`;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    out.push({
+      id,
+      questionId: String(r.questionId),
+      book:
+        r.book === 'pyq2526' || r.book === 'pinnacle' || r.book === 'aditya' || r.book === 'mock'
+          ? r.book
+          : undefined,
+      subject: typeof r.subject === 'string' && r.subject ? r.subject : 'Quant',
+      topic: String(r.topic),
+      year: r.year,
+      shift: typeof r.shift === 'string' ? r.shift : undefined,
+      q: String(r.q),
+      img: typeof r.img === 'string' && r.img ? r.img : undefined,
+      opts: r.opts.map(String),
+      ans: Number(r.ans) || 0,
+      sol: typeof r.sol === 'string' ? r.sol : undefined,
+      reason:
+        r.reason === 'Wrong answer' ||
+        r.reason === 'Visual / math glitch' ||
+        r.reason === 'Missing data / figure' ||
+        r.reason === 'Wrong chapter' ||
+        r.reason === 'Duplicate' ||
+        r.reason === 'Typo / unclear'
+          ? r.reason
+          : 'Visual / math glitch',
+      notes: typeof r.notes === 'string' && r.notes.trim() ? r.notes.trim().slice(0, 300) : undefined,
+      createdAt: Number(r.createdAt) || Date.now(),
+      status: r.status === 'fixed' ? 'fixed' : 'open',
+    });
+  }
+  return out.sort((a, b) => b.createdAt - a.createdAt).slice(0, 100);
+}
+
+function mergeQuantReports(
+  local?: QuantQuestionReport[],
+  rem?: QuantQuestionReport[]
+): QuantQuestionReport[] | undefined {
+  const l = sanitizeQuantReports(local);
+  const r = sanitizeQuantReports(rem);
+  if (l.length === 0 && r.length === 0) return undefined;
+  const byQid = new Map<string, QuantQuestionReport>();
+  for (const item of [...r, ...l]) {
+    const prev = byQid.get(item.questionId);
+    if (!prev || item.createdAt >= prev.createdAt) byQid.set(item.questionId, item);
+  }
+  return Array.from(byQid.values())
+    .sort((a, b) => b.createdAt - a.createdAt)
+    .slice(0, 100);
+}
+
 function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatibleState {
   const rawReports =
     parsed.mockReports && typeof parsed.mockReports === 'object' ? parsed.mockReports : {};
@@ -430,6 +492,7 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
     gsPlan: sanitizeGsPlan(parsed.gsPlan),
     gsV2: sanitizeGsV2(parsed.gsV2),
     gsResetEpoch: typeof parsed.gsResetEpoch === 'string' ? parsed.gsResetEpoch : undefined,
+    quantReports: sanitizeQuantReports(parsed.quantReports),
     quantPlan:
       parsed.quantPlan &&
       typeof parsed.quantPlan === 'object' &&
@@ -855,6 +918,7 @@ export function mergeStates(
     typeSrs,
     favoriteFriends,
     removedFriends,
+    quantReports: mergeQuantReports(local.quantReports, rem.quantReports),
     mockHistory,
     chapterResume,
     conceptsProgress,
@@ -966,6 +1030,9 @@ interface AppStore extends LegacyCompatibleState {
   }) => void;
   recordGsV2RevengeResult: (episodeId: string, cardId: string, correct: boolean) => void;
   submitGsV2CardReport: (report: Omit<GsV2CardReport, 'id' | 'createdAt'>) => void;
+  submitQuantReport: (report: Omit<QuantQuestionReport, 'id' | 'createdAt'>) => QuantQuestionReport;
+  removeQuantReport: (id: string) => void;
+  clearQuantReports: () => void;
   recordGsStealthCard: (payload: {
     episodeId: string;
     cardId: string;
@@ -1210,6 +1277,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       typeSrs: st.typeSrs,
       favoriteFriends: st.favoriteFriends,
       removedFriends: st.removedFriends,
+      quantReports: st.quantReports,
       streakFreezeCount: st.streakFreezeCount,
       targetTier2Cutoff: st.targetTier2Cutoff,
       _updatedAt: st._updatedAt || Date.now(),
@@ -1691,6 +1759,32 @@ export const useAppStore = create<AppStore>((set, get) => ({
     };
     writeLegacyPatch({ gsV2: nextGsV2 }, true);
     set({ gsV2: nextGsV2 });
+  },
+
+  submitQuantReport: (report) => {
+    const now = Date.now();
+    const cur = sanitizeQuantReports(get().quantReports);
+    const existing = cur.find((r) => r.questionId === report.questionId && r.status === 'open');
+    const item: QuantQuestionReport = {
+      ...report,
+      id: existing?.id ?? `qrpt_${now}_${Math.random().toString(36).slice(2, 6)}`,
+      createdAt: now,
+    };
+    const next = [item, ...cur.filter((r) => r.questionId !== report.questionId)].slice(0, 100);
+    writeLegacyPatch({ quantReports: next }, true);
+    set({ quantReports: next });
+    return item;
+  },
+
+  removeQuantReport: (id) => {
+    const next = sanitizeQuantReports(get().quantReports).filter((r) => r.id !== id);
+    writeLegacyPatch({ quantReports: next }, true);
+    set({ quantReports: next });
+  },
+
+  clearQuantReports: () => {
+    writeLegacyPatch({ quantReports: [] }, true);
+    set({ quantReports: [] });
   },
 
   recordGsStealthCard: ({ episodeId, cardId, correct, ms, confident }) => {

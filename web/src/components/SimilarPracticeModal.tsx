@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Layers, X, XCircle } from 'lucide-react';
 import { SolutionCard } from '@/components/SolutionCard';
+import { ReportQuestionButton } from '@/components/ReportQuestionButton';
 import { renderMathText } from '@/lib/mathFormat';
 import type { MockQuestion } from '@/lib/mockBuilder';
 import {
@@ -161,15 +162,32 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
                 : `Matching questions from your ${source.subject} bank`}
             </p>
           </div>
-          <button
-            ref={closeBtnRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close similar practice"
-            className="btn-ghost inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px]"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
+          <div className="flex shrink-0 items-center gap-1">
+            {cur && practiceSubj === 'Quant' && (
+              <ReportQuestionButton
+                question={{
+                  id: cur.id,
+                  subject: 'Quant',
+                  topic: practiceChapter || cur.topic,
+                  year: cur.year,
+                  q: cur.q,
+                  opts: cur.opts,
+                  ans: cur.ans,
+                  sol: cur.sol,
+                }}
+                className="btn-ghost inline-flex h-10 w-10 items-center justify-center rounded-[10px]"
+              />
+            )}
+            <button
+              ref={closeBtnRef}
+              type="button"
+              onClick={onClose}
+              aria-label="Close similar practice"
+              className="btn-ghost inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px]"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         {/* Body */}

@@ -11,6 +11,7 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase';
 import { renderMathText } from '@/lib/mathFormat';
 const SimilarPracticeModal = lazy(() => import('@/components/SimilarPracticeModal').then((m) => ({ default: m.SimilarPracticeModal })));
 import { SolutionCard } from '@/components/SolutionCard';
+import { ReportQuestionButton } from '@/components/ReportQuestionButton';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { useWakeLock } from '@/hooks/useWakeLock';
 import { type MistakeTag, type StarredSnapshot } from '@/lib/types';
@@ -737,13 +738,32 @@ export function MistakesPage() {
                       {q.subject} · {q.topic}
                       {q.year ? ` · ${q.year}` : ''}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => toggleStarId(q.id)}
-                      className="btn-subtle rounded-lg px-2 py-1 text-[11px]"
-                    >
-                      Unstar
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      {q.subject === 'Quant' && (
+                        <ReportQuestionButton
+                          question={{
+                            id: q.id,
+                            subject: q.subject,
+                            topic: q.topic,
+                            year: q.year,
+                            q: q.q,
+                            img: q.img,
+                            opts: q.opts,
+                            ans: q.ans,
+                            sol: q.sol,
+                          }}
+                          className="btn-subtle rounded-lg px-2 py-1 text-[11px]"
+                          iconClassName="h-3 w-3"
+                        />
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => toggleStarId(q.id)}
+                        className="btn-subtle rounded-lg px-2 py-1 text-[11px]"
+                      >
+                        Unstar
+                      </button>
+                    </div>
                   </div>
                   {q.img ? (
                     <div className="q-scan-frame">
@@ -825,6 +845,21 @@ export function MistakesPage() {
                   <PenTool className="h-3 w-3" aria-hidden="true" />
                   <span className="hidden sm:inline">Rough</span>
                 </button>
+                {zenCurrent && zenCurrent.subject === 'Quant' && zenCurrent.q && (
+                  <ReportQuestionButton
+                    question={{
+                      id: zenCurrent.id,
+                      subject: 'Quant',
+                      topic: zenCurrent.pattern || zenCurrent.subTopic || 'Quant',
+                      q: zenCurrent.q,
+                      opts: zenCurrent.opts ?? [],
+                      ans: zenCurrent.ans ?? 0,
+                      sol: zenCurrent.sol,
+                    }}
+                    className="btn-subtle h-7 w-7 rounded-lg border"
+                    iconClassName="h-3.5 w-3.5"
+                  />
+                )}
               </div>
             )}
           </div>

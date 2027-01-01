@@ -158,6 +158,8 @@ export async function pullCloudProgress(opts?: { minGapMs?: number }): Promise<b
         Object.keys(merged.typeSrs ?? {}).length > Object.keys(remote.typeSrs ?? {}).length ||
         gsDiffers ||
         (merged.favoriteFriends?.length ?? 0) > (remote.favoriteFriends?.length ?? 0) ||
+        (local.quantReports?.length ?? 0) > (remote.quantReports?.length ?? 0) ||
+        (merged.quantReports?.length ?? 0) > (remote.quantReports?.length ?? 0) ||
         (local.favoriteFriends?.length ?? 0) !== (remote.favoriteFriends?.length ?? 0) ||
         Object.keys(merged.removedFriends ?? {}).length > Object.keys(remote.removedFriends ?? {}).length ||
         (merged.pinnedFormulas?.length ?? 0) > (remote.pinnedFormulas?.length ?? 0) ||
@@ -225,6 +227,7 @@ export async function pushCloudProgress(silent = true, opts?: { keepalive?: bool
     localSolved === 0 &&
     !hasGsProgress(state) &&
     (state.starredIds?.length ?? 0) === 0 &&
+    (state.quantReports?.length ?? 0) === 0 &&
     (state.mockHistory?.length ?? 0) === 0 &&
     Object.keys(state.mockReports ?? {}).length === 0 &&
     Object.keys(state.speedBests ?? {}).length === 0 &&

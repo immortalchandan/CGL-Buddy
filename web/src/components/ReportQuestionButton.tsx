@@ -1,0 +1,418 @@
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Check, Copy, Download, Flag, Trash2, X } from 'lucide-react';
+import { copyTextSafe, hapticTap } from '@/lib/appRefresh';
+import { renderMathText } from '@/lib/mathFormat';
+import {
+  QUANT_REPORT_REASONS,
+  buildQuantReportsExportJson,
+  inferQuantBook,
+  submitQuantReportWithSync,
+  type ReportableQuantQuestion,
+} from '@/lib/questionReports';
+import type { QuantReportReason } from '@/lib/types';
+import { emitToast } from '@/components/ToastHost';
+import { useAppStore } from '@/store/useAppStore';
+
+interface ReportQuestionButtonProps {
+  question: ReportableQuantQuestion;
+  /** Compact icon-only by default; pass `label` to show text beside the flag icon. */
+  label?: string;
+  className?: string;
+  iconClassName?: string;
+  ariaLabel?: string;
+  title?: string;
+}
+
+/**
+ * Clutter-free Flag button + Liquid Glass report modal for any Quant question.
+ * Saves locally + syncs to cloud (`hunter_saves`) and best-effort posts to Supabase `question_reports`.
+ */
+export function ReportQuestionButton({
+  question,
+  label,
+  className = '',
+  iconClassName = 'h-3.5 w-3.5',
+  ariaLabel,
+  title,
+}: ReportQuestionButtonProps) {
+  const existing = useAppStore((s) =>
+    (s.quantReports ?? []).some((r) => r.questionId === question.id && r.status === 'open')
+  );
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState<QuantReportReason>('Visual / math glitch');
+  const [note, setNote] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        e.preventDefault();
+        setOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [open]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      await submitQuantReportWithSync(question, reason, note);
+      hapticTap(12);
+      emitToast(existing ? 'Report updated — saved for fix' : 'Question reported — saved for fix', 'success');
+      setNote('');
+      setOpen(false);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const bookLabel = (() => {
+    const b = inferQuantBook(question.id, question.book);
+    if (b === 'pyq2526') return '25–26 PYQ';
+    if (b === 'pinnacle') return 'Pinnacle';
+    if (b === 'aditya') return 'CGL PYQ';
+    return 'Mock';
+  })();
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          hapticTap(8);
+          setOpen(true);
+        }}
+        aria-label={ariaLabel ?? (existing ? 'Reported — update report' : 'Report improper question')}
+        title={title ?? (existing ? 'Reported — tap to update' : 'Report issue')}
+        className={`inline-flex items-center justify-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${className}`}
+        style={
+          existing
+            ? {
+                borderColor: 'var(--warning-border, var(--warning))',
+                backgroundColor: 'var(--warning-bg)',
+                color: 'var(--warning)',
+              }
+            : { color: 'var(--text-muted)' }
+        }
+      >
+        <Flag className={iconClassName} fill={existing ? 'currentColor' : 'none'} aria-hidden="true" />
+        {label && <span>{existing ? 'Reported' : label}</span>}
+      </button>
+
+      {open &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Report question issue"
+            className="fixed inset-0 z-[120] flex items-end justify-center bg-black/50 p-0 backdrop-blur-[6px] sm:items-center sm:p-4"
+            onClick={(e) => {
+              e.stopPropagation();
+              setOpen(false);
+            }}
+          >
+            <form
+              onSubmit={(e) => void handleSubmit(e)}
+              onClick={(e) => e.stopPropagation()}
+              className="studio-card liquid-glass w-full max-w-md space-y-4 rounded-t-2xl border p-5 shadow-2xl sm:rounded-2xl"
+              style={{
+                backgroundColor: 'var(--surface)',
+                borderColor: 'var(--border-strong, var(--border))',
+                color: 'var(--text)',
+              }}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 text-sm font-semibold">
+                    <Flag className="h-4 w-4 shrink-0" style={{ color: 'var(--warning)' }} aria-hidden="true" />
+                    <span>Report Question</span>
+                  </div>
+                  <p className="mt-0.5 truncate font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                    {bookLabel} · {question.topic}
+                    {question.year ? ` · ${question.year}` : ''} · {question.id}
+                  </p>
+                </div>
+                <button
+                  ref={closeRef}
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close report dialog"
+                  className="btn-ghost inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div
+                className="line-clamp-2 rounded-xl border px-3 py-2 text-xs leading-relaxed"
+                style={{
+                  borderColor: 'var(--border)',
+                  backgroundColor: 'var(--surface-2)',
+                  color: 'var(--text-secondary)',
+                }}
+              >
+                {renderMathText(question.q)}
+              </div>
+
+              <div className="space-y-2">
+                <div className="text-[11.5px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                  What is wrong?
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {QUANT_REPORT_REASONS.map((r) => {
+                    const active = reason === r;
+                    return (
+                      <button
+                        key={r}
+                        type="button"
+                        onClick={() => setReason(r)}
+                        aria-pressed={active}
+                        className="min-h-[34px] rounded-full border px-3 py-1 text-[11.5px] font-medium transition-colors"
+                        style={{
+                          borderColor: active ? 'var(--accent)' : 'var(--border)',
+                          backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
+                          color: active ? 'var(--accent)' : 'var(--text-secondary)',
+                        }}
+                      >
+                        {r}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="q-report-note"
+                  className="block text-[11.5px] font-semibold"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  Details (optional)
+                </label>
+                <textarea
+                  id="q-report-note"
+                  rows={2}
+                  maxLength={300}
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  placeholder="e.g. Option B should be √3 : 1, or fraction looks broken…"
+                  className="input-studio w-full resize-none px-3 py-2 text-base sm:text-xs"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="btn-subtle min-h-[38px] rounded-xl px-3.5 text-xs font-semibold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn-cta min-h-[38px] rounded-xl px-4 text-xs font-semibold disabled:opacity-60"
+                >
+                  {submitting ? 'Saving…' : existing ? 'Update Report' : 'Submit Report'}
+                </button>
+              </div>
+            </form>
+          </div>,
+          document.body
+        )}
+    </>
+  );
+}
+
+/**
+ * Compact pill showing the user's reported Quant questions (hidden when count === 0).
+ * Opens a viewer with one-click Copy JSON / Download JSON so reports can be handed off for fixing.
+ */
+export function ReportedQuestionsPill({ className = '' }: { className?: string }) {
+  const reports = useAppStore((s) => s.quantReports ?? []);
+  const removeQuantReport = useAppStore((s) => s.removeQuantReport);
+  const clearQuantReports = useAppStore((s) => s.clearQuantReports);
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [open]);
+
+  if (reports.length === 0) return null;
+
+  const handleCopyJson = async () => {
+    const ok = await copyTextSafe(buildQuantReportsExportJson(reports));
+    if (ok) {
+      setCopied(true);
+      emitToast(`Copied ${reports.length} report${reports.length === 1 ? '' : 's'} as JSON`, 'success');
+      window.setTimeout(() => setCopied(false), 1800);
+    }
+  };
+
+  const handleDownloadJson = () => {
+    const blob = new Blob([buildQuantReportsExportJson(reports)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cgl-buddy-quant-reports-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    emitToast('Downloaded reports JSON', 'success');
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-3 py-1 text-[11.5px] font-semibold tabular-nums transition-colors ${className}`}
+        style={{
+          borderColor: 'var(--warning-border, var(--warning))',
+          backgroundColor: 'var(--warning-bg)',
+          color: 'var(--warning)',
+        }}
+        title="View or export reported Quant questions"
+      >
+        <Flag className="h-3 w-3" fill="currentColor" aria-hidden="true" />
+        <span>
+          {reports.length} reported
+        </span>
+      </button>
+
+      {open &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Reported Quant questions"
+            className="fixed inset-0 z-[120] flex items-end justify-center bg-black/50 p-0 backdrop-blur-[6px] sm:items-center sm:p-4"
+            onClick={() => setOpen(false)}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="studio-card liquid-glass flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border shadow-2xl sm:rounded-2xl"
+              style={{
+                backgroundColor: 'var(--surface)',
+                borderColor: 'var(--border-strong, var(--border))',
+                color: 'var(--text)',
+              }}
+            >
+              <div
+                className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3.5"
+                style={{ borderColor: 'var(--border)' }}
+              >
+                <div className="flex items-center gap-2 text-sm font-semibold">
+                  <Flag className="h-4 w-4" style={{ color: 'var(--warning)' }} aria-hidden="true" />
+                  <span>Reported Questions ({reports.length})</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyJson()}
+                    className="btn-cta inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-3 text-[11.5px] font-semibold"
+                  >
+                    {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+                    {copied ? 'Copied' : 'Copy JSON'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownloadJson}
+                    className="btn-subtle inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-3 text-[11.5px] font-semibold"
+                    title="Download JSON file"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">Download</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(false)}
+                    aria-label="Close reported questions"
+                    className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex-1 divide-y divide-[var(--border)] overflow-y-auto">
+                {reports.map((r) => (
+                  <div key={r.id} className="space-y-1.5 px-5 py-3.5 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                          style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
+                        >
+                          {r.reason}
+                        </span>
+                        <span className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                          {r.questionId} · {r.topic}
+                          {r.year ? ` · ${r.year}` : ''}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => removeQuantReport(r.id)}
+                        className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-lg"
+                        aria-label={`Remove report for ${r.questionId}`}
+                        title="Remove report"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                    <div className="line-clamp-2 text-[12.5px] leading-relaxed" style={{ color: 'var(--text)' }}>
+                      {renderMathText(r.q)}
+                    </div>
+                    {r.notes && (
+                      <div className="rounded-lg px-2.5 py-1.5 text-[11.5px]" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
+                        Note: {r.notes}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div
+                className="flex flex-wrap items-center justify-between gap-2 border-t px-5 py-3 text-[11.5px]"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-muted)' }}
+              >
+                <span>Copy JSON and share it to fix all reported questions at once.</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearQuantReports();
+                    setOpen(false);
+                    emitToast('Cleared reported list', 'info');
+                  }}
+                  className="btn-subtle rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                >
+                  Clear all
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+    </>
+  );
+}

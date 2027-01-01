@@ -14,6 +14,7 @@ import {
 import type { CbtFinishedPayload } from '@/components/CbtRunner';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { SolutionCard } from '@/components/SolutionCard';
+import { ReportQuestionButton } from '@/components/ReportQuestionButton';
 import { renderMathText } from '@/lib/mathFormat';
 import { mapMockSubjectToPractice, mapMockTopicToChapter } from '@/lib/similarQuestions';
 import { classifySpeedGate, makeTypeSrsKey } from '@/lib/typeSrs';
@@ -817,14 +818,33 @@ export function MockQuestionReviewer({
                         </div>
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => onReviseType(pSubj, pTopic, it.question.bookPattern)}
-                      className="btn-cta inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-1.5 text-[11px] font-semibold"
-                    >
-                      Revise this {it.question.bookPattern ? 'Type' : 'Chapter'}
-                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                    </button>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {pSubj === 'Quant' && (
+                        <ReportQuestionButton
+                          question={{
+                            id: it.question.id,
+                            book: 'mock',
+                            subject: 'Quant',
+                            topic: pTopic,
+                            year: it.question.year,
+                            q: it.question.q,
+                            opts: it.question.opts,
+                            ans: it.question.ans,
+                            sol: it.question.sol,
+                          }}
+                          className="btn-subtle h-8 w-8 rounded-lg border"
+                          iconClassName="h-3.5 w-3.5"
+                        />
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => onReviseType(pSubj, pTopic, it.question.bookPattern)}
+                        className="btn-cta inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-1.5 text-[11px] font-semibold"
+                      >
+                        Revise this {it.question.bookPattern ? 'Type' : 'Chapter'}
+                        <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
 
                   {/* Passage (if Cloze / RC) */}
@@ -1086,6 +1106,23 @@ export function MockQuestionReviewer({
                     >
                       <Star className="h-3 w-3" fill={isStarred ? 'currentColor' : 'none'} aria-hidden="true" />
                     </button>
+                    {pSubj === 'Quant' && (
+                      <ReportQuestionButton
+                        question={{
+                          id: it.question.id,
+                          book: 'mock',
+                          subject: 'Quant',
+                          topic: pTopic,
+                          year: it.question.year,
+                          q: it.question.q,
+                          opts: it.question.opts,
+                          ans: it.question.ans,
+                          sol: it.question.sol,
+                        }}
+                        className="btn-subtle inline-flex items-center justify-center rounded-md px-2 py-1 text-[11px] font-semibold"
+                        iconClassName="h-3 w-3"
+                      />
+                    )}
                     <button
                       type="button"
                       onClick={() => {
