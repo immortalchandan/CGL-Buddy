@@ -55,6 +55,8 @@ function normalizeLatexSymbols(raw: string, inLatex = false): string {
     .replace(/\\leftarrow\b/g, '←')
     .replace(/\\cdots\b/g, '⋯')
     .replace(/\\ldots\b|\\dots\b/g, '…')
+    .replace(/\\therefore\b/g, '∴')
+    .replace(/\\because\b/g, '∵')
     // Replace operators/symbols BEFORE stripping \text{...} so \text{J}\cdot\text{K}^{-1} yields J·K⁻¹ cleanly
     .replace(/\\cdot\b/g, '·')
     .replace(/\\times\b/g, '×')
