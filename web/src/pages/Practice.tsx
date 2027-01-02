@@ -665,7 +665,9 @@ export function PracticePage() {
             }))
           );
         }
-      }).catch(() => undefined);
+      }).catch(() => {
+        setLoadErr('Could not load 2025–26 PYQ bank for the 5-min sprint. Check your connection.');
+      });
       return;
     }
     const sLow = String(rawSubj ?? '').trim().toLowerCase();
