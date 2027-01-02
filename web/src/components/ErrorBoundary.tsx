@@ -32,9 +32,9 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     return (
       <div
         className="flex min-h-[100dvh] items-center justify-center p-6"
-        style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}
+        style={{ color: 'var(--text)' }}
       >
-        <div className="studio-card hero-surface w-full max-w-md space-y-4 p-6 text-center">
+        <div className="page-enter studio-card hero-surface w-full max-w-md space-y-4 p-6 text-center shadow-2xl">
           <h1 className="text-lg font-semibold tracking-tight">
             {this.state.isStaleChunk ? 'Updating to latest version…' : 'Something interrupted this view'}
           </h1>

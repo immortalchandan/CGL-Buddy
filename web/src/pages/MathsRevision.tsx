@@ -83,6 +83,8 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
   const [loaded, setLoaded] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
   const [activeChId, setActiveChId] = useState(initialChId);
+  const activeChIdRef = useRef(initialChId);
+  activeChIdRef.current = activeChId;
   const [progress, setProgress] = useState<{ revised: number; total: number } | null>(null);
 
   // Pin initial src so live theme, accent, or chapter updates never reload or flash the iframe
@@ -139,7 +141,10 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
         const nextRev = Array.isArray(parsed.revisedSubKeys) ? parsed.revisedSubKeys : [];
         const nextBm = Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [];
         const nextFc = Array.isArray(parsed.masteredFcIds) ? parsed.masteredFcIds : [];
-        const nextCh = typeof data.chId === 'number' && data.chId >= 1 && data.chId <= 16 ? data.chId : activeChId;
+        const nextCh =
+          typeof data.chId === 'number' && data.chId >= 1 && data.chId <= 16
+            ? data.chId
+            : activeChIdRef.current;
         const cur = useAppStore.getState().conceptsProgress;
         const changed =
           !cur ||
@@ -155,7 +160,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
             lastChapterId: nextCh,
             updatedAt: Date.now(),
           });
-          void pushCloudProgress(false);
+          void pushCloudProgress(true);
         }
       } catch {
         // ignore storage errors
@@ -324,7 +329,12 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
                 type="button"
                 onClick={() => {
                   setLoadFailed(false);
-                  if (iframeRef.current) iframeRef.current.src = `${initialSrcRef.current}&r=${Date.now()}`;
+                  setLoaded(false);
+                  if (iframeRef.current) {
+                    const [pathPart, hashPart = ''] = initialSrcRef.current.split('#');
+                    const sep = pathPart.includes('?') ? '&' : '?';
+                    iframeRef.current.src = `${pathPart}${sep}r=${Date.now()}${hashPart ? `#${hashPart}` : ''}`;
+                  }
                 }}
                 className="btn-cta min-h-[36px] rounded-lg px-3.5 text-xs font-semibold"
               >
