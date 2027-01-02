@@ -118,11 +118,12 @@ export async function showPhoneNotification(
   if (typeof window === 'undefined' || !('Notification' in window)) return false;
   if (Notification.permission !== 'granted') return false;
 
-  const payload: NotificationOptions = {
+  const payload: NotificationOptions & { renotify?: boolean } = {
     body,
     icon: './icon-192.png',
     badge: './icon-192.png',
     tag: opts?.tag ?? 'cgl-buddy',
+    renotify: true,
     data: { url: opts?.url ?? './' },
   };
 

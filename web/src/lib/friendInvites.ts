@@ -257,7 +257,7 @@ export async function sendStudyNudge(opts: {
     toUserId: opts.toUserId,
     title: `${(opts.fromName || 'Friend').slice(0, 24)} nudged you`,
     body: opts.chapter ? `Keep your streak going on ${opts.chapter}.` : 'Keep your streak going!',
-    tag: `cgl-nudge-${opts.fromUserId}`,
+    tag: `cgl-nudge-${opts.fromUserId}-${Date.now()}`,
     url: opts.chapter
       ? `https://immortalchandan.github.io/CGL-Buddy/#/practice?subject=Quant&topic=${encodeURIComponent(opts.chapter)}&book=pyq2526`
       : 'https://immortalchandan.github.io/CGL-Buddy/#/quant-plan',

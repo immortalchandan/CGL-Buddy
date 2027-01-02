@@ -11,6 +11,7 @@ import {
   type NotificationSupportStatus,
 } from '@/lib/notifications';
 import {
+  getPushDeviceCount,
   sendServerTestPush,
   subscribeToWebPush,
   syncWebPushPrefs,
@@ -27,12 +28,22 @@ export function NotificationSettingsSection() {
   );
   const [prefs, setPrefs] = useState<NotificationPrefs>(() => readNotificationPrefs());
   const [busy, setBusy] = useState(false);
+  const [deviceCount, setDeviceCount] = useState<number | null>(null);
 
   // Self-heal subscription for devices that granted permission before Web Push was deployed.
   useEffect(() => {
-    if (prefs.enabled && status === 'granted') {
-      void subscribeToWebPush(prefs);
-    }
+    let alive = true;
+    const sync = async () => {
+      if (prefs.enabled && status === 'granted') {
+        await subscribeToWebPush(prefs);
+      }
+      const n = await getPushDeviceCount();
+      if (alive) setDeviceCount(n);
+    };
+    void sync();
+    return () => {
+      alive = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -59,6 +70,8 @@ export function NotificationSettingsSection() {
         const next = patchNotificationPrefs({ enabled: true });
         setPrefs(next);
         const pushOk = await subscribeToWebPush(next);
+        const n = await getPushDeviceCount();
+        setDeviceCount(n);
         emitToast(
           pushOk ? 'Closed-app push enabled on this device' : 'Phone notifications enabled',
           'success'
@@ -74,8 +87,16 @@ export function NotificationSettingsSection() {
   const handleTest = async () => {
     await subscribeToWebPush(prefs);
     const serverRes = await sendServerTestPush();
+    const n = await getPushDeviceCount();
+    setDeviceCount(n);
     if (serverRes.ok) {
-      emitToast('Server Web Push test sent!', 'success');
+      const cnt = serverRes.sent ?? n;
+      emitToast(
+        typeof cnt === 'number'
+          ? `Web Push sent to ${cnt} ${cnt === 1 ? 'device' : 'devices'}!`
+          : 'Server Web Push test sent!',
+        'success'
+      );
       return;
     }
     const ok = await showPhoneNotification(
@@ -187,7 +208,13 @@ export function NotificationSettingsSection() {
 
           <div className="flex items-center justify-between gap-2 pt-1">
             <span className="text-[10.5px] leading-tight" style={{ color: 'var(--text-muted)' }}>
-              Device subscribed for closed-app Web Push when server function is active.
+              {deviceCount === null
+                ? 'Device subscribed for closed-app Web Push.'
+                : deviceCount >= 2
+                  ? `${deviceCount} devices subscribed (PC & phone both receive alerts).`
+                  : deviceCount === 1
+                    ? '1 device subscribed. Enable on your phone too to get alerts on both.'
+                    : 'Not yet subscribed to server push on this device.'}
             </span>
             <button
               type="button"

@@ -323,7 +323,7 @@ export function FriendInviteHost() {
             void showPhoneNotification(
               `${who} nudged you`,
               `Keep your streak going${ch}.`,
-              { tag: `cgl-nudge-${fromId}` }
+              { tag: `cgl-nudge-${fromId}-${Date.now()}` }
             );
           }
         }

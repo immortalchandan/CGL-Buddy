@@ -147,8 +147,8 @@ export async function unsubscribeFromWebPush(): Promise<void> {
   }
 }
 
-/** Sends a real closed-app Web Push test via Supabase Edge Function `send-push`. */
-export async function sendServerTestPush(): Promise<{ ok: boolean; error?: string }> {
+/** Sends a real closed-app Web Push test via Supabase Edge Function `send-push` to ALL subscribed devices. */
+export async function sendServerTestPush(): Promise<{ ok: boolean; sent?: number; error?: string }> {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   if (!token) return { ok: false, error: 'Sign in first' };
@@ -163,10 +163,34 @@ export async function sendServerTestPush(): Promise<{ ok: boolean; error?: strin
       body: JSON.stringify({ mode: 'test' }),
     });
     if (!res.ok) return { ok: false, error: `Edge function HTTP ${res.status}` };
-    const json = (await res.json()) as { ok?: boolean; error?: string };
-    return { ok: Boolean(json.ok), error: json.error };
+    const json = (await res.json()) as { ok?: boolean; sent?: number; error?: string };
+    return { ok: Boolean(json.ok), sent: typeof json.sent === 'number' ? json.sent : undefined, error: json.error };
   } catch {
     return { ok: false, error: 'Edge function unreachable' };
+  }
+}
+
+/** Returns how many devices (PC + phone) currently have active push subscriptions for this signed-in user. */
+export async function getPushDeviceCount(): Promise<number | null> {
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  const userId = data.session?.user?.id;
+  if (!token || !userId) return null;
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/push_subscriptions?user_id=eq.${encodeURIComponent(userId)}&select=endpoint`,
+      {
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    if (!res.ok) return null;
+    const rows = (await res.json()) as unknown[];
+    return Array.isArray(rows) ? rows.length : null;
+  } catch {
+    return null;
   }
 }
 
