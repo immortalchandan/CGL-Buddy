@@ -59,6 +59,7 @@ export function RoadmapRivalsCard({
   const [pendingFriendIds, setPendingFriendIds] = useState<Record<string, boolean>>({});
   const [confirmUnfriendId, setConfirmUnfriendId] = useState<string | null>(null);
   const unfriendTimerRef = useRef<number | null>(null);
+  const nudgeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const onReply = (ev: Event) => {
@@ -75,6 +76,7 @@ export function RoadmapRivalsCard({
     return () => {
       window.removeEventListener('cgl:friend-reply', onReply);
       if (unfriendTimerRef.current) window.clearTimeout(unfriendTimerRef.current);
+      if (nudgeTimerRef.current) window.clearTimeout(nudgeTimerRef.current);
     };
   }, []);
 
@@ -380,7 +382,8 @@ export function RoadmapRivalsCard({
                             kind: 'fire',
                             chapter: r.activeChapter,
                           });
-                          window.setTimeout(() => setNudgedId(null), 4000);
+                          if (nudgeTimerRef.current) window.clearTimeout(nudgeTimerRef.current);
+                          nudgeTimerRef.current = window.setTimeout(() => setNudgedId(null), 4000);
                           if (res.pushSent && res.pushSent > 0) {
                             emitToast(
                               `Nudged ${r.name} · ${res.pushSent} ${res.pushSent === 1 ? 'device' : 'devices'}`,
