@@ -186,7 +186,7 @@ export function AuthModal() {
         <div className="mb-4 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <span
-              className="brand-logo inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] text-white"
+              className="brand-logo inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px]"
               aria-hidden="true"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">

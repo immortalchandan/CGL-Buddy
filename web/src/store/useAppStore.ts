@@ -462,9 +462,20 @@ function mergeQuantReports(
 function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatibleState {
   const rawReports =
     parsed.mockReports && typeof parsed.mockReports === 'object' ? parsed.mockReports : {};
+  const storedTheme = (() => {
+    try {
+      const t = localStorage.getItem('cgl_theme');
+      return t === 'light' || t === 'sepia' || t === 'dark' ? t : null;
+    } catch {
+      return null;
+    }
+  })();
   const merged: LegacyCompatibleState = {
     ...DEFAULT_STATE,
-    theme: parsed.theme === 'light' || parsed.theme === 'sepia' ? parsed.theme : 'dark',
+    theme:
+      parsed.theme === 'light' || parsed.theme === 'sepia' || parsed.theme === 'dark'
+        ? parsed.theme
+        : (storedTheme ?? 'dark'),
     accent: parsed.accent === 'emerald' || parsed.accent === 'slate' ? parsed.accent : 'indigo',
     tierMode: parsed.tierMode === 'T2' ? 'T2' : 'T1',
     dailyHours: parsed.dailyHours === 2 || parsed.dailyHours === 4 || parsed.dailyHours === 6 ? parsed.dailyHours : 4,
@@ -611,6 +622,8 @@ function readLegacyState(): LegacyCompatibleState {
       if (state.todaySolvedCount !== rawToday || healedAct !== rawAct) {
         migrated = true;
       }
+    } else {
+      state = sanitizeState({});
     }
   } catch {
     state = { ...DEFAULT_STATE };
@@ -680,11 +693,16 @@ function readLegacyState(): LegacyCompatibleState {
 }
 
 function applyThemeToDom(theme: ThemeMode) {
-  const bg = theme === 'light' ? '#f3f5f8' : theme === 'sepia' ? '#f3ede0' : '#0b0f17';
+  const bg = theme === 'light' ? '#e7ebf2' : theme === 'sepia' ? '#efe9dc' : '#0b0d12';
   document.documentElement.setAttribute('data-theme', theme);
   document.documentElement.style.removeProperty('background-color');
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', bg);
+  try {
+    localStorage.setItem('cgl_theme', theme);
+  } catch {
+    // ignore storage errors
+  }
 }
 
 let cloudPushTimer: number | null = null;

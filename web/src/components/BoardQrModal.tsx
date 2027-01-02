@@ -46,6 +46,7 @@ export function QrCodeImage({ value, size = 188 }: { value: string; size?: numbe
       src={dataUrl}
       width={size}
       height={size}
+      decoding="async"
       alt="QR code to open this live whiteboard on phone"
       className="rounded-xl border bg-white p-1.5 shadow-sm"
       style={{ borderColor: 'var(--border)' }}

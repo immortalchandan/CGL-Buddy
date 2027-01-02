@@ -1,6 +1,7 @@
 import { useShallow } from 'zustand/react/shallow';
 import { type ReactNode, useEffect, useState } from 'react';
 import { Eye, EyeOff, RefreshCw, ShieldCheck } from 'lucide-react';
+import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { supabase } from '@/lib/supabase';
 import { pullCloudProgress, pushCloudProgress, resetCloudSyncGuard } from '@/lib/cloudSync';
 import { forceRefreshApp, formatBuildLabel } from '@/lib/appRefresh';
@@ -13,7 +14,7 @@ interface AuthGateProps {
 function BrandMark() {
   return (
     <span
-      className="brand-logo inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-md"
+      className="brand-logo inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
       aria-hidden="true"
     >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
@@ -300,13 +301,13 @@ export function AuthGate({ children }: AuthGateProps) {
     return <>{children}</>;
   }
 
-  // 3) Unauthenticated — hard full-screen Sign In / Create Account gate
+  // 3) Unauthenticated — hard full-screen Sign In / Create Account gate (shows Liquid Glass backdrop)
   return (
     <main
-      className="flex min-h-[100dvh] flex-col items-center justify-center px-4 py-8 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))]"
-      style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}
+      className="flex min-h-[100dvh] flex-col items-center overflow-y-auto px-4 py-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] [@media(max-height:520px)]:py-3"
+      style={{ color: 'var(--text)' }}
     >
-      <div className="studio-card hero-surface w-full max-w-md space-y-5 p-6 shadow-2xl sm:p-7">
+      <div className="page-enter studio-card hero-surface my-auto w-full max-w-md space-y-4 p-5 shadow-2xl sm:space-y-5 sm:p-7 [@media(max-height:520px)]:space-y-3 [@media(max-height:520px)]:p-4">
         {/* Brand Header */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -333,33 +334,20 @@ export function AuthGate({ children }: AuthGateProps) {
 
         {/* Mode Switcher */}
         {mode !== 'reset' && (
-        <div
-          className="grid grid-cols-2 gap-1 rounded-xl border p-1"
-          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--seg-track-bg, var(--surface-2))' }}
-          role="tablist"
-          aria-label="Authentication mode"
-        >
-          {(['signin', 'signup'] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              role="tab"
-              aria-selected={mode === m}
-              onClick={() => {
+          <div className="flex justify-center [&>*]:w-full [&_button]:flex-1">
+            <SegmentedTabs<'signin' | 'signup'>
+              ariaLabel="Authentication mode"
+              value={mode}
+              onChange={(m) => {
                 setMode(m);
                 setStatus(null);
               }}
-              className="min-h-[40px] rounded-lg py-2 text-xs font-semibold transition-colors"
-              style={{
-                backgroundColor: mode === m ? 'var(--seg-active-bg, var(--surface))' : 'transparent',
-                color: mode === m ? 'var(--seg-active-ink, var(--text))' : 'var(--text-secondary)',
-                boxShadow: mode === m ? 'var(--seg-active-shadow, var(--shadow-sm))' : 'none',
-              }}
-            >
-              {m === 'signin' ? 'Sign In' : 'Create Account'}
-            </button>
-          ))}
-        </div>
+              items={[
+                { value: 'signin', label: 'Sign In' },
+                { value: 'signup', label: 'Create Account' },
+              ]}
+            />
+          </div>
         )}
 
         {/* Auth Form */}
@@ -513,11 +501,12 @@ export function AuthGate({ children }: AuthGateProps) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setTheme(val)}
-                  className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border py-2 text-[11px] font-semibold transition-colors hover:border-[var(--border-strong)]"
+                  className="detent-press inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border py-2 text-[11px] font-semibold transition-colors hover:border-[var(--border-strong)]"
                   style={{
-                    borderColor: active ? 'var(--accent)' : 'var(--border)',
-                    backgroundColor: active ? 'var(--accent-bg)' : 'transparent',
+                    borderColor: active ? 'var(--border-strong)' : 'var(--border)',
+                    backgroundColor: active ? 'var(--surface-2)' : 'transparent',
                     color: active ? 'var(--text)' : 'var(--text-secondary)',
+                    boxShadow: active ? 'var(--hairline-top)' : 'none',
                   }}
                 >
                   <span
