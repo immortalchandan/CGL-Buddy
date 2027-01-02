@@ -1136,29 +1136,36 @@ export function PracticePage() {
           </button>
 
           <div
-            className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold tabular-nums"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold tabular-nums sm:gap-2 sm:px-3"
             style={{
               borderColor: 'var(--border)',
               backgroundColor: 'var(--surface)',
               color: 'var(--text-secondary)',
             }}
           >
-            <span className="font-mono" style={{ color: 'var(--text)' }}>
-              {String(idx + 1).padStart(2, '0')} / {queue.length}
+            <span className="whitespace-nowrap font-mono" style={{ color: 'var(--text)' }}>
+              {String(idx + 1).padStart(2, '0')}
+              <span className="hidden sm:inline"> </span>
+              /
+              <span className="hidden sm:inline"> </span>
+              {queue.length}
             </span>
             {sessionAcc !== null && (
               <>
-                <span className="opacity-35" aria-hidden="true">·</span>
-                <span style={{ color: sessionAcc >= 80 ? 'var(--success)' : sessionAcc >= 50 ? 'var(--warning)' : 'var(--danger)' }}>
+                <span className="hidden opacity-35 sm:inline" aria-hidden="true">·</span>
+                <span
+                  className="hidden sm:inline"
+                  style={{ color: sessionAcc >= 80 ? 'var(--success)' : sessionAcc >= 50 ? 'var(--warning)' : 'var(--danger)' }}
+                >
                   {sessionAcc}%
                 </span>
               </>
             )}
             {streak >= 2 && (
               <>
-                <span className="opacity-35" aria-hidden="true">·</span>
+                <span className="hidden opacity-35 sm:inline" aria-hidden="true">·</span>
                 <span
-                  className="inline-flex items-center gap-0.5 font-semibold"
+                  className="hidden items-center gap-0.5 font-semibold sm:inline-flex"
                   style={{ color: 'var(--warning)' }}
                 >
                   <Flame className="h-3 w-3" aria-hidden="true" />
@@ -1168,9 +1175,9 @@ export function PracticePage() {
             )}
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             <span
-              className="rounded-xl border px-2.5 py-1 font-mono text-[11.5px] font-semibold tabular-nums transition-colors duration-300"
+              className="shrink-0 whitespace-nowrap rounded-xl border px-2 py-1 font-mono text-[11.5px] font-semibold tabular-nums transition-colors duration-300 sm:px-2.5"
               style={{
                 borderColor: paceBorder,
                 backgroundColor: paceBg,
@@ -1184,7 +1191,7 @@ export function PracticePage() {
               <button
                 type="button"
                 onClick={() => setShowHint((v) => !v)}
-                className="btn-ghost inline-flex h-10 w-10 items-center justify-center rounded-xl border sm:h-9 sm:w-9"
+                className="btn-ghost inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
                 aria-label="Toggle shortcut hint"
                 aria-pressed={showHint}
                 title="Hint (H)"
@@ -1202,7 +1209,7 @@ export function PracticePage() {
                 <button
                   type="button"
                   onClick={() => setInviteMenuOpen((v) => !v)}
-                  className="btn-ghost inline-flex h-10 items-center gap-1 rounded-xl border px-2.5 text-[11.5px] font-semibold sm:h-9"
+                  className="btn-ghost inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border px-2 text-[11.5px] font-semibold sm:px-2.5"
                   aria-label="Invite friend to this question"
                   aria-expanded={inviteMenuOpen}
                   title="Invite a friend directly to solve this question together"
@@ -1709,6 +1716,23 @@ export function PracticePage() {
                     }}
                   />
                 ))}
+                {sessionAcc !== null && (
+                  <span
+                    className="ml-1.5 shrink-0 text-[11px] font-semibold tabular-nums sm:hidden"
+                    style={{ color: sessionAcc >= 80 ? 'var(--success)' : sessionAcc >= 50 ? 'var(--warning)' : 'var(--danger)' }}
+                  >
+                    {sessionAcc}%
+                  </span>
+                )}
+                {streak >= 2 && (
+                  <span
+                    className="ml-1 inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold tabular-nums sm:hidden"
+                    style={{ color: 'var(--warning)' }}
+                  >
+                    <Flame className="h-3 w-3" aria-hidden="true" />
+                    {streak}
+                  </span>
+                )}
                 {bestStreak >= 2 && (
                   <span className="ml-1.5 shrink-0 text-[11px] font-semibold tabular-nums" style={{ color: 'var(--text-muted)' }}>
                     Best {bestStreak}

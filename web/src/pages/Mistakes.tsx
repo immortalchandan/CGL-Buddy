@@ -845,8 +845,8 @@ export function MistakesPage() {
             </button>
             {!zenSummary && (
               <div className="flex items-center gap-2">
-                <div className="font-mono text-xs font-semibold tabular-nums">
-                  {zenIdx + 1} / {zenQueue.length} · <span style={{ color: 'var(--text-muted)' }}>{zenElapsed.toFixed(0)}s</span>
+                <div className="shrink-0 whitespace-nowrap font-mono text-xs font-semibold tabular-nums">
+                  {zenIdx + 1}/{zenQueue.length} · <span style={{ color: 'var(--text-muted)' }}>{zenElapsed.toFixed(0)}s</span>
                 </div>
                 <button
                   type="button"
