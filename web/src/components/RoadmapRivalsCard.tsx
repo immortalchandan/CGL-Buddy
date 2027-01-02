@@ -111,9 +111,47 @@ export function RoadmapRivalsCard({
   };
 
   const rows = useMemo(() => {
-    const others = Object.values(knownPulsesById ?? {}).filter(
-      (p) => p && typeof p.userId === 'string' && p.userId !== (session?.userId ?? 'me')
-    );
+    const chList = plan.allChapters;
+    const clampToSequentialRoadmap = (p: OnlineFriendEntry): OnlineFriendEntry => {
+      if (p.book !== ROADMAP_RIVALS_BOOK || chList.length === 0) return p;
+      const total = Math.max(0, Number(p.totalSolved) || 0);
+      const idx = chList.findIndex((c) => c.topic === p.activeChapter);
+      // Sum total Qs required to complete every chapter before `idx`.
+      const requiredBefore = (k: number) =>
+        chList.slice(0, k).reduce((sum, c) => sum + c.totalQs, 0);
+      const claimedIdx = idx >= 0 ? idx : Math.min(chList.length - 1, Math.max(0, Number(p.masteredCount) || 0));
+      if (claimedIdx === 0 || total >= requiredBefore(claimedIdx)) {
+        return p;
+      }
+      // Rival cannot physically have cleared earlier chapters with fewer total Qs solved:
+      // clamp displayed chapter & mastered count to the highest chapter actually reachable.
+      let rem = total;
+      let reachIdx = 0;
+      for (let i = 0; i < chList.length; i++) {
+        if (rem >= chList[i].totalQs && i < chList.length - 1) {
+          rem -= chList[i].totalQs;
+          reachIdx = i + 1;
+        } else {
+          reachIdx = i;
+          break;
+        }
+      }
+      const ch = chList[reachIdx];
+      const clampedSolved = Math.min(rem, ch.totalQs);
+      const clampedPct = Math.min(99, Math.round((clampedSolved / Math.max(1, ch.totalQs)) * 100));
+      return {
+        ...p,
+        activeChapter: ch.topic,
+        chSolved: clampedSolved,
+        chTotal: ch.totalQs,
+        chPct: clampedPct,
+        masteredCount: reachIdx,
+      };
+    };
+
+    const others = Object.values(knownPulsesById ?? {})
+      .filter((p) => p && typeof p.userId === 'string' && p.userId !== (session?.userId ?? 'me'))
+      .map(clampToSequentialRoadmap);
     const all = [myRow, ...others];
     all.sort((a, b) => {
       // Keep 25-26 PYQ entries ahead of legacy un-migrated peers so apples-to-oranges totals never misrank
@@ -130,7 +168,7 @@ export function RoadmapRivalsCard({
       );
     });
     return all.slice(0, 12);
-  }, [knownPulsesById, session?.userId, myRow, sortBy]);
+  }, [knownPulsesById, session?.userId, myRow, sortBy, plan.allChapters]);
 
   const totalOthersCount = useMemo(
     () =>
