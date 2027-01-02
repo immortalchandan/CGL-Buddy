@@ -122,8 +122,12 @@ export function RoadmapRivalsCard({
       if (aMatch !== bMatch) return bMatch - aMatch;
       if (sortBy === 'today') return (b.todaySolved ?? 0) - (a.todaySolved ?? 0);
       if (sortBy === 'streak') return (b.streak ?? 0) - (a.streak ?? 0);
-      // chapter progress race
-      return (b.chSolved ?? 0) - (a.chSolved ?? 0) || (b.totalSolved ?? 0) - (a.totalSolved ?? 0);
+      // chapter progress race (mastered chapters first, then total solved, then current chapter solved)
+      return (
+        (b.masteredCount ?? 0) - (a.masteredCount ?? 0) ||
+        (b.totalSolved ?? 0) - (a.totalSolved ?? 0) ||
+        (b.chSolved ?? 0) - (a.chSolved ?? 0)
+      );
     });
     return all.slice(0, 12);
   }, [knownPulsesById, session?.userId, myRow, sortBy]);

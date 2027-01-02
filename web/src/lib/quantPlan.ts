@@ -401,6 +401,7 @@ export function computeQuantPlan(opts: {
   let totalQs = 0;
   let totalSolvedQs = 0;
   let lastActiveDayIdx = -1;
+  let foundActiveChapter = false;
   const phases: PlannedPhase[] = [];
   const allChapters: PlannedChapter[] = [];
 
@@ -419,7 +420,7 @@ export function computeQuantPlan(opts: {
       const pyq2526Total = CGL_PYQ_COUNT_MAP.get(topic) ?? 0;
       const pyq2526Solved = Math.min(cglPyqSolvedMap.get(topic) ?? 0, pyq2526Total);
       const pct = Math.min(100, Math.round((solved / Math.max(1, count)) * 100));
-      const autoMastered = count > 0 && solved / count >= 0.8;
+      const autoMastered = count > 0 && solved >= count;
       // Chapters are strictly auto-marked mastered from solved question count (never manually ticked).
       const manualMastered = false;
       const isMastered = autoMastered;
@@ -474,16 +475,18 @@ export function computeQuantPlan(opts: {
           ? Math.max(1, Math.ceil(remainingQs / Math.max(1, daysAllocated)))
           : Math.min(remainingQs, spec.qsPerDay);
 
+      const isActiveSlot = !isMastered && !foundActiveChapter;
+      if (isActiveSlot) foundActiveChapter = true;
       const daysRemaining = isMastered ? 0 : diffDaysIso(opts.todayStr, deadlineDate);
       const status: ChapterStatus = isMastered
         ? 'mastered'
-        : daysRemaining < 0
-          ? 'overdue'
-          : daysRemaining === 0
-            ? 'due_today'
-            : opts.todayStr >= startDate
-              ? 'active'
-              : 'upcoming';
+        : !isActiveSlot
+          ? 'upcoming'
+          : daysRemaining < 0
+            ? 'overdue'
+            : daysRemaining === 0
+              ? 'due_today'
+              : 'active';
 
       const { lastTestedDate, bestPct } = getLastTestedInfo(opts.mockHistory, 'Quant', topic);
       const seenTypeCount = getSeenTypeStats(opts.mockHistory, 'Quant', topic).size;

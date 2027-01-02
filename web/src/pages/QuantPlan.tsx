@@ -693,7 +693,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                   title={
                                     ch.isMastered
                                       ? `Completed (${ch.solvedQs}/${ch.totalQs} Qs)`
-                                      : `Auto-completes at 80% (${Math.max(0, Math.ceil(ch.totalQs * 0.8) - ch.solvedQs)} more Qs)`
+                                      : `Completes at 100% (${ch.remainingQs} more Qs)`
                                   }
                                 >
                                   {ch.isMastered ? (
