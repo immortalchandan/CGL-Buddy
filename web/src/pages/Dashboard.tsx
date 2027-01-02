@@ -12,6 +12,7 @@ import { getIstDateStr } from '@/lib/types';
 import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/lib/cbtSnapshot';
 import { computeChapterRetentionPlan } from '@/lib/chapterTests';
 import { getCumulativeCohortLabel, getCumulativeCohortWeekId, getEligibleArenaChapters } from '@/lib/cumulativeArena';
+import { usePyq202526TopicMap } from '@/hooks/usePyq202526TopicMap';
 import { computeQuantPlan, formatShortDate } from '@/lib/quantPlan';
 import { GS_SUBJECT_BY_ID, computeGsPlan } from '@/lib/gsPlan';
 import { summarizeTypeSrs } from '@/lib/typeSrs';
@@ -214,6 +215,7 @@ export function Dashboard() {
     [solvedById, patternStats, mockHistory, todayStr]
   );
 
+  const pyqTopicMap = usePyq202526TopicMap();
   const qPlan = useMemo(
     () =>
       computeQuantPlan({
@@ -222,10 +224,11 @@ export function Dashboard() {
         targetExamDate,
         streak,
         solvedById,
+        validPyqTopicById: pyqTopicMap,
         patternStats,
         mockHistory,
       }),
-    [quantPlan, todayStr, targetExamDate, streak, solvedById, patternStats, mockHistory]
+    [quantPlan, todayStr, targetExamDate, streak, solvedById, pyqTopicMap, patternStats, mockHistory]
   );
 
   // Keep per-book Quant solved counts strictly separate (never mix 25-26 PYQ with CGL PYQ book or Pinnacle).
@@ -236,12 +239,14 @@ export function Dashboard() {
     for (const [id, rec] of Object.entries(solvedById ?? {})) {
       if (!rec?.subject) continue;
       if (rec.subject !== 'Quant') continue;
-      if (id.startsWith('PYQ2526-')) pyq2526 += 1;
-      else if (id.startsWith('pin_')) pinnacle += 1;
+      if (id.startsWith('PYQ2526-')) {
+        if (pyqTopicMap && !pyqTopicMap.has(id)) continue;
+        pyq2526 += 1;
+      } else if (id.startsWith('pin_')) pinnacle += 1;
       else pyqBook += 1;
     }
     return { pyq2526, pyqBook, pinnacle };
-  }, [solvedById]);
+  }, [solvedById, pyqTopicMap]);
 
   const dueRetention = retention.primaryDue;
   const ongoingQuant = chapterResume?.subject === 'Quant' ? chapterResume.topic : null;

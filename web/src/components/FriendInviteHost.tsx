@@ -15,6 +15,7 @@ import {
   type OnlineFriendEntry,
   type WhiteboardInvitePayload,
 } from '@/lib/friendInvites';
+import { usePyq202526TopicMap } from '@/hooks/usePyq202526TopicMap';
 import { computeQuantPlan } from '@/lib/quantPlan';
 import { supabase } from '@/lib/supabase';
 import { getIstDateStr } from '@/lib/types';
@@ -48,6 +49,7 @@ export function FriendInviteHost() {
   const lobbyReadyRef = useRef(false);
 
   const todayStr = getIstDateStr();
+  const pyqTopicMap = usePyq202526TopicMap();
   const myPulse = useMemo<OnlineFriendEntry | null>(() => {
     if (!session?.userId) return null;
     const displayName = (
@@ -59,6 +61,7 @@ export function FriendInviteHost() {
       targetExamDate,
       streak,
       solvedById: solvedById ?? {},
+      validPyqTopicById: pyqTopicMap,
       patternStats: patternStats ?? {},
       mockHistory,
     });
@@ -87,6 +90,7 @@ export function FriendInviteHost() {
     targetExamDate,
     streak,
     solvedById,
+    pyqTopicMap,
     patternStats,
     mockHistory,
   ]);

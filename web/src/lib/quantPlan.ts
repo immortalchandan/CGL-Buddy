@@ -1,4 +1,4 @@
-import { ADITYA_CHAPTERS, PYQ_2025_26_COUNT_MAP, fetchTopicQuestions, loadPyq202526Bank } from '@/lib/banks';
+import { ADITYA_CHAPTERS, PYQ_2025_26_COUNT_MAP, fetchTopicQuestions, getCachedPyq202526TopicMap, loadPyq202526Bank } from '@/lib/banks';
 import {
   type BuiltMockPaper,
   type MockQuestion,
@@ -322,6 +322,8 @@ export function computeQuantPlan(opts: {
   targetExamDate: string;
   streak: number;
   solvedById: Record<string, SolvedRecord>;
+  /** Canonical `id -> topic` map from live `pyq_2025_26.json` (ignores orphaned/deleted IDs). */
+  validPyqTopicById?: Map<string, string> | null;
   patternStats: LegacyCompatibleState['patternStats'];
   mockHistory: LegacyCompatibleState['mockHistory'];
 }): ComputedQuantPlan {
@@ -341,13 +343,22 @@ export function computeQuantPlan(opts: {
   const solvedMap = new Map<string, number>();
   const cglPyqSolvedMap = new Map<string, number>();
   let todaySolvedQs = 0;
+  const validTopicById = opts.validPyqTopicById ?? getCachedPyq202526TopicMap();
   for (const [id, rec] of Object.entries(opts.solvedById ?? {})) {
     if (!rec?.subject || !rec?.topic) continue;
     if (mapMockSubjectToPractice(rec.subject) !== 'Quant') continue;
     const ch = mapMockTopicToChapter('Quant', rec.topic);
     if (id.startsWith('pin_')) continue;
     if (id.startsWith('PYQ2526-')) {
-      solvedMap.set(ch, (solvedMap.get(ch) ?? 0) + 1);
+      // Only count IDs that currently exist in `pyq_2025_26.json` under their canonical chapter.
+      // Prevents orphaned/replaced old IDs from inflating Algebra past 120/139 into Trigonometry.
+      if (validTopicById) {
+        const canonicalTopic = validTopicById.get(id);
+        if (!canonicalTopic) continue;
+        solvedMap.set(canonicalTopic, (solvedMap.get(canonicalTopic) ?? 0) + 1);
+      } else {
+        solvedMap.set(ch, (solvedMap.get(ch) ?? 0) + 1);
+      }
       const ts = Number(rec.ts);
       if (Number.isFinite(ts) && ts > 0) {
         const istDate = new Date(ts + 5.5 * 3600_000).toISOString().slice(0, 10);

@@ -179,41 +179,67 @@ export interface Pyq202526Bank {
 }
 
 let cachedPyq202526Bank: Pyq202526Bank | null = null;
+let cachedPyq202526TopicMap: Map<string, string> | null = null;
+let pyq202526InFlight: Promise<Pyq202526Bank> | null = null;
+const pyq202526ReadyListeners = new Set<() => void>();
+
+/** Returns the canonical `questionId -> topic` map once `pyq_2025_26.json` is loaded. */
+export function getCachedPyq202526TopicMap(): Map<string, string> | null {
+  return cachedPyq202526TopicMap;
+}
+
+/** Subscribes to `pyq_2025_26.json` finishing load so roadmap counts re-sync immediately. */
+export function subscribePyq202526Ready(fn: () => void): () => void {
+  pyq202526ReadyListeners.add(fn);
+  return () => pyq202526ReadyListeners.delete(fn);
+}
 
 /** Lazily loads the standalone offline-ready SSC CGL 2025-26 Tier-1 Quant PYQ bank. */
 export async function loadPyq202526Bank(): Promise<Pyq202526Bank> {
   if (cachedPyq202526Bank) return cachedPyq202526Bank;
-  const res = await fetchWithTimeout('./data/pyq_2025_26.json', undefined, 25_000);
-  if (!res.ok) throw new Error(`Failed to load 25-26 PYQ bank (${res.status})`);
-  const rows = (await res.json()) as Pyq202526Row[];
-  const chOrder = new Map<string, number>(ADITYA_CHAPTERS.map((c, idx) => [c.topic, c.ch ?? idx + 1]));
-  const grouped = new Map<string, Pyq202526Bank['questions']>();
-  for (const r of Array.isArray(rows) ? rows : []) {
-    if (!r?.topic || !r.q || !Array.isArray(r.opts) || r.opts.length < 2) continue;
-    const ch = chOrder.get(r.topic) ?? 99;
-    const list = grouped.get(r.topic) ?? [];
-    list.push({
-      id: r.id,
-      ch,
-      topic: r.topic,
-      qNum: list.length + 1,
-      year: Number(r.year) || 2025,
-      shift: String(r.shift || ''),
-      q: String(r.q),
-      img: r.img ? String(r.img) : undefined,
-      opts: r.opts.map(String),
-      ans: Number(r.ans) || 0,
-      sol: String(r.sol || ''),
-      shortcut: r.shortcut ? String(r.shortcut) : undefined,
-    });
-    grouped.set(r.topic, list);
-  }
-  const chapters: ChapterMeta[] = Array.from(grouped.entries())
-    .map(([topic, qs]) => ({ ch: chOrder.get(topic) ?? 99, topic, count: qs.length }))
-    .sort((a, b) => (a.ch ?? 99) - (b.ch ?? 99));
-  const questions = chapters.flatMap((c) => grouped.get(c.topic) ?? []);
-  cachedPyq202526Bank = { chapters, questions };
-  return cachedPyq202526Bank;
+  if (pyq202526InFlight) return pyq202526InFlight;
+  pyq202526InFlight = (async () => {
+    try {
+      const res = await fetchWithTimeout('./data/pyq_2025_26.json', undefined, 25_000);
+      if (!res.ok) throw new Error(`Failed to load 25-26 PYQ bank (${res.status})`);
+      const rows = (await res.json()) as Pyq202526Row[];
+      const chOrder = new Map<string, number>(ADITYA_CHAPTERS.map((c, idx) => [c.topic, c.ch ?? idx + 1]));
+      const grouped = new Map<string, Pyq202526Bank['questions']>();
+      const topicMap = new Map<string, string>();
+      for (const r of Array.isArray(rows) ? rows : []) {
+        if (!r?.topic || !r.q || !Array.isArray(r.opts) || r.opts.length < 2) continue;
+        const ch = chOrder.get(r.topic) ?? 99;
+        const list = grouped.get(r.topic) ?? [];
+        list.push({
+          id: r.id,
+          ch,
+          topic: r.topic,
+          qNum: list.length + 1,
+          year: Number(r.year) || 2025,
+          shift: String(r.shift || ''),
+          q: String(r.q),
+          img: r.img ? String(r.img) : undefined,
+          opts: r.opts.map(String),
+          ans: Number(r.ans) || 0,
+          sol: String(r.sol || ''),
+          shortcut: r.shortcut ? String(r.shortcut) : undefined,
+        });
+        grouped.set(r.topic, list);
+        topicMap.set(r.id, r.topic);
+      }
+      const chapters: ChapterMeta[] = Array.from(grouped.entries())
+        .map(([topic, qs]) => ({ ch: chOrder.get(topic) ?? 99, topic, count: qs.length }))
+        .sort((a, b) => (a.ch ?? 99) - (b.ch ?? 99));
+      const questions = chapters.flatMap((c) => grouped.get(c.topic) ?? []);
+      cachedPyq202526Bank = { chapters, questions };
+      cachedPyq202526TopicMap = topicMap;
+      pyq202526ReadyListeners.forEach((fn) => fn());
+      return cachedPyq202526Bank;
+    } finally {
+      pyq202526InFlight = null;
+    }
+  })();
+  return pyq202526InFlight;
 }
 
 export async function loadPinnacleBank(): Promise<PinnacleBank> {

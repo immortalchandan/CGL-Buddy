@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { usePyq202526TopicMap } from '@/hooks/usePyq202526TopicMap';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -73,6 +74,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
 
   const todayStr = getIstDateStr();
 
+  const pyqTopicMap = usePyq202526TopicMap();
   const plan = useMemo(
     () =>
       computeQuantPlan({
@@ -81,10 +83,11 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
         targetExamDate,
         streak,
         solvedById,
+        validPyqTopicById: pyqTopicMap,
         patternStats,
         mockHistory,
       }),
-    [quantPlan, todayStr, targetExamDate, streak, solvedById, patternStats, mockHistory]
+    [quantPlan, todayStr, targetExamDate, streak, solvedById, pyqTopicMap, patternStats, mockHistory]
   );
 
   const memoryLoop = useMemo(

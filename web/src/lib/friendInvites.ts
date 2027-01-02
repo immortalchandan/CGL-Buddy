@@ -38,7 +38,7 @@ export interface FriendRequestPayload {
 export type StudyNudgeKind = 'fire' | 'catchup' | 'gg';
 
 export const ROADMAP_RIVALS_BOOK = 'pyq2526';
-const PULSE_CACHE_KEY = 'cgl_peer_pulses_v3_pyq2526_100pct';
+const PULSE_CACHE_KEY = 'cgl_peer_pulses_v4_pyq2526_canonical';
 const PULSE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 function sanitizePulseEntry(raw: unknown): OnlineFriendEntry | null {
