@@ -10,6 +10,12 @@ import {
   type NotificationPrefs,
   type NotificationSupportStatus,
 } from '@/lib/notifications';
+import {
+  sendServerTestPush,
+  subscribeToWebPush,
+  syncWebPushPrefs,
+  unsubscribeFromWebPush,
+} from '@/lib/webPush';
 
 /**
  * Compact phone-friendly Notification settings block rendered inside Account & Settings (`AuthModal`).
@@ -25,11 +31,15 @@ export function NotificationSettingsSection() {
   const update = (patch: Partial<NotificationPrefs>) => {
     const next = patchNotificationPrefs(patch);
     setPrefs(next);
+    if (next.enabled && status === 'granted') {
+      void syncWebPushPrefs(next);
+    }
   };
 
   const handleToggleMaster = async () => {
     if (prefs.enabled && status === 'granted') {
       update({ enabled: false });
+      void unsubscribeFromWebPush();
       emitToast('Notifications turned off', 'info');
       return;
     }
@@ -40,7 +50,11 @@ export function NotificationSettingsSection() {
       if (result === 'granted') {
         const next = patchNotificationPrefs({ enabled: true });
         setPrefs(next);
-        emitToast('Phone notifications enabled', 'success');
+        const pushOk = await subscribeToWebPush(next);
+        emitToast(
+          pushOk ? 'Closed-app push enabled on this device' : 'Phone notifications enabled',
+          'success'
+        );
       } else if (result === 'denied') {
         emitToast('Blocked in browser settings — allow notifications for this site', 'warning');
       }
@@ -50,13 +64,20 @@ export function NotificationSettingsSection() {
   };
 
   const handleTest = async () => {
+    const serverRes = await sendServerTestPush();
+    if (serverRes.ok) {
+      emitToast('Server Web Push test sent!', 'success');
+      return;
+    }
     const ok = await showPhoneNotification(
       'CGL-Buddy notifications active',
       'Daily reminders, streak alerts, and friend invites will appear here.',
       { tag: 'cgl-test' }
     );
     emitToast(
-      ok ? 'Test notification sent' : 'Could not show notification on this device',
+      ok
+        ? 'Local test sent (deploy Edge Function for closed-app push)'
+        : 'Could not show notification on this device',
       ok ? 'success' : 'warning'
     );
   };
@@ -157,7 +178,7 @@ export function NotificationSettingsSection() {
 
           <div className="flex items-center justify-between gap-2 pt-1">
             <span className="text-[10.5px] leading-tight" style={{ color: 'var(--text-muted)' }}>
-              Local alerts run while app/shortcut is open or resumed.
+              Device subscribed for closed-app Web Push when server function is active.
             </span>
             <button
               type="button"

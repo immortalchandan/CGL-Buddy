@@ -48,6 +48,7 @@ export default defineConfig({
       registerType: 'prompt',
       manifest: false,
       workbox: {
+        importScripts: ['./push-sw.js'],
         globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
         globIgnores: [
           '**/jspdf.es.min-*.js',

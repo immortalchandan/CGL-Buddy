@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { supabase } from '@/lib/supabase';
+import { triggerFriendWebPush } from '@/lib/webPush';
 import { sanitizeRoomCode } from '@/lib/roomCode';
 
 export interface OnlineFriendEntry {
@@ -209,7 +210,14 @@ export async function sendWhiteboardInvite(opts: {
     questionNo: opts.questionNo,
     sentAt: Date.now(),
   };
-  return sendOneShotBroadcast(inboxTopic(opts.toUserId), 'wb_invite', payload);
+  const ok = await sendOneShotBroadcast(inboxTopic(opts.toUserId), 'wb_invite', payload);
+  void triggerFriendWebPush({
+    toUserId: opts.toUserId,
+    title: `${payload.fromName} invited you to a board`,
+    body: payload.topic ? `Topic: ${payload.topic}` : `Room ${cleanRoom}`,
+    tag: `cgl-inv-${payload.inviteId}`,
+  });
+  return ok;
 }
 
 export async function sendInviteReply(opts: {
@@ -237,13 +245,20 @@ export async function sendStudyNudge(opts: {
   chapter?: string;
 }): Promise<boolean> {
   if (!opts.toUserId || !opts.fromUserId) return false;
-  return sendOneShotBroadcast(inboxTopic(opts.toUserId), 'wb_nudge', {
+  const ok = await sendOneShotBroadcast(inboxTopic(opts.toUserId), 'wb_nudge', {
     fromUserId: opts.fromUserId,
     fromName: (opts.fromName || 'Friend').slice(0, 24),
     kind: opts.kind,
     chapter: opts.chapter ? String(opts.chapter).slice(0, 48) : undefined,
     ts: Date.now(),
   });
+  void triggerFriendWebPush({
+    toUserId: opts.toUserId,
+    title: `${(opts.fromName || 'Friend').slice(0, 24)} nudged you`,
+    body: opts.chapter ? `Keep your streak going on ${opts.chapter}.` : 'Keep your streak going!',
+    tag: `cgl-nudge-${opts.fromUserId}`,
+  });
+  return ok;
 }
 
 export async function sendFriendRequest(opts: {
