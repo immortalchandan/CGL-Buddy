@@ -929,7 +929,7 @@ export function RoughSheet({
       {/* Tool Strip: BOTTOM thumb-zone on mobile (order-3), TOP on tablet/desktop (md:order-2)! */}
       <div
         className="order-3 flex shrink-0 flex-nowrap items-center justify-between gap-1.5 overflow-x-auto border-t px-2 pb-[max(0.4rem,env(safe-area-inset-bottom))] pt-1.5 no-scrollbar md:order-2 md:flex-wrap md:border-b md:border-t-0 md:px-3 md:pb-1.5"
-        style={{ borderColor: borderCol, backgroundColor: chipBg }}
+        style={{ borderColor: borderCol, backgroundColor: headerBg }}
       >
         {mode === 'draw' ? (
           <>

@@ -373,7 +373,7 @@ export function RoadmapRivalsCard({
                         disabled={nudgedId === r.userId}
                         onClick={async () => {
                           setNudgedId(r.userId);
-                          const ok = await sendStudyNudge({
+                          const res = await sendStudyNudge({
                             toUserId: r.userId,
                             fromUserId: session.userId,
                             fromName: myDisplayName,
@@ -381,7 +381,16 @@ export function RoadmapRivalsCard({
                             chapter: r.activeChapter,
                           });
                           window.setTimeout(() => setNudgedId(null), 4000);
-                          emitToast(ok ? `Nudged ${r.name}` : `Could not reach ${r.name}`, ok ? 'success' : 'warning');
+                          if (res.pushSent && res.pushSent > 0) {
+                            emitToast(
+                              `Nudged ${r.name} · ${res.pushSent} ${res.pushSent === 1 ? 'device' : 'devices'}`,
+                              'success'
+                            );
+                          } else if (res.ok) {
+                            emitToast(`Nudged ${r.name} (in-app · phone push off)`, 'success');
+                          } else {
+                            emitToast(`Could not reach ${r.name}`, 'warning');
+                          }
                         }}
                         title="Send a friendly keep-going nudge"
                         className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold disabled:opacity-50"

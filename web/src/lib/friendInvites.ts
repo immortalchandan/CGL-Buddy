@@ -244,25 +244,27 @@ export async function sendStudyNudge(opts: {
   fromName: string;
   kind: StudyNudgeKind;
   chapter?: string;
-}): Promise<boolean> {
-  if (!opts.toUserId || !opts.fromUserId) return false;
-  const ok = await sendOneShotBroadcast(inboxTopic(opts.toUserId), 'wb_nudge', {
-    fromUserId: opts.fromUserId,
-    fromName: (opts.fromName || 'Friend').slice(0, 24),
-    kind: opts.kind,
-    chapter: opts.chapter ? String(opts.chapter).slice(0, 48) : undefined,
-    ts: Date.now(),
-  });
-  void triggerFriendWebPush({
-    toUserId: opts.toUserId,
-    title: `${(opts.fromName || 'Friend').slice(0, 24)} nudged you`,
-    body: opts.chapter ? `Keep your streak going on ${opts.chapter}.` : 'Keep your streak going!',
-    tag: `cgl-nudge-${opts.fromUserId}-${Date.now()}`,
-    url: opts.chapter
-      ? `https://immortalchandan.github.io/CGL-Buddy/#/practice?subject=Quant&topic=${encodeURIComponent(opts.chapter)}&book=pyq2526`
-      : 'https://immortalchandan.github.io/CGL-Buddy/#/quant-plan',
-  });
-  return ok;
+}): Promise<{ ok: boolean; pushSent: number | null }> {
+  if (!opts.toUserId || !opts.fromUserId) return { ok: false, pushSent: null };
+  const [ok, pushSent] = await Promise.all([
+    sendOneShotBroadcast(inboxTopic(opts.toUserId), 'wb_nudge', {
+      fromUserId: opts.fromUserId,
+      fromName: (opts.fromName || 'Friend').slice(0, 24),
+      kind: opts.kind,
+      chapter: opts.chapter ? String(opts.chapter).slice(0, 48) : undefined,
+      ts: Date.now(),
+    }),
+    triggerFriendWebPush({
+      toUserId: opts.toUserId,
+      title: `${(opts.fromName || 'Friend').slice(0, 24)} nudged you`,
+      body: opts.chapter ? `Keep your streak going on ${opts.chapter}.` : 'Keep your streak going!',
+      tag: `cgl-nudge-${opts.fromUserId}-${Date.now()}`,
+      url: opts.chapter
+        ? `https://immortalchandan.github.io/CGL-Buddy/#/practice?subject=Quant&topic=${encodeURIComponent(opts.chapter)}&book=pyq2526`
+        : 'https://immortalchandan.github.io/CGL-Buddy/#/quant-plan',
+    }),
+  ]);
+  return { ok, pushSent };
 }
 
 export async function sendFriendRequest(opts: {

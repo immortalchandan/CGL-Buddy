@@ -194,19 +194,19 @@ export async function getPushDeviceCount(): Promise<number | null> {
   }
 }
 
-/** Best-effort server push for friend invites, requests, and study nudges (when recipient app is closed). */
+/** Best-effort server push for friend invites, requests, and study nudges (returns sent device count when available). */
 export async function triggerFriendWebPush(opts: {
   toUserId: string;
   title: string;
   body: string;
   tag?: string;
   url?: string;
-}): Promise<void> {
+}): Promise<number | null> {
   try {
     const { data } = await supabase.auth.getSession();
     const token = data.session?.access_token;
-    if (!token || !opts.toUserId) return;
-    await fetch(`${SUPABASE_URL}/functions/v1/send-push`, {
+    if (!token || !opts.toUserId) return null;
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/send-push`, {
       method: 'POST',
       headers: {
         apikey: SUPABASE_ANON_KEY,
@@ -222,7 +222,11 @@ export async function triggerFriendWebPush(opts: {
         url: opts.url,
       }),
     });
+    if (!res.ok) return null;
+    const json = (await res.json()) as { sent?: number };
+    return typeof json.sent === 'number' ? json.sent : null;
   } catch {
-    // silently degrade to realtime in-app toast when Edge Function isn't deployed yet
+    // silently degrade to realtime in-app toast when Edge Function isn't reachable
+    return null;
   }
 }

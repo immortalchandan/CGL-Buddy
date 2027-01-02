@@ -27,6 +27,7 @@ export function NotificationInboxButton() {
   const clearAll = useNotifInboxStore((s) => s.clearAll);
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
+  const btnRef = useRef<HTMLButtonElement | null>(null);
 
   const unread = items.filter((x) => !x.read).length;
 
@@ -36,7 +37,10 @@ export function NotificationInboxButton() {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        btnRef.current?.focus();
+      }
     };
     document.addEventListener('mousedown', onDocClick);
     window.addEventListener('keydown', onKey);
@@ -49,12 +53,13 @@ export function NotificationInboxButton() {
   return (
     <div ref={wrapRef} className="relative">
       <button
+        ref={btnRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={unread > 0 ? `Notifications (${unread} unread)` : 'Notifications'}
         aria-expanded={open}
         title="Notifications"
-        className="btn-subtle relative inline-flex h-9 w-9 items-center justify-center rounded-lg sm:h-10 sm:w-10"
+        className="btn-subtle relative inline-flex h-9 w-9 items-center justify-center rounded-lg sm:h-10 sm:w-10 lg:h-8 lg:w-8"
       >
         <Bell className="h-3.5 w-3.5" aria-hidden="true" />
         {unread > 0 && (

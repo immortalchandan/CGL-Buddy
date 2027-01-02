@@ -339,9 +339,35 @@ export function FriendInviteHost() {
       });
     };
     const prefs = readNotificationPrefs();
-    if (prefs.enabled && getNotificationSupportStatus() === 'granted') {
-      void subscribeToWebPush(prefs);
+    const permGranted = getNotificationSupportStatus() === 'granted';
+    if (permGranted) {
+      // Auto-register any already-granted device (PC or phone) unless explicitly disabled on this device.
+      void subscribeToWebPush({ ...prefs, enabled: true });
     }
+
+    const onSwMessage = (ev: MessageEvent) => {
+      const msg = ev.data as { type?: string; title?: string; body?: string; tag?: string; url?: string } | null;
+      if (!msg || msg.type !== 'cgl_push_received' || !msg.title) return;
+      const hashIdx = typeof msg.url === 'string' ? msg.url.indexOf('#') : -1;
+      const route = hashIdx >= 0 ? msg.url!.slice(hashIdx + 1) : undefined;
+      const tag = msg.tag ?? '';
+      const kind = tag.startsWith('cgl-inv-')
+        ? 'invite'
+        : tag.startsWith('cgl-nudge-')
+          ? 'nudge'
+          : tag.startsWith('cgl-freq-')
+            ? 'friend_req'
+            : 'reminder';
+      useNotifInboxStore.getState().pushItem({
+        id: tag ? `sw_${tag}` : undefined,
+        kind,
+        title: msg.title,
+        body: msg.body ?? '',
+        route: route && route.startsWith('/') ? route : undefined,
+      });
+    };
+    navigator.serviceWorker?.addEventListener('message', onSwMessage);
+
     const remInit = window.setTimeout(runReminders, 4000);
     const remTimer = window.setInterval(runReminders, 60_000);
 
@@ -349,6 +375,7 @@ export function FriendInviteHost() {
       window.clearTimeout(remInit);
       window.clearInterval(remTimer);
       document.removeEventListener('visibilitychange', onVis);
+      navigator.serviceWorker?.removeEventListener('message', onSwMessage);
       lobbyReadyRef.current = false;
       lobbyRef.current = null;
       void lobby.untrack();

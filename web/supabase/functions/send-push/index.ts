@@ -93,6 +93,8 @@ Deno.serve(async (req) => {
       const code = (err as { statusCode?: number })?.statusCode;
       if (code === 404 || code === 410) {
         await admin.from('push_subscriptions').delete().eq('endpoint', sub.endpoint);
+      } else {
+        console.error('send-push failed', { code, endpoint: sub.endpoint.slice(0, 64) });
       }
       return false;
     }
@@ -175,18 +177,16 @@ Deno.serve(async (req) => {
   if (mode === 'test') {
     const { data: subs } = await admin.from('push_subscriptions').select('*').eq('user_id', callerId);
     if (!subs?.length) return jsonResp({ ok: false, error: 'No subscribed device found' }, 404);
-    let sent = 0;
-    for (const s of subs as PushSubRow[]) {
-      if (
-        await sendToSub(s, {
+    const results = await Promise.allSettled(
+      (subs as PushSubRow[]).map((s) =>
+        sendToSub(s, {
           title: 'CGL-Buddy push is working',
           body: 'Closed-app notifications are now active on this device.',
           tag: 'cgl-test-push',
         })
-      ) {
-        sent++;
-      }
-    }
+      )
+    );
+    const sent = results.filter((r) => r.status === 'fulfilled' && r.value).length;
     return jsonResp({ ok: sent > 0, sent });
   }
 
@@ -205,10 +205,10 @@ Deno.serve(async (req) => {
       .select('*')
       .eq('user_id', toUserId)
       .eq('friend_alerts', true);
-    let sent = 0;
-    for (const s of (subs ?? []) as PushSubRow[]) {
-      if (await sendToSub(s, { title, body, tag, url })) sent++;
-    }
+    const results = await Promise.allSettled(
+      ((subs ?? []) as PushSubRow[]).map((s) => sendToSub(s, { title, body, tag, url }))
+    );
+    const sent = results.filter((r) => r.status === 'fulfilled' && r.value).length;
     return jsonResp({ ok: true, sent });
   }
 

@@ -19,7 +19,26 @@ self.addEventListener('push', function (event) {
     },
   };
 
-  event.waitUntil(self.registration.showNotification(title, options));
+  event.waitUntil(
+    Promise.all([
+      self.registration.showNotification(title, options),
+      self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
+        for (var i = 0; i < clientList.length; i++) {
+          try {
+            clientList[i].postMessage({
+              type: 'cgl_push_received',
+              title: title,
+              body: options.body,
+              tag: options.tag,
+              url: options.data.url,
+            });
+          } catch (_e) {
+            // ignore closed window
+          }
+        }
+      }),
+    ])
+  );
 });
 
 self.addEventListener('notificationclick', function (event) {
