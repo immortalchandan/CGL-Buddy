@@ -162,7 +162,7 @@ export function setThemeColorMeta(color: string): () => void {
   try {
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (!meta) return () => undefined;
-    const prev = meta.getAttribute('content') ?? '#0b0f17';
+    const prev = meta.getAttribute('content') ?? '#0b0d12';
     meta.setAttribute('content', color);
     return () => {
       try {

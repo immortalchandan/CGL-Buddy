@@ -491,8 +491,8 @@ export function AuthGate({ children }: AuthGateProps) {
           <div className="grid grid-cols-3 gap-1.5">
             {([
               ['dark', 'Dark', '#334155', '#94a3b8'],
-              ['light', 'Paper', '#f3f5f8', '#0f172a'],
-              ['sepia', 'Sepia', '#f3ede0', '#271f16'],
+              ['light', 'Paper', '#e7ebf2', '#0f172a'],
+              ['sepia', 'Sepia', '#efe9dc', '#271f16'],
             ] as const).map(([val, lbl, swatchBg, swatchInk]) => {
               const active = theme === val;
               return (

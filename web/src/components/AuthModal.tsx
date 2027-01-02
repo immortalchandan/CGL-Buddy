@@ -404,9 +404,9 @@ export function AuthModal() {
             </div>
             <div className="grid grid-cols-3 gap-2">
               {([
-                ['dark', 'Dark', '#0b0f17', '#eef2f7'],
-                ['light', 'Paper', '#f3f5f8', '#0f172a'],
-                ['sepia', 'Sepia', '#f3ede0', '#271f16'],
+                ['dark', 'Dark', '#0b0d12', '#eef2f7'],
+                ['light', 'Paper', '#e7ebf2', '#0f172a'],
+                ['sepia', 'Sepia', '#efe9dc', '#271f16'],
               ] as const).map(([val, lbl, swatchBg, swatchInk]) => {
                 const active = theme === val;
                 return (
@@ -415,11 +415,12 @@ export function AuthModal() {
                     type="button"
                     onClick={() => setTheme(val)}
                     aria-pressed={active}
-                    className="flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors"
+                    className="detent-press flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors hover:border-[var(--border-strong)]"
                     style={{
-                      borderColor: active ? 'var(--accent)' : 'var(--border)',
-                      backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
+                      borderColor: active ? 'var(--border-strong)' : 'var(--border)',
+                      backgroundColor: active ? 'var(--surface-2)' : 'transparent',
                       color: active ? 'var(--text)' : 'var(--text-secondary)',
+                      boxShadow: active ? 'var(--hairline-top)' : 'none',
                     }}
                   >
                     <span
