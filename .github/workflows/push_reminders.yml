@@ -20,6 +20,8 @@ jobs:
           fi
           curl -sfS -X POST "https://oqkqwszcmvvjcpbgqdsk.supabase.co/functions/v1/send-push" \
             -H "Content-Type: application/json" \
+            -H "apikey: sb_publishable_h4atRENLErYpJGUK8Nb1dg_2i8BSNcP" \
+            -H "Authorization: Bearer sb_publishable_h4atRENLErYpJGUK8Nb1dg_2i8BSNcP" \
             -H "x-cron-secret: $CRON_SECRET" \
             -d '{"mode":"cron_reminders"}'
           echo ""
