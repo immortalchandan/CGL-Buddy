@@ -19,6 +19,7 @@ import { useNotifInboxStore } from '@/lib/notifInbox';
 import {
   checkLocalStudyReminders,
   getNotificationSupportStatus,
+  isNotifExplicitlyOptedOut,
   readNotificationPrefs,
   showPhoneNotification,
 } from '@/lib/notifications';
@@ -340,7 +341,7 @@ export function FriendInviteHost() {
     };
     const prefs = readNotificationPrefs();
     const permGranted = getNotificationSupportStatus() === 'granted';
-    if (permGranted) {
+    if (permGranted && !isNotifExplicitlyOptedOut()) {
       // Auto-register any already-granted device (PC or phone) unless explicitly disabled on this device.
       void subscribeToWebPush({ ...prefs, enabled: true });
     }

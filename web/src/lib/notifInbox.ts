@@ -48,16 +48,28 @@ interface NotifInboxStore {
 export const useNotifInboxStore = create<NotifInboxStore>((set, get) => ({
   items: readStored(),
   pushItem: (incoming) => {
-    const id = incoming.id ?? `ni_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-    const prev = get().items.filter((x) => x.id !== id);
+    const now = Date.now();
+    const title = incoming.title.slice(0, 80);
+    const body = incoming.body.slice(0, 180);
+    const id = incoming.id ?? `ni_${now.toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    // Dedupe identical alerts arriving from both realtime broadcast and SW push postMessage within 15s.
+    const existing = get().items;
+    if (
+      existing.some(
+        (x) => (x.id === id || (x.title === title && x.body === body)) && now - x.ts < 15_000
+      )
+    ) {
+      return;
+    }
+    const prev = existing.filter((x) => x.id !== id);
     const next: NotifInboxItem[] = [
       {
         id,
         kind: incoming.kind,
-        title: incoming.title.slice(0, 80),
-        body: incoming.body.slice(0, 180),
+        title,
+        body,
         route: incoming.route,
-        ts: Date.now(),
+        ts: now,
         read: false,
       },
       ...prev,

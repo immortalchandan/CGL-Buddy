@@ -11,6 +11,24 @@ export interface NotificationPrefs {
 }
 
 const PREFS_KEY = 'cgl_buddy_notif_prefs_v1';
+const OPTOUT_KEY = 'cgl_buddy_notif_optout_v1';
+
+export function isNotifExplicitlyOptedOut(): boolean {
+  try {
+    return localStorage.getItem(OPTOUT_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function setNotifExplicitOptOut(off: boolean): void {
+  try {
+    if (off) localStorage.setItem(OPTOUT_KEY, '1');
+    else localStorage.removeItem(OPTOUT_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
 
 const DEFAULT_PREFS: NotificationPrefs = {
   enabled: false,

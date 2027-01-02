@@ -6,6 +6,7 @@ import {
   patchNotificationPrefs,
   readNotificationPrefs,
   requestPhoneNotificationPermission,
+  setNotifExplicitOptOut,
   showPhoneNotification,
   type NotificationPrefs,
   type NotificationSupportStatus,
@@ -57,8 +58,10 @@ export function NotificationSettingsSection() {
 
   const handleToggleMaster = async () => {
     if (prefs.enabled && status === 'granted') {
+      setNotifExplicitOptOut(true);
       update({ enabled: false });
       void unsubscribeFromWebPush();
+      setDeviceCount((c) => (typeof c === 'number' && c > 0 ? c - 1 : 0));
       emitToast('Notifications turned off', 'info');
       return;
     }
@@ -67,6 +70,7 @@ export function NotificationSettingsSection() {
       const result = await requestPhoneNotificationPermission();
       setStatus(result);
       if (result === 'granted') {
+        setNotifExplicitOptOut(false);
         const next = patchNotificationPrefs({ enabled: true });
         setPrefs(next);
         const pushOk = await subscribeToWebPush(next);
