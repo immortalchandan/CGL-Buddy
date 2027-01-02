@@ -22,6 +22,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { FocusTimer } from '@/components/FocusTimer';
+import { NotificationInboxButton } from '@/components/NotificationInboxButton';
 const CommandPalette = lazy(() => import('@/components/CommandPalette').then((m) => ({ default: m.CommandPalette })));
 const ShortcutModal = lazy(() => import('@/components/ShortcutModal').then((m) => ({ default: m.ShortcutModal })));
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
@@ -544,6 +545,8 @@ export function Layout() {
             </button>
 
             <FocusTimer />
+
+            <NotificationInboxButton />
 
             <button
               type="button"

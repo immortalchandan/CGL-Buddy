@@ -1,0 +1,25 @@
+name: Send Scheduled Web Push Reminders
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  trigger-reminders:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Supabase send-push cron_reminders
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::warning::Missing CRON_SECRET repo secret (Settings -> Secrets and variables -> Actions). Skipping scheduled push."
+            exit 0
+          fi
+          curl -sfS -X POST "https://oqkqwszcmvvjcpbgqdsk.supabase.co/functions/v1/send-push" \
+            -H "Content-Type: application/json" \
+            -H "x-cron-secret: $CRON_SECRET" \
+            -d '{"mode":"cron_reminders"}'
+          echo ""

@@ -187,7 +187,12 @@ export async function checkLocalStudyReminders(ctx: {
     const ok = await showPhoneNotification(
       `Protect your ${ctx.streak}-day streak`,
       'Solve even 1 quick 25–26 PYQ question before midnight IST to keep your streak alive.',
-      { tag: `cgl-streak-${today}` }
+      {
+        tag: `cgl-streak-${today}`,
+        url: ctx.activeChapter
+          ? `./#/practice?subject=Quant&topic=${encodeURIComponent(ctx.activeChapter)}&book=pyq2526`
+          : './#/quant-plan',
+      }
     );
     if (ok) patchNotificationPrefs({ lastStreakSentDate: today });
     return;
@@ -204,7 +209,12 @@ export async function checkLocalStudyReminders(ctx: {
     const ok = await showPhoneNotification(
       'CGL-Buddy study reminder',
       `Time for a calm session on ${target}.`,
-      { tag: `cgl-daily-${today}` }
+      {
+        tag: `cgl-daily-${today}`,
+        url: ctx.activeChapter
+          ? `./#/practice?subject=Quant&topic=${encodeURIComponent(ctx.activeChapter)}&book=pyq2526`
+          : './#/quant-plan',
+      }
     );
     if (ok) patchNotificationPrefs({ lastDailySentDate: today });
   }

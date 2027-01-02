@@ -15,6 +15,7 @@ import {
   type OnlineFriendEntry,
   type WhiteboardInvitePayload,
 } from '@/lib/friendInvites';
+import { useNotifInboxStore } from '@/lib/notifInbox';
 import {
   checkLocalStudyReminders,
   getNotificationSupportStatus,
@@ -209,6 +210,13 @@ export function FriendInviteHost() {
           sentAt: Number(payload.sentAt) || Date.now(),
         };
         setInvite(p);
+        useNotifInboxStore.getState().pushItem({
+          id: `inv_${p.inviteId}`,
+          kind: 'invite',
+          title: `${p.fromName} invited you to a board`,
+          body: p.topic ? `Topic: ${p.topic}` : `Room ${p.roomId}`,
+          route: `/board?room=${encodeURIComponent(p.roomId)}`,
+        });
         if (document.visibilityState !== 'visible') {
           const prefs = readNotificationPrefs();
           if (prefs.enabled && prefs.friendAlerts) {
@@ -249,6 +257,13 @@ export function FriendInviteHost() {
         setFriendReqs((prev) =>
           prev.some((x) => x.fromUserId === fromId) ? prev : [...prev, nextReq].slice(0, 10)
         );
+        useNotifInboxStore.getState().pushItem({
+          id: `freq_${nextReq.reqId}`,
+          kind: 'friend_req',
+          title: 'New friend request',
+          body: `${nextReq.fromName} wants to study with you.`,
+          route: '/quant-plan?focus=rivals',
+        });
         if (document.visibilityState !== 'visible') {
           const prefs = readNotificationPrefs();
           if (prefs.enabled && prefs.friendAlerts) {
@@ -294,6 +309,14 @@ export function FriendInviteHost() {
         const who = String(payload.fromName).slice(0, 24);
         const ch = payload.chapter ? ` on ${String(payload.chapter).slice(0, 32)}` : '';
         emitToast(`${who} nudged you${ch} · keep the streak going`, 'info');
+        useNotifInboxStore.getState().pushItem({
+          kind: 'nudge',
+          title: `${who} nudged you`,
+          body: `Keep your streak going${ch}.`,
+          route: payload.chapter
+            ? `/practice?subject=Quant&topic=${encodeURIComponent(String(payload.chapter))}&book=pyq2526`
+            : '/quant-plan',
+        });
         if (document.visibilityState !== 'visible') {
           const prefs = readNotificationPrefs();
           if (prefs.enabled && prefs.friendAlerts) {

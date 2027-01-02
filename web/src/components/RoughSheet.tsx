@@ -774,6 +774,7 @@ export function RoughSheet({
 
   if (!open) return null;
 
+  const headerBg = forceLight ? '#ffffff' : 'var(--surface-solid, #13161c)';
   const surfaceBg = forceLight
     ? peek
       ? 'rgba(255, 255, 255, 0.86)'
@@ -823,7 +824,7 @@ export function RoughSheet({
       {/* Compact Single-Row Header Bar (prevents wrapping on iPhone 16 Pro Max portrait) */}
       <div
         className="order-1 flex shrink-0 flex-nowrap items-center justify-between gap-1.5 overflow-x-auto border-b px-2.5 py-1.5 no-scrollbar sm:px-3 sm:py-2"
-        style={{ borderColor: borderCol }}
+        style={{ borderColor: borderCol, backgroundColor: headerBg }}
       >
         <div className="flex shrink-0 items-center gap-1.5">
           <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold sm:text-xs">

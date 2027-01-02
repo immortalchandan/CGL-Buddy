@@ -216,6 +216,7 @@ export async function sendWhiteboardInvite(opts: {
     title: `${payload.fromName} invited you to a board`,
     body: payload.topic ? `Topic: ${payload.topic}` : `Room ${cleanRoom}`,
     tag: `cgl-inv-${payload.inviteId}`,
+    url: `https://immortalchandan.github.io/CGL-Buddy/#/board?room=${encodeURIComponent(cleanRoom)}`,
   });
   return ok;
 }
@@ -257,6 +258,9 @@ export async function sendStudyNudge(opts: {
     title: `${(opts.fromName || 'Friend').slice(0, 24)} nudged you`,
     body: opts.chapter ? `Keep your streak going on ${opts.chapter}.` : 'Keep your streak going!',
     tag: `cgl-nudge-${opts.fromUserId}`,
+    url: opts.chapter
+      ? `https://immortalchandan.github.io/CGL-Buddy/#/practice?subject=Quant&topic=${encodeURIComponent(opts.chapter)}&book=pyq2526`
+      : 'https://immortalchandan.github.io/CGL-Buddy/#/quant-plan',
   });
   return ok;
 }
@@ -279,6 +283,7 @@ export async function sendFriendRequest(opts: {
     title: 'New friend request',
     body: `${payload.fromName} wants to study with you on CGL-Buddy.`,
     tag: `cgl-freq-${opts.fromUserId}`,
+    url: 'https://immortalchandan.github.io/CGL-Buddy/#/quant-plan?focus=rivals',
   });
   return ok;
 }

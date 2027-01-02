@@ -727,6 +727,21 @@ html[data-modal-open="1"] [data-app-stack]:not(:has(.zen-backdrop)) {
   border-radius: var(--r-card);
 }
 
+/* Static surface & layout rules that MUST apply regardless of reduced-motion preference */
+.zen-backdrop {
+  background-color: var(--bg);
+}
+.modal-panel {
+  background-color: var(--surface);
+}
+.milestone-glow {
+  border-color: var(--success-border);
+}
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -777,9 +792,6 @@ html[data-modal-open="1"] [data-app-stack]:not(:has(.zen-backdrop)) {
   .answer-shake {
     animation: answerShake 0.28s var(--ease-spring);
   }
-  .zen-backdrop {
-    background-color: var(--bg);
-  }
   .icon-draw path,
   .icon-draw line,
   .icon-draw polyline {
@@ -808,13 +820,6 @@ html[data-modal-open="1"] [data-app-stack]:not(:has(.zen-backdrop)) {
     transform-origin: center;
     animation: dotPop 0.26s var(--ease-spring) both;
   }
-  .milestone-glow {
-    border-color: var(--success-border);
-  }
-  .cv-auto {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 120px;
-  }
   .option-row:not(:disabled) {
     transition: transform 130ms var(--ease-spring), border-color var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) var(--ease-spring);
   }
@@ -836,7 +841,6 @@ html[data-modal-open="1"] [data-app-stack]:not(:has(.zen-backdrop)) {
     animation: modalFadeIn 0.14s ease-out both;
   }
   .modal-panel {
-    background-color: var(--surface);
     animation: modalPanelIn 220ms var(--ease-spring) both;
   }
   .sheet-panel {
