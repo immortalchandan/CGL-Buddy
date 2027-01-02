@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { pushCloudProgress } from '@/lib/cloudSync';
 import { useAppStore } from '@/store/useAppStore';
 
-/** Maps Quant topic names in CGL-Buddy to chapter IDs (1–16) inside `complete-maths-revision.html`. */
+/** Maps Quant topic names in CGL-Buddy to chapter IDs (1–17) inside `complete-maths-revision.html`. */
 export const MATHS_GUIDE_CHAPTER_MAP: Readonly<Record<string, number>> = {
   'Number System': 1,
   'LCM & HCF': 2,
@@ -28,6 +28,7 @@ export const MATHS_GUIDE_CHAPTER_MAP: Readonly<Record<string, number>> = {
   'Mensuration 2D & 3D': 14,
   'Co-ordinate Geometry': 15,
   Algebra: 16,
+  Trigonometry: 17,
 };
 
 const CHAPTER_TO_PRACTICE_TOPIC: Readonly<Record<number, string>> = {
@@ -47,6 +48,7 @@ const CHAPTER_TO_PRACTICE_TOPIC: Readonly<Record<number, string>> = {
   14: 'Mensuration 2D & 3D',
   15: 'Co-ordinate Geometry',
   16: 'Algebra',
+  17: 'Trigonometry',
 };
 
 export function getMathsGuideChapterId(topic: string): number | null {
@@ -64,14 +66,14 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
 
   const initialChId = useMemo(() => {
     const rawCh = Number(searchParams.get('ch') || defaultCh || 0);
-    if (Number.isInteger(rawCh) && rawCh >= 1 && rawCh <= 16) return rawCh;
+    if (Number.isInteger(rawCh) && rawCh >= 1 && rawCh <= 17) return rawCh;
     const topicParam = searchParams.get('topic');
     if (topicParam && MATHS_GUIDE_CHAPTER_MAP[topicParam]) return MATHS_GUIDE_CHAPTER_MAP[topicParam];
     const cloudLast = conceptsProgress?.lastChapterId;
-    if (cloudLast && Number.isInteger(cloudLast) && cloudLast >= 1 && cloudLast <= 16) return cloudLast;
+    if (cloudLast && Number.isInteger(cloudLast) && cloudLast >= 1 && cloudLast <= 17) return cloudLast;
     try {
       const saved = Number(localStorage.getItem('cgl_concepts_last_ch') || 0);
-      if (Number.isInteger(saved) && saved >= 1 && saved <= 16) return saved;
+      if (Number.isInteger(saved) && saved >= 1 && saved <= 17) return saved;
     } catch {
       // ignore storage errors
     }
@@ -130,7 +132,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
         return;
       }
       if (data.type !== 'cgl:concepts-state') return;
-      if (typeof data.chId === 'number' && data.chId >= 1 && data.chId <= 16) {
+      if (typeof data.chId === 'number' && data.chId >= 1 && data.chId <= 17) {
         setActiveChId(data.chId);
         try { localStorage.setItem('cgl_concepts_last_ch', String(data.chId)); } catch { /* ignore */ }
       }
@@ -142,7 +144,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
         const nextBm = Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [];
         const nextFc = Array.isArray(parsed.masteredFcIds) ? parsed.masteredFcIds : [];
         const nextCh =
-          typeof data.chId === 'number' && data.chId >= 1 && data.chId <= 16
+          typeof data.chId === 'number' && data.chId >= 1 && data.chId <= 17
             ? data.chId
             : activeChIdRef.current;
         const cur = useAppStore.getState().conceptsProgress;
@@ -345,7 +347,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
         )}
         <iframe
           ref={iframeRef}
-          title="Concepts — 16 Chapters · 106 Sub-Topics"
+          title="Concepts — 17 Chapters · 116 Sub-Topics"
           src={initialSrcRef.current}
           scrolling="no"
           onLoad={handleLoad}

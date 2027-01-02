@@ -607,7 +607,7 @@ export function VaultPage() {
           >
             <div className="min-w-0">
               <div className="text-xs font-semibold" style={{ color: 'var(--text)' }}>
-                Complete Maths Revision Guide (16 Chapters · 106 Sub-Topics)
+                Complete Maths Revision Guide (17 Chapters · 116 Sub-Topics)
               </div>
               <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
                 Worked examples · Reciprocal &amp; Successive % Calcs · 52 Flashcards · 27-Q Drill

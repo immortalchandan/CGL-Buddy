@@ -511,7 +511,7 @@ export function Layout() {
               onPointerDown={() => prefetchRoute('/maths-revision')}
               className="btn-subtle inline-flex h-9 w-9 items-center justify-center rounded-lg sm:h-10 sm:w-10 lg:hidden"
               aria-label="Open Concepts (Maths Revision)"
-              title="Concepts (16 Chapters)"
+              title="Concepts (17 Chapters)"
             >
               <GraduationCap className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} aria-hidden="true" />
             </NavLink>
