@@ -20,9 +20,51 @@ import { CountUp } from '@/components/CountUp';
 const RoadmapRivalsCard = lazy(() => import('@/components/RoadmapRivalsCard').then((m) => ({ default: m.RoadmapRivalsCard })));
 import { emitToast } from '@/components/ToastHost';
 
-function headingDateLabel(): string {
-  const d = new Date(Date.now() + 5.5 * 3600_000);
-  return `Today · ${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`;
+const DAILY_QUOTES: ReadonlyArray<string> = [
+  'Small daily sets beat one exhausting weekend marathon.',
+  'Accuracy first. Speed follows familiarity.',
+  'Every wrong question you revise is a mark saved on exam day.',
+  'Consistency compounds faster than talent.',
+  'Master the easy and medium questions—they carry the cutoff.',
+  'One calm chapter a day builds an unshakeable foundation.',
+  'Don’t chase 100 new tricks; drill the 20 that repeat every shift.',
+  'Reviewing mistakes takes five minutes and pays back for months.',
+  'Discipline shows up on the days motivation stays home.',
+  'Slow is smooth, and smooth becomes fast under a timer.',
+  'Protect the streak—even ten sharp questions count today.',
+  'Clarity beats cramming. Understand the concept once, keep it forever.',
+  'Mocks show the gap; calm practice closes it.',
+  'Your future rank is built in quiet, unglamorous study hours.',
+  'Read the question twice, solve once.',
+  'Show up, lock in, stop scrolling, finish the set.',
+  'The cutoff rewards steady performers, not lucky streaks.',
+  'Write fewer steps; think one step sharper.',
+  'Trust the process—progress hides until it jumps.',
+  'A solved backlog weighs nothing; an ignored one compounds.',
+  'Keep the rough sheet clean and your thinking stays clean.',
+  'Stop guessing options—earn every mark with logic.',
+  'Win the first thirty minutes of your study day.',
+  'One percent sharper today than yesterday is plenty.',
+  'Hard chapters feel heavy only until the first fifty questions.',
+  'Focus on what you can control: today’s target and sleep.',
+  'Shortcuts save seconds; concepts save the paper.',
+  'You don’t need a perfect mood to solve twenty PYQs.',
+  'Energy follows action—start with just one question.',
+  'Finish today’s plan, then rest guilt-free.',
+];
+
+function getIstGreeting(name: string): string {
+  const ist = new Date(Date.now() + 5.5 * 3600_000);
+  const hour = ist.getUTCHours();
+  const salutation = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const clean = name.trim();
+  return clean ? `${salutation}, ${clean}` : salutation;
+}
+
+function getDailyQuote(istDateStr: string): string {
+  const days = Math.floor(Date.parse(`${istDateStr}T00:00:00Z`) / 86400_000);
+  const idx = Number.isFinite(days) ? Math.abs(days) % DAILY_QUOTES.length : 0;
+  return DAILY_QUOTES[idx];
 }
 
 export function Dashboard() {
@@ -46,6 +88,8 @@ export function Dashboard() {
     runViewTransition(() => navigate(to));
   };
   const {
+    hunterName,
+    session,
     streak,
     streakFreezeCount = 0,
     tierMode,
@@ -76,7 +120,7 @@ export function Dashboard() {
     balancedPlan = false,
     setBalancedPlan,
   } = useAppStore(
-    useShallow((s) => ({ streak: s.streak, streakFreezeCount: s.streakFreezeCount, tierMode: s.tierMode, targetExamDate: s.targetExamDate, setTargetExamDate: s.setTargetExamDate, targetTier2Cutoff: s.targetTier2Cutoff, setTargetTier2Cutoff: s.setTargetTier2Cutoff, totalSolved: s.totalSolved, totalCorrect: s.totalCorrect, totalTimeSec: s.totalTimeSec, todaySolvedDate: s.todaySolvedDate, todaySolvedCount: s.todaySolvedCount, projectedTier2: s.projectedTier2, mockHistory: s.mockHistory, patternStats: s.patternStats, shadows: s.shadows, owsProgress: s.owsProgress, solvedById: s.solvedById, dailyActivity: s.dailyActivity, focusedMinutesByDate: s.focusedMinutesByDate, chapterResume: s.chapterResume, quantPlan: s.quantPlan, gsPlan: s.gsPlan, gsV2: s.gsV2, typeSrs: s.typeSrs, tipDismissed: s.tipDismissed, dismissTip: s.dismissTip, balancedPlan: s.balancedPlan, setBalancedPlan: s.setBalancedPlan })),
+    useShallow((s) => ({ hunterName: s.hunterName, session: s.session, streak: s.streak, streakFreezeCount: s.streakFreezeCount, tierMode: s.tierMode, targetExamDate: s.targetExamDate, setTargetExamDate: s.setTargetExamDate, targetTier2Cutoff: s.targetTier2Cutoff, setTargetTier2Cutoff: s.setTargetTier2Cutoff, totalSolved: s.totalSolved, totalCorrect: s.totalCorrect, totalTimeSec: s.totalTimeSec, todaySolvedDate: s.todaySolvedDate, todaySolvedCount: s.todaySolvedCount, projectedTier2: s.projectedTier2, mockHistory: s.mockHistory, patternStats: s.patternStats, shadows: s.shadows, owsProgress: s.owsProgress, solvedById: s.solvedById, dailyActivity: s.dailyActivity, focusedMinutesByDate: s.focusedMinutesByDate, chapterResume: s.chapterResume, quantPlan: s.quantPlan, gsPlan: s.gsPlan, gsV2: s.gsV2, typeSrs: s.typeSrs, tipDismissed: s.tipDismissed, dismissTip: s.dismissTip, balancedPlan: s.balancedPlan, setBalancedPlan: s.setBalancedPlan })),
   );
 
   const [editingGoal, setEditingGoal] = useState(false);
@@ -453,8 +497,15 @@ export function Dashboard() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-[24px] font-medium tracking-tight sm:text-[28px]">
-            {headingDateLabel()}
+            {getIstGreeting(
+              hunterName && hunterName !== 'Aspirant'
+                ? hunterName
+                : session?.email?.split('@')[0] || 'Aspirant'
+            )}
           </h1>
+          <p className="mt-1 text-[13px] italic leading-snug" style={{ color: 'var(--text-muted)' }}>
+            “{getDailyQuote(todayStr)}”
+          </p>
           <p className="tabular-nums mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
             <span>
               {editingDate ? (
