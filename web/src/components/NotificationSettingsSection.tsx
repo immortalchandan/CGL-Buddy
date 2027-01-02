@@ -1,0 +1,175 @@
+import { useState } from 'react';
+import { Bell, BellOff, Send, Smartphone } from 'lucide-react';
+import { emitToast } from '@/components/ToastHost';
+import {
+  getNotificationSupportStatus,
+  patchNotificationPrefs,
+  readNotificationPrefs,
+  requestPhoneNotificationPermission,
+  showPhoneNotification,
+  type NotificationPrefs,
+  type NotificationSupportStatus,
+} from '@/lib/notifications';
+
+/**
+ * Compact phone-friendly Notification settings block rendered inside Account & Settings (`AuthModal`).
+ * Keeps Dashboard completely clutter-free while supporting iOS 16.4+ PWA & Android Chrome notifications.
+ */
+export function NotificationSettingsSection() {
+  const [status, setStatus] = useState<NotificationSupportStatus>(() =>
+    getNotificationSupportStatus()
+  );
+  const [prefs, setPrefs] = useState<NotificationPrefs>(() => readNotificationPrefs());
+  const [busy, setBusy] = useState(false);
+
+  const update = (patch: Partial<NotificationPrefs>) => {
+    const next = patchNotificationPrefs(patch);
+    setPrefs(next);
+  };
+
+  const handleToggleMaster = async () => {
+    if (prefs.enabled && status === 'granted') {
+      update({ enabled: false });
+      emitToast('Notifications turned off', 'info');
+      return;
+    }
+    setBusy(true);
+    try {
+      const result = await requestPhoneNotificationPermission();
+      setStatus(result);
+      if (result === 'granted') {
+        const next = patchNotificationPrefs({ enabled: true });
+        setPrefs(next);
+        emitToast('Phone notifications enabled', 'success');
+      } else if (result === 'denied') {
+        emitToast('Blocked in browser settings — allow notifications for this site', 'warning');
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleTest = async () => {
+    const ok = await showPhoneNotification(
+      'CGL-Buddy notifications active',
+      'Daily reminders, streak alerts, and friend invites will appear here.',
+      { tag: 'cgl-test' }
+    );
+    emitToast(
+      ok ? 'Test notification sent' : 'Could not show notification on this device',
+      ok ? 'success' : 'warning'
+    );
+  };
+
+  const active = prefs.enabled && status === 'granted';
+
+  return (
+    <div className="mt-4 border-t pt-3.5" style={{ borderColor: 'var(--border)' }}>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+          {active ? (
+            <Bell className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+          ) : (
+            <BellOff className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          <span>Phone Notifications</span>
+        </div>
+        {status !== 'ios_needs_install' && status !== 'unsupported' && (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => void handleToggleMaster()}
+            aria-pressed={active}
+            className={`${active ? 'btn-subtle' : 'btn-cta'} min-h-[32px] rounded-lg px-2.5 text-[11px] font-semibold disabled:opacity-60`}
+          >
+            {busy ? 'Enabling…' : active ? 'On' : 'Enable'}
+          </button>
+        )}
+      </div>
+
+      {status === 'ios_needs_install' && (
+        <div
+          className="flex items-start gap-2 rounded-lg border px-2.5 py-2 text-[11px] leading-snug"
+          style={{
+            borderColor: 'var(--border)',
+            backgroundColor: 'var(--surface-2)',
+            color: 'var(--text-secondary)',
+          }}
+        >
+          <Smartphone className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+          <span>On iPhone, tap Share → Add to Home Screen, then open CGL-Buddy from your Home Screen to enable notifications.</span>
+        </div>
+      )}
+
+      {status === 'unsupported' && (
+        <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+          This browser does not support Web Notifications.
+        </p>
+      )}
+
+      {status === 'denied' && (
+        <p className="text-[11px]" style={{ color: 'var(--warning)' }}>
+          Notifications are blocked for this site. Re-enable them in your phone&apos;s browser / app settings.
+        </p>
+      )}
+
+      {active && (
+        <div className="space-y-2 pt-1 text-xs">
+          <div className="flex items-center justify-between gap-2">
+            <label className="flex items-center gap-2 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+              <input
+                type="checkbox"
+                checked={prefs.dailyReminder}
+                onChange={(e) => update({ dailyReminder: e.target.checked })}
+                className="h-4 w-4 accent-[var(--accent)]"
+              />
+              Daily reminder (IST)
+            </label>
+            <input
+              type="time"
+              aria-label="Daily reminder time"
+              value={prefs.reminderTime}
+              disabled={!prefs.dailyReminder}
+              onChange={(e) => update({ reminderTime: e.target.value })}
+              className="input-studio h-8 rounded-lg px-2 text-base tabular-nums disabled:opacity-50 sm:text-xs"
+            />
+          </div>
+
+          <label className="flex items-center gap-2 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+            <input
+              type="checkbox"
+              checked={prefs.streakGuard}
+              onChange={(e) => update({ streakGuard: e.target.checked })}
+              className="h-4 w-4 accent-[var(--accent)]"
+            />
+            Streak guard (8 PM IST)
+          </label>
+
+          <label className="flex items-center gap-2 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+            <input
+              type="checkbox"
+              checked={prefs.friendAlerts}
+              onChange={(e) => update({ friendAlerts: e.target.checked })}
+              className="h-4 w-4 accent-[var(--accent)]"
+            />
+            Friend invites &amp; nudges
+          </label>
+
+          <div className="flex items-center justify-between gap-2 pt-1">
+            <span className="text-[10.5px] leading-tight" style={{ color: 'var(--text-muted)' }}>
+              Local alerts run while app/shortcut is open or resumed.
+            </span>
+            <button
+              type="button"
+              onClick={() => void handleTest()}
+              className="btn-subtle inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold"
+            >
+              <Send className="h-3 w-3" aria-hidden="true" />
+              Test
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

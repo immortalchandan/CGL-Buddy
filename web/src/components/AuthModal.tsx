@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Cloud, RefreshCw, X } from 'lucide-react';
+import { NotificationSettingsSection } from '@/components/NotificationSettingsSection';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { supabase } from '@/lib/supabase';
 import { pullCloudProgress, pushCloudProgress, resetCloudSyncGuard } from '@/lib/cloudSync';
@@ -459,6 +460,7 @@ export function AuthModal() {
                 );
               })}
             </div>
+            <NotificationSettingsSection />
           </div>
         )}
       </div>

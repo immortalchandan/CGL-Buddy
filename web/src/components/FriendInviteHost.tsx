@@ -15,6 +15,11 @@ import {
   type OnlineFriendEntry,
   type WhiteboardInvitePayload,
 } from '@/lib/friendInvites';
+import {
+  checkLocalStudyReminders,
+  readNotificationPrefs,
+  showPhoneNotification,
+} from '@/lib/notifications';
 import { usePyq202526TopicMap } from '@/hooks/usePyq202526TopicMap';
 import { computeQuantPlan } from '@/lib/quantPlan';
 import { supabase } from '@/lib/supabase';
@@ -202,6 +207,16 @@ export function FriendInviteHost() {
           sentAt: Number(payload.sentAt) || Date.now(),
         };
         setInvite(p);
+        if (document.visibilityState !== 'visible') {
+          const prefs = readNotificationPrefs();
+          if (prefs.enabled && prefs.friendAlerts) {
+            void showPhoneNotification(
+              `${p.fromName} invited you to a board`,
+              p.topic ? `Topic: ${p.topic}` : `Room ${p.roomId}`,
+              { tag: `cgl-inv-${p.inviteId}` }
+            );
+          }
+        }
       })
       .on('broadcast', { event: 'friend_req' }, ({ payload }) => {
         if (!payload?.fromUserId) return;
@@ -232,6 +247,16 @@ export function FriendInviteHost() {
         setFriendReqs((prev) =>
           prev.some((x) => x.fromUserId === fromId) ? prev : [...prev, nextReq].slice(0, 10)
         );
+        if (document.visibilityState !== 'visible') {
+          const prefs = readNotificationPrefs();
+          if (prefs.enabled && prefs.friendAlerts) {
+            void showPhoneNotification(
+              'New friend request',
+              `${nextReq.fromName} wants to study with you on CGL-Buddy.`,
+              { tag: `cgl-freq-${fromId}` }
+            );
+          }
+        }
       })
       .on('broadcast', { event: 'friend_reply' }, ({ payload }) => {
         if (!payload?.fromUserId || !payload?.fromName) return;
@@ -267,10 +292,33 @@ export function FriendInviteHost() {
         const who = String(payload.fromName).slice(0, 24);
         const ch = payload.chapter ? ` on ${String(payload.chapter).slice(0, 32)}` : '';
         emitToast(`${who} nudged you${ch} · keep the streak going`, 'info');
+        if (document.visibilityState !== 'visible') {
+          const prefs = readNotificationPrefs();
+          if (prefs.enabled && prefs.friendAlerts) {
+            void showPhoneNotification(
+              `${who} nudged you`,
+              `Keep your streak going${ch}.`,
+              { tag: `cgl-nudge-${fromId}` }
+            );
+          }
+        }
       });
     inbox.subscribe();
 
+    const runReminders = () => {
+      const p = myPulseRef.current;
+      void checkLocalStudyReminders({
+        solvedToday: p?.todaySolved ?? 0,
+        streak: p?.streak ?? 0,
+        activeChapter: p?.activeChapter,
+      });
+    };
+    const remInit = window.setTimeout(runReminders, 4000);
+    const remTimer = window.setInterval(runReminders, 60_000);
+
     return () => {
+      window.clearTimeout(remInit);
+      window.clearInterval(remTimer);
       document.removeEventListener('visibilitychange', onVis);
       lobbyReadyRef.current = false;
       lobbyRef.current = null;
