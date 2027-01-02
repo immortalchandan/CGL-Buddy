@@ -89,9 +89,9 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
   activeChIdRef.current = activeChId;
   const [progress, setProgress] = useState<{ revised: number; total: number } | null>(null);
 
-  // Pin initial src so live theme, accent, or chapter updates never reload or flash the iframe
+  // Pin initial src with cache-buster so browsers/PWAs never serve a stale iframe HTML after content updates
   const initialSrcRef = useRef(
-    `./complete-maths-revision.html#theme=${iframeTheme}&accent=${accent}&ch=${initialChId}&embedded=1`
+    `./complete-maths-revision.html?v=17-cosec#theme=${iframeTheme}&accent=${accent}&ch=${initialChId}&embedded=1`
   );
 
   // Instant theme + accent sync without iframe reload
