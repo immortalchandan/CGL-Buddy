@@ -630,13 +630,44 @@ export function PracticePage() {
     const tParam = searchParams.get('topic');
     const bParam = searchParams.get('book') as QuantBook | null;
     const pParam = searchParams.get('pattern') || '';
-    if (!rawSubj && !tParam) {
+    const modeParam = searchParams.get('mode') || '';
+    if (!rawSubj && !tParam && !modeParam) {
       deepLinkHandledRef.current = '';
       return;
     }
-    const key = `${rawSubj ?? ''}|${tParam ?? ''}|${bParam ?? ''}|${pParam}`;
+    const key = `${rawSubj ?? ''}|${tParam ?? ''}|${bParam ?? ''}|${pParam}|${modeParam}`;
     if (deepLinkHandledRef.current === key) return;
     deepLinkHandledRef.current = key;
+    if (modeParam === 'sprint10') {
+      setSubject('Quant');
+      setQuantBook('pyq2526');
+      setSearchParams({}, { replace: true });
+      void loadPyq202526Bank().then((bank) => {
+        const rows = bank.questions ?? [];
+        const unsolved = rows.filter((q) => !solvedById[q.id]);
+        const pool = unsolved.length >= 10 ? unsolved : rows;
+        const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
+        if (picked.length > 0) {
+          startSession(
+            '5-Min Streak Saver',
+            picked.map((q) => ({
+              id: q.id,
+              subject: 'Quant' as PracticeSubject,
+              topic: q.topic,
+              pattern: '2025–26 PYQ',
+              q: q.q,
+              opts: q.opts,
+              ans: q.ans,
+              sol: q.sol,
+              shortcut: q.shortcut,
+              img: q.img,
+              examMeta: q.shift ? `${q.year} · ${q.shift}` : String(q.year),
+            }))
+          );
+        }
+      }).catch(() => undefined);
+      return;
+    }
     const sLow = String(rawSubj ?? '').trim().toLowerCase();
     const targetSubj: PracticeSubject =
       sLow === 'reasoning'
@@ -1632,7 +1663,7 @@ export function PracticePage() {
 
                 {(currentQ.shortcut || currentQ.sol) && (
                   <div className="space-y-2">
-                    <SolutionCard sol={currentQ.sol} shortcut={currentQ.shortcut} />
+                    <SolutionCard sol={currentQ.sol} shortcut={currentQ.shortcut} topic={currentQ.topic} subject={currentQ.subject} />
                     <input
                       type="text"
                       maxLength={240}
@@ -1687,6 +1718,21 @@ export function PracticePage() {
                 {idx + 1} of {queue.length}
               </div>
             )}
+            <div
+              className="hidden shrink-0 items-center gap-2.5 text-[11px] lg:flex"
+              style={{ color: 'var(--text-muted)' }}
+              aria-hidden="true"
+            >
+              <span className="inline-flex items-center gap-1">
+                <kbd className="kbd-hint">1–4</kbd> Answer
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <kbd className="kbd-hint">H</kbd> Hint
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <kbd className="kbd-hint">Enter</kbd> Next
+              </span>
+            </div>
             <div className="flex shrink-0 items-center gap-2 md:hidden">
               {!roughOpen && (
                 <button

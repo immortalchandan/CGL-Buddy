@@ -434,6 +434,36 @@ export function AuthModal() {
                 );
               })}
             </div>
+            <label
+              className="mt-2.5 flex cursor-pointer items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-[11.5px]"
+              style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+            >
+              <span>Auto Day / Night (Paper 6 AM–6 PM IST)</span>
+              <input
+                type="checkbox"
+                defaultChecked={(() => {
+                  try {
+                    return localStorage.getItem('cgl_auto_theme_ist') === '1';
+                  } catch {
+                    return false;
+                  }
+                })()}
+                onChange={(e) => {
+                  const on = e.target.checked;
+                  try {
+                    if (on) localStorage.setItem('cgl_auto_theme_ist', '1');
+                    else localStorage.removeItem('cgl_auto_theme_ist');
+                  } catch {
+                    // ignore
+                  }
+                  if (on) {
+                    const hr = new Date(Date.now() + 5.5 * 3600_000).getUTCHours();
+                    setTheme(hr >= 6 && hr < 18 ? 'light' : 'dark');
+                  }
+                }}
+                className="h-4 w-4 accent-[var(--accent)]"
+              />
+            </label>
             <div className="mt-2.5 grid grid-cols-3 gap-2">
               {([
                 ['indigo', 'Indigo', '#818cf8'],

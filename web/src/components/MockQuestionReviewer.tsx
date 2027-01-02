@@ -938,7 +938,7 @@ export function MockQuestionReviewer({
                     </div>
                   </div>
 
-                  <SolutionCard sol={it.question.sol} shortcut={it.question.shortcut} />
+                  <SolutionCard sol={it.question.sol} shortcut={it.question.shortcut} topic={it.question.topic} subject={it.subject} questionId={it.question.id} />
 
                   <div className="space-y-2.5 pt-0.5">
                     {!ok && (
@@ -1140,7 +1140,7 @@ export function MockQuestionReviewer({
                   </div>
                 </div>
                 <p className="text-[13px] font-medium leading-relaxed">{renderMathText(it.question.q)}</p>
-                <SolutionCard sol={it.question.sol} shortcut={it.question.shortcut} />
+                <SolutionCard sol={it.question.sol} shortcut={it.question.shortcut} topic={it.question.topic} subject={it.subject} questionId={it.question.id} />
               </div>
             );
           })}

@@ -242,16 +242,39 @@ export function Dashboard() {
     const focusMins = Array.from(weekSet).reduce((s, d) => s + (Number(focusedMinutesByDate[d]) || 0), 0);
     const mockCount = mockHistory.filter((m) => weekSet.has(String(m.date ?? '').slice(0, 10))).length;
     const cutoffTs = Date.parse(`${getIstDateStr(-6)}T00:00:00+05:30`);
+    const prevCutoffTs = Date.parse(`${getIstDateStr(-13)}T00:00:00+05:30`);
     let wkTot = 0;
     let wkOk = 0;
+    let prevTot = 0;
+    let prevOk = 0;
+    const topicAcc = new Map<string, { tot: number; ok: number }>();
     for (const rec of Object.values(solvedById)) {
-      if ((Number(rec?.ts) || 0) >= cutoffTs) {
+      const ts = Number(rec?.ts) || 0;
+      const isOk = rec.ok === true || rec.ok === 1;
+      if (ts >= cutoffTs) {
         wkTot += 1;
-        if (rec.ok === true || rec.ok === 1) wkOk += 1;
+        if (isOk) wkOk += 1;
+        if (rec.subject === 'Quant' && rec.topic) {
+          const cur = topicAcc.get(rec.topic) ?? { tot: 0, ok: 0 };
+          cur.tot += 1;
+          if (isOk) cur.ok += 1;
+          topicAcc.set(rec.topic, cur);
+        }
+      } else if (ts >= prevCutoffTs) {
+        prevTot += 1;
+        if (isOk) prevOk += 1;
       }
     }
     const acc = wkTot > 0 ? Math.round((wkOk / wkTot) * 100) : 0;
-    return { qCount, focusMins, mockCount, acc };
+    const prevAcc = prevTot >= 5 ? Math.round((prevOk / prevTot) * 100) : null;
+    const accDelta = wkTot >= 5 && prevAcc !== null ? acc - prevAcc : null;
+    let weakestTopic: { topic: string; acc: number } | null = null;
+    for (const [topic, st] of topicAcc.entries()) {
+      if (st.tot < 5) continue;
+      const tAcc = Math.round((st.ok / st.tot) * 100);
+      if (!weakestTopic || tAcc < weakestTopic.acc) weakestTopic = { topic, acc: tAcc };
+    }
+    return { qCount, focusMins, mockCount, acc, accDelta, weakestTopic };
   }, [heatmapDays, focusedMinutesByDate, mockHistory, solvedById]);
 
   const retention = useMemo(
@@ -1188,15 +1211,38 @@ export function Dashboard() {
                 <span>14d ago</span>
                 <span>Today</span>
               </div>
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 border-t pt-2 text-[11px] tabular-nums" style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}>
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5 border-t pt-2 text-[11px] tabular-nums" style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}>
                 <span>
                   This week: <strong style={{ color: 'var(--text)' }}>{weeklySummary.qCount} Qs</strong>
                   {weeklySummary.acc > 0 ? ` · ${weeklySummary.acc}% acc` : ''}
+                  {weeklySummary.accDelta !== null && weeklySummary.accDelta !== 0 && (
+                    <span
+                      className="ml-1 font-semibold"
+                      style={{ color: weeklySummary.accDelta > 0 ? 'var(--success)' : 'var(--danger)' }}
+                    >
+                      ({weeklySummary.accDelta > 0 ? `+${weeklySummary.accDelta}` : weeklySummary.accDelta}%)
+                    </span>
+                  )}
                   {weeklySummary.mockCount > 0 ? ` · ${weeklySummary.mockCount} mock${weeklySummary.mockCount > 1 ? 's' : ''}` : ''}
                 </span>
-                {weeklySummary.focusMins > 0 && (
-                  <span style={{ color: 'var(--accent)' }}>{weeklySummary.focusMins}m focused</span>
-                )}
+                <span className="flex items-center gap-2">
+                  {weeklySummary.weakestTopic && weeklySummary.weakestTopic.acc < 80 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        go(`/practice?subject=Quant&topic=${encodeURIComponent(weeklySummary.weakestTopic!.topic)}&book=pyq2526`)
+                      }
+                      className="font-medium underline-offset-2 hover:underline"
+                      style={{ color: 'var(--warning)' }}
+                      title={`Drill weakest chapter from the last 7 days (${weeklySummary.weakestTopic.acc}% accuracy)`}
+                    >
+                      Weak: {weeklySummary.weakestTopic.topic} ({weeklySummary.weakestTopic.acc}%)
+                    </button>
+                  )}
+                  {weeklySummary.focusMins > 0 && (
+                    <span style={{ color: 'var(--accent)' }}>{weeklySummary.focusMins}m focused</span>
+                  )}
+                </span>
               </div>
             </div>
           </section>

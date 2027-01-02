@@ -62,6 +62,7 @@ export function CommandPalette({
     const pages: CmdItem[] = [
       { id: 'p-home', group: 'Navigate', label: 'Dashboard', hint: 'Home', run: () => navigate('/') },
       { id: 'p-prac', group: 'Navigate', label: 'Topic Practice', hint: 'All 5 subjects', run: () => navigate('/practice') },
+      { id: 'p-sprint', group: 'Quick Launch', label: '5-Min Streak Saver (10 Qs)', hint: 'Fast mixed Quant set to protect streak', run: () => navigate('/practice?subject=Quant&mode=sprint10') },
       { id: 'p-mock', group: 'Navigate', label: 'Mock Tests', hint: 'Daily Ranked & CBT', run: () => navigate('/mocks') },
       { id: 'p-speed', group: 'Navigate', label: 'Speed & Skills', hint: 'Calc Blitz & DEST', run: () => navigate('/speed') },
       { id: 'p-vault', group: 'Navigate', label: 'PYQs & Formulas', hint: 'Search & GS News', run: () => navigate('/vault') },

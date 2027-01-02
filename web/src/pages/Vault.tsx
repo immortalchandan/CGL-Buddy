@@ -576,7 +576,7 @@ export function VaultPage() {
                         <div style={{ color: 'var(--success)' }}>
                           <strong>Answer:</strong> {renderMathText(p.opts[p.ans])}
                         </div>
-                        <SolutionCard sol={p.sol} shortcut={'shortcut' in p ? p.shortcut : undefined} />
+                        <SolutionCard sol={p.sol} shortcut={'shortcut' in p ? p.shortcut : undefined} topic={p.topic} subject={'Quant'} questionId={p.id} />
                       </div>
                     )}
                   </div>

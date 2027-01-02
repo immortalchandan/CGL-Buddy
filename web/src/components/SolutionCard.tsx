@@ -1,7 +1,35 @@
 import { useState } from 'react';
-import { Check, Copy, Sparkles } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { BookOpen, Check, Copy, NotebookPen, Sparkles } from 'lucide-react';
 import { copyTextSafe } from '@/lib/appRefresh';
 import { renderMathText } from '@/lib/mathFormat';
+import { useAppStore } from '@/store/useAppStore';
+
+const TOPIC_TO_CONCEPT_CH: Readonly<Record<string, number>> = {
+  'Number System': 1,
+  'LCM & HCF': 2,
+  Percentage: 3,
+  Ratio: 4,
+  Proportion: 4,
+  Age: 4,
+  Partnership: 4,
+  'Profit & Loss': 5,
+  Discount: 6,
+  'Time & Work': 7,
+  'Pipe & Cistern': 7,
+  'Simple Interest': 8,
+  'Compound Interest': 9,
+  'Mixture & Alligation': 10,
+  'Time & Distance': 11,
+  'Boat & Stream': 12,
+  Train: 12,
+  'Race & Circular Motion': 12,
+  Geometry: 13,
+  'Mensuration 2D & 3D': 14,
+  'Co-ordinate Geometry': 15,
+  Algebra: 16,
+  Trigonometry: 17,
+};
 
 const LABEL_MAP: ReadonlyArray<{ prefix: string; label: string; color: string; tint: string }> = [
   { prefix: 'Concept:', label: 'Concept', color: 'var(--accent)', tint: 'var(--accent-bg)' },
@@ -25,8 +53,26 @@ type Block = {
 };
 
 /** Editorial explanation card with left-accented sections, circular step markers, theme-safe tints, and header copy button. */
-export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: string }) {
+export function SolutionCard({
+  sol,
+  shortcut,
+  topic,
+  subject,
+  questionId,
+}: {
+  sol?: string;
+  shortcut?: string;
+  topic?: string;
+  subject?: string;
+  questionId?: string;
+}) {
+  const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
+  const existingNote = useAppStore((s) => (questionId ? s.questionNotes?.[questionId] ?? '' : ''));
+  const setQuestionNote = useAppStore((s) => s.setQuestionNote);
+  const [noteOpen, setNoteOpen] = useState(() => Boolean(existingNote));
+  const conceptChId =
+    topic && (!subject || subject === 'Quant') ? (TOPIC_TO_CONCEPT_CH[topic] ?? null) : null;
   const cleanSol = String(sol ?? '').trim();
   if (!cleanSol && !shortcut) return null;
 
@@ -99,22 +145,73 @@ export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: strin
             </span>
           )}
         </div>
-        <button
-          type="button"
-          onClick={() => void handleCopy()}
-          aria-label={copied ? 'Solution copied' : 'Copy solution'}
-          title={copied ? 'Copied!' : 'Copy solution'}
-          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11.5px] font-medium transition-colors"
-          style={{
-            borderColor: copied ? 'var(--success-border)' : 'var(--border)',
-            backgroundColor: copied ? 'var(--success-bg)' : 'var(--surface-2)',
-            color: copied ? 'var(--success)' : 'var(--text-secondary)',
-          }}
-        >
-          {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
-          <span>{copied ? 'Copied' : 'Copy'}</span>
-        </button>
+        <div className="flex shrink-0 items-center gap-1.5">
+          {conceptChId !== null && (
+            <button
+              type="button"
+              onClick={() => navigate(`/maths-revision?ch=${conceptChId}`)}
+              title={`Open Ch ${conceptChId} concepts`}
+              aria-label={`Open ${topic} concepts chapter ${conceptChId}`}
+              className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border px-2.5 py-1 text-[11.5px] font-medium transition-colors hover:border-[var(--accent)]"
+              style={{
+                borderColor: 'var(--border)',
+                backgroundColor: 'var(--surface-2)',
+                color: 'var(--accent)',
+              }}
+            >
+              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Concept</span>
+            </button>
+          )}
+          {questionId && (
+            <button
+              type="button"
+              onClick={() => setNoteOpen((v) => !v)}
+              aria-expanded={noteOpen}
+              aria-label={existingNote ? 'Edit personal note' : 'Add personal note'}
+              title={existingNote ? 'Edit note' : 'Add note'}
+              className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border px-2.5 py-1 text-[11.5px] font-medium transition-colors"
+              style={{
+                borderColor: noteOpen || existingNote ? 'var(--accent)' : 'var(--border)',
+                backgroundColor: noteOpen || existingNote ? 'var(--accent-bg)' : 'var(--surface-2)',
+                color: noteOpen || existingNote ? 'var(--accent)' : 'var(--text-secondary)',
+              }}
+            >
+              <NotebookPen className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">{existingNote ? 'Note' : '+ Note'}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => void handleCopy()}
+            aria-label={copied ? 'Solution copied' : 'Copy solution'}
+            title={copied ? 'Copied!' : 'Copy solution'}
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11.5px] font-medium transition-colors"
+            style={{
+              borderColor: copied ? 'var(--success-border)' : 'var(--border)',
+              backgroundColor: copied ? 'var(--success-bg)' : 'var(--surface-2)',
+              color: copied ? 'var(--success)' : 'var(--text-secondary)',
+            }}
+          >
+            {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+            <span>{copied ? 'Copied' : 'Copy'}</span>
+          </button>
+        </div>
       </div>
+
+      {questionId && noteOpen && (
+        <div className="border-b px-3.5 py-2 sm:px-4" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
+          <input
+            type="text"
+            maxLength={240}
+            aria-label="Personal note for this question"
+            placeholder="Quick trick, trap or formula reminder…"
+            value={existingNote}
+            onChange={(e) => setQuestionNote(questionId, e.target.value)}
+            className="input-studio min-h-[36px] w-full px-3 py-1.5 text-base sm:text-xs"
+          />
+        </div>
+      )}
 
       {/* Editorial body */}
       <div className="editorial-measure space-y-2.5 p-3.5 text-[14px] leading-[1.72] sm:p-4">

@@ -107,6 +107,7 @@ export function Layout() {
   const { pathname, search } = useLocation();
   const {
     theme,
+    setTheme,
     cycleTheme,
     hunterName,
     session,
@@ -117,6 +118,7 @@ export function Layout() {
   } = useAppStore(
     useShallow((s) => ({
       theme: s.theme,
+      setTheme: s.setTheme,
       cycleTheme: s.cycleTheme,
       hunterName: s.hunterName,
       session: s.session,
@@ -234,6 +236,22 @@ export function Layout() {
       delete document.documentElement.dataset.modalOpen;
     };
   }, []);
+
+  useEffect(() => {
+    const syncAutoTheme = () => {
+      try {
+        if (localStorage.getItem('cgl_auto_theme_ist') !== '1') return;
+        const hr = new Date(Date.now() + 5.5 * 3600_000).getUTCHours();
+        const target = hr >= 6 && hr < 18 ? 'light' : 'dark';
+        if (useAppStore.getState().theme !== target) setTheme(target);
+      } catch {
+        // ignore
+      }
+    };
+    syncAutoTheme();
+    const id = window.setInterval(syncAutoTheme, 5 * 60 * 1000);
+    return () => window.clearInterval(id);
+  }, [setTheme]);
 
   useEffect(() => {
     document.title = `${pageTitle} — CGL-Buddy`;

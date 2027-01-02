@@ -690,7 +690,7 @@ export function MistakesPage() {
                           {retryPick !== null && (
                             <div className="space-y-2 pt-1">
                               {(s.sol || s.shortcut) && (
-                                <SolutionCard sol={s.sol} shortcut={s.shortcut} />
+                                <SolutionCard sol={s.sol} shortcut={s.shortcut} subject={s.subject} questionId={s.id} />
                               )}
                               {retryPick === s.ans && (
                                 <button
@@ -806,7 +806,7 @@ export function MistakesPage() {
                     )}
                   </div>
                   {openStarSol[q.id] && (q.sol || q.shortcut) && (
-                    <SolutionCard sol={q.sol} shortcut={q.shortcut} />
+                    <SolutionCard sol={q.sol} shortcut={q.shortcut} topic={q.topic} subject={q.subject} questionId={q.id} />
                   )}
                 </div>
               ))}
@@ -985,7 +985,7 @@ export function MistakesPage() {
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
                     </div>
-                    <SolutionCard sol={zenCurrent.sol} shortcut={zenCurrent.shortcut} />
+                    <SolutionCard sol={zenCurrent.sol} shortcut={zenCurrent.shortcut} subject={zenCurrent.subject} questionId={zenCurrent.id} />
                   </div>
                 )}
               </div>
