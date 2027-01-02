@@ -4316,7 +4316,7 @@
       "₹18,000"
     ],
     "ans": 2,
-    "sol": "P: Q: R\n(6 + 30, 000)x: (7 + 25,000)x: (9 + y)x\n8: 9: 11\n$\\frac{6x + 30,000}{7x + 25,000} = \\frac{8}{9}$\n⇒ 27x+ 1,35,000\n= 28x+ 1,00,000\n⇒ x = 35,000\n$\\frac{6(35,000)+ 30,000}{9(35,000)+ y} = \\frac{8}{11}$\n⇒ $\\frac{2,10,000 + 3,0,000}{3,15,000 + y} = \\frac{8}{11}$\n⇒ 30,000 × 11 = 315000 + y\n⇒ y = 15,000\n∴ Amount added by partner R = ₹15000",
+    "sol": "Let initial investments of P, Q, R be $6x, 7x, 9x$, and let R add $₹y$.\nNew ratio $= 8 : 9 : 11$.\n$\\frac{6x + 30,000}{7x + 25,000} = \\frac{8}{9}$\n⇒ $54x + 2,70,000 = 56x + 2,00,000$\n⇒ $2x = 70,000 \\Rightarrow x = 35,000$\nNow $\\frac{6(35,000) + 30,000}{9(35,000) + y} = \\frac{8}{11}$\n⇒ $\\frac{2,40,000}{3,15,000 + y} = \\frac{8}{11}$\n⇒ $3,15,000 + y = 3,30,000 \\Rightarrow y = ₹15,000$",
     "shortcut": "Profit share ratio is always (Capital × Time) for each partner."
   },
   {
@@ -5452,7 +5452,7 @@
       "577"
     ],
     "ans": 1,
-    "sol": "Integers between 300 and 450 that are exactly\ndivisible by\n13 = 312, 442,\n(first term)a (last term)an\n∴ Average = $\\frac{a + a_{n}}{2} = \\frac{312 + 442}{2}$\n= $\\frac{754}{2}$ = 377",
+    "sol": "Integers between 300 and 450 divisible by 13:\nFirst term $a = 312$, last term $a_{n} = 442$.\n$\\therefore$ Average $= \\frac{a + a_{n}}{2} = \\frac{312 + 442}{2} = \\frac{754}{2} = 377$",
     "shortcut": "Use deviation from an assumed mean: new average = old mean ± (net change / count)."
   },
   {
@@ -6924,7 +6924,7 @@
       "$\\frac{9}{2}$ hours"
     ],
     "ans": 0,
-    "sol": "LCM of 6, 8, 12 = 24\nEffi.\nA – 6 Hours Total capacity\nB – 8 Hours $\\frac{34}{2}$ 24 unit\nC – 12 Hours\nATQ,\n(A + B + C)×2 + (A + B)t = 24 unit\n⇒ 9 × 2 + 7t = 24 ⇒ 7t = 6 ⇒ t = $\\frac{6}{7}$ hours\n∴ Required time = $\\frac{6}{7}$ hours",
+    "sol": "LCM of 6, 8, 12 = 24 units (total tank capacity).\nEfficiencies: A = 4 units/hr, B = 3 units/hr, C = 2 units/hr.\nATQ, $(A + B + C) \\times 2 + (A + B)t = 24$\n⇒ $9 \\times 2 + 7t = 24 \\Rightarrow 7t = 6 \\Rightarrow t = \\frac{6}{7}$ hours.\n$\\therefore$ Required additional time $= \\frac{6}{7}$ hours.",
     "shortcut": "Set Tank Capacity = LCM of fill/empty times; assign negative efficiency to outlet pipes."
   },
   {
@@ -7004,7 +7004,7 @@
       "15 min"
     ],
     "ans": 1,
-    "sol": "Effi.\nA→6 min Total Capacity\nB→4 min $\\frac{3 2}{-4}$ 12 unit\nC→3 min\n∴(2 + 3 – 4)t= 12\n⇒ t= 12 min\n∴ The tub will be full in 12 minutes.",
+    "sol": "LCM of 6, 4, 3 = 12 units (total capacity).\nEfficiencies: A = +2 units/min, B = +3 units/min, C = −4 units/min.\n$\\therefore (2 + 3 - 4)t = 12 \\Rightarrow t = 12$ min.\n$\\therefore$ The tub will be full in 12 minutes.",
     "shortcut": "Set Tank Capacity = LCM of fill/empty times; assign negative efficiency to outlet pipes."
   },
   {
@@ -14300,7 +14300,7 @@
       "(6, 7)"
     ],
     "ans": 1,
-    "sol": "M\n(b) (3, 4) (7, 8)M(x, y) = $\\frac{3+ 7}{2} , \\frac{4+ 8}{2}$ = (5, 6)",
+    "sol": "Midpoint $M(x, y)$ of $(3, 4)$ and $(7, 8)$:\n$M(x, y) = \\left(\\frac{3 + 7}{2}, \\frac{4 + 8}{2}\\right) = (5, 6)$",
     "shortcut": "Use distance √(Δx² + Δy²), midpoint ((x₁+x₂)/2, (y₁+y₂)/2), and slope m = Δy/Δx."
   },
   {
@@ -14572,7 +14572,7 @@
       "(2.5, 2.5)"
     ],
     "ans": 0,
-    "sol": "C\n(0, 3) P(x, y)\nr\n(0, 0)A (4, 0)B\nCircumcenter of right angle triangle is at mid-point of\nhypotenuse.\nCoordinate of point P (x, y) = $\\frac{0 + 4}{2} , \\frac{0 + 3}{2}$ = (2, 1.5)",
+    "sol": "Vertices: $A(0, 0)$, $B(4, 0)$, $C(0, 3)$ (right-angled at $A$).\nCircumcenter of a right-angled triangle lies at the midpoint of its hypotenuse $BC$.\n$P(x, y) = \\left(\\frac{0 + 4}{2}, \\frac{0 + 3}{2}\\right) = (2, 1.5)$",
     "shortcut": "Use distance √(Δx² + Δy²), midpoint ((x₁+x₂)/2, (y₁+y₂)/2), and slope m = Δy/Δx."
   },
   {
@@ -17196,7 +17196,7 @@
       "72"
     ],
     "ans": 2,
-    "sol": "h = 1.2m\n= 120cm\n1.8ml l = 2.5m = 250cm\n= 180cm\n∴ Area of 4 walls + inner floor\n= 2 (l+ b)h +lb = 2 × 430 × 120 + 250 × 180\nHence,\nNo, of purchased fabric pieces\n= $\\frac{(2×430×120 + 250×180)}{50×50} × \\frac{115}{100} = \\frac{1032 + 450}{25} × \\frac{23}{20}$\n= $\\frac{1482}{25} × \\frac{23}{20} = \\frac{741×23}{250} = \\frac{1704.3}{25}$ = 68.172 ≈ 69",
+    "sol": "Given: $l = 2.5$ m $= 250$ cm, $b = 1.8$ m $= 180$ cm, $h = 1.2$ m $= 120$ cm.\nArea of 4 walls + inner floor $= 2(l + b)h + lb = 2(430)(120) + 250(180)$ cm².\nNo. of fabric pieces (with 15% extra):\n$= \\frac{2 \\times 430 \\times 120 + 250 \\times 180}{50 \\times 50} \\times \\frac{115}{100} = \\frac{1032 + 450}{25} \\times \\frac{23}{20} \\approx 68$ pieces.",
     "shortcut": "Check divisibility by 11 (π = 22/7) for quick elimination; compare radius/height scaling ratios."
   },
   {
@@ -39338,7 +39338,7 @@
       "105 cm"
     ],
     "ans": 0,
-    "sol": "DCT$^{2}=d^{2}-(5-3)^{2}=d^{2}-4$ and TCT$^{2}=d^{2}-(5+3)^{2}=d^{2}-64$. Setting $d^{2}-4 = 4(d^{2}-64)$ gives $3d^{2}=252 \\implies d^{2}=84$ (option prints unit cm).",
+    "sol": "$DCT^{2} = d^{2} - (5 - 3)^{2} = d^{2} - 4$ and $TCT^{2} = d^{2} - (5 + 3)^{2} = d^{2} - 64$.\nSetting $d^{2} - 4 = 4(d^{2} - 64)$ gives $3d^{2} = 252 \\Rightarrow d^{2} = 84$.",
     "shortcut": "Equate $d^{2}-(r_1-r_2)^{2}=4(d^{2}-(r_1+r_2)^{2})$."
   },
   {
