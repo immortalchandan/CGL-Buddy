@@ -273,7 +273,14 @@ export async function sendFriendRequest(opts: {
     fromName: (opts.fromName || 'Aspirant').slice(0, 24),
     sentAt: Date.now(),
   };
-  return sendOneShotBroadcast(inboxTopic(opts.toUserId), 'friend_req', payload);
+  const ok = await sendOneShotBroadcast(inboxTopic(opts.toUserId), 'friend_req', payload);
+  void triggerFriendWebPush({
+    toUserId: opts.toUserId,
+    title: 'New friend request',
+    body: `${payload.fromName} wants to study with you on CGL-Buddy.`,
+    tag: `cgl-freq-${opts.fromUserId}`,
+  });
+  return ok;
 }
 
 export async function sendFriendReply(opts: {

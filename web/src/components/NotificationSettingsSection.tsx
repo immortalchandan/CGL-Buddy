@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Bell, BellOff, Send, Smartphone } from 'lucide-react';
 import { emitToast } from '@/components/ToastHost';
 import {
@@ -27,6 +27,14 @@ export function NotificationSettingsSection() {
   );
   const [prefs, setPrefs] = useState<NotificationPrefs>(() => readNotificationPrefs());
   const [busy, setBusy] = useState(false);
+
+  // Self-heal subscription for devices that granted permission before Web Push was deployed.
+  useEffect(() => {
+    if (prefs.enabled && status === 'granted') {
+      void subscribeToWebPush(prefs);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const update = (patch: Partial<NotificationPrefs>) => {
     const next = patchNotificationPrefs(patch);
@@ -64,6 +72,7 @@ export function NotificationSettingsSection() {
   };
 
   const handleTest = async () => {
+    await subscribeToWebPush(prefs);
     const serverRes = await sendServerTestPush();
     if (serverRes.ok) {
       emitToast('Server Web Push test sent!', 'success');

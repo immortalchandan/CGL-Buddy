@@ -17,9 +17,11 @@ import {
 } from '@/lib/friendInvites';
 import {
   checkLocalStudyReminders,
+  getNotificationSupportStatus,
   readNotificationPrefs,
   showPhoneNotification,
 } from '@/lib/notifications';
+import { subscribeToWebPush } from '@/lib/webPush';
 import { usePyq202526TopicMap } from '@/hooks/usePyq202526TopicMap';
 import { computeQuantPlan } from '@/lib/quantPlan';
 import { supabase } from '@/lib/supabase';
@@ -313,6 +315,10 @@ export function FriendInviteHost() {
         activeChapter: p?.activeChapter,
       });
     };
+    const prefs = readNotificationPrefs();
+    if (prefs.enabled && getNotificationSupportStatus() === 'granted') {
+      void subscribeToWebPush(prefs);
+    }
     const remInit = window.setTimeout(runReminders, 4000);
     const remTimer = window.setInterval(runReminders, 60_000);
 
