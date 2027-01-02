@@ -91,7 +91,7 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
 
   // Pin initial src with cache-buster so browsers/PWAs never serve a stale iframe HTML after content updates
   const initialSrcRef = useRef(
-    `./complete-maths-revision.html?v=17-cosec#theme=${iframeTheme}&accent=${accent}&ch=${initialChId}&embedded=1`
+    `./complete-maths-revision.html?v=17-cosec-2#theme=${iframeTheme}&accent=${accent}&ch=${initialChId}&embedded=1`
   );
 
   // Instant theme + accent sync without iframe reload
