@@ -735,16 +735,16 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                         {ch.solvedQs}/{ch.totalQs} Qs · Due {formatShortDate(ch.deadlineDate)}
                                       </span>
                                     )}
-                                    {ch.pyq2526Total > 0 && (
+                                    {ch.cglPyqTotal > 0 && (
                                       <>
                                         <span aria-hidden="true">·</span>
                                         <button
                                           type="button"
                                           onClick={() => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(ch.topic)}&book=aditya`)}
                                           className="inline-flex min-h-[32px] items-center underline-offset-2 transition-colors hover:text-[var(--accent)] hover:underline xl:min-h-[28px]"
-                                          title={`Practice ${ch.pyq2526Total} CGL PYQ book questions`}
+                                          title={`Practice ${ch.cglPyqTotal} CGL PYQ book questions (separate from 25-26 PYQ roadmap)`}
                                         >
-                                          CGL PYQ {ch.pyq2526Solved}/{ch.pyq2526Total}
+                                          CGL PYQ {ch.cglPyqSolved}/{ch.cglPyqTotal}
                                         </button>
                                       </>
                                     )}

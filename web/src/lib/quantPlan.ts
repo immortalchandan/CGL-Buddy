@@ -1,4 +1,4 @@
-import { ADITYA_CHAPTERS, PYQ_2025_26_COUNT_MAP, PYQ_2025_26_TOTAL, fetchTopicQuestions, loadPyq202526Bank } from '@/lib/banks';
+import { ADITYA_CHAPTERS, PYQ_2025_26_COUNT_MAP, fetchTopicQuestions, loadPyq202526Bank } from '@/lib/banks';
 import {
   type BuiltMockPaper,
   type MockQuestion,
@@ -172,8 +172,9 @@ export interface PlannedChapter {
   solvedQs: number;
   remainingQs: number;
   pct: number;
-  pyq2526Total: number;
-  pyq2526Solved: number;
+  /** Secondary chip: separate older CGL PYQ book count (never mixed into 25-26 PYQ roadmap). */
+  cglPyqTotal: number;
+  cglPyqSolved: number;
   autoMastered: boolean;
   manualMastered: boolean;
   isMastered: boolean;
@@ -254,8 +255,9 @@ export interface ComputedQuantPlan {
   spec: PaceSpec;
   totalQs: number;
   totalSolvedQs: number;
-  totalPyq2526Qs: number;
-  totalPyq2526SolvedQs: number;
+  /** Separate older CGL PYQ book totals (never mixed into 25-26 PYQ roadmap). */
+  totalCglPyqQs: number;
+  totalCglPyqSolvedQs: number;
   totalChapters: number;
   masteredCount: number;
   projectedFinishDate: string;
@@ -417,8 +419,8 @@ export function computeQuantPlan(opts: {
       order += 1;
       const count = CHAPTER_COUNT_MAP.get(topic) ?? 20;
       const solved = Math.min(solvedMap.get(topic) ?? 0, count);
-      const pyq2526Total = CGL_PYQ_COUNT_MAP.get(topic) ?? 0;
-      const pyq2526Solved = Math.min(cglPyqSolvedMap.get(topic) ?? 0, pyq2526Total);
+      const cglPyqTotal = CGL_PYQ_COUNT_MAP.get(topic) ?? 0;
+      const cglPyqSolved = Math.min(cglPyqSolvedMap.get(topic) ?? 0, cglPyqTotal);
       const pct = Math.min(100, Math.round((solved / Math.max(1, count)) * 100));
       const autoMastered = count > 0 && solved >= count;
       // Chapters are strictly auto-marked mastered from solved question count (never manually ticked).
@@ -499,8 +501,8 @@ export function computeQuantPlan(opts: {
         solvedQs: solved,
         remainingQs,
         pct,
-        pyq2526Total,
-        pyq2526Solved,
+        cglPyqTotal,
+        cglPyqSolved,
         autoMastered,
         manualMastered,
         isMastered,
@@ -657,16 +659,16 @@ export function computeQuantPlan(opts: {
     { id: 'finish', title: 'Quant Finisher', hint: 'Master all 26 chapters', unlocked: masteredCount >= allChapters.length },
   ];
 
-  const totalPyq2526Qs = PYQ_2025_26_TOTAL;
-  const totalPyq2526SolvedQs = allChapters.reduce((sum, c) => sum + c.pyq2526Solved, 0);
+  const totalCglPyqQs = allChapters.reduce((sum, c) => sum + c.cglPyqTotal, 0);
+  const totalCglPyqSolvedQs = allChapters.reduce((sum, c) => sum + c.cglPyqSolved, 0);
 
   return {
     config,
     spec,
     totalQs,
     totalSolvedQs,
-    totalPyq2526Qs,
-    totalPyq2526SolvedQs,
+    totalCglPyqQs,
+    totalCglPyqSolvedQs,
     totalChapters: allChapters.length,
     masteredCount,
     projectedFinishDate,

@@ -228,6 +228,21 @@ export function Dashboard() {
     [quantPlan, todayStr, targetExamDate, streak, solvedById, patternStats, mockHistory]
   );
 
+  // Keep per-book Quant solved counts strictly separate (never mix 25-26 PYQ with CGL PYQ book or Pinnacle).
+  const bookCounts = useMemo(() => {
+    let pyq2526 = 0;
+    let pyqBook = 0;
+    let pinnacle = 0;
+    for (const [id, rec] of Object.entries(solvedById ?? {})) {
+      if (!rec?.subject) continue;
+      if (rec.subject !== 'Quant') continue;
+      if (id.startsWith('PYQ2526-')) pyq2526 += 1;
+      else if (id.startsWith('pin_')) pinnacle += 1;
+      else pyqBook += 1;
+    }
+    return { pyq2526, pyqBook, pinnacle };
+  }, [solvedById]);
+
   const dueRetention = retention.primaryDue;
   const ongoingQuant = chapterResume?.subject === 'Quant' ? chapterResume.topic : null;
   const { eligible: quantMasteredList } = getEligibleArenaChapters(
@@ -833,6 +848,13 @@ export function Dashboard() {
               <div className="mt-1.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
                 {accuracy}% accuracy
               </div>
+              {(bookCounts.pyq2526 > 0 || bookCounts.pyqBook > 0 || bookCounts.pinnacle > 0) && (
+                <div className="mt-0.5 truncate text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  25–26: {bookCounts.pyq2526}
+                  {bookCounts.pyqBook > 0 ? ` · PYQ: ${bookCounts.pyqBook}` : ''}
+                  {bookCounts.pinnacle > 0 ? ` · Pin: ${bookCounts.pinnacle}` : ''}
+                </div>
+              )}
             </div>
             <div className="border-b p-3.5 sm:p-4 xl:border-b-0 xl:border-r" style={{ borderColor: 'var(--border)' }}>
               <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
